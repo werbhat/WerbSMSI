@@ -145,7 +145,7 @@
       "chemin": "modules/gouvernance/WerbGouvernance",
       "depot": "../WerbGouvernance",
       "etat": "publie",
-      "version": "1.22.0",
+      "version": "1.22.1",
       "etape": "gouverner"
     },
     {
@@ -161,7 +161,7 @@
       "chemin": "modules/inventaires/WerbMap",
       "depot": "../WerbMap",
       "etat": "publie",
-      "version": "1.44.0",
+      "version": "1.44.1",
       "etape": "connaitre"
     },
     {
@@ -185,7 +185,7 @@
       "chemin": "modules/risques/WerbEBIOS",
       "depot": "../WerbEBIOS",
       "etat": "publie",
-      "version": "1.23.0",
+      "version": "1.25.0",
       "etape": "risques"
     },
     {
@@ -193,7 +193,7 @@
       "chemin": "modules/conformite/WerbNIS2",
       "depot": "../WerbNIS2",
       "etat": "publie",
-      "version": "1.15.0",
+      "version": "1.15.1",
       "etape": "exigences"
     },
     {
@@ -201,7 +201,7 @@
       "chemin": "modules/conformite/WerbIEC62443",
       "depot": "../WerbIEC62443",
       "etat": "publie",
-      "version": "1.18.0",
+      "version": "1.18.1",
       "etape": "exigences"
     },
     {
@@ -225,7 +225,7 @@
       "chemin": "modules/exploitation/WerbExploitation",
       "depot": "../WerbExploitation",
       "etat": "publie",
-      "version": "1.42.0",
+      "version": "1.44.1",
       "etape": "controler"
     },
     {
@@ -241,7 +241,7 @@
       "chemin": "modules/exploitation/WerbPentest",
       "depot": "../WerbPentest",
       "etat": "publie",
-      "version": "1.12.0",
+      "version": "1.12.1",
       "etape": "controler"
     },
     {

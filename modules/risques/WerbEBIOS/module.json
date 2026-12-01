@@ -2,8 +2,8 @@
   "charte": "1.0",
   "id": "werbebios",
   "produit": "WerbEBIOS",
-  "version": "1.23.0",
-  "dateVersion": "2026-11",
+  "version": "1.25.0",
+  "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
   "description": "Analyse de risques EBIOS Risk Manager (ANSSI) du groupe et des sites : 5 ateliers, MITRE ATT&CK, rapport Word",
@@ -15,7 +15,7 @@
   "entree": "application/WerbEBIOS.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "605871de941128a773bdedf976b83dd9a52417098cd003822588b9d700865ab3"
+    "valeur": "80f94a82b54c649da1b9ea2a12f165368c4f037b0ba4fe1f9c69ac375b3f3b1e"
   },
   "donnees": {
     "format": "WERBEBIOS",

@@ -7,6 +7,27 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.25.0] — 2026-12
+
+### Ajouts
+- **Barème flottant pour toutes les échelles** : gravité et vraisemblance (clic sur leur bandeau, matrice de risque jointe), besoin de sécurité, niveaux de risque, dépendance, pénétration, maturité, confiance (formule de menace et seuils), probabilité de succès et difficulté technique (grille de vraisemblance d'une action). Un bouton **ⓘ** dans l'en-tête des colonnes cotées (événements redoutés, couples, parties prenantes, scénarios, risques) et dans la séquence d'attaque ouvre le même barème ; la fenêtre s'affiche au-dessus d'une fiche ouverte (z-index) ; compteurs d'éléments cotés à chaque niveau.
+
+### Modifié
+- **Nouvelle analyse non rattachée à un espace** : elle s'ouvre sur **Intégration WerbSMSI** (et non plus sur « Étude et périmètre »), comme WerbExploitation, WerbPresta, WerbRGPD et les autres modules.
+- Tests : `tests/test_echelles_biens.py` couvre les barèmes de toutes les échelles et l'ouverture d'une nouvelle analyse.
+
+## [1.24.0] — 2026-12
+
+### Ajouts
+- **Couples SR/OV : échelles de cotation réductibles et barèmes flottants.** La section se réduit (▾ / ▸) ; un clic sur l'échelle Motivation, Ressources ou Activité ouvre une **fenêtre flottante** (déplaçable, plusieurs à la fois) qui reprend la base *Échelles et matrice* : niveaux, libellés, descriptions, nombre de couples cotés à chaque niveau, règle de pertinence.
+- **Échelles fixées par le groupe.** `groupe:echelles` publie maintenant **toutes** les échelles (13, avec leurs descriptions), la matrice de risque, la grille des actions (`matriceAction`) et les seuils de l'écosystème ; « Reprendre du groupe » les applique au site. Au site, *Échelles et matrice* est en **lecture seule** (bandeau explicatif, saisie refusée) : seul le groupe change les critères.
+- **Biens supports.** Valeur métier (identifiant et libellé) en première colonne, **lignes regroupées par valeur métier sous un encadré de couleur** (un bien porte plusieurs valeurs métier : il apparaît sous chacune), colonne **Responsable**, **SI WerbMap** à la place des actifs dans le tableau (actifs dans la fiche), colonne « Valeurs métier (toutes) ». **À l'ajout, le SI concerné est demandé** (nom, type et actifs repris du SI WerbMap ; « Aucun SI » pour un bien libre) ; le SI est un champ de la fiche.
+- **Cartographie des sources de risque** : contour pointillé coloré autour des couples de chaque source (enveloppe convexe), couleur reprise sur le libellé et dans la légende.
+
+### Modifié
+- Charte (WerbSMSI) : description de `groupe:echelles` complétée (échelles, grilles et seuils publiés).
+- Tests : `tests/test_echelles_biens.py` (nouveau) ; `test_difficulte_maj.py` adapté aux lignes regroupées (colonnes comptées depuis la droite).
+
 ## [1.23.0] — 2026-11
 
 ### Ajouts

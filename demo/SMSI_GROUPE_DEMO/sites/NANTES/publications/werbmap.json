@@ -1,0 +1,136 @@
+{
+ "format": "WERBSMSI-PUBLICATION",
+ "schema": 1,
+ "famille": "WERBSMSI",
+ "meta": {
+  "produit": "werbmap",
+  "appVersion": "0.0.0",
+  "auteur": "@WerbHat",
+  "generateur": "werbmap (exemple) – Développé par @WerbHat",
+  "creeLe": "2026-10-23",
+  "modifieLe": "2026-12-02T08:00:00Z",
+  "modifiePar": "Exemple",
+  "groupeId": "e6a47cd7-77fe-463f-b6ea-b50ff390bfc7",
+  "module": "werbmap",
+  "portee": "site",
+  "publiePar": "Exemple",
+  "publieLe": "2026-12-02T08:00:00Z",
+  "site": "NANTES"
+ },
+ "data": {
+  "si": [
+   {
+    "id": "SI-SUPERVISION-N",
+    "nom": "Supervision ligne 1",
+    "fonction": "Conduite de la ligne de conditionnement",
+    "d": 4,
+    "i": 3,
+    "c": 2,
+    "vlans": [
+     "110"
+    ],
+    "actifs": [],
+    "source": "werbmap",
+    "majLe": "2026-12-02"
+   },
+   {
+    "id": "SI-ERP-N",
+    "nom": "ERP de gestion",
+    "fonction": "Commandes, achats, stocks et facturation",
+    "d": 3,
+    "i": 3,
+    "c": 3,
+    "vlans": [
+     "110"
+    ],
+    "actifs": [],
+    "source": "werbmap",
+    "majLe": "2026-12-02"
+   },
+   {
+    "id": "SI-GMAO",
+    "nom": "GMAO (maintenance)",
+    "fonction": "Ordres de travail et pièces de rechange",
+    "d": 2,
+    "i": 2,
+    "c": 2,
+    "vlans": [
+     "110"
+    ],
+    "actifs": [],
+    "source": "werbmap",
+    "majLe": "2026-12-02"
+   },
+   {
+    "id": "SI-ACCES",
+    "nom": "Contrôle d'accès et vidéoprotection",
+    "fonction": "Badges, portails et caméras du site",
+    "d": 3,
+    "i": 3,
+    "c": 2,
+    "vlans": [
+     "120"
+    ],
+    "actifs": [],
+    "source": "werbmap",
+    "majLe": "2026-12-02"
+   },
+   {
+    "id": "SI-MESSAGERIE-N",
+    "nom": "Messagerie et collaboration",
+    "fonction": "Courriels, agenda et partage de documents",
+    "d": 3,
+    "i": 2,
+    "c": 3,
+    "vlans": [
+     "110"
+    ],
+    "actifs": [],
+    "source": "werbmap",
+    "majLe": "2026-12-02"
+   },
+   {
+    "id": "SI-ANNUAIRE-N",
+    "nom": "Annuaire et authentification",
+    "fonction": "Comptes, groupes et authentification des postes",
+    "d": 4,
+    "i": 4,
+    "c": 3,
+    "vlans": [
+     "110"
+    ],
+    "actifs": [],
+    "source": "werbmap",
+    "majLe": "2026-12-02"
+   },
+   {
+    "id": "SI-SAUVEGARDE-N",
+    "nom": "Sauvegarde et restauration",
+    "fonction": "Sauvegarde des serveurs et des automates",
+    "d": 3,
+    "i": 4,
+    "c": 2,
+    "vlans": [
+     "110"
+    ],
+    "actifs": [],
+    "source": "werbmap",
+    "majLe": "2026-12-02"
+   },
+   {
+    "id": "SI-GLPI-N",
+    "nom": "GLPI (parc et tickets)",
+    "fonction": "Inventaire du parc et traitement des demandes",
+    "d": 2,
+    "i": 2,
+    "c": 2,
+    "vlans": [
+     "110"
+    ],
+    "actifs": [],
+    "source": "werbmap",
+    "majLe": "2026-12-02"
+   }
+  ]
+ }
+}

@@ -6,6 +6,11 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.18.1] — 2026-12
+
+### Modifié
+- **Nouvelle base non rattachée à un espace : ouverture sur Intégration WerbSMSI** (et non plus sur « Informations et versions »), comme WerbExploitation, WerbPresta, WerbRGPD, WerbRecette, WerbVeille, WerbAssets, WerbCartoSI, WerbPCR, WerbAcademie et WerbEBIOS : choisir l'espace, puis rattacher la base au groupe ou à un site.
+
 ## [1.18.0] — 2026-11
 
 ### Ajouts

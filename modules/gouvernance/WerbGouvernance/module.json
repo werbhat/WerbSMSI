@@ -2,8 +2,8 @@
   "charte": "1.0",
   "id": "werbgouvernance",
   "produit": "WerbGouvernance",
-  "version": "1.22.0",
-  "dateVersion": "2026-11",
+  "version": "1.22.1",
+  "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
   "description": "Gouvernance du SMSI du groupe : politique, rôles, socle de mesures, procédures, revues et plan d'actions",
@@ -14,7 +14,7 @@
   "entree": "application/WerbGouvernance.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "373b2b071738c39f60dc5155e1b6e9ae61b7b7178d850b6a07402a6df4b88e0a"
+    "valeur": "cf045038ecb37172a9576601b7a83ad283d39729dbc4cd4b2867d94076523bb5"
   },
   "donnees": {
     "format": "WERBGOUVERNANCE",

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbEBIOS v1.23.0 – Développé par @WerbHat – build novembre 2026 -->
+<!-- WerbEBIOS v1.25.0 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbEBIOS</title>
 <meta name="application-name" content="WerbEBIOS">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbEBIOS v1.23.0 – Développé par @WerbHat">
+<meta name="generator" content="WerbEBIOS v1.25.0 – Développé par @WerbHat">
 <meta name="description" content="Analyse de risques EBIOS Risk Manager (ANSSI) du groupe et des sites : 5 ateliers, MITRE ATT&CK, rapport Word">
 <style>/*! WerbEBIOS – Développé par @WerbHat */
 :root {
@@ -300,6 +300,37 @@ table.pf-evol td .pf-barre .pf-bl { width: 14px; }
 .mitre-rapport ul { margin: 0; padding-left: 18px; }
 .graphe-attaque .ga-f.mo2 { stroke-dasharray: 6 4; } .graphe-attaque .ga-f.mo3 { stroke-dasharray: 2 3; } .graphe-attaque .ga-f.mo4 { stroke-dasharray: 8 3 2 3; }
 table.sequence select[data-f=mo] { min-width: 0; width: 66px; } table.sequence input[data-f=description] { min-width: 160px; }
+
+/* Barèmes flottants des échelles (1.24.0) */
+.niveaux.cliquable, .niveaux.cliquable .t { cursor: pointer; }
+.niveaux.cliquable:hover { outline: 2px solid var(--info); outline-offset: 2px; border-radius: 8px; }
+.lien-ech { background: none; border: 0; color: inherit; font: inherit; font-weight: 700; cursor: pointer; padding: 0; text-align: left; }
+.lien-ech:hover { text-decoration: underline; }
+.fenetre-flottante { position: fixed; z-index: 45; width: 520px; max-width: calc(100vw - 24px); max-height: 70vh; display: flex; flex-direction: column; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 28px var(--ombre); }
+.ff-tete { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--line); background: var(--th); border-radius: 10px 10px 0 0; cursor: move; touch-action: none; user-select: none; }
+.ff-tete b { flex: 1; }
+.ff-x { width: 26px; height: 26px; padding: 0; line-height: 1; }
+.ff-corps { padding: 10px 12px; overflow: auto; }
+.ff-corps table.t th { position: static; }
+
+/* Biens supports regroupés par valeur métier : un encadré de couleur par groupe */
+table.t.bs-grp td.vmg { vertical-align: top; min-width: 190px; border: 2px solid var(--gc); background: color-mix(in srgb, var(--gc) 13%, var(--card)); }
+table.t.bs-grp tr.g-first > td:not(.vmg) { border-top: 2px solid var(--gc); }
+table.t.bs-grp tr.g-last > td:not(.vmg) { border-bottom: 2px solid var(--gc); }
+table.t.bs-grp tr.g-ln > td:last-child { border-right: 2px solid var(--gc); }
+table.t.bs-grp tr.g-sep td { height: 12px; border: 0; padding: 0; background: transparent; }
+.vmg-i { margin-bottom: 4px; }
+
+/* Cartographie des sources de risque : contour pointillé par source */
+.sr-zone { fill-opacity: .08; stroke-width: 1.6; stroke-dasharray: 5 4; stroke-linejoin: round; }
+.sr-sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.bandeau-gravite.cliquable, .bandeau-pp .cols > .cliquable { cursor: pointer; border-radius: 8px; }
+.bandeau-gravite.cliquable:hover, .bandeau-pp .cols > .cliquable:hover { outline: 2px solid var(--info); outline-offset: 2px; }
+.ff-info { width: 20px; height: 20px; padding: 0; margin-left: 4px; line-height: 1; font-size: 12px; border-radius: 50%; vertical-align: middle; }
+.ff-i { color: var(--info); font-size: 12px; }
+.ff-corps h4 { margin: 12px 0 4px; }
+.ff-corps table.mini { width: auto; }
+.ff-corps table.mini td.case { min-width: 38px; text-align: center; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -317,7 +348,7 @@ table.sequence select[data-f=mo] { min-width: 0; width: 66px; } table.sequence i
 <div id="toasts"></div>
 <div id="datalists" hidden></div>
 <input type="file" id="file-input" hidden>
-<script>window.BUILD_DATE="novembre 2026";</script>
+<script>window.BUILD_DATE="décembre 2026";</script>
 <script>/*!
 
 JSZip v3.10.1 - A JavaScript class for generating and reading zip files
@@ -36581,7 +36612,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbEBIOS";
-  const version = "1.23.0";
+  const version = "1.25.0";
   return {
     id: "werbebios",
     produit, version, auteur: "@WerbHat", signature,
@@ -39436,10 +39467,13 @@ window.RapportWord = RapportWord;
       cols: [c("id", "ID", "id"), c("nom", "Valeur métier"), c("nature", "Nature", "select", { o: () => REF.naturesVM }), c("missions", "Missions", "multi", { o: liste("missions") }),
         c("responsable", "Responsable"), c("description", "Description", "area", { liste: false }), c("rg", "Réf. groupe", "calc", { fn: r => r.rg ? { v: r.rg, b: "b-info" } : { v: "" } })] },
     bs: { titre: "Biens supports", obj: "Bien support", prefixe: "BS", atelier: 1, sub: "Systèmes, équipements, personnes ou locaux qui portent les valeurs métier. Au site, reliez-les aux actifs de l'inventaire WerbMap.",
-      cols: [c("id", "ID", "id"), c("nom", "Bien support"), c("type", "Type", "select", { o: () => REF.typesBS }), c("vm", "Valeurs métier", "multi", { o: liste("vm") }),
-        c("actifs", "Actifs WerbMap", "multi", { o: () => S.inventaire.actifs.map(a => [a.id, `${a.id} – ${a.libelle || a.type || ""}`]), vide: "Chargez l'inventaire WerbMap (Intégration WerbSMSI) pour choisir les actifs." }),
-        c("responsable", "Responsable", "text", { liste: false }), c("description", "Description", "area", { liste: false }),
-        c("_si", "SI WerbMap", "calc", { liste: false, fn: r => r.si ? { v: (siDe(r.si) || { nom: r.si }).nom, b: "b-info" } : { v: "" } }),
+      groupeur: true,   // lignes regroupées par valeur métier (encadré de couleur), la valeur métier en première colonne
+      cols: [c("id", "ID", "id"), c("nom", "Bien support"), c("type", "Type", "select", { o: () => REF.typesBS }), c("vm", "Valeurs métier", "multi", { o: liste("vm"), liste: false }),
+        c("responsable", "Responsable", "text"), c("_vms", "Valeurs métier (toutes)", "calc", { fn: r => ({ v: (r.vm || []).join(", ") }) }),
+        c("si", "SI WerbMap", "select", { o: () => S.inventaire.si.map(s => [s.id, s.nom || s.id]), liste: false }),
+        c("actifs", "Actifs WerbMap", "multi", { o: () => S.inventaire.actifs.map(a => [a.id, `${a.id} – ${a.libelle || a.type || ""}`]), liste: false, vide: "Chargez l'inventaire WerbMap (Intégration WerbSMSI) pour choisir les actifs." }),
+        c("description", "Description", "area", { liste: false }),
+        c("_si", "SI WerbMap", "calc", { fn: r => r.si ? { v: (siDe(r.si) || { nom: r.si }).nom, b: "b-info" } : { v: "" } }),
         c("_dif", "Difficulté MAJ", "calc", { fn: r => difBadge(difSynthese(r.actifs)) })] },
     er: { titre: "Événements redoutés", obj: "Événement redouté", prefixe: "ER", atelier: 1, sub: "Atteinte à une valeur métier et ses impacts, cotés en gravité.",
       cols: [c("id", "ID", "id"), c("vm", "Valeur métier", "select", { o: liste("vm") }), c("description", "Événement redouté", "area", { cls: "lg" }),
@@ -39496,7 +39530,7 @@ window.RapportWord = RapportWord;
         c("_pp", "Parties prenantes traitées", "calc", { fn: r => ({ v: S.pp.filter(p => (p.mesures || []).includes(r.id)).map(p => p.id).join(", ") }) }), c("description", "Description", "area", { liste: false })] },
   };
   // Bandeau d'une échelle (gravité, vraisemblance) : niveau, libellé, description au survol, nombre d'éléments cotés à ce niveau
-  const bandeauEchelle = (echelle, lettre, liste_, champ, quoi) => `<div class="bandeau-gravite">${S.echelles[echelle].map(x => {
+  const bandeauEchelle = (echelle, lettre, liste_, champ, quoi) => `<div class="bandeau-gravite cliquable" data-act="echFenetre" data-ech="${echelle}" title="Cliquer : barème détaillé dans une fenêtre flottante">${S.echelles[echelle].map(x => {
     const nb = liste_.filter(e => n(e[champ]) === x.niveau).length;
     return `<div class="g g${x.niveau}" title="${esc(x.description)}"><span><b>${lettre}${x.niveau}</b> ${esc(x.libelle)}</span><span class="nb" title="${esc(quoi)} cotés ${lettre}${x.niveau}">${nb}</span></div>`;
   }).join("")}</div>`;
@@ -39505,7 +39539,7 @@ window.RapportWord = RapportWord;
     + bandeauEchelle("vraisemblance", "V", S.so, "vraisemblance", "Scénarios opérationnels");
   // Bandeau des échelles des parties prenantes et de la formule de menace (seuils de l'analyse)
   TABLES.pp.bandeau = () => {
-    const col = (e, titre, inverse) => `<div><h3>${titre}</h3>${S.echelles[e].map(x => `<div><b class="c${inverse ? 5 - x.niveau : x.niveau}">${x.niveau}</b> – ${esc(x.libelle)}</div>`).join("")}</div>`;
+    const col = (e, titre, inverse) => `<div class="cliquable" data-act="echFenetre" data-ech="${e}" title="Cliquer : barème détaillé dans une fenêtre flottante"><h3>${titre} <span class="ff-i" aria-hidden="true">ⓘ</span></h3>${S.echelles[e].map(x => `<div><b class="c${inverse ? 5 - x.niveau : x.niveau}">${x.niveau}</b> – ${esc(x.libelle)}</div>`).join("")}</div>`;
     const sc = S.echelles.seuilControle, sd = S.echelles.seuilDanger;
     return `<div class="bandeau-pp"><div class="cols">${col("dependance", "Dépendance")}${col("penetration", "Pénétration")}${col("maturite", "Maturité", true)}${col("confiance", "Confiance", true)}</div>
       <p>Formule : <code>Menace = (D × P) / (M × C)</code> · <span class="c1">&lt; ${sc} veille</span> · <span class="c3">${sc} à ${sd} contrôle</span> · <span class="c4">≥ ${sd} danger</span>
@@ -39819,12 +39853,28 @@ window.RapportWord = RapportWord;
       <input placeholder="🔍 Filtrer" data-q="${key}" value="${esc(ui.q[key] || "")}" style="max-width:240px"><span class="spacer"></span>
       <button data-act="csv" data-t="${key}">⬇ CSV</button><button data-act="imprimer">🖨 Imprimer</button><span class="small muted">${arr.length} ligne(s)</span></div>
       ${outilsTable(key)}
-      <div class="tablewrap"><table class="t edit" data-table="${key}"><thead><tr><th class="sel noprint"><input type="checkbox" data-selall="${key}"${lignes.length && lignes.every(r => sel.has(r.id)) ? " checked" : ""} title="Tout sélectionner (lignes affichées)" aria-label="Tout sélectionner"></th>${cols.map(col => `<th data-col="${col.f}">${esc(col.l)}</th>`).join("")}<th class="noprint"></th></tr></thead><tbody>
-      ${lignes.map(r => { const i = arr.indexOf(r); return `<tr>${coche(r)}${cols.map(col => `<td class="${tdClass(col)}">${champ(col, r, attrs(key, i, col.f))}</td>`).join("")}
-        <td class="act noprint"><button class="small" data-act="fiche" data-t="${key}" data-i="${i}" title="Fiche complète">✎</button>${T.donnees ? "" : `<button class="small danger" data-act="suppr" data-t="${key}" data-i="${i}" title="Supprimer">✕</button>`}</td></tr>`; }).join("")
-      || `<tr><td colspan="${cols.length + 2}" class="empty">${T.donnees ? "Aucun scénario opérationnel : les risques se créent à l'atelier 4." : "Aucune ligne."}</td></tr>`}
-      ${archVues.map(r => `<tr class="archivee" title="${esc(`Archivée le ${frDate(r.archive.le)}${r.archive.par ? " par " + r.archive.par : ""}`)}">${coche(r)}${cols.map(col => `<td>${esc(col.t === "calc" ? col.fn(r).v : Array.isArray(r[col.f]) ? r[col.f].join(", ") : col.t === "bool" ? (r[col.f] ? "oui" : "") : r[col.f])}</td>`).join("")}<td></td></tr>`).join("")}</tbody></table></div>`;
+      <div class="tablewrap"><table class="t edit${T.groupeur ? " bs-grp" : ""}" data-table="${key}"><thead><tr>${T.groupeur ? `<th class="vmg-h">Valeur métier</th>` : ""}<th class="sel noprint"><input type="checkbox" data-selall="${key}"${lignes.length && lignes.every(r => sel.has(r.id)) ? " checked" : ""} title="Tout sélectionner (lignes affichées)" aria-label="Tout sélectionner"></th>${cols.map(col => `<th data-col="${col.f}">${esc(col.l)}${col.t === "niv" && ECH_NOMS[col.echelle] ? ` <button type="button" class="ff-info" data-act="echFenetre" data-ech="${col.echelle}" title="Barème détaillé de l'échelle (fenêtre flottante)" aria-label="Barème : ${esc(col.l)}">ⓘ</button>` : ""}</th>`).join("")}<th class="noprint"></th></tr></thead><tbody>
+      ${(() => {
+        const ligne = (r, extra = "", attr = "") => { const i = arr.indexOf(r); return `<tr${attr}>${extra}${coche(r)}${cols.map(col => `<td class="${tdClass(col)}">${champ(col, r, attrs(key, i, col.f))}</td>`).join("")}
+        <td class="act noprint"><button class="small" data-act="fiche" data-t="${key}" data-i="${i}" title="Fiche complète">✎</button>${T.donnees ? "" : `<button class="small danger" data-act="suppr" data-t="${key}" data-i="${i}" title="Supprimer">✕</button>`}</td></tr>`; };
+        if (T.groupeur && lignes.length) return groupesBS(lignes).map(g => g.lignes.map((r, k) => ligne(r, k === 0 ? cellVM(g) : "",
+          ` class="g-ln${k === 0 ? " g-first" : ""}${k === g.lignes.length - 1 ? " g-last" : ""}" style="--gc:${g.couleur}"`)).join("") + `<tr class="g-sep"><td colspan="${cols.length + 3}"></td></tr>`).join("");
+        return lignes.map(r => ligne(r)).join("")
+          || `<tr><td colspan="${cols.length + 2}" class="empty">${T.donnees ? "Aucun scénario opérationnel : les risques se créent à l'atelier 4." : "Aucune ligne."}</td></tr>`;
+      })()}
+      ${archVues.map(r => `<tr class="archivee" title="${esc(`Archivée le ${frDate(r.archive.le)}${r.archive.par ? " par " + r.archive.par : ""}`)}">${T.groupeur ? "<td></td>" : ""}${coche(r)}${cols.map(col => `<td>${esc(col.t === "calc" ? col.fn(r).v : Array.isArray(r[col.f]) ? r[col.f].join(", ") : col.t === "bool" ? (r[col.f] ? "oui" : "") : r[col.f])}</td>`).join("")}<td></td></tr>`).join("")}</tbody></table></div>`;
   }
+  /* Biens supports regroupés par valeur métier (1.24.0) : un encadré de couleur par valeur métier réunit tous les biens supports qui la portent, la
+     valeur métier (identifiant et libellé) en première colonne. Un bien qui porte plusieurs valeurs métier apparaît sous chacune ; un bien sans
+     valeur métier forme le dernier groupe, en gris. La couleur d'une valeur métier suit son rang : elle ne change pas avec le filtre. */
+  function groupesBS(lignes) {
+    const ordre = S.vm.map(v => v.id), m = new Map();
+    lignes.forEach(r => { const ids = (r.vm || []).filter(id => ordre.includes(id)); (ids.length ? ids : [""]).forEach(id => { if (!m.has(id)) m.set(id, []); m.get(id).push(r); }); });
+    return [...m.entries()].sort(([a], [b]) => (a === "") - (b === "") || ordre.indexOf(a) - ordre.indexOf(b))
+      .map(([id, l]) => ({ ids: id ? [id] : [], lignes: l, couleur: id ? `hsl(${Math.round(ordre.indexOf(id) * 137.508) % 360} 62% 44%)` : "var(--muted)" }));
+  }
+  const cellVM = g => `<td class="vmg" rowspan="${g.lignes.length}" style="--gc:${g.couleur}">${g.ids.length ? g.ids.map(id => { const v = S.vm.find(x => x.id === id); return `<div class="vmg-i"><b>${esc(id)}</b> ${esc(v ? v.nom : "")}</div>`; }).join("") : `<span class="muted">Sans valeur métier</span>`}
+    <div class="small muted">${g.lignes.length} bien${g.lignes.length > 1 ? "s" : ""} support</div></td>`;
   // Outils des tables (charte §7.7, socle 1.9.0) : chercher / remplacer (TRV-5), archivées (TRV-4), largeurs (TRV-6), barre de sélection.
   // Une ligne archivée est déplacée dans S.archives[données] avec { le, par } : hors cartographie, risques publiés (site:syntheseRisques),
   // biens supports publiés, tableau de bord et rapport ; les liens vers elle restent dans les autres lignes et reviennent au désarchivage.
@@ -39869,19 +39919,29 @@ window.RapportWord = RapportWord;
     if (!L.length) return `<div class="card"><h2>🎯 Cartographie des sources de risque</h2><p class="muted">Cotez motivation, ressources et activité des couples pour les placer sur la cartographie.</p></div>`;
     const C = 210, R = { 4: 30, 3: 70, 2: 110, 1: 150 }, coul = { 4: "var(--niv4)", 3: "var(--niv3)", 2: "var(--niv2)", 1: "var(--niv1)" }, pas = 2 * Math.PI / srcs.length;
     const xy = (r, a) => [C + r * Math.cos(a - Math.PI / 2), C + r * Math.sin(a - Math.PI / 2)].map(v => v.toFixed(1));
+    // Chaque source de risque a sa couleur (contour, libellé, légende)
+    const coulSR = j => `hsl(${Math.round((j * 360 / Math.max(1, srcs.length) + 12) % 360)} 62% 42%)`;
     const anneaux = [1, 2, 3, 4].map(p => `<circle cx="${C}" cy="${C}" r="${R[p] + 20}" style="fill:var(--r${p}-bg);stroke:var(--line)"/>`).join("");
     const rayons = srcs.length > 1 ? srcs.map((_, j) => { const [x, y] = xy(170, j * pas); return `<line x1="${C}" y1="${C}" x2="${x}" y2="${y}" style="stroke:var(--line)" stroke-dasharray="3 3"/>`; }).join("") : "";
     const libs = srcs.map((src, j) => { const [x, y] = xy(186, (j + 0.5) * pas), a = (j + 0.5) * pas, ancre = Math.sin(a) > 0.2 ? "start" : Math.sin(a) < -0.2 ? "end" : "middle";
       const mots = src.split(" "), l1 = [], l2 = []; mots.forEach(w => ((l1.join(" ") + " " + w).trim().length <= 20 && !l2.length ? l1 : l2).push(w));
       const t2 = l2.join(" "), dy = l2.length ? -6 : 0;
-      return `<text x="${x}" y="${(+y + dy).toFixed(1)}" text-anchor="${ancre}" font-size="11" font-weight="600" style="fill:var(--ink)"><tspan x="${x}">${esc(l1.join(" ") || src.slice(0, 20))}</tspan>${t2 ? `<tspan x="${x}" dy="13">${esc(t2.length > 24 ? t2.slice(0, 23) + "…" : t2)}</tspan>` : ""}</text>`; }).join("");
-    const pts = srcs.flatMap((src, j) => { const l = L.filter(x => x.source === src); return l.map((x, k) => { const p = pertinence(x), [px, py] = xy(R[p] - 2 + (k % 2) * 8, (j + (k + 1) / (l.length + 1)) * pas);
-      return `<g class="sr-pt${x.retenu ? " retenu" : ""}"><title>${esc(`${x.id} · ${x.source} / ${x.objectif} · pertinence ${p}${x.retenu ? " · retenu" : ""}`)}</title><circle cx="${px}" cy="${py}" r="7" style="${x.retenu ? `fill:${coul[p]}` : `fill:var(--card);stroke:${coul[p]};stroke-width:2.5`}"/><text x="${(+px + 9).toFixed(1)}" y="${(+py + 4).toFixed(1)}" font-size="10" style="fill:var(--ink)">${esc(x.id.replace(/^SROV-0?/, ""))}</text></g>`; }); }).join("");
-    return `<div class="card"><h2>🎯 Cartographie des sources de risque</h2><div class="carto-sr"><svg viewBox="-120 0 660 420" role="img" aria-label="Cartographie des sources de risque">${anneaux}${rayons}
+      return `<text x="${x}" y="${(+y + dy).toFixed(1)}" text-anchor="${ancre}" font-size="11" font-weight="600" style="fill:${coulSR(j)}"><tspan x="${x}">${esc(l1.join(" ") || src.slice(0, 20))}</tspan>${t2 ? `<tspan x="${x}" dy="13">${esc(t2.length > 24 ? t2.slice(0, 23) + "…" : t2)}</tspan>` : ""}</text>`; }).join("");
+    // Chaque source de risque a sa couleur : ses couples sont entourés d'un contour pointillé (enveloppe convexe des points, marge de 13)
+    const posPts = srcs.map((src, j) => L.filter(x => x.source === src).map((x, k, l) => { const p = pertinence(x), [px, py] = xy(R[p] - 2 + (k % 2) * 8, (j + (k + 1) / (l.length + 1)) * pas); return { x, p, px, py, j }; }));
+    const enveloppe = pts => {
+      const P = pts.flatMap(([x, y]) => Array.from({ length: 12 }, (_, a) => [x + 13 * Math.cos(a * Math.PI / 6), y + 13 * Math.sin(a * Math.PI / 6)])).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), moitie = L2 => { const h = []; L2.forEach(q => { while (h.length > 1 && cr(h[h.length - 2], h[h.length - 1], q) <= 0) h.pop(); h.push(q); }); h.pop(); return h; };
+      return [...moitie(P), ...moitie(P.slice().reverse())];
+    };
+    const zones = posPts.map((l, j) => l.length ? `<polygon class="sr-zone" data-source="${esc(srcs[j])}" points="${enveloppe(l.map(q => [+q.px, +q.py])).map(q => q.map(v => v.toFixed(1)).join(",")).join(" ")}" style="fill:${coulSR(j)};stroke:${coulSR(j)}"><title>${esc(srcs[j])} : ${l.length} couple(s)</title></polygon>` : "").join("");
+    const pts = posPts.flat().map(({ x, p, px, py, j }) => {
+      return `<g class="sr-pt${x.retenu ? " retenu" : ""}"><title>${esc(`${x.id} · ${x.source} / ${x.objectif} · pertinence ${p}${x.retenu ? " · retenu" : ""}`)}</title><circle cx="${px}" cy="${py}" r="7" style="${x.retenu ? `fill:${coul[p]}` : `fill:var(--card);stroke:${coul[p]};stroke-width:2.5`}"/><text x="${(+px + 9).toFixed(1)}" y="${(+py + 4).toFixed(1)}" font-size="10" style="fill:var(--ink)">${esc(x.id.replace(/^SROV-0?/, ""))}</text></g>`; }).join("");
+    return `<div class="card"><h2>🎯 Cartographie des sources de risque</h2><div class="carto-sr"><svg viewBox="-120 0 660 420" role="img" aria-label="Cartographie des sources de risque">${anneaux}${rayons}${zones}
       ${[4, 3, 2, 1].map(p => `<text x="${C}" y="${C - R[p] - 6}" text-anchor="middle" font-size="9" style="fill:var(--muted)">pertinence ${p}</text>`).join("")}${libs}${pts}</svg>
       <div class="small"><p><b>Lecture</b> : un secteur par source de risque ; chaque point est un couple SR/OV (numéro du couple), d'autant plus proche du centre que sa pertinence est forte.</p>
-      <p>● plein : couple retenu pour l'atelier 3 · ○ creux : couple écarté.</p>
-      <table class="t"><tbody>${L.slice().sort((a, b) => pertinence(b) - pertinence(a)).map(x => `<tr><td><b>${esc(x.id)}</b></td><td>${esc(x.source)} / ${esc(x.objectif)}</td><td><span class="niv n${pertinence(x)}">${pertinence(x)}</span></td><td>${x.retenu ? "★" : ""}</td></tr>`).join("")}</tbody></table></div></div></div>`;
+      <p>● plein : couple retenu pour l'atelier 3 · ○ creux : couple écarté · <b>contour pointillé coloré</b> : les couples d'une même source de risque.</p>
+      <table class="t"><tbody>${L.slice().sort((a, b) => pertinence(b) - pertinence(a)).map(x => `<tr><td><span class="sr-sw" style="background:${coulSR(srcs.indexOf(x.source))}"></span><b>${esc(x.id)}</b></td><td>${esc(x.source)} / ${esc(x.objectif)}</td><td><span class="niv n${pertinence(x)}">${pertinence(x)}</span></td><td>${x.retenu ? "★" : ""}</td></tr>`).join("")}</tbody></table></div></div></div>`;
   }
   // Cartographie de l'écosystème : menace initiale et menace résiduelle (après les mesures sur l'écosystème)
   function svgEco(fz, titre) {
@@ -39935,7 +39995,61 @@ window.RapportWord = RapportWord;
 
   // Atelier 2 : échelles de cotation, catalogues SR et OV, création de couples, récapitulatif, liaison ER ↔ couples
   const catalogue = k => [...(k === "sources" ? REF.sourcesRisque : REF.objectifsVises).map(l => ({ l, predef: true })), ...S.catalogue[k].map(l => ({ l, predef: false }))];
-  const tuilesEchelle = e => `<div class="niveaux">${S.echelles[e].map(x => `<div class="t t${x.niveau}" title="${esc(x.description)}"><b>${x.niveau}</b><span>${esc(x.libelle)}</span></div>`).join("")}</div>`;
+  const tuilesEchelle = e => `<div class="niveaux cliquable" data-act="echFenetre" data-ech="${e}" role="button" tabindex="0" title="Cliquer : barème détaillé dans une fenêtre flottante">${S.echelles[e].map(x => `<div class="t t${x.niveau}" title="${esc(x.description)}"><b>${x.niveau}</b><span>${esc(x.libelle)}</span></div>`).join("")}</div>`;
+  /* Barème détaillé d'une échelle dans une fenêtre flottante (1.24.0) : niveaux, libellés et descriptions de la page Base › Échelles et matrice,
+     nombre d'éléments cotés à chaque niveau, règle de calcul. La fenêtre se déplace, reste ouverte pendant la saisie et suit les modifications. */
+  const ECH_NOMS = { motivation: ["🔥", "Motivation", "couples SR/OV"], ressources: ["💪", "Ressources", "couples SR/OV"], activite: ["📈", "Activité", "couples SR/OV"],
+    gravite: ["⚖️", "Gravité", "événements redoutés"], vraisemblance: ["🎲", "Vraisemblance", "scénarios opérationnels"], besoins: ["🔐", "Besoin de sécurité", "événements redoutés"],
+    niveauxRisque: ["🚦", "Niveaux de risque", "risques bruts"], dependance: ["🔗", "Dépendance", "parties prenantes"], penetration: ["🕳️", "Pénétration", "parties prenantes"],
+    maturite: ["🛡️", "Maturité cyber", "parties prenantes"], confiance: ["🤝", "Confiance", "parties prenantes"], probSucces: ["🎯", "Probabilité de succès", "actions"], difficulte: ["🧩", "Difficulté technique", "actions"] };
+  const FENETRES = new Map();
+  // Éléments cotés sur chaque échelle : valeurs saisies dans l'analyse (pour compter les éléments à chaque niveau)
+  function valeursEchelle(k) {
+    const actions = S.so.flatMap(o => o.actions || []);
+    return { motivation: () => S.srov.map(x => x.motivation), ressources: () => S.srov.map(x => x.ressources), activite: () => S.srov.map(x => x.activite), gravite: () => S.er.map(x => x.gravite),
+      vraisemblance: () => S.so.map(x => x.vraisemblance), besoins: () => S.er.map(x => x.besoin), niveauxRisque: () => S.so.map(x => niveauBrut(x)),
+      dependance: () => S.pp.map(x => x.dependance), penetration: () => S.pp.map(x => x.penetration), maturite: () => S.pp.map(x => x.maturite), confiance: () => S.pp.map(x => x.confiance),
+      probSucces: () => actions.map(a => a.pr), difficulte: () => actions.map(a => a.diff) }[k]();
+  }
+  // Grilles liées à une échelle : matrice de risque (gravité, vraisemblance, niveaux), grille des actions (probabilité de succès, difficulté), formule de menace (parties prenantes)
+  function grilleEchelle(k) {
+    const e = S.echelles;
+    if (["gravite", "vraisemblance", "niveauxRisque"].includes(k)) return `<h4>Matrice de risque</h4><p class="small muted">Niveau de risque selon la vraisemblance (lignes) et la gravité (colonnes).</p>
+      <table class="carto mini"><thead><tr><th></th>${[1, 2, 3, 4].map(g => `<th>G${g}</th>`).join("")}</tr></thead><tbody>${[4, 3, 2, 1].map(v => `<tr><th>V${v}</th>${[1, 2, 3, 4].map(g => `<td class="case n${e.matrice[v - 1][g - 1]}" style="height:auto" title="${esc(`V${v} × G${g}`)}">${e.matrice[v - 1][g - 1]}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    if (["probSucces", "difficulte"].includes(k)) return `<h4>Grille de vraisemblance d'une action</h4><p class="small muted">Vraisemblance de l'action selon sa probabilité de succès (lignes) et sa difficulté technique (colonnes).</p>
+      <table class="carto mini"><thead><tr><th></th>${[0, 1, 2, 3, 4].map(d => `<th>D${d}</th>`).join("")}</tr></thead><tbody>${[4, 3, 2, 1].map(pr => `<tr><th>Pr${pr}</th>${[0, 1, 2, 3, 4].map(d => `<td class="case n${e.matriceAction[pr - 1][d]}" style="height:auto">V${e.matriceAction[pr - 1][d]}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    if (["dependance", "penetration", "maturite", "confiance"].includes(k)) return `<h4>Menace d'une partie prenante</h4><p class="small"><code>Menace = (D × P) / (M × C)</code> : zone de <b>veille</b> sous ${e.seuilControle}, de <b>contrôle</b> de ${e.seuilControle} à ${e.seuilDanger}, de <b>danger</b> à partir de ${e.seuilDanger}.${["maturite", "confiance"].includes(k) ? " Pour la maturité et la confiance, une valeur élevée réduit la menace." : ""}</p>`;
+    return "";
+  }
+  function contenuFenetre(k) {
+    const [, , quoi] = ECH_NOMS[k] || ["", k, ""], L = S.echelles[k] || [], champ = ["motivation", "ressources", "activite"].includes(k), vals = ECH_NOMS[k] ? valeursEchelle(k) : null;
+    const regle = champ ? `<p class="small"><b>Pertinence d'un couple</b> = moyenne arrondie de la motivation, des ressources et de l'activité (1 à 4). Les couples les plus pertinents sont retenus pour l'atelier 3.</p>` : "";
+    return `<table class="t"><thead><tr><th>Niveau</th><th>Libellé</th><th>Description</th>${vals ? `<th title="${esc(quoi)} cotés à ce niveau">Cotés</th>` : ""}</tr></thead><tbody>
+      ${L.map(x => `<tr><td><span class="niv n${x.niveau}">${x.niveau}</span></td><td><b>${esc(x.libelle)}</b></td><td>${esc(x.description) || `<span class="muted">—</span>`}</td>${vals ? `<td class="n">${vals.filter(v => String(v ?? "") !== "" && +v === +x.niveau).length}</td>` : ""}</tr>`).join("")}</tbody></table>
+      ${regle}${grilleEchelle(k)}<p class="small muted">${echellesVerrouillees() ? "🏢 Barème fixé par le groupe. " : ""}Source : <a href="#" data-nav="echelles">Base › Échelles et matrice</a>.</p>`;
+  }
+  function ouvrirFenetreEchelle(k) {
+    if (!S || !S.echelles[k]) return;
+    if (FENETRES.has(k)) { const f = FENETRES.get(k); document.body.appendChild(f); return; }
+    const [em, nom] = ECH_NOMS[k] || ["", k], f = document.createElement("div"), nb = FENETRES.size;
+    f.className = "fenetre-flottante"; f.dataset.fen = k; f.setAttribute("role", "dialog"); f.setAttribute("aria-label", `Barème : ${nom}`);
+    f.style.left = Math.max(12, window.innerWidth - 520 - 24 - nb * 34) + "px"; f.style.top = (96 + nb * 34) + "px";
+    f.innerHTML = `<div class="ff-tete"><b>${em} Barème : ${esc(nom)}</b><button class="ff-x" data-act="echFenetreFermer" data-ech="${k}" aria-label="Fermer la fenêtre" title="Fermer">✕</button></div><div class="ff-corps"></div>`;
+    document.body.appendChild(f); FENETRES.set(k, f); rafraichirFenetres();
+  }
+  function rafraichirFenetres() {
+    if (!S) { FENETRES.forEach(f => f.remove()); FENETRES.clear(); return; }
+    FENETRES.forEach((f, k) => { f.querySelector(".ff-corps").innerHTML = contenuFenetre(k); });
+  }
+  // Déplacement par la barre de titre (souris, tactile, stylet)
+  (() => {
+    let cible = null, dx = 0, dy = 0;
+    document.addEventListener("pointerdown", e => { const t = e.target.closest && e.target.closest(".ff-tete"); if (!t || e.target.closest("button")) return;
+      cible = t.parentElement; document.body.appendChild(cible); const r = cible.getBoundingClientRect(); dx = e.clientX - r.left; dy = e.clientY - r.top; e.preventDefault(); });
+    document.addEventListener("pointermove", e => { if (!cible) return;
+      cible.style.left = Math.max(0, Math.min(window.innerWidth - 80, e.clientX - dx)) + "px"; cible.style.top = Math.max(0, Math.min(window.innerHeight - 40, e.clientY - dy)) + "px"; });
+    document.addEventListener("pointerup", () => { cible = null; });
+  })();
   function blocCatalogue(k, titre, emoji, teinte, code) {
     const l = catalogue(k), [f, c] = WerbSocle.teinteCss(teinte);
     return `<div class="card"><h2 class="tc" style="--tf:${f};--tt:${c}">${emoji} ${titre} (${l.length})</h2>
@@ -39948,9 +40062,12 @@ window.RapportWord = RapportWord;
     const sel = (id, e, def) => `<select id="${id}">${opt(COT.map(k => [k, `${k} – ${libEchelle(e, k)}`]), def)}</select>`;
     const couples = S.srov, ers = S.er;
     return `<h1>Couples source de risque / objectif visé</h1><p class="sub">${esc(T.sub)} <span class="small">· atelier 2</span></p>
-      <div class="card"><h2>📊 Échelles de cotation</h2><div class="grid g3">
-        <div><h3>🔥 Motivation</h3>${tuilesEchelle("motivation")}</div><div><h3>💪 Ressources</h3>${tuilesEchelle("ressources")}</div><div><h3>📈 Activité</h3>${tuilesEchelle("activite")}</div></div>
-        <p class="small muted">Pertinence d'un couple = moyenne arrondie de la motivation, des ressources et de l'activité. Libellés modifiables dans Base › Échelles ; description au survol.</p></div>
+      <div class="card" data-echelles-cotation><h2>📊 Échelles de cotation <button class="small" data-act="echBascule" aria-expanded="${ui.echRepliee ? "false" : "true"}" title="${ui.echRepliee ? "Afficher les échelles" : "Réduire les échelles"}">${ui.echRepliee ? "▸ Afficher" : "▾ Réduire"}</button></h2>
+        ${ui.echRepliee ? `<p class="small muted">Barèmes détaillés (fenêtre flottante) : ${["motivation", "ressources", "activite"].map(k => `<button class="small" data-act="echFenetre" data-ech="${k}">${ECH_NOMS[k][0]} ${ECH_NOMS[k][1]} ↗</button>`).join(" ")}</p>`
+        : `<div class="grid g3"><div><h3><button class="lien-ech" data-act="echFenetre" data-ech="motivation" title="Barème détaillé">🔥 Motivation ↗</button></h3>${tuilesEchelle("motivation")}</div>
+          <div><h3><button class="lien-ech" data-act="echFenetre" data-ech="ressources" title="Barème détaillé">💪 Ressources ↗</button></h3>${tuilesEchelle("ressources")}</div>
+          <div><h3><button class="lien-ech" data-act="echFenetre" data-ech="activite" title="Barème détaillé">📈 Activité ↗</button></h3>${tuilesEchelle("activite")}</div></div>
+        <p class="small muted">Pertinence d'un couple = moyenne arrondie de la motivation, des ressources et de l'activité. <b>Cliquez sur une échelle</b> pour ouvrir son barème détaillé dans une fenêtre flottante${echellesVerrouillees() ? " (échelles fixées par le groupe)" : " ; libellés et descriptions modifiables dans Base › Échelles et matrice"}.</p>`}</div>
       ${cartoSROV()}
       <div class="grid g2">${blocCatalogue("sources", "Sources de risque", "🎯", "rouge", "SR")}${blocCatalogue("objectifs", "Objectifs visés", "🏹", "violet", "OV")}</div>
       <div class="card"><h2 class="tc" style="--tf:${f};--tt:${c}">🔗 Créer des couples SR/OV</h2>
@@ -40055,9 +40172,13 @@ window.RapportWord = RapportWord;
     toast(v.cible === "espace" ? `Référentiel ${versionMitre()} enregistré dans l'espace.` : `Référentiel ${versionMitre()} appliqué à la session.`, "ok");
   }
 
-  VUES.echelles = () => {
+  // Au site, les critères (échelles, matrice, seuils) sont fixés par l'analyse du groupe : consultables, non modifiables (1.24.0)
+  const echellesVerrouillees = () => LIAISON.portee === "site";
+  const verrouEchelles = () => echellesVerrouillees() ? `<div class="infobox" data-echelles-verrou>🏢 <b>Échelles fixées par le groupe.</b> Au site, les critères de cotation (échelles, grilles, matrice de risque, seuils) ne se modifient pas : ils sont publiés par l'analyse du groupe pour que tous les sites restent comparables. Pour les mettre à jour : <a href="#" data-nav="werbsmsi">Intégration WerbSMSI › ⇩ Reprendre du groupe</a>.</div>` : "";
+  VUES.echelles = () => { const h = vueEchelles(); return echellesVerrouillees() ? h.replace(/<(input|select)\b/g, "<$1 disabled") : h; };
+  const vueEchelles = () => {
     const e = S.echelles, lig = (k, x, i) => `<tr><td><b>${x.niveau}</b></td><td><input data-ech="${k}" data-i="${i}" data-f="libelle" value="${esc(x.libelle)}"></td>${k === "niveauxRisque" ? "" : `<td><input data-ech="${k}" data-i="${i}" data-f="description" value="${esc(x.description)}"></td>`}</tr>`;
-    return `<h1>Échelles et matrice</h1><p class="sub">Au site, les échelles sont reprises du groupe (Intégration WerbSMSI) pour que tous les risques soient comparables.</p>
+    return `<h1>Échelles et matrice</h1><p class="sub">Au site, les échelles sont reprises du groupe (Intégration WerbSMSI) pour que tous les risques soient comparables.</p>${verrouEchelles()}
       <div class="grid g2"><div class="card"><h2>Gravité</h2><table class="t"><tbody>${e.gravite.map((x, i) => lig("gravite", x, i)).join("")}</tbody></table></div>
       <div class="card"><h2>Vraisemblance</h2><table class="t"><tbody>${e.vraisemblance.map((x, i) => lig("vraisemblance", x, i)).join("")}</tbody></table></div>
       <div class="card"><h2>Besoin de sécurité (événements redoutés)</h2><table class="t"><tbody>${e.besoins.map((x, i) => lig("besoins", x, i)).join("")}</tbody></table></div>
@@ -40145,6 +40266,18 @@ window.RapportWord = RapportWord;
         <td class="small">${esc(si.actifs.join(", ")) || "—"}</td><td>${b ? `${esc(b.id)} – ${esc(b.nom)}${ecartSI(si, b) ? ` <span class="badge b-warn">à mettre à jour</span>` : ` <span class="badge b-ok">à jour</span>`}` : "—"}</td>
         <td>${b ? `<button class="small" data-act="siBien" data-si="${esc(si.id)}"${ecartSI(si, b) ? "" : " disabled"}>Mettre à jour</button>` : `<button class="small primary" data-act="siBien" data-si="${esc(si.id)}">Créer le bien support</button>`}</td></tr>`; }).join("")}</tbody></table></div>`
       : `<p class="muted">Aucun SI chargé : dans WerbMap, créez les fiches SI puis publiez ; ici, « Charger les actifs et les SI publiés par WerbMap ».</p>`}</div>`;
+  }
+  // Boîte « SI concerné » à l'ajout d'un bien support : renvoie l'identifiant du SI, "" (aucun SI) ou null (annulé)
+  function choisirSI() {
+    return new Promise(res => {
+      const back = document.createElement("div"); back.className = "modal-back";
+      back.innerHTML = `<div class="modal" role="dialog" data-choix-si><h2 style="margin-top:0">Quel système d'information est concerné ?</h2>
+        <p class="small muted">Le bien support est rattaché à un SI publié par WerbMap : son nom et ses actifs sont repris, vous pourrez les ajuster dans la fiche.</p>
+        <label class="f" for="choixSi">SI concerné</label><select id="choixSi">${opt(S.inventaire.si.map(s => [s.id, s.nom || s.id]), S.inventaire.si[0].id)}<option value="">— Aucun SI (bien support hors WerbMap)</option></select>
+        <div class="actions"><button data-x="non">Annuler</button><button class="primary" data-x="oui">Créer le bien support</button></div></div>`;
+      back.addEventListener("click", e => { const x = e.target.dataset.x; if (x) { const v = back.querySelector("#choixSi").value; back.remove(); res(x === "oui" ? v : null); } });
+      $("#modal-root").appendChild(back);
+    });
   }
   function bienDepuisSI(id) {
     const si = siDe(id); if (!si) return null;
@@ -40489,8 +40622,8 @@ window.RapportWord = RapportWord;
     bs: note("Identifier les biens supports : les composants sur lesquels reposent les valeurs métier et que l'attaquant visera (ils sont repris à l'atelier 4).",
       ["<b>Bien support</b> : système, équipement, logiciel, réseau, personne, local ou prestataire (ex. « ERP de production », « Réseau industriel », « Équipe de maintenance »).",
         "<b>Type</b> : catégorie du bien support.",
-        "<b>Valeurs métier</b> : cochez les valeurs métier qu'il porte.",
-        "<b>Actifs WerbMap</b> : au site, reliez-le aux actifs de l'inventaire (chargé depuis Intégration WerbSMSI) ; le SI WerbMap s'en déduit.",
+        "<b>Valeurs métier</b> (fiche ✎) : cochez les valeurs métier qu'il porte. Le tableau regroupe les biens par valeur métier, dans un encadré de couleur, la valeur métier et son libellé en première colonne ; un bien qui porte plusieurs valeurs métier apparaît sous chacune.",
+        "<b>SI WerbMap</b> : à l'ajout d'un bien support, le système d'information concerné est demandé (nom, type et actifs repris du SI publié par WerbMap) ; les actifs restent modifiables dans la fiche.",
         "<b>Responsable</b> et <b>Description</b> : qui l'administre, localisation, technologies."],
       ["Regroupez les éléments semblables (« Postes de travail bureautiques ») plutôt que de lister chaque machine.", "Ne listez que les biens supports qui portent une valeur métier du périmètre."]),
     er: note("Identifier les événements redoutés : l'atteinte d'une valeur métier (perte de disponibilité, d'intégrité, de confidentialité ou de traçabilité) et coter la gravité de ses impacts.",
@@ -40512,11 +40645,11 @@ window.RapportWord = RapportWord;
     srov: note("Identifier qui pourrait attaquer (source de risque) et dans quel but (objectif visé), puis retenir les couples les plus pertinents pour la suite de l'étude.",
       ["<b>Source de risque</b> : État, crime organisé, terroriste, activiste, officine spécialisée, concurrent, amateur, vengeur, employé malveillant…",
         "<b>Objectif visé</b> : espionnage, prépositionnement stratégique, gain financier, sabotage, influence, défi…",
-        "<b>Motivation</b>, <b>Ressources</b> et <b>Activité</b> (1 à 4) : la pertinence est leur moyenne arrondie.",
+        "<b>Motivation</b>, <b>Ressources</b> et <b>Activité</b> (1 à 4) : la pertinence est leur moyenne arrondie. Cliquez sur une échelle pour ouvrir son barème détaillé dans une fenêtre flottante ; la section « Échelles de cotation » peut être réduite.",
         "<b>Événements redoutés visés</b> (fiche ✎) et <b>Retenu</b> : cochez les couples à étudier à l'atelier 3.",
         "<b>Justification</b> : pourquoi le couple est retenu ou écarté."],
       ["La <b>cartographie des sources de risque</b> (en haut de page) formalise le résultat de l'atelier : un secteur par source, chaque couple placé d'autant plus près du centre qu'il est pertinent, plein s'il est retenu.",
-        "Retenez un nombre limité de couples (souvent 3 à 6) : les plus pertinents et variés.", "Le bloc « Liaison événements redoutés ↔ couples » relie chaque événement redouté aux couples qui pourraient le provoquer.", "Les catalogues de sources et d'objectifs se complètent depuis cette page."]),
+        "Un contour pointillé coloré entoure les couples de chaque source de risque.", "Retenez un nombre limité de couples (souvent 3 à 6) : les plus pertinents et variés.", "Le bloc « Liaison événements redoutés ↔ couples » relie chaque événement redouté aux couples qui pourraient le provoquer.", "Les catalogues de sources et d'objectifs se complètent depuis cette page."]),
     pp: note("Identifier les parties prenantes de l'écosystème (clients, partenaires, prestataires…) qui pourraient servir de vecteur d'attaque, et évaluer la menace qu'elles représentent.",
       ["<b>Partie prenante</b> et <b>Catégorie</b>.",
         "<b>Dépendance</b> : la relation est-elle vitale pour l'activité ?",
@@ -40579,7 +40712,7 @@ window.RapportWord = RapportWord;
         "<b>Niveaux de risque</b> et <b>matrice</b> : niveau obtenu pour chaque couple gravité × vraisemblance.",
         "<b>Seuils de l'écosystème</b> : menace à partir de laquelle une partie prenante est en zone de danger ou de contrôle.",
         "<b>Probabilité de succès</b>, <b>difficulté technique</b> et <b>grille des actions</b> : cotation des actions élémentaires de l'atelier 4 (méthodes standard et avancée). La grille fournie est une proposition, à adapter."],
-      ["Fixez les échelles avant de coter et ne les changez plus en cours d'étude : toutes les cotations en dépendent.", "Au site, reprenez les échelles du groupe pour que les risques de tous les sites soient comparables."]),
+      ["Fixez les échelles avant de coter et ne les changez plus en cours d'étude : toutes les cotations en dépendent.", "Au site, les échelles, la matrice et les seuils sont <b>fixés par le groupe</b> : ils se reprennent depuis Intégration WerbSMSI (⇩ Reprendre du groupe) et ne se modifient pas, pour que les risques de tous les sites soient comparables."]),
     werbsmsi: note("Relier l'analyse à l'espace WerbSMSI : reprise des éléments communs du groupe et publication des résultats.",
       ["<b>Rattachement</b> : niveau groupe ou site.",
         "<b>Au groupe</b> : publier échelles, valeurs métier, événements redoutés et couples SR/OV retenus.",
@@ -40609,7 +40742,7 @@ window.RapportWord = RapportWord;
     const mv = key === "so" ? methodeV(r) : "", prop = key === "so" ? vPropose(r) : null, nc = 5 + (mv !== "expresse" ? 2 : 0) + (mv === "avancee" ? 1 : 0);
     const plusieursMO = key === "so" && new Set(r.actions.map(K.moDe)).size > 1;
     const actions = key === "so" ? `<div class="lg"><label class="f">Séquence d'attaque (techniques MITRE ATT&amp;CK)${mv !== "expresse" ? ` · ${mv === "avancee" ? "méthode avancée (complément du module)" : "vraisemblances élémentaires"} : cotez chaque action` : ""}</label>
-      <table class="t sequence"><thead><tr><th style="width:118px">Phase</th><th style="width:230px">Technique</th><th>Description</th><th style="width:74px" title="Mode opératoire : les actions d'un même mode opératoire s'enchaînent ; des modes opératoires différents sont des alternatives pour la source de risque">MO</th>${mv !== "expresse" ? `<th style="width:160px">${mv === "avancee" ? "Probabilité de succès" : "Vraisemblance élémentaire"}</th>` : ""}${mv === "avancee" ? `<th style="width:140px">Difficulté technique</th>` : ""}${mv !== "expresse" ? `<th style="width:46px">V</th>` : ""}<th></th></tr></thead><tbody>
+      <table class="t sequence"><thead><tr><th style="width:118px">Phase</th><th style="width:230px">Technique</th><th>Description</th><th style="width:74px" title="Mode opératoire : les actions d'un même mode opératoire s'enchaînent ; des modes opératoires différents sont des alternatives pour la source de risque">MO</th>${mv !== "expresse" ? `<th style="width:170px">${mv === "avancee" ? "Probabilité de succès" : "Vraisemblance élémentaire"} <button type="button" class="ff-info" data-act="echFenetre" data-ech="${mv === "avancee" ? "probSucces" : "vraisemblance"}" title="Barème détaillé (fenêtre flottante)" aria-label="Barème">ⓘ</button></th>` : ""}${mv === "avancee" ? `<th style="width:150px">Difficulté technique <button type="button" class="ff-info" data-act="echFenetre" data-ech="difficulte" title="Barème détaillé (fenêtre flottante)" aria-label="Barème">ⓘ</button></th>` : ""}${mv !== "expresse" ? `<th style="width:46px">V</th>` : ""}<th></th></tr></thead><tbody>
       ${r.actions.map((a, k) => `<tr><td><select data-act-so="${i}" data-k="${k}" data-f="phase">${opt(REF.phases.map(p => [p[0], p[1]]), a.phase)}</select></td>
         <td><input list="dl-mitre" data-act-so="${i}" data-k="${k}" data-f="technique" value="${esc(a.technique)}" placeholder="T1566 – Phishing"></td>
         <td><input data-act-so="${i}" data-k="${k}" data-f="description" value="${esc(a.description)}"></td>
@@ -40673,7 +40806,7 @@ window.RapportWord = RapportWord;
     return d.length ? el.tagName.toLowerCase() + d.map(([k, v]) => `[data-${k.replace(/[A-Z]/g, m => "-" + m.toLowerCase())}="${CSS.escape(v)}"]`).join("") : null;
   }
   function render() {
-    renderTopbar(); renderNav(); renderDatalists();
+    renderTopbar(); renderNav(); renderDatalists(); rafraichirFenetres();
     const m = $("#main"), haut = m.scrollTop, tw = $("#main .tablewrap"), pos = tw ? [tw.scrollTop, tw.scrollLeft] : null;
     const actif = document.activeElement && m.contains(document.activeElement) ? cleFocus(document.activeElement) : null;
     m.innerHTML = S ? (VUES[vue] ? avecNote(vue, VUES[vue]()) : avecNote("tdb", VUES.tdb()))
@@ -40693,11 +40826,14 @@ window.RapportWord = RapportWord;
 
   /* ===================================================== intégration WerbSMSI */
   const refEtude = () => (S.etude.reference || S.etude.nom || "EBIOS").replace(/[^\w.-]+/g, "_").slice(0, 40);
+  const ECH_GROUPE = ["gravite", "vraisemblance", "niveauxRisque", "besoins", "motivation", "ressources", "activite", "dependance", "penetration", "maturite", "confiance", "probSucces", "difficulte"];
   function objetsGroupe() {
-    const e = S.echelles, ech = k => e[k].map(x => ({ niveau: x.niveau, libelle: x.libelle }));
+    const e = S.echelles, ech = k => e[k].map(x => ({ niveau: x.niveau, libelle: x.libelle, description: str(x.description) }));
     return {
-      echelles: { gravite: ech("gravite"), vraisemblance: ech("vraisemblance"), niveauxRisque: ech("niveauxRisque"), besoins: ech("besoins"),
-        matrice: (e.matrice || []).map(l => l.map(Number)) },   // 1.21.0 : matrice[vraisemblance − 1][gravité − 1] = niveau (tableau de bord GRC du portail)
+      // 1.24.0 : toutes les échelles, la matrice et les seuils sont publiés (les sites les reprennent et ne peuvent plus les modifier) ;
+      // matrice[vraisemblance − 1][gravité − 1] = niveau de risque (1.21.0, tableau de bord GRC du portail)
+      echelles: Object.assign(Object.fromEntries(ECH_GROUPE.map(k => [k, ech(k)])), { matrice: (e.matrice || []).map(l => l.map(Number)),
+        matriceAction: (e.matriceAction || []).map(l => l.map(Number)), seuilDanger: e.seuilDanger, seuilControle: e.seuilControle }),
       valeursMetier: S.vm.map(v => ({ id: v.id, nom: v.nom, description: v.description })),
       evenementsRedoutes: S.er.filter(x => n(x.gravite)).map(x => Object.assign({ id: x.id, nom: x.description, valeurMetier: x.vm, gravite: n(x.gravite), impacts: x.impacts.join(", "), criteres: critEr(x) }, n(x.besoin) ? { besoin: n(x.besoin) } : {})),
       sourcesRisque: S.srov.filter(x => x.retenu).map(x => Object.assign({ id: x.id, sourceRisque: x.source, objectif: x.objectif }, pertinence(x) ? { pertinence: pertinence(x) } : {})),
@@ -40740,7 +40876,15 @@ window.RapportWord = RapportWord;
   function reprendre() {
     const pg = (SMSI.pubGroupe || { objets: {} }).objets, bilan = { ajout: 0, maj: 0 };
     const ech = pg.echelles;
-    if (ech) ["gravite", "vraisemblance", "niveauxRisque", "besoins"].forEach(k => (ech[k] || []).forEach(x => { const l = S.echelles[k].find(y => y.niveau === x.niveau); if (l && x.libelle) l.libelle = x.libelle; }));
+    if (ech) {
+      ECH_GROUPE.forEach(k => (ech[k] || []).forEach(x => { const l = (S.echelles[k] || []).find(y => +y.niveau === +x.niveau); if (!l) return;
+        if (x.libelle) l.libelle = str(x.libelle);
+        if (typeof x.description === "string" && (x.description || l.description !== undefined)) l.description = x.description; }));
+      const grille = (g, h, w) => Array.isArray(g) && g.length === h && g.every(l => Array.isArray(l) && l.length === w) ? g.map(l => l.map(v => n(v) || 1)) : null;
+      S.echelles.matrice = grille(ech.matrice, 4, 4) || S.echelles.matrice;
+      S.echelles.matriceAction = grille(ech.matriceAction, 4, 5) || S.echelles.matriceAction;
+      ["seuilDanger", "seuilControle"].forEach(k => { if (Number.isFinite(+ech[k]) && ech[k] !== "" && ech[k] !== null) S.echelles[k] = +ech[k]; });
+    }
     const fusion = (arr, prefixe, items, champs) => (items || []).forEach(it => {
       let r = S[arr].find(x => x.rg === it.id);
       if (!r) { r = nouvelleLigne(arr); r.id = prochainId(S[arr], prefixe); r.rg = it.id; S[arr].push(r); bilan.ajout++; } else bilan.maj++;
@@ -40795,6 +40939,9 @@ window.RapportWord = RapportWord;
     },
     mitreChoisir() { const f = $("#mitreFichiers"); if (f) f.click(); },
     mitreEmbarque() { MITRE = MITRE_EMBARQUE; render(); toast(`Référentiel embarqué rétabli : ${versionMitre()}.`, "ok"); },
+    echBascule() { ui.echRepliee = !ui.echRepliee; render(); },
+    echFenetre(el) { ouvrirFenetreEchelle(el.dataset.ech); },
+    echFenetreFermer(el) { const f = FENETRES.get(el.dataset.ech); if (f) { f.remove(); FENETRES.delete(el.dataset.ech); } },
     noteBascule(el) { const id = el.dataset.vue; if (notesReduites.has(id)) notesReduites.delete(id); else notesReduites.add(id); render(); },
     appliquerPresta(el) {
       const p = (S.inventaire.prestataires || []).find(x => x.id === el.dataset.id), pr = p && propositionPresta(p); if (!pr) return;
@@ -40829,7 +40976,7 @@ window.RapportWord = RapportWord;
         Object.entries(TABLES).map(([k, T]) => feuilleXl(T.titre, T.cols.map(c => [c.t === "calc" ? r => c.fn(r).v : c.f, c.l]), tableau(k))));
     },
     entrer() { const v = $("#nomUtil").value.trim(); if (!v) { toast("Saisissez votre nom.", "err"); return; } user = v; WerbSocle.verrou.identifier(v); render(); WerbSocle.lien.ouvrirSansClic(v, () => ACTIONS.ouvrirLien(), { demander: true }); },
-    nouveau() { S = vide(); LIAISON = {}; ENV = { creeLe: "", journal: [] }; fichier = { poignee: null, nom: "", modifie: null }; journaliser("Création", "Analyse"); vue = "etude"; dirty = true; render(); },
+    nouveau() { S = vide(); LIAISON = {}; ENV = { creeLe: "", journal: [] }; fichier = { poignee: null, nom: "", modifie: null }; journaliser("Création", "Analyse"); vue = "werbsmsi"; dirty = true; render(); },
     async exemple() {
       if (dirty && !(await confirmer("Des modifications ne sont pas enregistrées. Ouvrir l'analyse d'exemple quand même ?", "Ouvrir"))) return;
       try { charger(window.WERB_EXEMPLE.texte, {}); toast("Analyse d'exemple ouverte : « Enregistrer » demandera où la ranger.", "ok"); } catch (e) { toast("Exemple illisible : " + e.message, "err"); }
@@ -40841,8 +40988,14 @@ window.RapportWord = RapportWord;
       render();
     },
     ouvrir, enregistrer: () => enregistrer(false), enregistrerSous: () => enregistrer(true), fermer,
-    ajout(el) {
+    async ajout(el) {
       const key = el.dataset.t, r = nouvelleLigne(key);
+      // Bien support : le SI WerbMap concerné est demandé d'abord (nom, type et actifs repris du SI) ; « aucun SI » crée un bien libre
+      if (key === "bs" && S.inventaire.si.length) {
+        const id = await choisirSI(); if (id === null) return;
+        const si = id ? siDe(id) : null;
+        if (si) { Object.assign(r, { si: si.id, type: "Système (ensemble)", actifs: si.actifs.slice(), description: si.fonction, nom: bsDuSI(si.id) ? `${si.nom} – ` : si.nom }); }
+      }
       if (key === "er" && S.vm.length) r.vm = S.vm[0].id;
       if (key === "mesures") r.statut = "À lancer";
       if (key === "socle") r.etat = "Non appliqué";
@@ -40971,6 +41124,7 @@ window.RapportWord = RapportWord;
   function appliquer(el) {
     const d = el.dataset;
     if (d.etude) { const av = S.etude[d.etude]; S.etude[d.etude] = el.value.trim(); if (av !== S.etude[d.etude]) { journaliser("Modification", "Étude", "", d.etude, av, S.etude[d.etude]); marquer(); } return; }
+    if ((d.ech || d.matact || d.mat || d.seuil) && echellesVerrouillees()) { toast("Échelles fixées par le groupe : elles se modifient dans l'analyse du groupe.", "err"); rerender(); return; }
     if (d.ech) { const x = S.echelles[d.ech][+d.i], av = x[d.f]; x[d.f] = el.value.trim(); journaliser("Modification", "Échelle", d.ech, d.f, av, x[d.f]); marquer(); return; }
     if (d.matact) { const [pr, df] = d.matact.split("-").map(Number), av = S.echelles.matriceAction[pr][df]; S.echelles.matriceAction[pr][df] = n(el.value) || 1; journaliser("Modification", "Grille des actions", `Pr${pr + 1} D${df}`, "", av, el.value); marquer(); rerender(); return; }
     if (d.mat) { const [v, g] = d.mat.split("-").map(Number), av = S.echelles.matrice[v][g]; S.echelles.matrice[v][g] = n(el.value) || 1; journaliser("Modification", "Matrice", `V${v + 1} G${g + 1}`, "", av, el.value); marquer(); rerender(); return; }

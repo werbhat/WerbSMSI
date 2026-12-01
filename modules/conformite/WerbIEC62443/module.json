@@ -5,8 +5,8 @@
     "werbtools-iec62443"
   ],
   "produit": "WerbIEC62443",
-  "version": "1.18.0",
-  "dateVersion": "2026-11",
+  "version": "1.18.1",
+  "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
   "description": "Gestion des exigences de cybersécurité IEC 62443",
@@ -18,7 +18,7 @@
   "entree": "application/WerbIEC62443.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "d08a0b3a0f0beece2ac1da09aed13434a4f66cd349e516bf581542161983ce01"
+    "valeur": "a2695a95f32503ca40a892b925139dace1f3d6762937262d6d9965215e555763"
   },
   "donnees": {
     "format": "WERBIEC62443",

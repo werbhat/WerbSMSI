@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- WerbMap v1.44.0 – Développé par @WerbHat – build novembre 2026 -->
+<!-- WerbMap v1.44.1 – Développé par @WerbHat – build décembre 2026 -->
 <!--
   WerbMap – Cartographie VLAN / Adressage IP / Actifs / Flux
   Module « Inventaires ICS » de WerbSMSI (niveau site). Version : sources/src/signature.js.
@@ -21,7 +21,7 @@
 <title>WerbMap</title>
 <meta name="application-name" content="WerbMap">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbMap v1.44.0 – Développé par @WerbHat">
+<meta name="generator" content="WerbMap v1.44.1 – Développé par @WerbHat">
 <meta name="description" content="Cartographie VLAN, adressage IP, actifs et flux d'un site">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230d2238%22/%3E%3Cpath d=%22M6 9h20M6 16h20M6 23h20M11 6v20M21 6v20%22 stroke=%22%23ffd27a%22 stroke-width=%222%22/%3E%3Ccircle cx=%2221%22 cy=%2216%22 r=%223.5%22 fill=%22%238fd16a%22/%3E%3C/svg%3E">
 <style>
@@ -36701,7 +36701,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbMap";
-  const version = "1.44.0";
+  const version = "1.44.1";
   return {
     id: "werbmap",
     produit, version, auteur: "@WerbHat", signature,
@@ -39150,7 +39150,7 @@ window.WerbTag = (() => {
     clesBrutes, ajouterSite, kidDuSite, siteDuKid, idAppareil, codeAleatoire, normaliserCode, lireClePubliqueAppareil, emettreBadge, ouvrirBadge, effacer, groupes };
 })();
 </script>
-<script>window.BUILD_DATE="novembre 2026";</script>
+<script>window.BUILD_DATE="décembre 2026";</script>
 <script>
 /* WerbMap – Développé par @WerbHat */
 'use strict';
@@ -41153,7 +41153,7 @@ function gateNom(nouvelle){
   $('#gBack').onclick=()=>{if(nouvelle){DB=null;gateBase();}else closeBase();};}
 async function entrerAvec(u,nouvelle){USER=u;WerbSocle.verrou.identifier(u.nom);
   if(nouvelle){log('Base','base',FNAME,'Création','','base créée');try{await commit('Création de la base');}catch(err){alert('Base créée en mémoire mais non enregistrée : '+err.message);}
-    enter(true);setStatus('Base créée (version '+BASEV+') — tu peux importer ton classeur Excel');return;}
+    cur='smsi';enter(true);setStatus('Base créée (version '+BASEV+') — rattache-la à un espace WerbSMSI, puis importe ton classeur Excel');return;}
   if(!await prendreVerrou())return;enter(false);}
 /* Session verrouillée (15 min d'inactivité) : compte de l'espace, mot de passe ; identification par le nom : simple reprise */
 function gateVerrou(msg,u){

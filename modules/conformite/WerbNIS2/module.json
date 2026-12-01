@@ -2,8 +2,8 @@
   "charte": "1.0",
   "id": "werbnis2",
   "produit": "WerbNIS2",
-  "version": "1.15.0",
-  "dateVersion": "2026-11",
+  "version": "1.15.1",
+  "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
   "description": "Conformité NIS2 d'une entité ou d'un site selon le référentiel NIS2 : 20 objectifs, 152 mesures EI / EE, couverture, plan d'actions, rapport",
@@ -15,7 +15,7 @@
   "entree": "application/WerbNIS2.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "683d81ff31c09c4656caa313f65304cf2f5b94a22f622fb2ec54f5b7a8c7ea5f"
+    "valeur": "e6a258f96e4e7e267e8985ca5a2c9115c99d4cdda47c964976e0c37fe68c1797"
   },
   "donnees": {
     "format": "WERBNIS2",
