@@ -5,9 +5,9 @@ Lecture des **étiquettes d'actifs chiffrées et signées** produites par le mod
 
 | | |
 |---|---|
-| Fichier | **[WerbTagDroid-0.7.1.apk](WerbTagDroid-0.7.1.apk)** (2573 Ko) |
-| Version | 0.7.1 |
-| Empreinte SHA-256 du fichier | `2C4F 5F5C F8FF D567 CD7A 71B7 3D65 CB8D D42D CB6E 3AB7 C0A6 E615 549D 5065 2000` |
+| Fichier | **[WerbTagDroid-0.7.2.apk](WerbTagDroid-0.7.2.apk)** (2718 Ko) |
+| Version | 0.7.2 |
+| Empreinte SHA-256 du fichier | `AB6E 6850 2302 2556 9051 EDA2 B147 10AA 0E92 4535 7DC2 57A8 3D5E 6688 A2C4 C586` |
 | Signé par | CN=WerbHat, OU=WerbTagDroid, C=FR |
 | Empreinte SHA-256 du certificat de signature | `436A 090C 2A78 D5B0 C275 A5D7 D6BF 5496 DD78 4790 A222 799A EC05 2915 D11E 1DD5` (clé dédiée à WerbTagDroid, la même d'une version à l'autre) |
 | Émetteur des étiquettes compilé | `5CB9 654B 6B18 78E1 E136 30C3 B3F9 188F 46A4 B5D5 87C6 8E88 3B1A 712B 9430 1DB0` — doit être l'**empreinte de l'émetteur** affichée par WerbMap (*Inventaires › Étiquettes › Clés de l'émetteur*) |
@@ -15,11 +15,11 @@ Lecture des **étiquettes d'actifs chiffrées et signées** produites par le mod
 
 ## Vérifier avant d'installer
 
-L'empreinte du fichier doit être celle ci-dessus (Windows : `certutil -hashfile WerbTagDroid-0.7.1.apk SHA256` ; Git Bash : `sha256sum WerbTagDroid-0.7.1.apk`), l'empreinte du certificat de signature la même d'une version à l'autre, et l'émetteur compilé celui de votre site : une APK compilée pour un autre émetteur refuse toutes vos étiquettes (« Étiquette non authentique »).
+L'empreinte du fichier doit être celle ci-dessus (Windows : `certutil -hashfile WerbTagDroid-0.7.2.apk SHA256` ; Git Bash : `sha256sum WerbTagDroid-0.7.2.apk`), l'empreinte du certificat de signature la même d'une version à l'autre, et l'émetteur compilé celui de votre site : une APK compilée pour un autre émetteur refuse toutes vos étiquettes (« Étiquette non authentique »).
 
 ## Installer
 
-1. Copier `WerbTagDroid-0.7.1.apk` sur le téléphone (ou, par câble USB : `adb install WerbTagDroid-0.7.1.apk`).
+1. Copier `WerbTagDroid-0.7.2.apk` sur le téléphone (ou, par câble USB : `adb install WerbTagDroid-0.7.2.apk`).
 2. L'ouvrir et autoriser *Installer des applications inconnues* pour l'application qui l'ouvre. Une version d'essai (signée par la clé de mise au point) doit d'abord être désinstallée.
 3. Autoriser la caméra au premier lancement.
 
@@ -33,4 +33,4 @@ L'application ne contient **aucune clé de site** : elles sont remises par un **
 
 Avant tout usage sur un site réel : validation du RSSI.
 
-*Mis à disposition le 2026-11-25 par `WerbTagDroid/outils/publier_apk.sh`.*
+*Mis à disposition le 2026-12-01 par `WerbTagDroid/outils/publier_apk.sh`.*

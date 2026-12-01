@@ -2,8 +2,8 @@
   "charte": "1.0",
   "id": "werbpcr",
   "produit": "WerbPCR",
-  "version": "1.13.0",
-  "dateVersion": "2026-11",
+  "version": "1.13.1",
+  "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
   "description": "Plan de cybersécurité et de reprise d'un site : PCI (périmètre métier EBIOS, approche systémique, SI, fiches par SI, plan d'actions), puis PRI",
@@ -14,7 +14,7 @@
   "entree": "application/WerbPCR.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "32a3fe7368b6e8a8b1b7e0e5ada127cbb73560dfc75b79cc9bfc014fe41efd45"
+    "valeur": "e826c6296f2a6517eb0f497d46ddfd594f15d8bc62abd5314866bd599c5ed7a8"
   },
   "donnees": {
     "format": "WERBPCR",

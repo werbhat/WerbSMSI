@@ -2,8 +2,8 @@
   "charte": "1.0",
   "id": "werbassets",
   "produit": "WerbAssets",
-  "version": "1.26.0",
-  "dateVersion": "2026-11",
+  "version": "1.26.1",
+  "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
   "description": "Fiches de configuration des assets réseau d'un site : pare-feu, switch, brassage des baies, autres équipements et machines",
@@ -14,7 +14,7 @@
   "entree": "application/WerbAssets.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "8340f2dfb1a899c8dc6a124d5f1b53b3e8cd7b8efbff5eafcf80f8fa25736ea0"
+    "valeur": "06875a64f965ee17826403716601625233da2e720c4d0822f3a251dfdeef18bc"
   },
   "donnees": {
     "format": "WERBASSETS",

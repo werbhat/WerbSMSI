@@ -2,8 +2,8 @@
   "charte": "1.0",
   "id": "werbreferentiels",
   "produit": "WerbReferentiels",
-  "version": "1.8.0",
-  "dateVersion": "2026-11",
+  "version": "1.8.1",
+  "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
   "description": "Référentiels cyber par nature d'exigence : réglementation (NIS2, CRA, RGPD), normes (ISO 27001, IEC 62443), guides (ANSSI, NIST) — cartes, correspondances",
@@ -14,7 +14,7 @@
   "entree": "application/WerbReferentiels.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "239af552865b51c4327d0ec9e8695edae06df9cf1abccf6ac4e9284a12c5231c"
+    "valeur": "ba5e3f00524a9e53338806ff5855627115464bb8cb8be6bb81799a5f0210293f"
   },
   "echanges": {
     "publie": [],

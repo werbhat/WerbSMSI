@@ -2,8 +2,8 @@
   "charte": "1.0",
   "id": "werbcartosi",
   "produit": "WerbCartoSI",
-  "version": "1.16.0",
-  "dateVersion": "2026-11",
+  "version": "1.16.1",
+  "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
   "description": "Registre des schémas d'architecture d'un site : exigences couvertes, versions, revues, approbation, liens vers les fichiers",
@@ -14,7 +14,7 @@
   "entree": "application/WerbCartoSI.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "85c32e28c9b15df0834d83df0cc3bf3efb96aeaf26154f1a6b3bb1da09019999"
+    "valeur": "08b1dbe4b3e9d97de4ec50b4382f35417aa0c01c392c6a7612a193f238ba37f4"
   },
   "donnees": {
     "format": "WERBCARTOSI",

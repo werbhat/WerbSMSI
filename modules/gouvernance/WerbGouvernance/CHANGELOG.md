@@ -8,6 +8,11 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.22.2] — 2026-12
+
+### Modifié
+- **Nouveau logo WerbHat** dans le bandeau et les documents du module (socle de la charte : image intégrée, hors ligne).
+
 ## [1.22.1] — 2026-12
 
 ### Modifié

@@ -2,8 +2,8 @@
   "charte": "1.0",
   "id": "werbrgpd",
   "produit": "WerbRGPD",
-  "version": "1.6.0",
-  "dateVersion": "2026-11",
+  "version": "1.6.1",
+  "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
   "description": "Conformité RGPD d'un site : registre des traitements, violations de données (72 h), demandes d'exercice des droits, sous-traitants",
@@ -14,7 +14,7 @@
   "entree": "application/WerbRGPD.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "91a4e3c526ab025576c9e3f58fdd6b6ae043bcadb44a2f2b09bc3b89ad305337"
+    "valeur": "97e39f3d38ef26d21bb8692f8a07ae1e049c35328cf168f5d3559e9ef0713cae"
   },
   "donnees": {
     "format": "WERBRGPD",

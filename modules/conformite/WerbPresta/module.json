@@ -2,8 +2,8 @@
   "charte": "1.0",
   "id": "werbpresta",
   "produit": "WerbPresta",
-  "version": "1.13.0",
-  "dateVersion": "2026-11",
+  "version": "1.13.1",
+  "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
   "description": "Prestataires du site et du groupe : périmètre et actifs, accès, criticité, cahier d'exigences cyber (IEC 62443-2-4, NIS2), évaluation, consolidation",
@@ -15,7 +15,7 @@
   "entree": "application/WerbPresta.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "55ad76438da938c9bdf34fe677f61e33819b817a32c8d8b3a03927d0cdf9884b"
+    "valeur": "c16b2da3327d646aed03f62a5a9557ff21e5d2487410f0743b7c78a01985d304"
   },
   "donnees": {
     "format": "WERBPRESTA",

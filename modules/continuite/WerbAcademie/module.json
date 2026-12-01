@@ -2,8 +2,8 @@
   "charte": "1.0",
   "id": "werbacademie",
   "produit": "WerbAcademie",
-  "version": "1.12.0",
-  "dateVersion": "2026-11",
+  "version": "1.12.1",
+  "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
   "description": "Formation et sensibilisation des collaborateurs du groupe : catalogue de formations, slides, liens, quiz, suivi des sessions et des renouvellements",
@@ -14,7 +14,7 @@
   "entree": "application/WerbAcademie.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "1722b0d0f2efa75f6a0247698144448f39d58c34610875a0e35171a7375e9164"
+    "valeur": "c4525265a145e01606c745c1a75976d8e871aea20dfd9783e82d595cee2226b0"
   },
   "donnees": {
     "format": "WERBACADEMIE",

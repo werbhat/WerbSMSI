@@ -2,8 +2,8 @@
   "charte": "1.0",
   "id": "werbveille",
   "produit": "WerbVeille",
-  "version": "1.15.0",
-  "dateVersion": "2026-11",
+  "version": "1.15.1",
+  "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
   "description": "Veille sur les menaces et vulnérabilités d'un site : sources RSS, mots-clés tirés de l'inventaire WerbMap, kit de collecte, tri des alertes",
@@ -15,7 +15,7 @@
   "entree": "application/WerbVeille.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "1fd1a30707537a718abd6f882ec976adec8eed60efa9a6356f95af774af05800"
+    "valeur": "64ac999ba208b6fe8fdfeee64586fe33b00d0a1f64c18480a7a62a49e586348b"
   },
   "donnees": {
     "format": "WERBVEILLE",
