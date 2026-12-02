@@ -5,6 +5,89 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.47.0] — 2026-12
+
+### Ajouté
+- **Statut dans le Plan IP et les coffrets** (Réservé, En cours, En service, Mise au rebut), affiché en couleur comme dans la Table IP VLAN : après l'adresse IP, et après le libellé des coffrets ; « En service » à l'ajout. Une adresse « Mise au rebut » est libérée (ni doublon, ni comptée dans l'utilisation du réseau, ni réservée pour la prochaine IP libre) ; un coffret « Mise au rebut » n'est plus publié (`site:coffrets`). Colonne ajoutée aux exports et modèles Excel du Plan IP et des coffrets.
+
+## [1.46.4] — 2026-12
+
+### Corrigé
+- **Export Excel des contrôles de cohérence** : le fichier téléchargé n'était pas un classeur valide (le contenu était transmis avant sa construction). Le test vérifie désormais que le fichier est une archive valide et que la feuille « Anomalies » est lisible.
+
+## [1.46.3] — 2026-12
+
+### Ajouté
+- **Table IP VLAN : largeur des colonnes réglable** à la souris comme dans les autres tables (poignée de l'en-tête, double-clic pour la largeur automatique, bouton « ↔ Largeurs par défaut »), enregistrée dans la base ; le texte des cellules passe sur plusieurs lignes dans une colonne étroite.
+
+## [1.46.2] — 2026-12
+
+### Modifié
+- **Statut des inventaires** (actifs réseau, machines physiques et virtuelles) : la cellule prend la couleur du statut, comme dans la Table IP VLAN (en service vert, réservé rouge, en cours orange, mise au rebut gris), en thème clair et sombre.
+
+## [1.46.1] — 2026-12
+
+### Corrigé
+- Socle 1.16.0 : la zone de texte d'une colonne réglée suit exactement la largeur de la colonne (largeur relative au lieu de pixels).
+
+## [1.46.0] — 2026-12
+
+### Modifié
+- Socle 1.16.0 : dans une colonne dont on règle la largeur, le texte des champs passe sur plusieurs lignes (socle 1.16.0 : conversion automatique des champs de texte en zones extensibles, Entrée valide, Maj+Entrée retour à la ligne).
+
+## [1.45.6] — 2026-12
+
+### Ajouté
+- **Liste de choix « Niveaux de RAID »** (`niveauxRaid`, valeurs du groupe puis du site, Référentiels, feuille Excel « Liste_Config_RAID ») pour la colonne Config RAID des machines physiques : aucun (disque seul), JBOD, RAID 0, 1, 5, 6, 10, 50, 60, 1E, RAIDZ1/2, SHR par défaut.
+
+## [1.45.5] — 2026-12
+
+### Modifié
+- Colonnes calculées (« IP (ID VLAN) », ID VLAN, zone, total disque…) : leur largeur se règle comme les autres et le texte passe sur plusieurs lignes si besoin.
+- Machines physiques : « Config RAID » et « Description RAID » côte à côte, avant les volumes.
+
+## [1.45.4] — 2026-12
+
+### Modifié
+- **Machines physiques : « Disques durs » devient « Config RAID »** (niveau de RAID proposé : aucun, JBOD, RAID 0/1/5/6/10/50/60…, saisie libre possible), placée avec « Description RAID » qui décrit la structure des disques (grappes, nombre × capacité × type, contrôleur, disque de secours, volumes obtenus) ; infobulles sur les deux colonnes. Les bases existantes sont migrées : l'ancien texte des disques passe en première ligne « Disques : … » de la description et le niveau est déduit s'il y est écrit.
+- Relevé d'inventaire : les disques vus par le système sont proposés dans la description RAID (à compléter).
+- Contrôle d'information : Config RAID renseignée sans description.
+
+## [1.45.3] — 2026-12
+
+### Modifié
+- Colonne dont on règle la largeur : le texte des cellules (Note PCR, libellés, commentaires…) se replie sur plusieurs lignes selon cette largeur, et la hauteur de la ligne s'ajuste.
+
+## [1.45.2] — 2026-12
+
+### Corrigé
+- Les fenêtres D / I / C affichaient la même définition pour la disponibilité, l'intégrité et la confidentialité (description de gravité du groupe) : chaque critère a désormais ses définitions par défaut, plus précises (durée de reprise, falsification, sensibilité).
+
+### Ajouté
+- **Définition des niveaux D / I / C modifiable** par un administrateur (Référentiels), lien « Modifier ces définitions » dans la fenêtre flottante.
+
+## [1.45.1] — 2026-12
+
+### Ajouté
+- Le matériel publié par WerbExploitation (CPU, threads, RAM, volumes) est proposé dans la consolidation des machines.
+
+## [1.45.0] — 2026-12
+
+### Ajouté
+- **Statut** des actifs réseau, machines physiques et virtuelles (Réservé, En cours, En service, Mise au rebut) juste après le libellé : un actif « Mise au rebut » sort des contrôles et des quantités publiées ; le statut est publié dans `site:actifs`.
+- **Zone** des machines physiques et virtuelles (après « Redondé avec »), contrôlée comme celle des actifs réseau.
+- **Type VM** (liste de groupe et de site `typesVM` : VM Hyper-V, VM VMware, VM VMware Workstation, VM Proxmox, Docker et autres) à la place de « Type machine » pour les machines virtuelles.
+- **CPU** et **Threads** en deux colonnes ; **Volumes** de disque (un, deux ou plusieurs) dans une fenêtre dédiée, avec total calculé.
+- **Actif passerelle** dans le Plan IP et **Sans passerelle** dans la Table IP VLAN : plus de faux conflit avec la passerelle du réseau.
+- **Définition de la criticité** modifiable dans Référentiels.
+- **Ignorer une anomalie** des contrôles de cohérence (motif, rétablissement possible) ; **export Excel rapide** de la liste des contrôles.
+- **Remplir la sélection** sur toutes les tables ; **fenêtres flottantes D / I / C** (définition des niveaux, comme dans WerbEBIOS) ; bouton **Actualiser l'inventaire** (publications et listes du groupe) à côté de « Détacher » ; infobulles sur les en-têtes de redondance.
+- Cellules de texte sur plusieurs lignes (retour automatique).
+- Relevé d'inventaire : CPU, threads, RAM et volumes repris dans les nouvelles colonnes.
+
+### Modifié
+- « Hôtes » devient « Hôtes max » (Table IP VLAN) ; « Niveau » devient « Emplacement » (coffrets) ; en-têtes Excel d'import et d'export mis à jour (les anciens fichiers ne sont plus relus).
+
 ## [1.44.2] — 2026-12
 
 ### Modifié

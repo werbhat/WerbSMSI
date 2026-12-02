@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbAssets v1.26.1 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbAssets v1.29.0 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbAssets</title>
 <meta name="application-name" content="WerbAssets">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbAssets v1.26.1 – Développé par @WerbHat">
+<meta name="generator" content="WerbAssets v1.29.0 – Développé par @WerbHat">
 <meta name="description" content="Fiches de configuration des assets réseau d'un site : pare-feu, switch, brassage des baies, autres équipements et machines">
 <style>/*! WerbAssets – Développé par @WerbHat */
 :root {
@@ -273,7 +273,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbAssets";
-  const version = "1.26.1";
+  const version = "1.29.0";
   return {
     id: "werbassets",
     produit, version, auteur: "@WerbHat", signature,
@@ -292,13 +292,13 @@ const WERB = Object.freeze((() => {
 window.WERB = WERB;
 console.info(`%c${WERB.produit}%c v${WERB.version} — ${WERB.signature}`, "font-weight:bold;color:#1f3864", "color:#595959");
 
-/*! WerbSMSI socle 1.15.0 – Développé par @WerbHat */
+/*! WerbSMSI socle 1.16.0 – Développé par @WerbHat */
 /* Fonctions communes à tous les modules WerbSMSI (charte 1.0).
    Copier ce fichier tel quel dans sources/src/ : ne pas le modifier dans un module,
    faire évoluer la version de la charte à la place.
    Prérequis : signature.js chargé avant (objet global WERB). */
 const WerbSocle = Object.freeze((() => {
-  const VERSION = "1.15.0";
+  const VERSION = "1.16.0";
   const FAMILLE = "WERBSMSI";
   const TAILLE_MAX = 20 * 1024 * 1024;
   const prefixe = () => `werb.${WERB.id}.`;
@@ -1766,12 +1766,17 @@ body.werb-sans-menu #app{grid-template-columns:1fr!important}
   // Trois aides communes aux tables d'inventaire (pas aux pages formulaire) :
   // - redimensionner(table, largeurs, surChange) : poignée au bord droit de chaque en-tête (th[data-col]) ; glisser = largeur en px,
   //   double-clic = largeur automatique (null). Le module garde les largeurs dans sa base (rien dans le navigateur, §1).
+  //   Depuis 1.16.0, la largeur réglée s'applique aussi au contenu : les cellules en lecture seule passent sur plusieurs lignes et les
+  //   zones de texte (<textarea>) se calent sur la largeur de la colonne, en direct pendant le glissement.
+  // - hauteur(racine) : ajuste la hauteur des <textarea class="wt-auto"> à leur contenu (appelé par redimensionner ; à rappeler après un rendu
+  //   sans largeur réglée). Classes : wt-auto = zone qui s'agrandit avec son texte ; wt-ligne = Entrée valide la saisie (Maj+Entrée : retour à la ligne).
   // - barre(n, opts) : barre d'actions de la sélection multiple (archiver, désarchiver, supprimer) ; data-act traités par le module.
   // - remplacer({ titre, colonnes, lignes, lire, nomLigne, surAppliquer }) : fenêtre chercher / remplacer sur une colonne choisie,
   //   aperçu des cellules qui changent avant d'appliquer ; surAppliquer([{ ligne, col, avant, apres }]) fait les modifications.
   const tables = (() => {
     const STYLE = `
 .wt-th{position:relative}
+textarea.wt-auto{resize:none;overflow:hidden;line-height:1.25;white-space:pre-wrap;overflow-wrap:anywhere;min-height:0;box-sizing:border-box}
 .wt-poignee{position:absolute;top:0;right:-3px;width:7px;height:100%;cursor:col-resize;z-index:2;user-select:none}
 .wt-poignee:hover,.wt-poignee.actif{background:var(--navy-2,#2e5090);opacity:.45}
 body.wt-glisse{cursor:col-resize!important;user-select:none!important}
@@ -1793,27 +1798,64 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
 .wt-fen button.p{background:var(--navy-fond,#1f3864);border-color:var(--navy-fond,#1f3864);color:#fff}
 .wt-fen button:disabled{opacity:.5;cursor:default}
 @media print{.wt-poignee,.wt-barre{display:none!important}}`;
+    // Hauteur des zones de texte extensibles
+    function hauteur(racine) {
+      (racine || document).querySelectorAll("textarea.wt-auto").forEach(a => { a.style.height = "auto"; if (a.scrollHeight) a.style.height = a.scrollHeight + "px"; });
+    }
+    // Champ de texte d'une ligne → zone de texte extensible (mêmes attributs data-*, même valeur) : le texte d'une colonne réglée en largeur passe sur
+    // plusieurs lignes sans que le module ait à changer son rendu. Les champs à liste de suggestions (list) restent des champs d'une ligne.
+    const CHAMP_LIGNE = "input:not([type]),input[type=text],input[type=search]";
+    function enZone(inp) {
+      if (inp.hasAttribute("list")) return inp;
+      const a = document.createElement("textarea");
+      Array.from(inp.attributes).forEach(at => { if (!["type", "value", "size", "maxlength", "autocomplete"].includes(at.name)) a.setAttribute(at.name, at.value); });
+      a.className = ((inp.className || "") + " wt-auto wt-ligne").trim(); a.rows = 1; a.value = inp.value;
+      inp.replaceWith(a); return a;
+    }
+    // Largeur w (px) d'une colonne (index ix) appliquée au contenu des cellules ; w nul : retour à l'automatique
+    function ajusterColonne(table, ix, w) {
+      const nb = table.tHead && table.tHead.rows[0] ? table.tHead.rows[0].children.length : 0;
+      table.querySelectorAll("tbody tr").forEach(tr => {
+        if (tr.children.length !== nb) return;   // ligne de groupe (colspan) ou de message
+        const td = tr.children[ix]; if (!td) return;
+        if (w) td.querySelectorAll(CHAMP_LIGNE).forEach(enZone);
+        const zones = td.querySelectorAll("textarea");
+        if (zones.length) zones.forEach(a => { a.style.minWidth = w ? "0" : ""; a.style.maxWidth = w ? "none" : ""; a.style.width = w ? "100%" : ""; a.style.boxSizing = w ? "border-box" : ""; });
+        else if (!td.querySelector("input,select,button")) {
+          td.style.whiteSpace = w ? "normal" : ""; td.style.overflowWrap = w ? "anywhere" : ""; td.style.maxWidth = w ? w + "px" : ""; td.style.minWidth = w ? "0" : "";
+        }
+      });
+      hauteur(table);
+    }
     function style() {
-      if (typeof document !== "undefined" && !document.getElementById("werb-tables-style"))
-        document.head.appendChild(Object.assign(document.createElement("style"), { id: "werb-tables-style", textContent: STYLE }));
+      if (typeof document === "undefined" || document.getElementById("werb-tables-style")) return;
+      document.head.appendChild(Object.assign(document.createElement("style"), { id: "werb-tables-style", textContent: STYLE }));
+      document.addEventListener("input", e => {
+        const z = e.target; if (!z.matches || !z.matches("textarea.wt-auto")) return;
+        if (z.classList.contains("wt-ligne") && /[\r\n]/.test(z.value)) z.value = z.value.replace(/\s*[\r\n]+\s*/g, " ");   // collage multi-lignes : une seule ligne
+        hauteur(z.parentNode);
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Enter" && !e.shiftKey && e.target.matches && e.target.matches("textarea.wt-ligne")) { e.preventDefault(); e.target.blur(); }
+      });
     }
     function redimensionner(table, largeurs = {}, surChange = () => {}) {
       if (!table) return;
       style();
       table.querySelectorAll("thead th[data-col]").forEach(th => {
-        const col = th.dataset.col, w = largeurs[col];
+        const col = th.dataset.col, w = largeurs[col], ix = Array.prototype.indexOf.call(th.parentNode.children, th);
         th.classList.add("wt-th");
-        if (w) { th.style.width = th.style.minWidth = th.style.maxWidth = w + "px"; th.style.overflow = "hidden"; }
+        if (w) { th.style.width = th.style.minWidth = th.style.maxWidth = w + "px"; th.style.overflow = "hidden"; ajusterColonne(table, ix, w); }
         if (th.querySelector(".wt-poignee")) return;
         const h = Object.assign(document.createElement("span"), { className: "wt-poignee", title: "Glisser pour régler la largeur · double-clic : largeur automatique" });
         h.addEventListener("click", e => e.stopPropagation());   // pas de tri sur la poignée
-        h.addEventListener("dblclick", e => { e.stopPropagation(); e.preventDefault(); th.style.width = th.style.minWidth = th.style.maxWidth = ""; surChange(col, null); });
+        h.addEventListener("dblclick", e => { e.stopPropagation(); e.preventDefault(); th.style.width = th.style.minWidth = th.style.maxWidth = ""; ajusterColonne(table, ix, null); surChange(col, null); });
         h.addEventListener("pointerdown", e => {
           e.preventDefault(); e.stopPropagation();
           const x0 = e.clientX, w0 = th.getBoundingClientRect().width;
           let w = w0;
           h.classList.add("actif"); document.body.classList.add("wt-glisse"); h.setPointerCapture(e.pointerId);
-          const bouge = ev => { w = Math.max(40, Math.round(w0 + ev.clientX - x0)); th.style.width = th.style.minWidth = th.style.maxWidth = w + "px"; th.style.overflow = "hidden"; };
+          const bouge = ev => { w = Math.max(40, Math.round(w0 + ev.clientX - x0)); th.style.width = th.style.minWidth = th.style.maxWidth = w + "px"; th.style.overflow = "hidden"; ajusterColonne(table, ix, w); };
           const fin = () => { h.removeEventListener("pointermove", bouge); h.removeEventListener("pointerup", fin); h.classList.remove("actif"); document.body.classList.remove("wt-glisse");
             if (Math.abs(w - w0) >= 2) surChange(col, w); };
           h.addEventListener("pointermove", bouge); h.addEventListener("pointerup", fin);
@@ -1877,7 +1919,7 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
       $w("q").focus();
       return v;
     }
-    return Object.freeze({ redimensionner, barre, remplacer });
+    return Object.freeze({ redimensionner, hauteur, barre, remplacer });
   })();
 
   /* ---------- Logo @WerbHat (bandeau des pages, charte §7.3) ---------- */
@@ -2475,19 +2517,19 @@ const WerbXlsx = (() => {
   const TAB = {
     interfaces: { l: "Interfaces", obj: "Interface", cle: "port", cols: [c("port", "Port"), c("type", "Type", "select", { o: () => ["Physique", "VLAN", "Agrégat", "Virtuelle"] }),
       c("affectation", "Affectation"), c("dhcp", "DHCP", "select", { o: () => OUINON }), c("etat", "État", "select", { o: () => ETATS_ITF }),
-      c("brasseVers", "Brassé vers", "dl", { dl: "dl-ports-baies", aide: "Port du bandeau où arrive le cordon : TAG du bandeau/port (BD-A2/12) ; le port du bandeau reçoit en retour l'actif et l'aboutissant final" }),
+      c("brasseVers", "Brassé vers", "dl", { dl: "dl-ports-baies", aide: "Choisir dans la liste : port d'un bandeau (BD-A2/12, brassage : le port reçoit en retour l'actif et l'aboutissant final) ou port d'un switch, d'un pare-feu ou d'un autre asset (SW_CORE01/3 : lien direct, le port d'en face reçoit le lien retour)" }),
       c("reseau", "Nom du réseau", "dl", { dl: "dl-reseaux" }), c("vlanNom", "Nom du VLAN"), c("vlanId", "ID VLAN", "text", { cls: "sm" }),
       c("cidr", "IP range / CIDR"), c("masque", "Masque"), c("ipPasserelle", "IP passerelle FW"), c("ipActifs", "IP des actifs du réseau", "area"), c("commentaire", "Commentaires", "area")] },
     vlans: { l: "VLAN", obj: "VLAN", cle: "id", cols: [c("id", "ID VLAN", "text", { cls: "sm" }), c("nom", "Nom du VLAN"), c("commentaire", "Commentaire")] },
     ports: { l: "Ports", obj: "Port", cle: "n", cols: [c("n", "N° port", "text", { cls: "num3" }), c("libelle", "Libellé"), c("type", "Type", "dl", { dl: "dl-typesPort", o: refs("typesPort"), cls: "sm" }),
       c("etat", "État", "select", { o: () => ETATS_PORT }), c("vlan", "ID VLAN", "text", { cls: "sm" }), c("ut", "Conf U/T VLAN", "select", { o: () => ["Untagged", "Tagged"] }),
-      c("brasseVers", "Brassé vers", "dl", { dl: "dl-ports-baies", aide: "Port du bandeau où arrive le cordon : TAG du bandeau/port (BD-A2/12) ; le port du bandeau reçoit en retour l'actif et l'aboutissant final" }),
+      c("brasseVers", "Brassé vers", "dl", { dl: "dl-ports-baies", aide: "Choisir dans la liste : port d'un bandeau (BD-A2/12, brassage : le port reçoit en retour l'actif et l'aboutissant final) ou port d'un switch, d'un pare-feu ou d'un autre asset (SW_CORE01/3 : lien direct, le port d'en face reçoit le lien retour)" }),
       c("repere", "Repère câble"), c("about", "Aboutissant final", "dl", { dl: "dl-about", anciens: ["Aboutissant"] }), c("commentaire", "Commentaire"), c("statut", "Statut", "select", { o: () => ETATS_ITF })] },
     // Interfaces réseau d'une machine ou d'un autre asset (1.19.0) : carte, adressage, brassage vers un bandeau, câble, aboutissant
     nics: { l: "Interfaces réseau", obj: "Interface", cle: "nom", cols: [c("nom", "Interface", "text", { aide: "Nom de l'interface : eth0, NIC1, LAN 2, iDRAC…" }),
       c("type", "Type", "dl", { dl: "dl-typesNic", o: () => ["Physique", "Gestion (iDRAC, iLO, IPMI)", "Agrégat", "Virtuelle", "Wi-Fi"], cls: "sm" }),
       c("reseau", "Réseau", "dl", { dl: "dl-reseaux" }),   // adresse MAC, IP et VLAN : tenus dans WerbMap (retirés en 1.20.0)
-      c("brasseVers", "Brassé vers", "dl", { dl: "dl-ports-baies", aide: "Port du bandeau où arrive le cordon : TAG du bandeau/port (BD-A2/12) ; le port du bandeau reçoit en retour l'actif et l'aboutissant final" }),
+      c("brasseVers", "Brassé vers", "dl", { dl: "dl-ports-baies", aide: "Choisir dans la liste : port d'un bandeau (BD-A2/12, brassage : le port reçoit en retour l'actif et l'aboutissant final) ou port d'un switch, d'un pare-feu ou d'un autre asset (SW_CORE01/3 : lien direct, le port d'en face reçoit le lien retour)" }),
       c("repere", "Repère câble"), c("about", "Aboutissant final", "dl", { dl: "dl-about", aide: "Équipement et port au bout du câble (SW_CORE01 port 3)" }), c("commentaire", "Commentaire"),
       c("statut", "Statut", "select", { o: () => ETATS_ITF, anciens: ["État"] })] },
     // Raccordements (1.12.0) : à gauche l'arrière du bandeau (tenant : câble multibrin vers une autre baie), au centre le port,
@@ -2766,6 +2808,27 @@ const WerbXlsx = (() => {
     return ob ? { b: ob, r: portDe(ob, m[2]), n: m[2] } : { b: null, tag: m[1].trim() };
   }
   const refLien = (de, b, r) => (b === de ? String(r.n) : `${b.tag}/${r.n}`);
+  // Cible « TAG/port » sur un autre actif (switch, pare-feu, autre asset) : { f (fiche), t (tableau), r (ligne), n } ; r absent si le port n'existe pas ;
+  // null si aucun actif de ce TAG. Port d'un switch (N°), interface d'un pare-feu (port) ou interface réseau d'un autre asset (nom).
+  const clePortActif = (t, r) => String(r[TAB[t].cle] ?? "");
+  function cibleAsset(v, D = S) {
+    const m = /^(.+?)\s*[/·]\s*(?:port\s*)?(\S.*)$/i.exec(String(v || "").trim());
+    if (!m) return null;
+    const f = D.fiches.find(x => x.tag.toUpperCase() === m[1].trim().toUpperCase());
+    if (!f) return null;
+    const n = m[2].trim();
+    for (const t of ["ports", "interfaces", "nics"]) { const r = (f[t] || []).find(x => LCLE(clePortActif(t, x)) === LCLE(n)); if (r) return { f, t, r, n: clePortActif(t, r) }; }
+    return { f, n };
+  }
+  const refActif = (f, t, r) => `${f.tag}/${clePortActif(t, r)}`;
+  // Ligne d'actif désignée par une cible, avec son index : { f, t, r, i }
+  const objetFiche = f => CAT[catDe(f.tag) || "autre"].obj;
+  // Ports d'actifs proposés dans « Brassé vers » : [valeur, libellé]
+  const optionsPortsActifs = () => S.fiches.flatMap(f => ["ports", "interfaces", "nics"].flatMap(t => (f[t] || []).filter(r => clePortActif(t, r)).map(r => [refActif(f, t, r),
+    [{ ports: "Switch", interfaces: "Pare-feu", nics: "Actif" }[t], (f.ref && f.ref.libelle) || f.tag, `${TAB[t].obj.toLowerCase()} ${clePortActif(t, r)}`, r.vlan ? "VLAN " + r.vlan : r.vlanId ? "VLAN " + r.vlanId : r.reseau, r.brasseVers && "→ " + r.brasseVers].filter(Boolean).join(" · ")])));
+  // Ligne d'actif câblée sur ce port de bandeau (lien posé depuis l'actif) : { f, t, r, i } ou null
+  const actifDuPort = (b, r, L = liensActifs()) => { const y = L.find(z => z.c.b === b && z.c.r === r); return y ? { f: y.f, t: y.t, r: y.r, i: y.f[y.t].indexOf(y.r) } : null; };
+  const ligneCible = c => (c && c.r ? { f: c.f, t: c.t, r: c.r, i: c.f[c.t].indexOf(c.r) } : null);
   // Lien valide et réciproque : { b, r } du port d'en face, sinon null
   function enFace(b, r, D = S) {
     const c = cibleLien(b, r.brasseVers, D);
@@ -2927,11 +2990,20 @@ const WerbXlsx = (() => {
   const aboutActif = (tag, t, r) => `${tag} port ${r[TAB[t].cle]}`;
   const nomLigneActif = (t, r) => `${TAB[t].obj} ${r[TAB[t].cle] || "?"}`;
   // Lignes d'actifs brassées vers un bandeau : [{ f (fiche), t (tableau), r (ligne), c (port visé, cf. cibleLien) }]
-  const liensActifs = (D = S) => D.fiches.flatMap(f => TABS_ACTIF.flatMap(t => (f[t] || []).filter(r => r.brasseVers).map(r => ({ f, t, r, c: cibleLien(null, r.brasseVers, D) }))));
+  const liensActifs = (D = S) => D.fiches.flatMap(f => TABS_ACTIF.flatMap(t => (f[t] || []).filter(r => r.brasseVers).map(r => { const c = cibleLien(null, r.brasseVers, D); if (!c.b) c.a = cibleAsset(r.brasseVers, D); return { f, t, r, c }; })));
   // Anomalies des liens d'une fiche : [tableau, ligne, message]
   function anomaliesActif(f, D = S, L = liensActifs(D)) {
     return L.filter(x => x.f === f).map(({ t, r, c }) => {
-      if (!c.b) return [t, nomLigneActif(t, r), `brassé vers « ${r.brasseVers} » : bandeau inconnu (écrire TAG du bandeau/port)`];
+      if (!c.b && c.a) {
+        if (!c.a.r) return [t, nomLigneActif(t, r), `brassé vers ${c.a.f.tag} port ${c.a.n} : port inexistant`];
+        if (c.a.r === r) return [t, nomLigneActif(t, r), "brassé vers lui-même"];
+        const autres = L.filter(y => y.r !== r && y.c.a && y.c.a.r === c.a.r);
+        if (autres.length) return [t, nomLigneActif(t, r), `${c.a.f.tag} port ${c.a.n} est aussi visé par ${autres.map(y => `${y.f.tag} ${nomLigneActif(y.t, y.r).toLowerCase()}`).join(", ")}`];
+        const ret = cibleAsset(c.a.r.brasseVers);
+        if (!ret || ret.r !== r) return [t, nomLigneActif(t, r), `brassé vers ${c.a.f.tag} port ${c.a.n}, qui ${c.a.r.brasseVers ? "est brassé vers " + c.a.r.brasseVers : "n'indique pas de retour vers " + f.tag}`];
+        return null;
+      }
+      if (!c.b) return [t, nomLigneActif(t, r), `brassé vers « ${r.brasseVers} » : bandeau ou actif inconnu (écrire TAG du bandeau/port ou TAG de l'actif/port)`];
       if (!c.r) return [t, nomLigneActif(t, r), `brassé vers ${c.b.tag} port ${c.n} : port inexistant`];
       const autres = L.filter(y => y.r !== r && y.c.r === c.r);
       if (autres.length) return [t, nomLigneActif(t, r), `${c.b.tag} port ${c.r.n} est aussi visé par ${autres.map(y => `${y.f.tag} ${nomLigneActif(y.t, y.r).toLowerCase()}`).join(", ")}`];
@@ -2944,8 +3016,10 @@ const WerbXlsx = (() => {
     const r = f[t][i]; if (!r) return false;
     const lib = ch => TAB.raccords.cols.find(x => x.f === ch).l;
     const poserR = (b, rr, ch, val) => { if ((rr[ch] || "") !== val) { journaliser("Modification", "Bandeau", b.tag, `Port ${rr.n} · ${lib(ch)}`, rr[ch] || "", val); rr[ch] = val; } };
-    const ecrire = (ff, tt, rr, val) => { if ((rr.brasseVers || "") !== val) { journaliser("Modification", objetCible(ff), ff.tag, `${nomLigneActif(tt, rr)} · Brassé vers`, rr.brasseVers || "", val); rr.brasseVers = val; } };
+    const ecrire = (ff, tt, rr, val) => { if ((rr.brasseVers || "") !== val) { journaliser("Modification", objetFiche(ff), ff.tag, `${nomLigneActif(tt, rr)} · Brassé vers`, rr.brasseVers || "", val); rr.brasseVers = val; } };
     const liberer = () => {   // le port du bandeau qui renvoyait vers cette ligne est libéré (actif et aboutissant final posés par le lien)
+      const ca = r.brasseVers && !(cibleLien(null, r.brasseVers) || {}).b ? cibleAsset(r.brasseVers) : null;
+      if (ca && ca.r) { const ret = cibleAsset(ca.r.brasseVers); if (ret && ret.r === r) ecrire(ca.f, ca.t, ca.r, ""); return; }   // lien direct entre actifs : le port d'en face est libéré
       const c = cibleLien(null, r.brasseVers);
       if (!c || !c.r || LCLE(c.r.actifAbout || "") !== LCLE(f.tag)) return;
       poserR(c.b, c.r, "actifAbout", "");
@@ -2954,7 +3028,23 @@ const WerbXlsx = (() => {
     };
     if (!v) { liberer(); ecrire(f, t, r, ""); return true; }
     const c = cibleLien(null, v);
-    if (!c.b) { toast(`« ${v} » : bandeau inconnu. Écrire « TAG du bandeau/port » (BD-A2/12).`, "err"); return false; }
+    if (!c.b) {   // pas un bandeau : port d'un autre actif (switch, pare-feu, autre asset) ?
+      const ca = cibleAsset(v);
+      if (!ca) { toast(`« ${v} » : bandeau ou actif inconnu. Écrire « TAG du bandeau/port » (BD-A2/12) ou « TAG de l'actif/port » (SW_CORE01/3).`, "err"); return false; }
+      if (!ca.r) { toast(`Le port ${ca.n} n'existe pas sur ${ca.f.tag}.`, "err"); return false; }
+      if (ca.r === r) { toast("Un port ne peut pas être brassé vers lui-même.", "err"); return false; }
+      const ref = refActif(ca.f, ca.t, ca.r), moi = refActif(f, t, r), avantA = cibleAsset(r.brasseVers);
+      const deja = avantA && avantA.r === ca.r && (cibleAsset(ca.r.brasseVers) || {}).r === r;
+      if (!deja) {
+        liberer();
+        const occ = liensActifs().filter(x => x.r !== r && x.c.a && x.c.a.r === ca.r);
+        occ.forEach(x => ecrire(x.f, x.t, x.r, ""));
+        if (occ.length) toast(`${ca.f.tag} port ${ca.n} était brassé vers ${occ.map(x => `${x.f.tag} ${nomLigneActif(x.t, x.r).toLowerCase()}`).join(", ")} : ce lien est remplacé.`, "");
+        if (ca.r.brasseVers) { const ancien = cibleAsset(ca.r.brasseVers); if (!(ancien && ancien.r === r)) { const l = ligneCible(ca); lierActif(l.f, l.t, l.i, ""); } }
+      }
+      ecrire(f, t, r, ref); ecrire(ca.f, ca.t, ca.r, moi);
+      return true;
+    }
     if (!c.r) { toast(`Le port ${c.n} n'existe pas sur ${c.b.tag}.`, "err"); return false; }
     const ref = `${c.b.tag}/${c.r.n}`, avant = cibleLien(null, r.brasseVers);
     if (avant && avant.r === c.r && LCLE(c.r.actifAbout || "") === LCLE(f.tag)) { ecrire(f, t, r, ref); return true; }
@@ -2969,8 +3059,10 @@ const WerbXlsx = (() => {
     if (r.repere && !c.r.repCordon) poserR(c.b, c.r, "repCordon", r.repere);
     return true;
   }
-  // Port ou interface renommé : aboutissant final du port du bandeau mis à jour
+  // Port ou interface renommé : aboutissant final du port du bandeau mis à jour, ou lien retour du port d'en face (lien direct entre actifs)
   function renommerAbout(f, t, r, ancien) {
+    const ca = r.brasseVers && !(cibleLien(null, r.brasseVers) || {}).b ? cibleAsset(r.brasseVers) : null;
+    if (ca && ca.r && LCLE(ca.r.brasseVers || "") === LCLE(`${f.tag}/${ancien}`)) { const v = refActif(f, t, r); journaliser("Modification", objetFiche(ca.f), ca.f.tag, `${nomLigneActif(ca.t, ca.r)} · Brassé vers`, ca.r.brasseVers, v); ca.r.brasseVers = v; return; }
     const c = cibleLien(null, r.brasseVers);
     if (!c || !c.r || LCLE(c.r.actifAbout || "") !== LCLE(f.tag)) return;
     const av = c.r.repAbout || "";
@@ -3289,7 +3381,8 @@ const WerbXlsx = (() => {
   };
 
   // Champ de saisie lié par data-k au chemin de la valeur dans l'objet affiché (fiche ou bandeau)
-  function champ(col, v, chemin) {
+  const CHAMP_COURT = /^(tag|id|code|n|port|ip|mac|vlan|repere\w*|serie|version|num\w*)$/i;   // identifiants et valeurs courtes : restent sur une ligne
+  function champ(col, v, chemin, tableau = false) {
     const a = `data-k="${esc(chemin)}"`;
     v = v ?? "";
     if (col.t === "area") return `<textarea ${a}>${esc(v)}</textarea>`;
@@ -3297,6 +3390,7 @@ const WerbXlsx = (() => {
     if (col.t === "num") return `<input type="number" min="0" step="1" ${a} value="${esc(v)}">`;
     if (col.t === "dl") return `<input list="${col.dl}" ${a} value="${esc(v)}" autocomplete="off">`;
     if (col.t === "baie") return `<select ${a}>${opt(baiesListe().map(b => b.tag), v, "—")}</select>`;
+    if (tableau && !CHAMP_COURT.test(col.f)) return `<textarea class="wt-auto wt-ligne" rows="1" ${a}>${esc(v)}</textarea>`;   // texte libre : retour à la ligne (socle 1.16.0)
     return `<input ${a} value="${esc(v)}">`;
   }
   const section = (titre, cols, o) => `<div class="card"><h2>${esc(titre)}</h2><div class="fiche">${cols.map(col => `<div class="${col.t === "area" ? "lg" : ""}"><label class="f">${esc(col.l)}</label>${champ(col, o[col.f], col.f)}</div>`).join("")}</div></div>`;
@@ -3319,20 +3413,22 @@ const WerbXlsx = (() => {
     const T = TAB[k], b = k === "raccords" ? cible() : null, V = b ? voiesBrassage(b) : null, G = b ? groupesLiaison(l) : [];
     const fa = TABS_ACTIF.includes(k) ? cible() : null;
     const anom = b ? anomaliesBrassage(b) : fa ? anomaliesActif(fa).filter(x => x[0] === k).map(x => x.slice(1)) : [];
+    const LA = b ? liensActifs() : [], affPort = r => { const a = actifDuPort(b, r, LA); return a ? refActif(a.f, a.t, a.r) : ""; };
     const dessin = n => (V ? caseBrassage(b, V, n) : "");
     const clsCol = (col, n) => [col.cls || (col.t === "area" ? "lg" : ""), b && G[n] ? G[n][col.f] || "" : "",
       b && col.f === "n" ? "port-n" : "", b && col.f === "repereFil" ? "brin" : ""].filter(Boolean).join(" ");
     // Ports proposés dans « Brassé vers » : ceux du bandeau (5), puis ceux des autres bandeaux de la baie (BD-A2/12)
     const dlPorts = b ? `<datalist id="dl-ports-bandeau">${[...b.raccords.map(r => [String(r.n), `Port ${r.n}${r.reseau ? " · " + r.reseau : ""}${r.brasseVers ? " · brassé vers " + r.brasseVers : ""}`]),
-      ...S.bandeaux.filter(x => x !== b && x.baie.toUpperCase() === b.baie.toUpperCase()).flatMap(x => x.raccords.map(r => [`${x.tag}/${r.n}`, `${x.libelle || x.tag} · port ${r.n}${r.reseau ? " · " + r.reseau : ""}`]))]
+      ...S.bandeaux.filter(x => x !== b && x.baie.toUpperCase() === b.baie.toUpperCase()).flatMap(x => x.raccords.map(r => [`${x.tag}/${r.n}`, `${x.libelle || x.tag} · port ${r.n}${r.reseau ? " · " + r.reseau : ""}`])),
+      ...optionsPortsActifs()]
       .map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join("")}</datalist>` : "";
     return `<div class="card"><div class="row"><h2 style="margin:0">${esc(T.l)}</h2><span class="small muted">${l.length} ligne(s)</span><span class="spacer"></span>${outils}<button data-act="ligneAjout" data-tab="${k}">+ ${esc(T.obj)}</button></div>
       ${["interfaces", "ports", "raccords", "nics"].includes(k) ? legende() : ""}${k === "ports" ? `<div class="legende"><span><i class="ep actif"></i>Port ACTIF</span><span><i class="ep bloque"></i>Port BLOQUÉ</span></div>` : ""}
       ${b ? `<p class="small muted noprint" data-aide-brassage>À gauche du N°, l'arrière du bandeau (tenant : câble multibrin vers une autre baie) ; à droite, l'avant (aboutissant). « Brassé vers » : le numéro d'un port du bandeau (5) ou « TAG du bandeau/port » (BD-A2/12) ; le port d'en face reçoit le lien retour, le cordon et son repère. La colonne ⇅ dessine les liens entre ports du bandeau ; ↗ : lien vers un autre bandeau. Survolez un en-tête pour son explication.</p>` : ""}
-      ${TABS_ACTIF.includes(k) ? `<p class="small muted noprint" data-aide-brassage>« Brassé vers » : port du bandeau où arrive le cordon, TAG du bandeau/port (BD-A2/12) ; le port du bandeau reçoit l'actif et l'aboutissant final.</p>` : ""}
+      ${TABS_ACTIF.includes(k) ? `<p class="small muted noprint" data-aide-brassage>« Brassé vers » : choisir dans la liste un port de bandeau (BD-A2/12 : le port du bandeau reçoit l'actif et l'aboutissant final) ou un port de switch, de pare-feu ou d'un autre asset (SW_CORE01/3 : lien direct, le port d'en face reçoit le lien retour).</p>` : ""}
       ${anom.length ? `<div class="warnbox small" data-anomalies-brassage>${anom.map(([n, m]) => `${b ? "Port " : ""}${esc(n)} : ${esc(m)}`).join("<br>")}</div>` : ""}${dlPorts}
       ${outilsTable(k)}<div class="tablewrap plein"><table class="t edit${b ? " brassage" : ""}" data-table="${k}"><thead>${b ? ligneCotes(T.cols, "<th></th>", "<th></th>", !!V) : ""}<tr>${caseTout(k, l)}${T.cols.map(col => `<th data-col="${col.f}"${col.cote ? ` class="cote-${col.cote}"` : ""}${col.aide ? ` title="${esc(col.aide)}"` : ""}>${esc(col.l)}</th>${V && col.f === "n" ? `<th class="brs cote-p" title="Liens entre ports du bandeau">⇅</th>` : ""}`).join("")}<th></th></tr></thead><tbody>
-      ${l.map((r, n) => `<tr${classeLigne(k, r)}>${caseT(k, n, r)}${T.cols.map(col => `<td class="${clsCol(col, n)}">${champ(col, r[col.f], `${k}.${n}.${col.f}`)}${b && col.f === "repereFil" ? pastilleFil(r.repereFil) : ""}</td>${V && col.f === "n" ? dessin(n) : ""}`).join("")}<td class="act"><button class="small danger" data-act="ligneSuppr" data-tab="${k}" data-i="${n}" title="Supprimer la ligne">✕</button></td></tr>`).join("")
+      ${l.map((r, n) => `<tr${classeLigne(k, r)}>${caseT(k, n, r)}${T.cols.map(col => `<td class="${clsCol(col, n)}">${champ(col, b && col.f === "brasseVers" && !r.brasseVers ? affPort(r) : r[col.f], `${k}.${n}.${col.f}`, true)}${b && col.f === "repereFil" ? pastilleFil(r.repereFil) : ""}</td>${V && col.f === "n" ? dessin(n) : ""}`).join("")}<td class="act"><button class="small danger" data-act="ligneSuppr" data-tab="${k}" data-i="${n}" title="Supprimer la ligne">✕</button></td></tr>`).join("")
       || `<tr><td colspan="${T.cols.length + (V ? 3 : 2)}" class="empty">Aucune ligne.</td></tr>`}</tbody></table></div></div>`;
   }
   /* ===================================================== remplir la sélection (1.18.0) */
@@ -4051,7 +4147,7 @@ const WerbXlsx = (() => {
     const reseaux = S.fiches.flatMap(f => f.interfaces.map(r => [r.reseau, r.vlanId ? "VLAN " + r.vlanId : ""]));
     const tenants = [...baiesListe().map(b => [b.tag, (b.cof && b.cof.libelle) || (b.loc && b.loc.libelle) || (b.inv ? "Coffret WerbMap" : "Baie")]), ...S.bandeaux.map(b => [`${b.baie} / ${b.tag}`, b.libelle || "Bandeau"])];
     const cables = S.cables.map(x => [x.repere, [x.type, x.nbBrins && x.nbBrins + " brins", x.tenant && x.aboutissant ? `${x.tenant} ↔ ${x.aboutissant}` : x.tenant || x.aboutissant].filter(Boolean).join(" · ")]);
-    const portsBaies = S.bandeaux.flatMap(b => b.raccords.map(r => [`${b.tag}/${r.n}`, [b.baie, `${b.libelle || b.tag} port ${r.n}`, r.reseau, r.actifAbout && "→ " + r.actifAbout].filter(Boolean).join(" · ")]));
+    const portsBaies = [...S.bandeaux.flatMap(b => b.raccords.map(r => [`${b.tag}/${r.n}`, ["Brassage", b.baie, `${b.libelle || b.tag} port ${r.n}`, r.reseau, r.actifAbout && "→ " + r.actifAbout].filter(Boolean).join(" · ")])), ...optionsPortsActifs()];
     $("#datalists").innerHTML = `<datalist id="dl-typesNic">${o(TAB.nics.cols.find(x => x.f === "type").o().map(x => [x]))}</datalist><datalist id="dl-ports-baies">${o(portsBaies)}</datalist><datalist id="dl-about">${o(about)}</datalist><datalist id="dl-reseaux">${o(reseaux)}</datalist><datalist id="dl-tenants">${o(tenants)}</datalist><datalist id="dl-cables">${o(cables)}</datalist>`
       + REFS.map(([k]) => `<datalist id="dl-${k}">${o(S.refs[k].map(x => [x]))}</datalist>`).join("");
   }
@@ -4069,6 +4165,7 @@ const WerbXlsx = (() => {
     m.innerHTML = S ? (VUES[vue] || VUES.tdb)()
       : user && WerbGuides.trouver(vue) ? WerbGuides.vue(vue, { lien: lienGuide, retour: `<button data-nav="accueil">← Accueil</button>` }) : accueil();
     if (S) m.querySelectorAll("table[data-table]").forEach(tb => { const k = tb.dataset.table; WerbSocle.tables.redimensionner(tb, S.largeurs[k] || {}, (col, w) => largeurT(k, col, w)); });
+    if (S) WerbSocle.tables.hauteur(m);
     m.scrollTop = haut;
     const tw2 = $("#main .tablewrap:not(.plein)"); if (tw2 && pos) [tw2.scrollTop, tw2.scrollLeft] = pos;
     if (actif) { const el = m.querySelector(actif); if (el) el.focus(); }
@@ -4500,12 +4597,29 @@ const WerbXlsx = (() => {
     if (!x) return;
     let v = el.value.trim();
     if (el.type === "number" && v !== "") v = String(Math.max(0, Math.round(+v) || 0));
-    const avant = lire(x, d.k) ?? "";
+    let avant = lire(x, d.k) ?? "";
+    const mbv = ui.sel.t === "bandeau" ? /^raccords\.(\d+)\.brasseVers$/.exec(d.k) : null;
+    if (mbv && !avant) { const a = actifDuPort(x, x.raccords[+mbv[1]]); if (a) avant = refActif(a.f, a.t, a.r); }   // port câblé directement sur un actif : valeur affichée
     if (String(avant) === v) return;
     if (ui.sel.t === "bandeau" && d.k === "tag" && (!v || [...S.bandeaux, ...S.archives.bandeaux].some(b => b !== x && b.tag.toUpperCase() === v.toUpperCase()))) {
       toast(v ? `Le bandeau ${v} existe déjà.` : "Le TAG du bandeau est obligatoire.", "err"); rerender(); return;
     }
     const mb = ui.sel.t === "bandeau" ? /^raccords\.(\d+)\.(brasseVers|cordon|repCordon)$/.exec(d.k) : null;
+    if (mbv) {   // « Brassé vers » d'un port de bandeau : autre port de bandeau, ou port d'un actif (câblage direct, posé du côté de l'actif)
+      const j = +mbv[1], pr = x.raccords[j], a0 = actifDuPort(x, pr), c0 = v ? cibleLien(x, v) : null;
+      if (a0 && (!v || (c0 && !c0.b))) {   // lien actif remplacé ou effacé : port d'actif libéré
+        if (!v) { lierActif(a0.f, a0.t, a0.i, ""); marquer(); rerender(); return; }
+      }
+      if (c0 && !c0.b) {
+        const ca = cibleAsset(v);
+        if (!ca) { toast(`« ${v} » : bandeau ou actif inconnu. Écrire « TAG du bandeau/port » (BD-A2/12) ou « TAG de l'actif/port » (SW_CORE01/3).`, "err"); rerender(); return; }
+        if (!ca.r) { toast(`Le port ${ca.n} n'existe pas sur ${ca.f.tag}.`, "err"); rerender(); return; }
+        if (pr.brasseVers) lierPort(x, j, "brasseVers", "");   // le port n'est plus brassé vers un autre port de bandeau
+        if (lierActif(ca.f, ca.t, ca.f[ca.t].indexOf(ca.r), `${x.tag}/${pr.n}`)) marquer();
+        rerender(); return;
+      }
+      if (a0 && v) lierActif(a0.f, a0.t, a0.i, "");   // devient un brassage entre ports de bandeau : l'actif est libéré
+    }
     if (mb) {
       const ok = mb[2] !== "brasseVers" && saisieGroupe(x, +mb[1], mb[2], avant, v, (j, val) => lierPort(x, j, mb[2], val));
       if (ok || lierPort(x, +mb[1], mb[2], v)) marquer(); rerender(); return;
@@ -4515,7 +4629,7 @@ const WerbXlsx = (() => {
     if (rx && rx.brasseVers && mx[3] === TAB[mx[1]].cle) { poser(x, d.k, v); journaliser("Modification", objetCible(x), x.tag, libelleChemin(x, d.k), avant, v); renommerAbout(x, mx[1], rx, avant); marquer(); rerender(); return; }
     const ma = ui.sel.t === "bandeau" ? /^raccords\.(\d+)\.(repAbout|actifAbout)$/.exec(d.k) : null;
     if (ma && saisieGroupe(x, +ma[1], ma[2], avant, v)) { marquer(); rerender(); return; }
-    if (ui.sel.t === "bandeau" && d.k === "tag") renommerLiens(avant, v);
+    if (d.k === "tag" && avant) renommerLiens(avant, v);
     const mg = ui.sel.t === "bandeau" ? /^raccords\.(\d+)\.(repereLiaison|tenant|typeCable)$/.exec(d.k) : null;
     if (mg) {
       if (!saisieGroupe(x, +mg[1], mg[2], avant, v)) { poser(x, d.k, v); journaliser("Modification", objetCible(x), x.tag, libelleChemin(x, d.k), avant, v); }

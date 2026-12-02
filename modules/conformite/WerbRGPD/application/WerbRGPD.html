@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbRGPD v1.6.1 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbRGPD v1.7.1 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbRGPD</title>
 <meta name="application-name" content="WerbRGPD">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbRGPD v1.6.1 – Développé par @WerbHat">
+<meta name="generator" content="WerbRGPD v1.7.1 – Développé par @WerbHat">
 <meta name="description" content="Conformité RGPD d'un site : registre des traitements, violations de données (72 h), demandes d'exercice des droits, sous-traitants">
 <style>/*! WerbRGPD – Développé par @WerbHat */
 :root {
@@ -173,7 +173,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbRGPD";
-  const version = "1.6.1";
+  const version = "1.7.1";
   return {
     id: "werbrgpd",
     produit, version, auteur: "@WerbHat", signature,
@@ -192,13 +192,13 @@ const WERB = Object.freeze((() => {
 window.WERB = WERB;
 console.info(`%c${WERB.produit}%c v${WERB.version} — ${WERB.signature}`, "font-weight:bold;color:#1f3864", "color:#595959");
 
-/*! WerbSMSI socle 1.15.0 – Développé par @WerbHat */
+/*! WerbSMSI socle 1.16.0 – Développé par @WerbHat */
 /* Fonctions communes à tous les modules WerbSMSI (charte 1.0).
    Copier ce fichier tel quel dans sources/src/ : ne pas le modifier dans un module,
    faire évoluer la version de la charte à la place.
    Prérequis : signature.js chargé avant (objet global WERB). */
 const WerbSocle = Object.freeze((() => {
-  const VERSION = "1.15.0";
+  const VERSION = "1.16.0";
   const FAMILLE = "WERBSMSI";
   const TAILLE_MAX = 20 * 1024 * 1024;
   const prefixe = () => `werb.${WERB.id}.`;
@@ -1666,12 +1666,17 @@ body.werb-sans-menu #app{grid-template-columns:1fr!important}
   // Trois aides communes aux tables d'inventaire (pas aux pages formulaire) :
   // - redimensionner(table, largeurs, surChange) : poignée au bord droit de chaque en-tête (th[data-col]) ; glisser = largeur en px,
   //   double-clic = largeur automatique (null). Le module garde les largeurs dans sa base (rien dans le navigateur, §1).
+  //   Depuis 1.16.0, la largeur réglée s'applique aussi au contenu : les cellules en lecture seule passent sur plusieurs lignes et les
+  //   zones de texte (<textarea>) se calent sur la largeur de la colonne, en direct pendant le glissement.
+  // - hauteur(racine) : ajuste la hauteur des <textarea class="wt-auto"> à leur contenu (appelé par redimensionner ; à rappeler après un rendu
+  //   sans largeur réglée). Classes : wt-auto = zone qui s'agrandit avec son texte ; wt-ligne = Entrée valide la saisie (Maj+Entrée : retour à la ligne).
   // - barre(n, opts) : barre d'actions de la sélection multiple (archiver, désarchiver, supprimer) ; data-act traités par le module.
   // - remplacer({ titre, colonnes, lignes, lire, nomLigne, surAppliquer }) : fenêtre chercher / remplacer sur une colonne choisie,
   //   aperçu des cellules qui changent avant d'appliquer ; surAppliquer([{ ligne, col, avant, apres }]) fait les modifications.
   const tables = (() => {
     const STYLE = `
 .wt-th{position:relative}
+textarea.wt-auto{resize:none;overflow:hidden;line-height:1.25;white-space:pre-wrap;overflow-wrap:anywhere;min-height:0;box-sizing:border-box}
 .wt-poignee{position:absolute;top:0;right:-3px;width:7px;height:100%;cursor:col-resize;z-index:2;user-select:none}
 .wt-poignee:hover,.wt-poignee.actif{background:var(--navy-2,#2e5090);opacity:.45}
 body.wt-glisse{cursor:col-resize!important;user-select:none!important}
@@ -1693,27 +1698,64 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
 .wt-fen button.p{background:var(--navy-fond,#1f3864);border-color:var(--navy-fond,#1f3864);color:#fff}
 .wt-fen button:disabled{opacity:.5;cursor:default}
 @media print{.wt-poignee,.wt-barre{display:none!important}}`;
+    // Hauteur des zones de texte extensibles
+    function hauteur(racine) {
+      (racine || document).querySelectorAll("textarea.wt-auto").forEach(a => { a.style.height = "auto"; if (a.scrollHeight) a.style.height = a.scrollHeight + "px"; });
+    }
+    // Champ de texte d'une ligne → zone de texte extensible (mêmes attributs data-*, même valeur) : le texte d'une colonne réglée en largeur passe sur
+    // plusieurs lignes sans que le module ait à changer son rendu. Les champs à liste de suggestions (list) restent des champs d'une ligne.
+    const CHAMP_LIGNE = "input:not([type]),input[type=text],input[type=search]";
+    function enZone(inp) {
+      if (inp.hasAttribute("list")) return inp;
+      const a = document.createElement("textarea");
+      Array.from(inp.attributes).forEach(at => { if (!["type", "value", "size", "maxlength", "autocomplete"].includes(at.name)) a.setAttribute(at.name, at.value); });
+      a.className = ((inp.className || "") + " wt-auto wt-ligne").trim(); a.rows = 1; a.value = inp.value;
+      inp.replaceWith(a); return a;
+    }
+    // Largeur w (px) d'une colonne (index ix) appliquée au contenu des cellules ; w nul : retour à l'automatique
+    function ajusterColonne(table, ix, w) {
+      const nb = table.tHead && table.tHead.rows[0] ? table.tHead.rows[0].children.length : 0;
+      table.querySelectorAll("tbody tr").forEach(tr => {
+        if (tr.children.length !== nb) return;   // ligne de groupe (colspan) ou de message
+        const td = tr.children[ix]; if (!td) return;
+        if (w) td.querySelectorAll(CHAMP_LIGNE).forEach(enZone);
+        const zones = td.querySelectorAll("textarea");
+        if (zones.length) zones.forEach(a => { a.style.minWidth = w ? "0" : ""; a.style.maxWidth = w ? "none" : ""; a.style.width = w ? "100%" : ""; a.style.boxSizing = w ? "border-box" : ""; });
+        else if (!td.querySelector("input,select,button")) {
+          td.style.whiteSpace = w ? "normal" : ""; td.style.overflowWrap = w ? "anywhere" : ""; td.style.maxWidth = w ? w + "px" : ""; td.style.minWidth = w ? "0" : "";
+        }
+      });
+      hauteur(table);
+    }
     function style() {
-      if (typeof document !== "undefined" && !document.getElementById("werb-tables-style"))
-        document.head.appendChild(Object.assign(document.createElement("style"), { id: "werb-tables-style", textContent: STYLE }));
+      if (typeof document === "undefined" || document.getElementById("werb-tables-style")) return;
+      document.head.appendChild(Object.assign(document.createElement("style"), { id: "werb-tables-style", textContent: STYLE }));
+      document.addEventListener("input", e => {
+        const z = e.target; if (!z.matches || !z.matches("textarea.wt-auto")) return;
+        if (z.classList.contains("wt-ligne") && /[\r\n]/.test(z.value)) z.value = z.value.replace(/\s*[\r\n]+\s*/g, " ");   // collage multi-lignes : une seule ligne
+        hauteur(z.parentNode);
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Enter" && !e.shiftKey && e.target.matches && e.target.matches("textarea.wt-ligne")) { e.preventDefault(); e.target.blur(); }
+      });
     }
     function redimensionner(table, largeurs = {}, surChange = () => {}) {
       if (!table) return;
       style();
       table.querySelectorAll("thead th[data-col]").forEach(th => {
-        const col = th.dataset.col, w = largeurs[col];
+        const col = th.dataset.col, w = largeurs[col], ix = Array.prototype.indexOf.call(th.parentNode.children, th);
         th.classList.add("wt-th");
-        if (w) { th.style.width = th.style.minWidth = th.style.maxWidth = w + "px"; th.style.overflow = "hidden"; }
+        if (w) { th.style.width = th.style.minWidth = th.style.maxWidth = w + "px"; th.style.overflow = "hidden"; ajusterColonne(table, ix, w); }
         if (th.querySelector(".wt-poignee")) return;
         const h = Object.assign(document.createElement("span"), { className: "wt-poignee", title: "Glisser pour régler la largeur · double-clic : largeur automatique" });
         h.addEventListener("click", e => e.stopPropagation());   // pas de tri sur la poignée
-        h.addEventListener("dblclick", e => { e.stopPropagation(); e.preventDefault(); th.style.width = th.style.minWidth = th.style.maxWidth = ""; surChange(col, null); });
+        h.addEventListener("dblclick", e => { e.stopPropagation(); e.preventDefault(); th.style.width = th.style.minWidth = th.style.maxWidth = ""; ajusterColonne(table, ix, null); surChange(col, null); });
         h.addEventListener("pointerdown", e => {
           e.preventDefault(); e.stopPropagation();
           const x0 = e.clientX, w0 = th.getBoundingClientRect().width;
           let w = w0;
           h.classList.add("actif"); document.body.classList.add("wt-glisse"); h.setPointerCapture(e.pointerId);
-          const bouge = ev => { w = Math.max(40, Math.round(w0 + ev.clientX - x0)); th.style.width = th.style.minWidth = th.style.maxWidth = w + "px"; th.style.overflow = "hidden"; };
+          const bouge = ev => { w = Math.max(40, Math.round(w0 + ev.clientX - x0)); th.style.width = th.style.minWidth = th.style.maxWidth = w + "px"; th.style.overflow = "hidden"; ajusterColonne(table, ix, w); };
           const fin = () => { h.removeEventListener("pointermove", bouge); h.removeEventListener("pointerup", fin); h.classList.remove("actif"); document.body.classList.remove("wt-glisse");
             if (Math.abs(w - w0) >= 2) surChange(col, w); };
           h.addEventListener("pointermove", bouge); h.addEventListener("pointerup", fin);
@@ -1777,7 +1819,7 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
       $w("q").focus();
       return v;
     }
-    return Object.freeze({ redimensionner, barre, remplacer });
+    return Object.freeze({ redimensionner, hauteur, barre, remplacer });
   })();
 
   /* ---------- Logo @WerbHat (bandeau des pages, charte §7.3) ---------- */

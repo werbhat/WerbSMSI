@@ -2,7 +2,7 @@
   "charte": "1.0",
   "id": "werbmap",
   "produit": "WerbMap",
-  "version": "1.44.2",
+  "version": "1.47.0",
   "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
@@ -14,7 +14,7 @@
   "entree": "application/WerbMap.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "ec4655fffe3b303e12f86ca658673ed1858522e8cd77018a30d8b184ec9b9f64"
+    "valeur": "b4ef36b59ea0bff49f564969a7ac43ce35752046e75ab98d844e79d6504b6d4f"
   },
   "donnees": {
     "format": "WERBMAP",
@@ -119,6 +119,49 @@
         "Server",
         "Hypervisor",
         "Laptop"
+      ]
+    },
+    {
+      "id": "typesVM",
+      "libelle": "Types de VM",
+      "forme": "simple",
+      "defaut": [
+        "VM Hyper-V",
+        "VM VMware",
+        "VM VMware Workstation",
+        "VM Proxmox",
+        "Docker",
+        "VM KVM / libvirt",
+        "VM Xen / XCP-ng",
+        "VM VirtualBox",
+        "VM Nutanix AHV",
+        "VM Citrix Hypervisor",
+        "VM Oracle VM",
+        "VM Azure",
+        "VM AWS (EC2)",
+        "Conteneur LXC",
+        "Podman",
+        "Kubernetes (pod)"
+      ]
+    },
+    {
+      "id": "niveauxRaid",
+      "libelle": "Niveaux de RAID (Config RAID)",
+      "forme": "simple",
+      "defaut": [
+        "Aucun (disque seul)",
+        "JBOD",
+        "RAID 0",
+        "RAID 1",
+        "RAID 5",
+        "RAID 6",
+        "RAID 10",
+        "RAID 50",
+        "RAID 60",
+        "RAID 1E",
+        "RAIDZ1 (ZFS)",
+        "RAIDZ2 (ZFS)",
+        "SHR (Synology)"
       ]
     },
     {

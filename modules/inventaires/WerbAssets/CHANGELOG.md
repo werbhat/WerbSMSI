@@ -6,6 +6,31 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.29.0] — 2026-12
+
+### Ajouté
+- **« Brassé vers » depuis un bandeau : port d'un actif câblé directement.** Dans les raccordements d'un bandeau, la cellule propose aussi les ports des switch, interfaces des pare-feu et des autres assets (actif dans la même baie ou à côté, câblé sans brassage intermédiaire). Le lien est posé des deux côtés (actif et aboutissant final du port du bandeau, interface de l'actif brassée vers le port), affiché dans la cellule, remplaçable (l'ancien actif est libéré) et effaçable depuis le bandeau.
+
+## [1.28.0] — 2026-12
+
+### Ajouté
+- **« Brassé vers » : port d'un autre actif.** Dans les tableaux Ports (switch), Interfaces (pare-feu) et Interfaces réseau (autres assets), la liste de choix propose, en plus des ports de bandeau (brassage), les ports des switch, les interfaces des pare-feu et les interfaces des autres assets (« SW_CORE01/3 »). Le lien direct est réciproque : le port d'en face reçoit le lien retour ; changer ou effacer un côté libère l'autre ; une interface renommée met à jour le port d'en face ; un port déjà pris est repris avec un message ; refus d'un port inexistant ou d'un lien vers lui-même. Anomalies signalées dans la fiche et au tableau de bord (port inexistant, lien sans retour, port visé deux fois).
+
+## [1.27.2] — 2026-12
+
+### Corrigé
+- Socle 1.16.0 : la zone de texte d'une colonne réglée suit exactement la largeur de la colonne (largeur relative au lieu de pixels).
+
+## [1.27.1] — 2026-12
+
+### Modifié
+- Socle 1.16.0 : dans une colonne dont on règle la largeur, le texte des champs passe sur plusieurs lignes (socle 1.16.0 : conversion automatique des champs de texte en zones extensibles, Entrée valide, Maj+Entrée retour à la ligne).
+
+## [1.27.0] — 2026-12
+
+### Modifié
+- Socle 1.16.0 : le tableau passe le texte sur plusieurs lignes quand on règle la largeur d'une colonne (socle 1.16.0 : zones de texte extensibles, Entrée valide, Maj+Entrée retour à la ligne). Les identifiants et valeurs courtes restent sur une ligne.
+
 ## [1.26.1] — 2026-12
 
 ### Modifié

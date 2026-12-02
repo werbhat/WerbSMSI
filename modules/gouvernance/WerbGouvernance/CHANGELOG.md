@@ -8,6 +8,21 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.23.2] — 2026-12
+
+### Corrigé
+- Socle 1.16.0 : la zone de texte d'une colonne réglée suit exactement la largeur de la colonne (largeur relative au lieu de pixels).
+
+## [1.23.1] — 2026-12
+
+### Modifié
+- Socle 1.16.0 : dans une colonne dont on règle la largeur, le texte des champs passe sur plusieurs lignes (socle 1.16.0 : conversion automatique des champs de texte en zones extensibles, Entrée valide, Maj+Entrée retour à la ligne).
+
+## [1.23.0] — 2026-12
+
+### Modifié
+- Socle 1.16.0 : le tableau passe le texte sur plusieurs lignes quand on règle la largeur d'une colonne (socle 1.16.0 : zones de texte extensibles, Entrée valide, Maj+Entrée retour à la ligne). Les identifiants et valeurs courtes restent sur une ligne.
+
 ## [1.22.2] — 2026-12
 
 ### Modifié
