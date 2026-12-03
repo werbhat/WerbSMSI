@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbEBIOS v1.26.4 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbEBIOS v1.26.5 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbEBIOS</title>
 <meta name="application-name" content="WerbEBIOS">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbEBIOS v1.26.4 – Développé par @WerbHat">
+<meta name="generator" content="WerbEBIOS v1.26.5 – Développé par @WerbHat">
 <meta name="description" content="Analyse de risques EBIOS Risk Manager (ANSSI) du groupe et des sites : 5 ateliers, MITRE ATT&CK, rapport Word">
 <style>/*! WerbEBIOS – Développé par @WerbHat */
 :root {
@@ -36612,7 +36612,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbEBIOS";
-  const version = "1.26.4";
+  const version = "1.26.5";
   return {
     id: "werbebios",
     produit, version, auteur: "@WerbHat", signature,
@@ -38073,7 +38073,21 @@ body.werb-sans-menu #app{grid-template-columns:1fr!important}
 /* Nom du site ouvert : bien lisible dans le bandeau (puce claire, texte blanc gras 15 px) ; #tb-base pour la plupart des modules, .werb-site pour WerbMap */
 #tb-base,.werb-site{display:inline-block!important;opacity:1!important;margin-top:3px;padding:2px 12px;border-radius:12px;background:rgba(255,255,255,.2);color:#fff!important;font-size:15px!important;font-weight:700;line-height:1.35;letter-spacing:.2px;max-width:min(56vw,680px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
 #tb-base:empty,.werb-site:empty,.werb-site[hidden]{display:none!important}
-@media (max-width:1280px){.werb-bt .werb-bt-l{display:none}.werb-bt .werb-bt-i{margin-right:0}}
+#tb-base.werb-vide{background:none!important;padding:0!important;font-size:12px!important;font-weight:400!important;opacity:.85!important}
+/* Bandeau standard (audit des bandeaux) : une seule ligne, même fond, titre 15 px, nom du site en puce sous le titre, boutons 13 px */
+#topbar,body>header{flex-wrap:nowrap!important;align-items:center!important;gap:10px!important;min-height:62px;padding-top:6px!important;padding-bottom:6px!important;background:var(--navy-fond,#1f3864)!important;color:#fff}
+#topbar .brand{min-width:0;flex:0 1 auto}
+#topbar .brand>div{display:flex!important;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+#topbar .brand strong,body>header h1{font-size:15px!important;font-weight:700!important;line-height:1.2!important;margin:0}
+#topbar .brand small:not(#tb-base),body>header h1 small{display:block!important;font-size:12px!important;font-weight:400!important;opacity:.85!important;margin:0}
+#tb-base,.werb-site{max-width:min(28vw,420px)!important}
+.werb-site{flex:none}
+@media (max-width:1700px){body>header h1 small{display:none!important}}
+#topbar .tb-status{flex:0 1 auto;min-width:0}
+#topbar .tb-actions{flex-wrap:nowrap!important;flex:none}
+#topbar button,body>header button{font-size:13px!important;padding:4px 8px!important;white-space:nowrap}
+body>header #binfo{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
+@media (max-width:1700px){.werb-bt .werb-bt-l{display:none}.werb-bt .werb-bt-i{margin-right:0}}
 @media print{.werb-menu-bt{display:none!important}}`;
     function style() {
       if (typeof document !== "undefined" && !document.getElementById("werb-bandeau-style"))
@@ -38325,7 +38339,11 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
   // Thème : celui transmis par le portail, sinon celui de Windows ; bouton posé dès que le bandeau existe
   if (typeof document !== "undefined" && document.head) {
     theme.choisir(lien.theme() || "auto");
-    const poser = () => { theme.afficher(); bandeau.menuBouton(); };
+    const poser = () => {
+      theme.afficher(); bandeau.menuBouton();
+      const puce = document.getElementById("tb-base");   // nom du site tronqué : texte complet en infobulle
+      if (puce && typeof MutationObserver !== "undefined") { const maj = () => { puce.title = puce.textContent; puce.classList.toggle("werb-vide", /^aucun/i.test(puce.textContent.trim())); }; maj(); new MutationObserver(maj).observe(puce, { childList: true, characterData: true, subtree: true }); }
+    };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poser); else bandeau.menuBouton();
   }
 

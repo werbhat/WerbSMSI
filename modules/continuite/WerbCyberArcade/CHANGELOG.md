@@ -3,6 +3,11 @@
 Toutes les évolutions notables de WerbCyberArcade sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), numérotation [SemVer](https://semver.org/lang/fr/).
 
+## [1.10.4] — 2026-12
+
+### Modifié
+- Bandeau : Bandeau harmonisé entre les 17 modules (audit) : une seule ligne de 62 px, même fond bleu, titre 15 px gras, nom du site en puce sous le titre (tronquée avec infobulle), boutons 13 px dont les libellés sont masqués sous 1700 px de large (socle 1.16.0).
+
 ## [1.10.3] — 2026-12
 
 ### Modifié

@@ -5,7 +5,7 @@
     "werbtools-iec62443"
   ],
   "produit": "WerbIEC62443",
-  "version": "1.19.4",
+  "version": "1.19.5",
   "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
@@ -18,7 +18,7 @@
   "entree": "application/WerbIEC62443.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "b364c2b5efde07514a6d6d8e7a209fcc0be64c344f1edab0e18b8781a61570f5"
+    "valeur": "a5e64c5aa7e113a5a9c29d9d90a2230cb16684fd1c6ca1b6c021850aa7d99c82"
   },
   "donnees": {
     "format": "WERBIEC62443",
