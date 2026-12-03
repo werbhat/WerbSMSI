@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbNIS2 v1.16.1 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbNIS2 v1.16.3 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbNIS2</title>
 <meta name="application-name" content="WerbNIS2">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbNIS2 v1.16.1 – Développé par @WerbHat">
+<meta name="generator" content="WerbNIS2 v1.16.3 – Développé par @WerbHat">
 <meta name="description" content="Conformité NIS2 d'une entité ou d'un site selon le référentiel NIS2 : 20 objectifs, 152 mesures EI / EE, couverture, plan d'actions, rapport">
 <style>/*! WerbNIS2 – Développé par @WerbHat */
 :root {
@@ -189,7 +189,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbNIS2";
-  const version = "1.16.1";
+  const version = "1.16.3";
   return {
     id: "werbnis2",
     produit, version, auteur: "@WerbHat", signature,
@@ -1716,7 +1716,11 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
 @media print{.wt-poignee,.wt-barre{display:none!important}}`;
     // Hauteur des zones de texte extensibles
     function hauteur(racine) {
-      (racine || document).querySelectorAll("textarea.wt-auto").forEach(a => { a.style.height = "auto"; if (a.scrollHeight) a.style.height = a.scrollHeight + "px"; });
+      // par lots (écritures, une seule lecture, écritures) : une lecture de scrollHeight après chaque écriture recalculerait la mise en page de toute la table à chaque zone
+      const l = Array.from((racine || document).querySelectorAll("textarea.wt-auto"));
+      l.forEach(a => { a.style.height = "auto"; });
+      const h = l.map(a => a.scrollHeight);
+      l.forEach((a, i) => { if (h[i]) a.style.height = h[i] + "px"; });
     }
     // Champ de texte d'une ligne → zone de texte extensible (mêmes attributs data-*, même valeur) : le texte d'une colonne réglée en largeur passe sur
     // plusieurs lignes sans que le module ait à changer son rendu. Les champs à liste de suggestions (list) restent des champs d'une ligne.
@@ -1729,7 +1733,7 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
       inp.replaceWith(a); return a;
     }
     // Largeur w (px) d'une colonne (index ix) appliquée au contenu des cellules ; w nul : retour à l'automatique
-    function ajusterColonne(table, ix, w) {
+    function ajusterColonne(table, ix, w, sansHauteur) {
       const nb = table.tHead && table.tHead.rows[0] ? table.tHead.rows[0].children.length : 0;
       table.querySelectorAll("tbody tr").forEach(tr => {
         if (tr.children.length !== nb) return;   // ligne de groupe (colspan) ou de message
@@ -1741,7 +1745,7 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
           td.style.whiteSpace = w ? "normal" : ""; td.style.overflowWrap = w ? "anywhere" : ""; td.style.maxWidth = w ? w + "px" : ""; td.style.minWidth = w ? "0" : "";
         }
       });
-      hauteur(table);
+      if (!sansHauteur) hauteur(table);
     }
     function style() {
       if (typeof document === "undefined" || document.getElementById("werb-tables-style")) return;
@@ -1758,10 +1762,11 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
     function redimensionner(table, largeurs = {}, surChange = () => {}) {
       if (!table) return;
       style();
+      let reglees = false;
       table.querySelectorAll("thead th[data-col]").forEach(th => {
         const col = th.dataset.col, w = largeurs[col], ix = Array.prototype.indexOf.call(th.parentNode.children, th);
         th.classList.add("wt-th");
-        if (w) { th.style.width = th.style.minWidth = th.style.maxWidth = w + "px"; th.style.overflow = "hidden"; ajusterColonne(table, ix, w); }
+        if (w) { th.style.width = th.style.minWidth = th.style.maxWidth = w + "px"; th.style.overflow = "hidden"; ajusterColonne(table, ix, w, true); reglees = true; }
         if (th.querySelector(".wt-poignee")) return;
         const h = Object.assign(document.createElement("span"), { className: "wt-poignee", title: "Glisser pour régler la largeur · double-clic : largeur automatique" });
         h.addEventListener("click", e => e.stopPropagation());   // pas de tri sur la poignée
@@ -1778,6 +1783,7 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
         });
         th.appendChild(h);
       });
+      if (reglees) hauteur(table);   // une seule passe pour toutes les colonnes réglées
     }
     // opts : { archivees (nombre de lignes archivées parmi la sélection), lectureSeule }
     function barre(n, { archivees = 0, lectureSeule = false } = {}) {
@@ -1836,6 +1842,43 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
       return v;
     }
     return Object.freeze({ redimensionner, hauteur, barre, remplacer });
+  })();
+
+  /* ---------- Saisie d'une date au clavier (socle 1.16.0) ---------- */
+  // Un champ date (<input type="date">) émet « change » dès que la date est valide, même au milieu de la frappe (année 0002 après le premier chiffre) :
+  // les modules qui réaffichent la page à chaque changement faisaient perdre le focus et l'on retombait en l'an 2. Pendant la frappe au clavier, le
+  // changement est donc retenu puis transmis à la sortie du champ (ou à Entrée) si l'année est complète ; un choix dans le calendrier, un « fill » ou une
+  // valeur posée par programme passent aussitôt.
+  (() => {
+    if (typeof document === "undefined") return;
+    const frappe = el => el.__werbFrappe && Date.now() - el.__werbFrappe < 2000;
+    const annee = el => parseInt(String(el.value || "").slice(0, 4), 10);
+    function valider(el) {
+      if (!el.__werbEnAttente) return;
+      el.__werbEnAttente = false; el.__werbFrappe = 0;
+      if (el.value && !(annee(el) >= 1000)) return;   // année incomplète : rien n'est enregistré
+      el.__werbLibre = true;
+      try { el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); } finally { el.__werbLibre = false; }
+    }
+    const retenir = e => {
+      const el = e.target;
+      if (!el || el.type !== "date" || el.__werbLibre || !frappe(el)) return;
+      e.stopImmediatePropagation(); el.__werbEnAttente = true;
+    };
+    document.addEventListener("keydown", e => {
+      const el = e.target;
+      if (!el || el.type !== "date") return;
+      if (e.key === "Enter") { valider(el); return; }
+      if (/^[0-9]$/.test(e.key) || ["Backspace", "Delete", "ArrowUp", "ArrowDown"].includes(e.key)) el.__werbFrappe = Date.now();
+    }, true);
+    document.addEventListener("change", retenir, true);
+    document.addEventListener("input", retenir, true);
+    // « focusout » part aussi quand le focus passe d'un segment (jour, mois, année) à l'autre à l'intérieur du champ : on ne valide qu'une fois le champ réellement quitté
+    document.addEventListener("focusout", e => {
+      const el = e.target;
+      if (!el || el.type !== "date" || e.relatedTarget === el) return;
+      setTimeout(() => { if (!el.matches(":focus-within")) valider(el); }, 0);
+    }, true);
   })();
 
   /* ---------- Logo @WerbHat (bandeau des pages, charte §7.3) ---------- */

@@ -5,6 +5,16 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.47.2] — 2026-12
+
+### Corrigé
+- Saisie d'une date au clavier corrigée : le champ calendrier ne réaffiche plus la page dès le premier chiffre de l'année (socle 1.16.0).
+
+## [1.47.1] — 2026-12
+
+### Corrigé
+- **Ralentissement à l'ouverture et à la modification des inventaires et du Plan IP** (plusieurs secondes avec quelques centaines de lignes : mise en page recalculée pour chaque zone de texte). Rendu 10 fois plus rapide (325 adresses : 6,1 s → 0,5 s) : (performance : hauteur des zones de texte ajustée par lots (une seule mise en page) ; les champs de texte restent des champs d'une ligne tant que la largeur de la colonne n'est pas réglée).
+
 ## [1.47.0] — 2026-12
 
 ### Ajouté

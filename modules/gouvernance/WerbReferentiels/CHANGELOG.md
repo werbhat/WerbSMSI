@@ -4,6 +4,14 @@ Toutes les évolutions notables de WerbReferentiels sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), numérotation [SemVer](https://semver.org/lang/fr/).
 
 
+## [1.9.0] — 2026-12
+
+### Modifié
+- Socle de la charte aligné sur la version 1.16.0 (1.14.0 auparavant).
+
+### Corrigé
+- Saisie d'une date au clavier : le champ calendrier ne réaffiche plus la page dès le premier chiffre de l'année (retour à l'an 2).
+
 ## [1.8.1] — 2026-12
 
 ### Modifié

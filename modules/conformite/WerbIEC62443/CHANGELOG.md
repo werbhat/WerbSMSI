@@ -6,6 +6,16 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.19.3] — 2026-12
+
+### Corrigé
+- Saisie d'une date au clavier corrigée : le champ calendrier ne réaffiche plus la page dès le premier chiffre de l'année (socle 1.16.0).
+
+## [1.19.2] — 2026-12
+
+### Corrigé
+- Ralentissement des tables à beaucoup de lignes (performance : hauteur des zones de texte ajustée par lots (une seule mise en page) ; les champs de texte restent des champs d'une ligne tant que la largeur de la colonne n'est pas réglée).
+
 ## [1.19.1] — 2026-12
 
 ### Corrigé

@@ -2,7 +2,7 @@
   "charte": "1.0",
   "id": "werbacademie",
   "produit": "WerbAcademie",
-  "version": "1.12.1",
+  "version": "1.12.2",
   "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
@@ -14,7 +14,7 @@
   "entree": "application/WerbAcademie.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "c4525265a145e01606c745c1a75976d8e871aea20dfd9783e82d595cee2226b0"
+    "valeur": "488db567522d52957ab6bcdda8e936c63bd5b3d6166b7f091e1f192ed4fff51b"
   },
   "donnees": {
     "format": "WERBACADEMIE",
