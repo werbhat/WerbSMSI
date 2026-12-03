@@ -8,6 +8,11 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.23.5] — 2026-12
+
+### Modifié
+- Bandeau : nom du site ouvert plus lisible dans le bandeau (puce claire, texte blanc gras de 15 px) (socle 1.16.0).
+
 ## [1.23.4] — 2026-12
 
 ### Corrigé

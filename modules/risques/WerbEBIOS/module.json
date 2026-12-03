@@ -2,7 +2,7 @@
   "charte": "1.0",
   "id": "werbebios",
   "produit": "WerbEBIOS",
-  "version": "1.26.3",
+  "version": "1.26.4",
   "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
@@ -15,7 +15,7 @@
   "entree": "application/WerbEBIOS.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "b76d1fedb93b22de9ad9b2a188cc3197cf1074d9341fbc252a40821eee8fef0b"
+    "valeur": "8bca0f64bb827f4b8f63574aac15f7337397ef594842ebdf90fb005afd1822da"
   },
   "donnees": {
     "format": "WERBEBIOS",

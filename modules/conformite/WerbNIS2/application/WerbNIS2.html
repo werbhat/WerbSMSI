@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbNIS2 v1.16.3 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbNIS2 v1.16.4 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbNIS2</title>
 <meta name="application-name" content="WerbNIS2">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbNIS2 v1.16.3 – Développé par @WerbHat">
+<meta name="generator" content="WerbNIS2 v1.16.4 – Développé par @WerbHat">
 <meta name="description" content="Conformité NIS2 d'une entité ou d'un site selon le référentiel NIS2 : 20 objectifs, 152 mesures EI / EE, couverture, plan d'actions, rapport">
 <style>/*! WerbNIS2 – Développé par @WerbHat */
 :root {
@@ -189,7 +189,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbNIS2";
-  const version = "1.16.3";
+  const version = "1.16.4";
   return {
     id: "werbnis2",
     produit, version, auteur: "@WerbHat", signature,
@@ -1647,6 +1647,9 @@ const WerbSocle = Object.freeze((() => {
 body.werb-sans-menu #sidebar{display:none!important}
 body.werb-sans-menu #app{grid-template-columns:1fr!important}
 .werb-bt-i{margin-right:5px}
+/* Nom du site ouvert : bien lisible dans le bandeau (puce claire, texte blanc gras 15 px) ; #tb-base pour la plupart des modules, .werb-site pour WerbMap */
+#tb-base,.werb-site{display:inline-block!important;opacity:1!important;margin-top:3px;padding:2px 12px;border-radius:12px;background:rgba(255,255,255,.2);color:#fff!important;font-size:15px!important;font-weight:700;line-height:1.35;letter-spacing:.2px;max-width:min(56vw,680px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
+#tb-base:empty,.werb-site:empty,.werb-site[hidden]{display:none!important}
 @media (max-width:1280px){.werb-bt .werb-bt-l{display:none}.werb-bt .werb-bt-i{margin-right:0}}
 @media print{.werb-menu-bt{display:none!important}}`;
     function style() {

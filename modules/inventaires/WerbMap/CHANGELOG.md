@@ -5,6 +5,12 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.48.0] — 2026-12
+
+### Modifié
+- Bandeau : nom du site ouvert plus lisible dans le bandeau (puce claire, texte blanc gras de 15 px) (socle 1.16.0).
+- Le nom du site (nom saisi ou code du site WerbSMSI) s'affiche dans une puce du bandeau, à côté du titre.
+
 ## [1.47.2] — 2026-12
 
 ### Corrigé

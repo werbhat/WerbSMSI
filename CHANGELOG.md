@@ -7,6 +7,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 ## [0.45.0] — 2026-12
 
 ### Ajouts
+- **WerbExploitation 1.48.1** : récapitulatif des suivis dans les fiches avec une ligne par entrée et un ascenseur.
 - **Bandeau commun (socle 1.16.0) : nom du site plus lisible** (puce claire, texte blanc gras de 15 px) dans les 17 modules, et **WerbExploitation 1.48.0** : suivis saisis dans une fenêtre flottante avec récapitulatif d'une ligne dans la fiche, zone Dimensionnement remontée au-dessus des renouvellements. Versions : WerbExploitation 1.48.0, WerbMap 1.48.0, WerbAssets 1.29.3, WerbGouvernance 1.23.5, WerbCartoSI 1.17.4, WerbEBIOS 1.26.4, WerbIEC62443 1.19.4, WerbNIS2 1.16.4, WerbPentest 1.13.4, WerbRGPD 1.7.4, WerbRecette 1.14.4, WerbPCR 1.13.3, WerbPresta 1.13.3, WerbVeille 1.15.3, WerbAcademie 1.12.3, WerbCyberArcade 1.10.3, WerbReferentiels 1.9.1.
 - **WerbReferentiels 1.9.0 publié** : socle aligné sur 1.16.0 (1.14.0 auparavant) avec la correction de saisie des dates.
 - **WerbExploitation 1.47.0 publié** : suivis dans les fiches (actions de mise à jour, renouvellements de certificats avec report de la nouvelle expiration, suivi des sauvegardes avec dernier test de restauration), colonne « Dernière réalisation », trois nouveaux registres (import et export Excel compris), suppression de toute référence « FWKSI ».
