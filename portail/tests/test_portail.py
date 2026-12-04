@@ -80,7 +80,13 @@ class Silencieux(http.server.SimpleHTTPRequestHandler):
 
 def connecter(pg, login="admin.demo", mdp="Demo-Admin-2026"):
     """Connexion à l'espace (portail 1.22.0) : compte de démonstration, ou premier compte d'un espace neuf."""
-    pg.wait_for_selector("[data-connexion], [data-creation-admin]", timeout=15000)
+    pg.wait_for_selector("[data-connexion], [data-creation-admin], #tb-user [data-act=monCompte]", timeout=15000)
+    pg.wait_for_timeout(1500)                                     # laisse l'espace se lire (session de démonstration ouverte à la fin)
+    if pg.locator("#tb-user [data-act=monCompte]").count() and not pg.locator("[data-connexion], [data-creation-admin]").count():   # espace de démonstration : session ouverte d'office (admin.demo)
+        if login == "admin.demo":
+            return
+        pg.click("#tb-user [data-act=monCompte]"); pg.click("[data-act=deconnecter]")
+        pg.wait_for_selector("[data-connexion]", timeout=15000)
     if pg.locator("[data-creation-admin]").count():
         for k, v in (("#caLogin", "admin.test"), ("#caNom", "Admin TEST"), ("#caMdp", "Admin-Test-2026!"), ("#caMdp2", "Admin-Test-2026!")):
             pg.fill(k, v)
@@ -89,6 +95,29 @@ def connecter(pg, login="admin.demo", mdp="Demo-Admin-2026"):
         pg.fill("#cxLogin", login); pg.fill("#cxMdp", mdp); pg.click("[data-act=cxValider]")
     pg.wait_for_selector("#tb-user [data-act=monCompte]", timeout=30000)
 
+
+
+def fichiers_demo():
+    """Fichiers .json de l'espace de démonstration tel que ces tests le supposent : le site NANTES y est encore vide
+    (fiche sans base) pour éprouver les écarts du tableau de bord ; sa démonstration complète est contrôlée ailleurs."""
+    for f in sorted(DEMO.rglob("*.json")):
+        rel = f.relative_to(DEMO).as_posix()
+        if rel.startswith("sites/NANTES/"):
+            if rel.startswith("sites/NANTES/publications/") and f.name in ("werbebios.json", "werbiec62443.json", "werbmap.json"):
+                yield rel, f.read_text(encoding="utf-8")      # publications d'origine de NANTES (risques, IEC 62443, SI)
+                continue
+            if rel != "sites/NANTES/werbsmsi.site.json":
+                continue
+            s = json.loads(f.read_text(encoding="utf-8"))
+            s["data"]["bases"] = []
+            s["data"]["correspondant"] = ""
+            yield rel, json.dumps(s, ensure_ascii=False)
+            # base présente mais non déclarée (à signaler) : enveloppe WerbMap vide
+            vide = json.loads((DEMO / "sites" / "NANTES" / "inventaires" / "WerbMap_NANTES.werbmap.json").read_text(encoding="utf-8"))
+            vide["data"] = {}; vide["journal"] = []; vide.pop("integrite", None)
+            yield "sites/NANTES/inventaires/WerbMap_NANTES.werbmap.json", json.dumps(vide, ensure_ascii=False)
+            continue
+        yield rel, f.read_text(encoding="utf-8")
 
 def main() -> int:
     ap = argparse.ArgumentParser()
@@ -209,11 +238,10 @@ def main() -> int:
         page.click("#sidebar [data-wnav=accueil]")
 
         print("— Espace du groupe")
-        for f in DEMO.rglob("*"):
-            if f.is_file() and f.suffix == ".json":
-                page.evaluate(ECRIRE, [f"SMSI/{f.relative_to(DEMO).as_posix()}", f.read_text(encoding="utf-8")])
+        for rel, texte in fichiers_demo():
+            page.evaluate(ECRIRE, [f"SMSI/{rel}", texte])
         # Module renommé (WerbTools_IEC62443 → WerbIEC62443) : base à l'ancienne extension, déclarée sous l'ancien identifiant
-        s = json.loads((DEMO / "sites" / "NANTES" / "werbsmsi.site.json").read_text(encoding="utf-8"))
+        s = json.loads(dict(fichiers_demo())["sites/NANTES/werbsmsi.site.json"])
         s["data"]["bases"].append({"module": "werbtools-iec62443", "fichier": "conformite/Ancien.werbtools-iec62443.json", "libelle": "Projet avant renommage"})
         page.evaluate(ECRIRE, ["SMSI/sites/NANTES/werbsmsi.site.json", json.dumps(s, ensure_ascii=False)])
         ancien = (DEMO / "sites" / "LYON" / "conformite" / "Projet_L2.werbiec62443.json").read_text(encoding="utf-8")

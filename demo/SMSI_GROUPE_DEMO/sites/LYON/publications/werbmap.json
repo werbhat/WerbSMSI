@@ -7,14 +7,14 @@
   "appVersion": "0.0.0",
   "auteur": "@WerbHat",
   "generateur": "werbmap (exemple) – Développé par @WerbHat",
-  "creeLe": "2026-10-23",
-  "modifieLe": "2026-10-24T00:00:00Z",
+  "creeLe": "2026-11-25",
+  "modifieLe": "2026-11-26T00:00:00Z",
   "modifiePar": "Exemple",
   "groupeId": "e6a47cd7-77fe-463f-b6ea-b50ff390bfc7",
   "module": "werbmap",
   "portee": "site",
   "publiePar": "Exemple",
-  "publieLe": "2026-10-24T00:00:00Z",
+  "publieLe": "2026-11-26T00:00:00Z",
   "site": "LYON"
  },
  "data": {
@@ -25,7 +25,7 @@
     "slt": 3,
     "criticite": "process",
     "source": "werbmap",
-    "majLe": "2026-10-23"
+    "majLe": "2026-11-25"
    },
    {
     "id": "Z-SUP",
@@ -33,7 +33,7 @@
     "slt": 2,
     "criticite": "metier-critique",
     "source": "werbmap",
-    "majLe": "2026-10-23"
+    "majLe": "2026-11-25"
    }
   ],
   "conduits": [
@@ -43,7 +43,7 @@
     "vers": "Z-PROC",
     "description": "Supervision vers automates",
     "source": "werbmap",
-    "majLe": "2026-10-23"
+    "majLe": "2026-11-25"
    }
   ],
   "actifs": [
@@ -58,7 +58,7 @@
     "coffret": "CF-L2-01",
     "marque": "Constructeur A",
     "source": "werbmap",
-    "majLe": "2026-10-24",
+    "majLe": "2026-11-26",
     "modele": "AUTO-1500",
     "firmware": "V2.9.4"
    },
@@ -71,7 +71,7 @@
     "emplacement": "Salle serveurs B",
     "coffret": "BAIE-01",
     "source": "werbmap",
-    "majLe": "2026-10-24",
+    "majLe": "2026-11-26",
     "marque": "Constructeur C",
     "modele": "SW-24G-IND",
     "firmware": "8.4.2"
@@ -86,7 +86,7 @@
     "emplacement": "Salle serveurs B",
     "coffret": "BAIE-01",
     "source": "werbmap",
-    "majLe": "2026-10-24",
+    "majLe": "2026-11-26",
     "marque": "Constructeur D",
     "modele": "FW-IND-200",
     "firmware": "7.2.1"
@@ -104,7 +104,7 @@
     "fonction": "Supervision",
     "marque": "Constructeur B",
     "source": "werbmap",
-    "majLe": "2026-10-24",
+    "majLe": "2026-11-26",
     "modele": "SRV-R740",
     "firmware": "2.19.1"
    },
@@ -119,7 +119,7 @@
     "os": "Hyperviseur 8.0",
     "fonction": "Virtualisation",
     "source": "werbmap",
-    "majLe": "2026-10-24",
+    "majLe": "2026-11-26",
     "marque": "Constructeur B",
     "modele": "SRV-R740",
     "firmware": "2.17.0"
@@ -134,7 +134,7 @@
     "os": "DSM 7.2",
     "fonction": "Sauvegardes",
     "source": "werbmap",
-    "majLe": "2026-10-24",
+    "majLe": "2026-11-26",
     "marque": "Constructeur E",
     "modele": "NAS-4B",
     "firmware": "5.1.0"
@@ -149,7 +149,7 @@
     "os": "Windows 11 23H2",
     "fonction": "Ingénierie",
     "source": "werbmap",
-    "majLe": "2026-10-24",
+    "majLe": "2026-11-26",
     "marque": "Constructeur B",
     "modele": "WS-5000",
     "firmware": "1.12.0"
@@ -164,7 +164,7 @@
     "os": "Windows Server 2019",
     "fonction": "Historisation",
     "source": "werbmap",
-    "majLe": "2026-10-24"
+    "majLe": "2026-11-26"
    },
    {
     "id": "VM_AD01",
@@ -176,7 +176,7 @@
     "os": "Windows Server 2022",
     "fonction": "Annuaire",
     "source": "werbmap",
-    "majLe": "2026-10-24"
+    "majLe": "2026-11-26"
    }
   ],
   "si": [
@@ -197,7 +197,7 @@
      "VM_HIST01"
     ],
     "source": "werbmap",
-    "majLe": "2026-10-30"
+    "majLe": "2026-12-02"
    }
   ],
   "vlans": [
@@ -239,7 +239,7 @@
     "vlan": "240",
     "nom": "VL240_ADMIN_OT",
     "reseau": "ADMIN_OT",
-    "statut": "Réservé",
+    "statut": "En service",
     "zone": "Z-SUP",
     "couche": "Supervision",
     "source": "werbmap",
@@ -259,7 +259,7 @@
     "fw": "FW_OT01",
     "justification": "Supervision : lecture et écriture Modbus des automates de la ligne 2",
     "source": "werbmap",
-    "majLe": "2026-10-30"
+    "majLe": "2026-12-02"
    },
    {
     "id": "FX-002",
@@ -273,7 +273,7 @@
     "fw": "FW_OT01",
     "justification": "Poste d'ingénierie : programmation des automates (S7)",
     "source": "werbmap",
-    "majLe": "2026-10-30"
+    "majLe": "2026-12-02"
    },
    {
     "id": "FX-003",
@@ -286,7 +286,7 @@
     "action": "autorise",
     "justification": "Historisation des mesures (OPC UA)",
     "source": "werbmap",
-    "majLe": "2026-10-30"
+    "majLe": "2026-12-02"
    },
    {
     "id": "FX-004",
@@ -298,7 +298,7 @@
     "port": "any",
     "action": "autorise",
     "source": "werbmap",
-    "majLe": "2026-10-30"
+    "majLe": "2026-12-02"
    },
    {
     "id": "FX-005",
@@ -311,7 +311,7 @@
     "fw": "FW_OT01",
     "justification": "Règle de fin : tout le reste vers les automates est refusé",
     "source": "werbmap",
-    "majLe": "2026-10-30"
+    "majLe": "2026-12-02"
    }
   ]
  }

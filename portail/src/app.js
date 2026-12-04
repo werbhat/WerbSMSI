@@ -96,6 +96,7 @@
       P.modeles = await chargerModeles();
       P.luLe = Date.now();   // tableau de bord GRC : heure de lecture des publications
       if (window.WerbAssistant) await WerbAssistant.charger();   // assistant IA optionnel : déclaration de l'espace (werbsmsi.ia.json)
+      await sessionDemo();       // espace de démonstration : session ouverte d'office, sans mot de passe (une fois l'espace lu)
     } finally { P.chargement = false; }
   }
 
@@ -1871,7 +1872,8 @@ ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIE
       <div class="row"><code class="chemin" id="demo-chemin">${esc(chemin)}</code><button class="small" data-act="copierDemo">📋 Copier</button></div>
       <ol class="small"><li><b>📂 Ouvrir la démo</b> copie ce chemin et ouvre la fenêtre de choix du dossier.</li>
         <li>Dans cette fenêtre, collez le chemin (<b>Ctrl+V</b>) dans la barre d'adresse ou dans le champ « Dossier », puis <b>Sélectionner un dossier</b>.</li>
-        <li>Edge demande l'autorisation de modifier le dossier : acceptez.</li></ol>
+        <li>Edge demande l'autorisation de modifier le dossier : acceptez.</li>
+        <li>Aucun mot de passe : vous entrez directement en administrateur de démonstration (<b>admin.demo</b>). « Se déconnecter » permet d'essayer les comptes éditeur et lecteur.</li></ol>
       <div class="warnbox small">Les modifications faites dans la démo sont écrites dans ses fichiers, dans le dossier de WerbSMSI. Pour l'essayer sans risque, copiez d'abord le dossier <code>SMSI_GROUPE_DEMO</code> ailleurs et ouvrez la copie.</div>
       <div class="fen-a"><button data-act="demoMasquer">Ne plus proposer</button><span class="spacer"></span><button data-act="demoFermer">Plus tard</button><button class="primary" data-act="ouvrirDemo">📂 Ouvrir la démo</button></div></div>`;
     v.addEventListener("keydown", e => { if (e.key === "Escape") v.remove(); });
@@ -1951,6 +1953,15 @@ ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIE
     if (!LG.auteur || LG.auteur === ancien) LG.auteur = c.nom;
     if (D.nouveau && profilEspace()) { D.nouveau = false; P.vue = "route"; }   // espace créé avec « Je commence » : on arrive sur la feuille de route
     else if (P.vue === "accueil" || !autorise(P.vue)) { P.vue = voitGroupe() ? "groupe" : (sitesAccessibles()[0] ? "site" : "accueil"); if (P.vue === "site") P.site = sitesAccessibles()[0].code; }   // page demandée à l'ouverture si les droits le permettent
+  }
+  /* Espace de démonstration (1.29.0) : aucune authentification. Seul l'espace fictif livré avec WerbSMSI en profite : fichier de comptes
+     marqué « demo » ET groupe « Groupe Démo Industrie (fictif) ». Session ouverte en administrateur de démonstration (admin.demo) ;
+     « Se déconnecter » ramène à la page de connexion pour essayer les autres comptes (éditeur, lecteur). */
+  const demoOuverte = () => !!(P.comptesData && P.comptesData.demo === true && P.groupe && P.groupe.organisation === DEMO.organisation);
+  async function sessionDemo() {
+    if (P.compte || !demoOuverte()) return;
+    const c = P.comptesData.comptes.find(x => x.login === "admin.demo" && x.actif !== false);
+    if (c) await ouvrirSession({ login: c.login, nom: c.nom, droits: CPT.nettoyerDroits(c.droits) });
   }
   function fermerSession() { P.compte = null; P.expire = 0; P.ticket = ""; CP.brouillon = null; }
   // Après relecture de l'espace : le compte connecté reprend ses droits du fichier ; désactivé ou supprimé : déconnexion
@@ -2259,7 +2270,9 @@ ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIE
     ${marque(true)}
     <p class="dbt-sous">Piloter la sécurité de l'information, pas à pas.</p>
     ${E.disponible ? "" : `<div class="warnbox">Ce navigateur ne permet pas d'ouvrir un dossier : utilisez Microsoft Edge.</div>`}
-    <div class="dbt-choix"><button class="primary dbt-b" data-act="espace"${E.disponible ? "" : " disabled"}>📂 Ouvrir l'espace</button><button class="dbt-b" data-act="debutJeCommence">🌱 Je commence</button></div>
+    <div class="dbt-choix"><button class="primary dbt-b" data-act="espace"${E.disponible ? "" : " disabled"}>📂 Ouvrir l'espace</button><button class="dbt-b" data-act="debutJeCommence">🌱 Je commence</button>
+      <button class="dbt-b dbt-demo" data-act="debutDemo"${E.disponible ? "" : " disabled"} title="Ouvrir l'espace de démonstration fourni avec WerbSMSI (groupe fictif, sites LYON et NANTES)">🧪 Ouvrir la démonstration</button></div>
+    <p class="dbt-note">La démonstration est un groupe fictif complet (2 sites, tous les modules) : la fenêtre donne le chemin du dossier, à copier puis à coller dans la fenêtre de choix.</p>
     <p class="dbt-bas"><a href="#" data-act="debutComplet">Accès complet au portail</a></p></div></div>`;
 
   VUES.bienvenue = () => `<div class="dbt dbt-page"><div class="dbt-p">${hautPage("bienvenue")}${retourDebut()}
@@ -2367,6 +2380,7 @@ ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIE
   };
 
   Object.assign(ACTIONS, {
+    debutDemo() { fenetreDemo(); },
     debutJeCommence() { P.vue = "bienvenue"; render(); window.scrollTo(0, 0); },
     debutComplet(el, e) { if (e) e.preventDefault(); D.classique = true; P.vue = "accueil"; render(); },
     debutRetour(el, e) { if (e) e.preventDefault(); D.classique = false; P.vue = "accueil"; render(); },

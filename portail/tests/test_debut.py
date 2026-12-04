@@ -73,7 +73,12 @@ def main() -> int:
         check(pg.evaluate("document.documentElement.dataset.theme") != avant, "le bouton change de thème (clair, sombre)")
         pg.evaluate("WerbSocle.theme.choisir('clair')")
         check(visible(".dbt-logo") and pg.inner_text(".dbt-nom") == "WerbSMSI", "logo et nom WerbSMSI")
-        check(pg.locator(".dbt-choix button").count() == 2 and "Ouvrir l'espace" in pg.inner_text(".dbt-choix") and "Je commence" in pg.inner_text(".dbt-choix"), "deux choix : Ouvrir l'espace, Je commence")
+        check(pg.locator(".dbt-choix button").count() == 3 and "Ouvrir l'espace" in pg.inner_text(".dbt-choix") and "Je commence" in pg.inner_text(".dbt-choix") and "Ouvrir la démonstration" in pg.inner_text(".dbt-choix"), "trois choix : Ouvrir l'espace, Je commence, Ouvrir la démonstration")
+        pg.click("[data-act=debutDemo]"); pg.wait_for_timeout(200)
+        check(pg.locator("#demo-fen").count() == 1 and "SMSI_GROUPE_DEMO" in pg.inner_text("#demo-chemin") and pg.locator("#demo-fen [data-act=copierDemo]").count() == 1 and pg.locator("#demo-fen [data-act=ouvrirDemo]").count() == 1,
+              "« Ouvrir la démonstration » : fenêtre avec le chemin, « Copier » et « Ouvrir la démo »")
+        pg.click("#demo-fen [data-act=demoFermer]"); pg.wait_for_timeout(100)
+        check(pg.locator("#demo-fen").count() == 0 and pg.locator(".dbt").count() == 1, "« Plus tard » referme la fenêtre, l'accueil reste")
         check(pg.locator("#demo-fen").count() == 0 and pg.locator("#ident-fen").count() == 0, "aucune fenêtre d'invitation")
 
         print("Bienvenue et questionnaire")

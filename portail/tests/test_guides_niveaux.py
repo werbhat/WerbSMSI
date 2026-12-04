@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # WerbSMSI – Développé par @WerbHat
-"""Niveaux de lecture des guides du portail (portail 1.28.0, guides 1.4.0) dans Microsoft Edge (Playwright pour Python).
+"""Niveaux de lecture des guides du portail (portail 1.29.0, guides 1.4.0) dans Microsoft Edge (Playwright pour Python).
 
     python tests/test_guides_niveaux.py [--visible]
 

@@ -7,8 +7,8 @@
   "appVersion": "1.1.0",
   "auteur": "@WerbHat",
   "generateur": "WerbGouvernance v1.1.0 – Développé par @WerbHat",
-  "creeLe": "2026-10-24",
-  "modifieLe": "2026-10-24T08:00:00Z",
+  "creeLe": "2026-11-26",
+  "modifieLe": "2026-11-26T08:00:00Z",
   "modifiePar": "Exemple",
   "groupeId": "e6a47cd7-77fe-463f-b6ea-b50ff390bfc7",
   "portee": "groupe"
@@ -16,7 +16,7 @@
  "verrou": null,
  "journal": [
   {
-   "date": "2026-10-24T08:00:00.000Z",
+   "date": "2026-11-26T08:00:00.000Z",
    "par": "Exemple",
    "action": "Création",
    "objet": "Base",
@@ -380,7 +380,7 @@
     "origine": "Revue de direction",
     "site": "LYON",
     "responsable": "Responsable d'exploitation OT",
-    "echeance": "2026-09-30",
+    "echeance": "2026-11-02",
     "statut": "À lancer",
     "commentaire": ""
    },

@@ -52,7 +52,13 @@ class Silencieux(http.server.SimpleHTTPRequestHandler):
 
 def connecter(pg, login="admin.demo", mdp="Demo-Admin-2026"):
     """Connexion à l'espace (portail 1.22.0) : compte de démonstration, ou premier compte d'un espace neuf."""
-    pg.wait_for_selector("[data-connexion], [data-creation-admin]", timeout=15000)
+    pg.wait_for_selector("[data-connexion], [data-creation-admin], #tb-user [data-act=monCompte]", timeout=15000)
+    pg.wait_for_timeout(1500)                                     # laisse l'espace se lire (session de démonstration ouverte à la fin)
+    if pg.locator("#tb-user [data-act=monCompte]").count() and not pg.locator("[data-connexion], [data-creation-admin]").count():   # espace de démonstration : session ouverte d'office (admin.demo)
+        if login == "admin.demo":
+            return
+        pg.click("#tb-user [data-act=monCompte]"); pg.click("[data-act=deconnecter]")
+        pg.wait_for_selector("[data-connexion]", timeout=15000)
     if pg.locator("[data-creation-admin]").count():
         for k, v in (("#caLogin", "admin.test"), ("#caNom", "Admin TEST"), ("#caMdp", "Admin-Test-2026!"), ("#caMdp2", "Admin-Test-2026!")):
             pg.fill(k, v)

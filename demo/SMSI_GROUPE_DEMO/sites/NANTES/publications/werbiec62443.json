@@ -7,14 +7,14 @@
   "appVersion": "0.0.0",
   "auteur": "@WerbHat",
   "generateur": "werbiec62443 (exemple) – Développé par @WerbHat",
-  "creeLe": "2026-10-23",
-  "modifieLe": "2026-10-23T00:00:00Z",
+  "creeLe": "2026-11-25",
+  "modifieLe": "2026-11-25T00:00:00Z",
   "modifiePar": "Exemple",
   "groupeId": "e6a47cd7-77fe-463f-b6ea-b50ff390bfc7",
   "module": "werbiec62443",
   "portee": "site",
   "publiePar": "Exemple",
-  "publieLe": "2026-10-23T00:00:00Z",
+  "publieLe": "2026-11-25T00:00:00Z",
   "site": "NANTES"
  },
  "data": {
@@ -32,7 +32,7 @@
      "MS-02"
     ],
     "source": "werbiec62443",
-    "majLe": "2026-10-23"
+    "majLe": "2026-11-25"
    }
   ]
  }

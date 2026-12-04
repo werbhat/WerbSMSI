@@ -3,8 +3,8 @@
  "schema": 2,
  "famille": "WERBSMSI",
  "meta": {
-  "creeLe": "2026-10-23",
-  "modifieLe": "2026-10-23",
+  "creeLe": "2026-11-25",
+  "modifieLe": "2026-11-25",
   "modifiePar": "Exemple",
   "appVersion": "1.3.0",
   "produit": "WerbIEC62443",
@@ -21,7 +21,7 @@
  },
  "journal": [
   {
-   "date": "2026-10-23T00:00:00",
+   "date": "2026-11-25T00:00:00",
    "par": "Exemple",
    "action": "Création",
    "objet": "Projet",
@@ -1191,7 +1191,7 @@
     "editeur": "ANSSI",
     "edition": "v2",
     "url": "https://cyber.gouv.fr/sites/default/files/document/anssi-guide-systemes_industriels-methode_de_classification_v2-0.pdf.pdf",
-    "consulteLe": "2026-10-22",
+    "consulteLe": "2026-11-24",
     "resume": "Méthode de classification des systèmes industriels en trois classes et mesures principales associées."
    },
    {
@@ -1201,7 +1201,7 @@
     "editeur": "ANSSI",
     "edition": "v2",
     "url": "https://messervices.cyber.gouv.fr/documents-guides/Guide_Systemes_industriels__Mesures_detaillees_v2.pdf",
-    "consulteLe": "2026-10-22",
+    "consulteLe": "2026-11-24",
     "resume": "Mesures techniques et organisationnelles détaillées par classe de système industriel."
    },
    {
@@ -1211,7 +1211,7 @@
     "editeur": "ANSSI",
     "edition": "v1.0",
     "url": "https://cyber.gouv.fr/sites/default/files/2016/03/Referentiel_exigences_prestataires_integration_maintenance_V1_0.1.pdf",
-    "consulteLe": "2026-10-22",
+    "consulteLe": "2026-11-24",
     "resume": "Exigences applicables aux intégrateurs et mainteneurs ; utile pour les clauses contractuelles prestataires."
    },
    {
@@ -1221,7 +1221,7 @@
     "editeur": "NIST",
     "edition": "Rév. 3 (2023)",
     "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
-    "consulteLe": "2026-10-22",
+    "consulteLe": "2026-11-24",
     "resume": "Guide de sécurité des technologies opérationnelles : architectures, menaces, contre-mesures."
    },
    {
@@ -1231,7 +1231,7 @@
     "editeur": "ISA Security Compliance Institute",
     "edition": "v2.1 (2019)",
     "url": "https://www.isasecure.org",
-    "consulteLe": "2026-10-22",
+    "consulteLe": "2026-11-24",
     "resume": "Critères d'évaluation FSA-S par exigence 62443-3-3, utilisés pour la certification SSA."
    },
    {
@@ -1241,7 +1241,7 @@
     "editeur": "IEC",
     "edition": "2013 + corrigendum 2014",
     "url": "https://webstore.iec.ch",
-    "consulteLe": "2026-10-22",
+    "consulteLe": "2026-11-24",
     "resume": "Norme de référence des exigences SR/RE (texte payant, à acquérir)."
    }
   ],
@@ -1256,7 +1256,7 @@
     "nomFichier": "DOC-ALPHA-ARCH-03_B.pdf",
     "taille": 0,
     "sha256": "",
-    "ajouteLe": "2026-10-23",
+    "ajouteLe": "2026-11-25",
     "ajoutePar": "Exemple",
     "commentaire": "Exemple : empreinte à calculer en sélectionnant le fichier réel."
    },
@@ -1270,7 +1270,7 @@
     "nomFichier": "DOC-ALPHA-COMPTES-01_A.docx",
     "taille": 0,
     "sha256": "",
-    "ajouteLe": "2026-10-23",
+    "ajouteLe": "2026-11-25",
     "ajoutePar": "Exemple",
     "commentaire": ""
    }
@@ -5568,7 +5568,7 @@
   "historique": [
    {
     "version": "1.0",
-    "date": "2026-10-23",
+    "date": "2026-11-25",
     "auteur": "Responsable cybersécurité OT",
     "description": "Création du référentiel et première allocation (exemple)."
    }

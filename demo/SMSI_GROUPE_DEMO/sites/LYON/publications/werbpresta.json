@@ -7,14 +7,14 @@
   "appVersion": "1.4.0",
   "auteur": "@WerbHat",
   "generateur": "WerbPresta v1.4.0 – Développé par @WerbHat",
-  "creeLe": "2026-10-31",
-  "modifieLe": "2026-10-31T14:37:33Z",
+  "creeLe": "2026-12-03",
+  "modifieLe": "2026-12-03T14:37:33Z",
   "modifiePar": "Prénom TEST",
   "groupeId": "e6a47cd7-77fe-463f-b6ea-b50ff390bfc7",
   "module": "werbpresta",
   "portee": "site",
   "publiePar": "Prénom TEST",
-  "publieLe": "2026-10-31T14:37:33Z",
+  "publieLe": "2026-12-03T14:37:33Z",
   "site": "LYON"
  },
  "data": {
@@ -44,7 +44,7 @@
      "IEC 62443-2-4"
     ],
     "niveauExigence": "renforce",
-    "dateEvaluation": "2026-10-15",
+    "dateEvaluation": "2026-11-17",
     "score": 79,
     "scores": {
      "ORG": 83,
@@ -65,7 +65,7 @@
     "ecartsEnRetard": 1,
     "prochaineRevue": "2027-01-15",
     "source": "werbpresta",
-    "majLe": "2026-10-31"
+    "majLe": "2026-12-03"
    },
    {
     "id": "PR-002",
@@ -93,7 +93,7 @@
     "ecartsEnRetard": 0,
     "prochaineRevue": "2026-12-01",
     "source": "werbpresta",
-    "majLe": "2026-10-31"
+    "majLe": "2026-12-03"
    },
    {
     "id": "PR-003",
@@ -122,7 +122,7 @@
     "ecartsEnRetard": 0,
     "prochaineRevue": "",
     "source": "werbpresta",
-    "majLe": "2026-10-31"
+    "majLe": "2026-12-03"
    }
   ]
  }

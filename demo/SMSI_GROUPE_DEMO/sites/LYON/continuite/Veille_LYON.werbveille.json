@@ -7,9 +7,9 @@
   "appVersion": "1.1.0",
   "auteur": "@WerbHat",
   "generateur": "WerbVeille v1.1.0 – Développé par @WerbHat",
-  "modifieLe": "2026-10-31T08:00:00Z",
+  "modifieLe": "2026-12-03T08:00:00Z",
   "modifiePar": "Exemple",
-  "creeLe": "2026-10-31",
+  "creeLe": "2026-12-03",
   "groupeId": "e6a47cd7-77fe-463f-b6ea-b50ff390bfc7",
   "portee": "site",
   "site": "LYON"
@@ -17,7 +17,7 @@
  "verrou": null,
  "journal": [
   {
-   "date": "2026-10-31T08:00:00.000Z",
+   "date": "2026-12-03T08:00:00.000Z",
    "par": "Exemple",
    "action": "Création",
    "objet": "Veille",
@@ -493,7 +493,7 @@
     "categorie": "Avis ICS / OT",
     "titre": "Constructeur A : vulnérabilité d'authentification dans les automates de ligne (avis fictif)",
     "lien": "https://exemple.invalid/veille/1",
-    "date": "2026-10-30T07:00:00Z",
+    "date": "2026-12-02T07:00:00Z",
     "resume": "",
     "mots": [
      "Constructeur A"
@@ -504,7 +504,7 @@
     "statut": "Concerné",
     "commentaire": "Automate de la ligne 2 concerné : correctif à planifier avec l'intégrateur.",
     "action": "",
-    "recueLe": "2026-10-31T06:00:00Z",
+    "recueLe": "2026-12-03T06:00:00Z",
     "par": "Exemple"
    },
    {
@@ -513,7 +513,7 @@
     "categorie": "Avis de sécurité",
     "titre": "Multiples vulnérabilités dans Windows Server 2022 (avis fictif)",
     "lien": "https://exemple.invalid/veille/2",
-    "date": "2026-10-29T15:00:00Z",
+    "date": "2026-12-01T15:00:00Z",
     "resume": "",
     "mots": [
      "Windows Server 2022"
@@ -525,7 +525,7 @@
     "statut": "À analyser",
     "commentaire": "",
     "action": "",
-    "recueLe": "2026-10-31T06:00:00Z",
+    "recueLe": "2026-12-03T06:00:00Z",
     "par": "Exemple"
    },
    {
@@ -534,14 +534,14 @@
     "categorie": "Alertes CERT",
     "titre": "Campagne d'hameçonnage ciblant l'industrie (alerte fictive)",
     "lien": "https://exemple.invalid/veille/3",
-    "date": "2026-10-28T09:00:00Z",
+    "date": "2026-11-30T09:00:00Z",
     "resume": "",
     "mots": [],
     "actifs": [],
     "statut": "Nouvelle",
     "commentaire": "",
     "action": "",
-    "recueLe": "2026-10-31T06:00:00Z",
+    "recueLe": "2026-12-03T06:00:00Z",
     "par": ""
    },
    {
@@ -550,7 +550,7 @@
     "categorie": "Actualités",
     "titre": "Correctif de sécurité DSM 7.2 pour les NAS (article fictif)",
     "lien": "https://exemple.invalid/veille/4",
-    "date": "2026-10-27T18:00:00Z",
+    "date": "2026-11-29T18:00:00Z",
     "resume": "",
     "mots": [
      "DSM 7.2"
@@ -561,16 +561,16 @@
     "statut": "Traitée",
     "commentaire": "Correctif appliqué le 30/10 (intervention fictive).",
     "action": "",
-    "recueLe": "2026-10-31T06:00:00Z",
+    "recueLe": "2026-12-03T06:00:00Z",
     "par": "Exemple"
    }
   ],
   "imports": [
    {
-    "fichier": "2026-10-31_060000.werbveille-resultats.json",
-    "le": "2026-10-31T08:00:00.000Z",
+    "fichier": "2026-12-03_060000.werbveille-resultats.json",
+    "le": "2026-12-03T08:00:00.000Z",
     "par": "Exemple",
-    "collecteLe": "2026-10-31T06:00:00Z",
+    "collecteLe": "2026-12-03T06:00:00Z",
     "machine": "POSTE-VEILLE (fictif)",
     "articles": 4,
     "nouvelles": 4,
@@ -668,7 +668,7 @@
       "firmware": ""
      }
     ],
-    "majLe": "2026-10-31T08:00:00.000Z"
+    "majLe": "2026-12-03T08:00:00.000Z"
    }
   },
   "largeurs": {}

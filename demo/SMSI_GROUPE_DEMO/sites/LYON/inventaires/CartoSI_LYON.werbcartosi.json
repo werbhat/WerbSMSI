@@ -187,7 +187,7 @@
     "classification": "Confidentiel",
     "format": "Visio",
     "statut": "validation",
-    "creeLe": "2026-09-15",
+    "creeLe": "2026-10-18",
     "lien": {
      "type": "https",
      "valeur": "https://sharepoint.exemple.fr/sites/smsi-lyon/schemas/SCH-003_Administration.vsdx"
@@ -203,7 +203,7 @@
       "fichier": "",
       "evenement": "Création",
       "version": "0.3",
-      "date": "2026-09-15",
+      "date": "2026-10-18",
       "par": "Administrateur réseau (fictif)"
      }
     ]
@@ -223,7 +223,7 @@
     "classification": "Diffusion restreinte",
     "format": "PDF",
     "statut": "brouillon",
-    "creeLe": "2026-10-05",
+    "creeLe": "2026-11-07",
     "lien": {
      "type": "chemin",
      "valeur": "\\\\srv-fichiers.exemple.local\\smsi\\LYON\\schemas\\SCH-004_Acces_distants.pdf"

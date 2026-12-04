@@ -114,6 +114,11 @@ def main() -> int:
             return False
 
         def connexion(login, mdp):
+            attendre("document.querySelector('[data-connexion]') || document.querySelector('#tb-user [data-act=monCompte]')")
+            if not pg.locator("[data-connexion]").count():          # espace de démonstration : session ouverte d'office (admin.demo)
+                if login == "admin.demo":
+                    return
+                pg.click("#tb-user [data-act=monCompte]"); pg.click("[data-act=deconnecter]"); pg.wait_for_selector("[data-connexion]")
             pg.fill("#cxLogin", login); pg.fill("#cxMdp", mdp); pg.click("[data-act=cxValider]")
             attendre("!document.querySelector('[data-connexion]')"); pg.wait_for_timeout(300)
 
@@ -123,7 +128,7 @@ def main() -> int:
         lanceur = lambda: pg.evaluate("() => { const b = document.querySelector('#werb-ia .ia-lanceur'); return b ? b.textContent.trim() : ''; }")
 
         print("Cas 1 — WerbSMSI seul (aucune déclaration)")
-        pg.click("[data-act=espace]"); pg.wait_for_selector("[data-connexion]")
+        pg.click("[data-act=espace]"); pg.wait_for_selector("[data-connexion], #tb-user [data-act=monCompte]")
         connexion("admin.demo", "Demo-Admin-2026")
         for v in ("accueil", "grc", "groupe", "site:LYON", "parametres"):
             aller(v)

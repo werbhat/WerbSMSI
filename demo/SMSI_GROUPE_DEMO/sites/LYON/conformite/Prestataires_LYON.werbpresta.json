@@ -7,9 +7,9 @@
   "appVersion": "1.4.0",
   "auteur": "@WerbHat",
   "generateur": "WerbPresta v1.4.0 – Développé par @WerbHat",
-  "modifieLe": "2026-10-31T08:00:00Z",
+  "modifieLe": "2026-12-03T08:00:00Z",
   "modifiePar": "Exemple",
-  "creeLe": "2026-10-31",
+  "creeLe": "2026-12-03",
   "groupeId": "e6a47cd7-77fe-463f-b6ea-b50ff390bfc7",
   "portee": "site",
   "site": "LYON"
@@ -17,7 +17,7 @@
  "verrou": null,
  "journal": [
   {
-   "date": "2026-10-31T08:00:00.000Z",
+   "date": "2026-12-03T08:00:00.000Z",
    "par": "Exemple",
    "action": "Création",
    "objet": "Base",
@@ -71,7 +71,7 @@
     "prochaineRevue": "2027-01-15",
     "commentaire": "",
     "evaluation": {
-     "date": "2026-10-15",
+     "date": "2026-11-17",
      "evaluateur": "Correspondant cybersécurité du site (fictif)",
      "reponses": {
       "ORG-01": {
@@ -101,7 +101,7 @@
        "rep": "non",
        "commentaire": "Mot de passe d'usine encore présent sur l'hyperviseur",
        "action": "Changer le mot de passe d'usine de HYP_OT01",
-       "echeance": "2026-09-30",
+       "echeance": "2026-11-02",
        "statut": "ouvert"
       },
       "CPT-02": {
@@ -119,7 +119,7 @@
       "id": "d1",
       "type": "Plan d'assurance sécurité",
       "libelle": "PAS de l'intégrateur, version 2 (fictif)",
-      "date": "2026-09-01",
+      "date": "2026-10-04",
       "validite": "2027-08-31"
      }
     ],
@@ -215,7 +215,7 @@
       ]
      }
     ],
-    "majLe": "2026-10-31T08:00:00.000Z",
+    "majLe": "2026-12-03T08:00:00.000Z",
     "source": "site:si"
    },
    "zones": {
@@ -233,7 +233,7 @@
       "criticite": "metier-critique"
      }
     ],
-    "majLe": "2026-10-31T08:00:00.000Z",
+    "majLe": "2026-12-03T08:00:00.000Z",
     "source": "site:zones"
    },
    "actifs": {
@@ -302,7 +302,7 @@
       "criticite": ""
      }
     ],
-    "majLe": "2026-10-31T08:00:00.000Z",
+    "majLe": "2026-12-03T08:00:00.000Z",
     "source": "site:actifs"
    },
    "prestatairesSite": {
@@ -313,7 +313,7 @@
       "role": "Intégrateur (62443-2-4)"
      }
     ],
-    "majLe": "2026-10-31T08:00:00.000Z",
+    "majLe": "2026-12-03T08:00:00.000Z",
     "source": "site:prestataires"
    }
   },

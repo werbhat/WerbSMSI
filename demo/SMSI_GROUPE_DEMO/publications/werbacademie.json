@@ -7,19 +7,19 @@
   "appVersion": "1.4.0",
   "auteur": "@WerbHat",
   "generateur": "WerbAcademie v1.4.0 – Développé par @WerbHat",
-  "creeLe": "2026-10-31",
-  "modifieLe": "2026-10-31T15:22:12Z",
+  "creeLe": "2026-12-03",
+  "modifieLe": "2026-12-03T15:22:12Z",
   "modifiePar": "Prénom TEST",
   "groupeId": "e6a47cd7-77fe-463f-b6ea-b50ff390bfc7",
   "module": "werbacademie",
   "portee": "groupe",
   "publiePar": "Prénom TEST",
-  "publieLe": "2026-10-31T15:22:12Z"
+  "publieLe": "2026-12-03T15:22:12Z"
  },
  "data": {
   "formations": {
    "id": "academie",
-   "calculeLe": "2026-10-31",
+   "calculeLe": "2026-12-03",
    "renouvellementAlerteMois": 2,
    "catalogue": [
     {
@@ -263,7 +263,7 @@
    "sessions12Mois": 2,
    "reussites12Mois": 4,
    "source": "werbacademie",
-   "majLe": "2026-10-31"
+   "majLe": "2026-12-03"
   }
  }
 }

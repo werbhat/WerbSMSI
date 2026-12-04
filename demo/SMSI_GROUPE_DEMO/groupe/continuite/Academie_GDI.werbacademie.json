@@ -7,16 +7,16 @@
   "appVersion": "1.4.0",
   "auteur": "@WerbHat",
   "generateur": "WerbAcademie v1.4.0 – Développé par @WerbHat",
-  "modifieLe": "2026-10-31T08:00:00Z",
+  "modifieLe": "2026-12-03T08:00:00Z",
   "modifiePar": "Exemple",
-  "creeLe": "2026-10-31",
+  "creeLe": "2026-12-03",
   "groupeId": "e6a47cd7-77fe-463f-b6ea-b50ff390bfc7",
   "portee": "groupe"
  },
  "verrou": null,
  "journal": [
   {
-   "date": "2026-10-31T08:00:00.000Z",
+   "date": "2026-12-03T08:00:00.000Z",
    "par": "Exemple",
    "action": "Création",
    "objet": "Académie",
@@ -1257,7 +1257,7 @@
    "nom": "Logo_entreprise_fictif.png",
    "type": "image/png",
    "base64": "iVBORw0KGgoAAAANSUhEUgAAAPAAAABQCAIAAACoK28rAAABsklEQVR42u3dQQ4BQRBAUTdxA2vHcAgHckwreyskEgsRZrqrhi7vpy9AvchkpqetLlKhVr4CAS0BLQEtAS2gJaAloCWgpRDQ6+1+uGWoQAMtoIEW0EALaKAFtIAGWkADLaCBFtBAC2gBDbSAHhT0iB/wz9ePgj6ezkBbRUDfNN8X0NbwoB+ak0wDDfRy837SnGEaaKAXmvdLzeGmgQZ6iXm/0RxrGmig0+f9UXOgaaCBzp33RM1RpoEGOnHeszSHmAYa6Kx5N2juNw000CnzbtbcaRpooOPn3am5x7QNOjYnBYMO0dxs2lCBjgQdqLnNtKECHQY6XHODaUMFOgZ0kua5pg0V6ADQqZpnmTZUoHtBL6B5umlDBdovtIB2DS13Odzl0Eigh7sPvdkdrLb1L6DHelLIJdCl9nJwCXSp3XZcAl1qPzSXQJd6Y4VLoEu9U8gl0KXe+uYS6FLncnAJdKmTk7gEutTZdvLou9TpowK61PnQArrUCf4C2p8GCWigBTTQAhpooIEW0EALaKAFNNACWkADLaCBFtBA6zugJaAloCWgJaAFtAS0BLQEtAS0SnYF5hocGaJt3TYAAAAASUVORK5CYII=",
-   "ajouteLe": "2026-10-31",
+   "ajouteLe": "2026-12-03",
    "ajoutePar": "Exemple"
   },
   "recus": {
@@ -1272,7 +1272,7 @@
       "nom": "Usine de Nantes (fictive)"
      }
     ],
-    "majLe": "2026-10-31T08:00:00.000Z"
+    "majLe": "2026-12-03T08:00:00.000Z"
    }
   },
   "largeurs": {}

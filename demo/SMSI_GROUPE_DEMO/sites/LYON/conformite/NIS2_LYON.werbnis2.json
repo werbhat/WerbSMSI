@@ -7,9 +7,9 @@
   "appVersion": "1.12.2",
   "auteur": "@WerbHat",
   "generateur": "WerbNIS2 v1.12.2 – Développé par @WerbHat",
-  "modifieLe": "2026-10-24T08:00:00Z",
+  "modifieLe": "2026-11-26T08:00:00Z",
   "modifiePar": "Exemple",
-  "creeLe": "2026-10-19",
+  "creeLe": "2026-11-21",
   "groupeId": "e6a47cd7-77fe-463f-b6ea-b50ff390bfc7",
   "portee": "site",
   "site": "LYON"
@@ -17,7 +17,7 @@
  "verrou": null,
  "journal": [
   {
-   "date": "2026-10-19T08:00:00.000Z",
+   "date": "2026-11-21T08:00:00.000Z",
    "par": "Exemple",
    "action": "Création",
    "objet": "Base",
@@ -57,7 +57,7 @@
    "reference": "AUD-NIS2-2026-01",
    "objet": "Audit de conformité NIS2 du site de Lyon (exemple fictif)",
    "auditeur": "Auditeur Exemple",
-   "dateDebut": "2026-10-19",
+   "dateDebut": "2026-11-21",
    "dateFin": "",
    "classification": "Diffusion restreinte",
    "perimetre": "SI de production et SI de gestion du site de Lyon. Objectifs 1 à 12 du référentiel NIS2 audités (mesures attendues d'une entité importante), 13 à 15 planifiés.",
@@ -150,462 +150,462 @@
     "statut": "PL+",
     "commentaire": "Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "1.2-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "1.3-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "2.A.1-EI/EE": {
     "statut": "PL+",
     "commentaire": "Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "2.A.3-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "2.B.1-EI/EE": {
     "statut": "PL-",
     "commentaire": "Éléments partiels ; la démarche actuelle ne permet pas d'atteindre l'objectif.",
     "preuves": "",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "2.B.2-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "2.B.3-EI/EE": {
     "statut": "PL+",
     "commentaire": "Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "2.B.4-EI/EE": {
     "statut": "PL+",
     "commentaire": "Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "2.B.5-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "2.C.1-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "2.C.2-EI/EE": {
     "statut": "PL+",
     "commentaire": "Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "2.C.3-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "3.A.1-EI/EE": {
     "statut": "PL+",
     "commentaire": "Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "3.A.2-EI/EE": {
     "statut": "NC",
     "commentaire": "Aucune disposition constatée.",
     "preuves": "",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "3.B.1-EI/EE": {
     "statut": "PL+",
     "commentaire": "Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "3.B.2-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "4.1-EI/EE": {
     "statut": "PL+",
     "commentaire": "Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "4.2-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "4.4-EI/EE": {
     "statut": "PL+",
     "commentaire": "Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "4.5-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "5.A.1-EI/EE": {
     "statut": "NA",
     "commentaire": "Sans objet sur le périmètre audité.",
     "preuves": "",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "5.B.2-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "5.B.3-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "5.B.4-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "5.B.6-EI/EE": {
     "statut": "PL+",
     "commentaire": "Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "5.B.7-EI/EE": {
     "statut": "PL+",
     "commentaire": "Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "5.B.8-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "5.B.9-EI/EE": {
     "statut": "PL+",
     "commentaire": "Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "6.1-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "6.4-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "7.A.1-EI/EE": {
     "statut": "PL-",
     "commentaire": "Éléments partiels ; la démarche actuelle ne permet pas d'atteindre l'objectif.",
     "preuves": "",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "7.A.7-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "7.B.1-EI/EE": {
     "statut": "NC",
     "commentaire": "Aucune disposition constatée.",
     "preuves": "",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "7.B.3-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "7.B.4-EI/EE": {
     "statut": "NA",
     "commentaire": "Sans objet sur le périmètre audité.",
     "preuves": "",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "7.B.5-EI/EE": {
     "statut": "NA",
     "commentaire": "Sans objet sur le périmètre audité.",
     "preuves": "",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "8.1-EI/EE": {
     "statut": "NC",
     "commentaire": "Aucune disposition constatée.",
     "preuves": "",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "8.2-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "9.1-EI/EE": {
     "statut": "PL-",
     "commentaire": "Éléments partiels ; la démarche actuelle ne permet pas d'atteindre l'objectif.",
     "preuves": "",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "9.3-EI/EE": {
     "statut": "PL-",
     "commentaire": "Éléments partiels ; la démarche actuelle ne permet pas d'atteindre l'objectif.",
     "preuves": "",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "9.5-EI/EE": {
     "statut": "NC",
     "commentaire": "Aucune disposition constatée.",
     "preuves": "",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "9.6-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "9.7-EI/EE": {
     "statut": "NA",
     "commentaire": "Sans objet sur le périmètre audité.",
     "preuves": "",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "10.A.1-EI/EE": {
     "statut": "PL-",
     "commentaire": "Éléments partiels ; la démarche actuelle ne permet pas d'atteindre l'objectif.",
     "preuves": "",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "10.A.2-EI/EE": {
     "statut": "PL-",
     "commentaire": "Éléments partiels ; la démarche actuelle ne permet pas d'atteindre l'objectif.",
     "preuves": "",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "10.A.3-EI/EE": {
     "statut": "PL-",
     "commentaire": "Éléments partiels ; la démarche actuelle ne permet pas d'atteindre l'objectif.",
     "preuves": "",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "10.A.4-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "10.A.5-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "10.A.6-EI/EE": {
     "statut": "PL+",
     "commentaire": "Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "10.B.1-EI/EE": {
     "statut": "PL-",
     "commentaire": "Éléments partiels ; la démarche actuelle ne permet pas d'atteindre l'objectif.",
     "preuves": "",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "10.B.2-EI/EE": {
     "statut": "PL+",
     "commentaire": "Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "10.B.3-EI/EE": {
     "statut": "NC",
     "commentaire": "Aucune disposition constatée.",
     "preuves": "",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "10.B.4-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "10.B.5-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "10.B.6-EI/EE": {
     "statut": "PL+",
     "commentaire": "Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "10.C.1-EI/EE": {
     "statut": "PL+",
     "commentaire": "Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "10.C.2-EI/EE": {
     "statut": "NC",
     "commentaire": "Aucune disposition constatée.",
     "preuves": "",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "10.C.3-EI/EE": {
     "statut": "PL-",
     "commentaire": "Éléments partiels ; la démarche actuelle ne permet pas d'atteindre l'objectif.",
     "preuves": "",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "10.C.4-EI/EE": {
     "statut": "PL+",
     "commentaire": "Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "11.A.1-EI/EE": {
     "statut": "NC",
     "commentaire": "Aucune disposition constatée.",
     "preuves": "",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "11.A.2-EI/EE": {
     "statut": "PL+",
     "commentaire": "Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "11.A.3-EI/EE": {
     "statut": "NA",
     "commentaire": "Sans objet sur le périmètre audité.",
     "preuves": "",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "11.A.5-EI/EE": {
     "statut": "NC",
     "commentaire": "Aucune disposition constatée.",
     "preuves": "",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "11.B.1-EI/EE": {
     "statut": "PL+",
     "commentaire": "Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    },
    "12.3-EI/EE": {
     "statut": "OK",
     "commentaire": "Mesure en place et documentée ; preuve consultée lors de l'audit.",
     "preuves": "PSSI v2 (fictive), entretien avec le responsable SSI",
-    "majLe": "2026-10-20T09:00:00.000Z",
+    "majLe": "2026-11-22T09:00:00.000Z",
     "par": "Auditeur Exemple"
    }
   },

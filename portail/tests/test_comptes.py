@@ -90,7 +90,10 @@ def main() -> int:
             pg.wait_for_timeout(200)
 
         print("Ouverture de l'espace")
-        pg.click("[data-act=espace]"); pg.wait_for_selector("[data-connexion]")
+        pg.click("[data-act=espace]"); pg.wait_for_selector("#tb-user [data-act=monCompte]", timeout=30000)
+        ok("Administrateur DEMO" in pg.inner_text("#tb-user") and "Groupe Démo Industrie" in pg.inner_text("#main h1") and pg.locator("[data-connexion]").count() == 0,
+           "espace de démonstration : session ouverte d'office (admin.demo), aucun mot de passe demandé")
+        pg.click("#tb-user [data-act=monCompte]"); pg.click("[data-act=deconnecter]"); pg.wait_for_selector("[data-connexion]")
         ok("demo" not in menu() and "groupe" not in menu() and "comptes" not in menu() and "site:LYON" not in menu(), f"avant connexion : menu réduit ({menu()})")
         ok(pg.locator("[data-demo-comptes]").count() == 1 and "Connexion requise" in pg.inner_text("#tb-user"), "page de connexion, comptes de démonstration indiqués, bandeau")
         connexion("admin.demo", "mauvais-mot-de-passe")

@@ -7,9 +7,9 @@
   "appVersion": "1.6.0",
   "auteur": "@WerbHat",
   "generateur": "WerbPCR v1.6.0 – Développé par @WerbHat",
-  "modifieLe": "2026-10-31T08:00:00Z",
+  "modifieLe": "2026-12-03T08:00:00Z",
   "modifiePar": "Exemple",
-  "creeLe": "2026-10-31",
+  "creeLe": "2026-12-03",
   "groupeId": "e6a47cd7-77fe-463f-b6ea-b50ff390bfc7",
   "portee": "site",
   "site": "LYON"
@@ -17,7 +17,7 @@
  "verrou": null,
  "journal": [
   {
-   "date": "2026-10-31T08:00:00.000Z",
+   "date": "2026-12-03T08:00:00.000Z",
    "par": "Exemple",
    "action": "Création",
    "objet": "Plan",
@@ -34,7 +34,7 @@
    "organisation": "Groupe Démo Industrie (fictif)",
    "site": "LYON – Usine de Lyon (fictive)",
    "version": "1.0",
-   "date": "2026-10-31",
+   "date": "2026-12-03",
    "redacteur": "Correspondant cyber Lyon (fictif)",
    "approbateur": "RSSI groupe (fictif)",
    "classification": "Diffusion restreinte"
@@ -232,7 +232,7 @@
       "evenementGroupe": ""
      }
     ],
-    "majLe": "2026-10-31T08:00:00.000Z",
+    "majLe": "2026-12-03T08:00:00.000Z",
     "source": "site:evenementsRedoutes"
    },
    "si": {
@@ -255,7 +255,7 @@
       ]
      }
     ],
-    "majLe": "2026-10-31T08:00:00.000Z",
+    "majLe": "2026-12-03T08:00:00.000Z",
     "source": "site:si"
    },
    "valeursMetier": {
@@ -279,7 +279,7 @@
       "description": "Exigence réglementaire de traçabilité des lots."
      }
     ],
-    "majLe": "2026-10-31T08:00:00.000Z",
+    "majLe": "2026-12-03T08:00:00.000Z",
     "source": "site:valeursMetier"
    },
    "biensSupports": {
@@ -296,7 +296,7 @@
       ]
      }
     ],
-    "majLe": "2026-10-31T08:00:00.000Z",
+    "majLe": "2026-12-03T08:00:00.000Z",
     "source": "site:biensSupports"
    },
    "risques": {
@@ -314,7 +314,7 @@
       "traitement": "reduire"
      }
     ],
-    "majLe": "2026-10-31T08:00:00.000Z",
+    "majLe": "2026-12-03T08:00:00.000Z",
     "source": "site:syntheseRisques"
    },
    "sauvegardes": {
@@ -342,7 +342,7 @@
       "statutTest": "jamais"
      }
     ],
-    "majLe": "2026-10-31T08:00:00.000Z",
+    "majLe": "2026-12-03T08:00:00.000Z",
     "source": "site:sauvegardes"
    },
    "roles": {
@@ -358,7 +358,7 @@
       "niveau": "site"
      }
     ],
-    "majLe": "2026-10-31T08:00:00.000Z",
+    "majLe": "2026-12-03T08:00:00.000Z",
     "source": "groupe:roles"
    },
    "echelles": {
@@ -398,7 +398,7 @@
       "libelle": "Très fort"
      }
     ],
-    "majLe": "2026-10-31T08:00:00.000Z"
+    "majLe": "2026-12-03T08:00:00.000Z"
    }
   },
   "largeurs": {}

@@ -4,17 +4,3251 @@
  "famille": "WERBSMSI",
  "meta": {
   "produit": "WerbMap",
-  "appVersion": "0.0.0",
+  "appVersion": "1.49.0",
   "auteur": "@WerbHat",
-  "generateur": "WerbMap (exemple d'enveloppe) – Développé par @WerbHat",
-  "creeLe": "2026-10-23",
-  "modifieLe": "2026-10-23T00:00:00Z",
-  "modifiePar": "Exemple",
+  "generateur": "WerbMap v1.49.0 – Développé par @WerbHat",
+  "creeLe": "2026-09-02",
+  "modifieLe": "2026-12-02T09:21:00.000Z",
+  "modifiePar": "admin.demo",
   "groupeId": "e6a47cd7-77fe-463f-b6ea-b50ff390bfc7",
   "portee": "site",
   "site": "LYON"
  },
  "verrou": null,
- "journal": [],
- "data": {}
+ "integrite": {
+  "algo": "SHA-256",
+  "precedente": "cac7a49dfa9921dd157b946f5216ca8f33482d1c662670b4dbeb401303a87f9c",
+  "valeur": "4f8aeb404b1cb5340c1d46b19662a2776e3845fddda56c57a76f430c3cd466fc"
+ },
+ "data": {
+  "version": 3,
+  "savedAt": "2026-12-02T09:21:00.000Z",
+  "savedBy": "admin.demo",
+  "comptes": [
+   {
+    "login": "admin.demo",
+    "nom": "Administrateur DEMO",
+    "role": "Administrateur",
+    "salt": "cea316743c9052dba2afda0e78b8e5ff",
+    "hash": "b9eb9d5bf27f8e9577760ad606a5c1112ac1f5571cfeabdd7eae715e82d7dea6",
+    "actif": true,
+    "cree": "2026-10-22T15:10:28.767Z"
+   },
+   {
+    "login": "tech.demo",
+    "nom": "Technicien DEMO",
+    "role": "Éditeur",
+    "salt": "7c2d39da8c8463603aa1d0910a01fccd",
+    "hash": "4ba8f97870a5b87c81d0fdbca9e19040970f6a1a387aaa90f4853f8de3963ba3",
+    "actif": true,
+    "cree": "2026-10-22T15:10:31.906Z"
+   },
+   {
+    "login": "audit.demo",
+    "nom": "Auditeur DEMO",
+    "role": "Lecteur",
+    "salt": "e39cc3640487c891f10d43e515bda001",
+    "hash": "b3d9a53d13388fdd01edd9624b761060c7a749f31318f9104b72fece81208ac4",
+    "actif": true,
+    "cree": "2026-10-22T15:10:33.491Z"
+   }
+  ],
+  "inventaire": {
+   "meta": {
+    "org": "Usine de Lyon (fictive)",
+    "site": "LYON",
+    "ref": "CONF-SMSI-LYON-INV-001",
+    "auteur": "Technicien DEMO",
+    "lienDoc": "https://exemple.sharepoint.com/sites/LYON/Docs"
+   },
+   "zones": {
+    "100": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "110": {
+     "zone": "ZCE",
+     "isole": false,
+     "perim": "Ligne de conditionnement 2 : automate et IHM",
+     "libelle": "Process ligne 2",
+     "crit": "Rouge",
+     "cells": [
+      {
+       "n": "RSX_PROC_API",
+       "st": "En service"
+      },
+      {
+       "n": "RSX_PROC_IHM",
+       "st": "Réservé"
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "120": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "130": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "140": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "150": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "160": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "170": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "180": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "190": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "200": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "210": {
+     "zone": "ZCE",
+     "isole": false,
+     "perim": "Supervision : serveur SCADA, poste d'ingénierie, annuaire OT, NAS de sauvegarde",
+     "libelle": "Supervision",
+     "crit": "Rouge",
+     "cells": [
+      {
+       "n": "RSX_PROC_SCADA",
+       "st": "En service"
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "220": {
+     "zone": "ZCE",
+     "isole": false,
+     "perim": "Historisation des mesures de production",
+     "libelle": "Historique",
+     "crit": "Orange",
+     "cells": [
+      {
+       "n": "RSX_PROC_HISTO",
+       "st": "En service"
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "230": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "240": {
+     "zone": "ZCE",
+     "isole": false,
+     "perim": "Administration OT : pare-feu, switch cœur, hyperviseur",
+     "libelle": "Administration OT",
+     "crit": "Rouge",
+     "cells": [
+      {
+       "n": "RSX_ADMIN_OT",
+       "st": "En service"
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "250": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "260": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "270": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "280": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "290": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "300": {
+     "zone": "ZCM",
+     "isole": false,
+     "perim": "Bureautique et poste du responsable de ligne",
+     "libelle": "Bureautique",
+     "crit": "Vert",
+     "cells": [
+      {
+       "n": "RSX_IT_BUREAU",
+       "st": "En service"
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "310": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "320": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "330": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "340": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "350": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "360": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "370": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "380": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "390": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "400": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "410": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "420": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "430": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "440": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "450": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "460": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "470": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "480": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    },
+    "490": {
+     "zone": "",
+     "isole": false,
+     "perim": "",
+     "libelle": "",
+     "crit": "",
+     "cells": [
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      },
+      {
+       "n": "",
+       "st": ""
+      }
+     ]
+    }
+   },
+   "vlans": {
+    "110": {
+     "vname": "PROCESS_L2",
+     "sw": "Process",
+     "ip": "10.11.0.0",
+     "mask": "255.255.255.0",
+     "gw": "10.11.0.254",
+     "comment": "Réseau process de la ligne 2 (automate, IHM)"
+    },
+    "210": {
+     "vname": "SUPERVISION",
+     "sw": "Cœur",
+     "ip": "10.20.0.0",
+     "mask": "255.255.255.0",
+     "gw": "10.20.0.254",
+     "comment": "Supervision, ingénierie, annuaire OT, sauvegardes"
+    },
+    "220": {
+     "vname": "HISTORIQUE",
+     "sw": "Cœur",
+     "ip": "10.22.0.0",
+     "mask": "255.255.255.0",
+     "gw": "10.22.0.254",
+     "comment": "Historien de production"
+    },
+    "240": {
+     "vname": "ADMIN_OT",
+     "sw": "Cœur",
+     "ip": "10.21.0.0",
+     "mask": "255.255.255.192",
+     "gw": "10.21.0.62",
+     "comment": "Administration des équipements OT (accès restreint)"
+    },
+    "300": {
+     "vname": "BUREAUTIQUE",
+     "sw": "Cœur",
+     "ip": "10.30.0.0",
+     "mask": "255.255.255.0",
+     "gw": "10.30.0.254",
+     "comment": "Bureaux du site"
+    }
+   },
+   "refs": {
+    "typesActif": [
+     "Affichage dynamique (Digital Signage)",
+     "Appareil IoT",
+     "Automate (PLC)",
+     "Baie de stockage",
+     "Caméra",
+     "Capteur environnemental",
+     "Capteur OT",
+     "Client léger",
+     "Commutateur (Switch)",
+     "Commutateur KVM",
+     "Compteur électrique",
+     "Hyperviseur",
+     "Imprimante",
+     "Interface Homme-Machine (IHM)",
+     "Interphone",
+     "Lecteur biométrique",
+     "Lecteur de badge",
+     "Mur d’images (Video Wall)",
+     "NAS (Stockage en réseau)",
+     "NVR (Enregistreur vidéo réseau)",
+     "Onduleur (UPS)",
+     "Ordinateur de bureau",
+     "Ordinateur portable",
+     "Panneau de brassage",
+     "Panneau de contrôle d’accès",
+     "Pare-feu",
+     "Passerelle",
+     "PC industriel",
+     "Point accès WIFI",
+     "Point d'accès",
+     "Répartiteur de charge (Load Balancer)",
+     "Robot industriel",
+     "Routeur",
+     "SAN (Réseau de stockage)",
+     "Serveur",
+     "Smartphone",
+     "Station de travail",
+     "Système SCADA",
+     "Tablette",
+     "Téléphone VoIP",
+     "Télévision",
+     "Variateur",
+     "XVR (Enregistreur vidéo hybride)"
+    ],
+    "typesMachine": [
+     "Workstation",
+     "Server",
+     "Hypervisor",
+     "Laptop"
+    ],
+    "abrev": [
+     [
+      "SRV_",
+      "Serveur"
+     ],
+     [
+      "SW_",
+      "Switch ethernet"
+     ],
+     [
+      "PC_",
+      "Ordinateur, poste"
+     ],
+     [
+      "CAM_",
+      "Caméra"
+     ],
+     [
+      "ZAR_",
+      "Identification et gestion des ZAR"
+     ],
+     [
+      "API_",
+      "Automate"
+     ],
+     [
+      "TEL_",
+      "Téléphone"
+     ],
+     [
+      "OSM_",
+      "Switch ethernet industriel process"
+     ],
+     [
+      "RSX_",
+      "Scpécifie groupe de réseaux"
+     ],
+     [
+      "WO_",
+      "Repérage cable réseaux fibre optiwue"
+     ],
+     [
+      "WN_",
+      "Repérage cable réseaux ethernet"
+     ],
+     [
+      "RG_",
+      "Répartiteur générale principale : baies principale"
+     ],
+     [
+      "SR_",
+      "Sous répartiteur Baies locales"
+     ],
+     [
+      "BN_",
+      "Borne normale intégré dans les baies"
+     ],
+     [
+      "BR_",
+      "Borne réduite intégré dans les baies"
+     ],
+     [
+      "BS_",
+      "Borne simple intégré dans les baies"
+     ],
+     [
+      "RO_",
+      "Rocade optique"
+     ],
+     [
+      "RC_",
+      "Rocade cuivre"
+     ],
+     [
+      "EA_",
+      "Elément actifs dans la baie"
+     ],
+     [
+      "WF_",
+      "Repère cable coaxial"
+     ],
+     [
+      "OND_",
+      "Onduleur"
+     ],
+     [
+      "RPC_",
+      "Prise raccordement courant"
+     ],
+     [
+      "BOX_",
+      "Boitier d'accès WAN"
+     ]
+    ],
+    "parefeux": [
+     "FW_METIER",
+     "FW_PROCESS"
+    ],
+    "zones": [
+     "ZCE",
+     "ZCM"
+    ],
+    "couches": [
+     "Cœur",
+     "Distribution",
+     "Accès",
+     "Process"
+    ],
+    "typesNat": [
+     "SNAT (source)",
+     "DNAT (destination)",
+     "PAT / redirection de port",
+     "Masquerade",
+     "NAT statique 1:1"
+    ],
+    "roles": [
+     "RSSI",
+     "Responsable informatique",
+     "Technicien IT",
+     "Automaticien",
+     "Responsable de production",
+     "Exploitant",
+     "Prestataire",
+     "Demandeur"
+    ],
+    "domainesProc": [
+     "PLM – Cycle de vie",
+     "MCS – Mises à jour",
+     "PKI – Certificats",
+     "MCO",
+     "Licences",
+     "Réseau",
+     "Gouvernance SMSI"
+    ],
+    "reseaux": [
+     [
+      "RSX_PROC",
+      "Réseau d'actifs côté process"
+     ],
+     [
+      "RSX_WAN",
+      "Réseau d'actifs côté WAN"
+     ],
+     [
+      "RSX_ADMIN",
+      "Réseau spécifique aux accès d'administration d'actifs"
+     ],
+     [
+      "RSX_IT",
+      "Réseau domaine IT"
+     ]
+    ]
+   },
+   "listesGroupe": {},
+   "modeles": {},
+   "coffrets": [
+    {
+     "id": "x4d5e00000000",
+     "crit": true,
+     "tag": "BAIE-01",
+     "libelle": "Baie principale salle serveurs B",
+     "niveau": "RDC",
+     "comment": "Onduleur dédié"
+    },
+    {
+     "id": "x4d5e00000001",
+     "crit": true,
+     "tag": "CF-L2-01",
+     "libelle": "Coffret réseau ligne 2",
+     "niveau": "Atelier",
+     "comment": "Armoire de la ligne de conditionnement 2"
+    }
+   ],
+   "rsx": [
+    {
+     "id": "x4d5e00000002",
+     "crit": true,
+     "tag": "SW_CORE01",
+     "libelle": "Commutateur de cœur OT",
+     "emplacement": "Salle serveurs B",
+     "coffret": "BAIE-01",
+     "type": "Commutateur (Switch)",
+     "marque": "Constructeur C",
+     "reference": "SW-24G-IND",
+     "serie": "SWC-0001",
+     "fw": "8.4.2",
+     "lienFw": "",
+     "lienSuivi": "",
+     "comment": ""
+    },
+    {
+     "id": "x4d5e00000003",
+     "crit": true,
+     "tag": "FW_OT01",
+     "libelle": "Pare-feu IT / OT",
+     "emplacement": "Salle serveurs B",
+     "coffret": "BAIE-01",
+     "type": "Pare-feu",
+     "marque": "Constructeur D",
+     "reference": "FW-IND-200",
+     "serie": "FW200-0001",
+     "fw": "7.2.1",
+     "lienFw": "",
+     "lienSuivi": "",
+     "comment": ""
+    },
+    {
+     "id": "x4d5e00000004",
+     "crit": true,
+     "tag": "API_L2_01",
+     "libelle": "Automate ligne 2",
+     "emplacement": "Atelier ligne 2",
+     "coffret": "CF-L2-01",
+     "type": "Automate (PLC)",
+     "marque": "Constructeur A",
+     "reference": "AUTO-1500",
+     "serie": "API-L2-0001",
+     "fw": "V2.9.4",
+     "lienFw": "",
+     "lienSuivi": "",
+     "comment": ""
+    },
+    {
+     "id": "x4d5e00000005",
+     "crit": false,
+     "tag": "SW_L2_02",
+     "libelle": "Commutateur ligne 2",
+     "emplacement": "Atelier ligne 2",
+     "coffret": "CF-L2-01",
+     "type": "Commutateur (Switch)",
+     "marque": "Constructeur C",
+     "reference": "SW-8G",
+     "serie": "SWL2-0002",
+     "fw": "2.1.0",
+     "lienFw": "",
+     "lienSuivi": "",
+     "comment": ""
+    }
+   ],
+   "machines": [
+    {
+     "id": "x4d5e00000006",
+     "crit": true,
+     "tag": "SRV_SCADA01",
+     "libelle": "Serveur de supervision",
+     "emplacement": "Salle serveurs B",
+     "coffret": "BAIE-01",
+     "fonction": "Supervision",
+     "type": "Server",
+     "os": "Windows Server 2022",
+     "licences": "Standard",
+     "vos": "21H2",
+     "condMaj": "Validation éditeur de la supervision",
+     "marque": "Constructeur B",
+     "modele": "SRV-R740",
+     "serie": "SRV740-0001",
+     "mes": "2023-05-10",
+     "contrat": "Support 5 ans",
+     "cpuInfo": "Xeon Silver",
+     "cpu": "2x12/24",
+     "ram": "128 Go",
+     "disques": "4x 1,92 To SSD",
+     "raid": "RAID 10",
+     "infoVm": "",
+     "alim": "Double alimentation",
+     "specs": "",
+     "comment": ""
+    },
+    {
+     "id": "x4d5e00000007",
+     "crit": true,
+     "tag": "HYP_OT01",
+     "libelle": "Hyperviseur OT",
+     "emplacement": "Salle serveurs B",
+     "coffret": "BAIE-01",
+     "fonction": "Virtualisation",
+     "type": "Hypervisor",
+     "os": "Hyperviseur 8.0",
+     "licences": "Standard",
+     "vos": "8.0",
+     "condMaj": "Fenêtre mensuelle",
+     "marque": "Constructeur B",
+     "modele": "SRV-R740",
+     "serie": "SRV740-0002",
+     "mes": "2023-05-10",
+     "contrat": "Support 5 ans",
+     "cpuInfo": "Xeon Silver",
+     "cpu": "2x16/32",
+     "ram": "256 Go",
+     "disques": "4x 1,92 To SSD",
+     "raid": "RAID 10",
+     "infoVm": "2 VM (historien, annuaire)",
+     "alim": "Double alimentation",
+     "specs": "",
+     "comment": ""
+    },
+    {
+     "id": "x4d5e00000008",
+     "crit": true,
+     "tag": "NAS_BCK01",
+     "libelle": "NAS de sauvegarde",
+     "emplacement": "Local technique",
+     "coffret": "",
+     "fonction": "Sauvegardes",
+     "type": "Server",
+     "os": "DSM 7.2",
+     "licences": "",
+     "vos": "",
+     "condMaj": "",
+     "marque": "Constructeur E",
+     "modele": "NAS-4B",
+     "serie": "NAS4B-0001",
+     "mes": "2023-09-01",
+     "contrat": "",
+     "cpuInfo": "",
+     "cpu": "",
+     "ram": "",
+     "disques": "4x 8 To",
+     "raid": "RAID 5",
+     "infoVm": "",
+     "alim": "Simple",
+     "specs": "",
+     "comment": "Copie hors ligne mensuelle sur disque chiffré rangé au coffre"
+    },
+    {
+     "id": "x4d5e00000009",
+     "crit": false,
+     "tag": "PC_ING01",
+     "libelle": "Poste d'ingénierie automatisme",
+     "emplacement": "Bureau méthodes",
+     "coffret": "",
+     "fonction": "Ingénierie",
+     "type": "Workstation",
+     "os": "Windows 11 23H2",
+     "licences": "OEM",
+     "vos": "23H2",
+     "condMaj": "Validation éditeur",
+     "marque": "Constructeur B",
+     "modele": "WS-5000",
+     "serie": "WS5-0001",
+     "mes": "2024-02-12",
+     "contrat": "",
+     "cpuInfo": "i7",
+     "cpu": "12/20",
+     "ram": "32 Go",
+     "disques": "1 To NVMe",
+     "raid": "",
+     "infoVm": "",
+     "alim": "Simple",
+     "specs": "",
+     "comment": "Programmation des automates ; accès aux automates par flux FX-002 uniquement"
+    },
+    {
+     "id": "x4d5e0000000a",
+     "crit": false,
+     "tag": "PC_BUREAU01",
+     "libelle": "Poste du responsable de ligne",
+     "emplacement": "Bureau ligne 2",
+     "coffret": "",
+     "fonction": "Bureautique",
+     "type": "Workstation",
+     "os": "Windows 11 23H2",
+     "licences": "OEM",
+     "vos": "23H2",
+     "condMaj": "WSUS",
+     "marque": "Constructeur B",
+     "modele": "WS-3000",
+     "serie": "WS3-0001",
+     "mes": "2024-06-03",
+     "contrat": "",
+     "cpuInfo": "",
+     "cpu": "8/16",
+     "ram": "16 Go",
+     "disques": "512 Go",
+     "raid": "",
+     "infoVm": "",
+     "alim": "Simple",
+     "specs": "",
+     "comment": ""
+    }
+   ],
+   "vms": [
+    {
+     "id": "x4d5e0000000b",
+     "crit": true,
+     "tag": "VM_HIST01",
+     "libelle": "Historien",
+     "hyperv": "HYP_OT01",
+     "fonction": "Historisation",
+     "type": "Server",
+     "os": "Windows Server 2019",
+     "licences": "Standard",
+     "vos": "1809",
+     "cpu": "4",
+     "ram": "16",
+     "dd1": "100",
+     "dd2": "1000",
+     "eth": "1 vNIC VLAN 220",
+     "specs": "",
+     "arret": "Arrêter la collecte avant",
+     "lienDoc": "",
+     "comment": ""
+    },
+    {
+     "id": "x4d5e0000000c",
+     "crit": false,
+     "tag": "VM_AD01",
+     "libelle": "Contrôleur de domaine OT",
+     "hyperv": "HYP_OT01",
+     "fonction": "Annuaire",
+     "type": "Server",
+     "os": "Windows Server 2022",
+     "licences": "Standard",
+     "vos": "21H2",
+     "cpu": "2",
+     "ram": "8",
+     "dd1": "100",
+     "dd2": "",
+     "eth": "1 vNIC VLAN 210",
+     "specs": "",
+     "arret": "",
+     "lienDoc": "",
+     "comment": ""
+    }
+   ],
+   "ips": [
+    {
+     "id": "x4d5e0000000d",
+     "vlan": "110",
+     "type": "Automate (PLC)",
+     "tag": "API_L2_01",
+     "ip": "10.11.0.20",
+     "mac": "",
+     "produit": "AUTO-1500",
+     "port": "",
+     "about": "SW_L2_02",
+     "portAb": "P3",
+     "comment": "",
+     "migre": true,
+     "nat": ""
+    },
+    {
+     "id": "x4d5e0000000e",
+     "vlan": "110",
+     "type": "Commutateur (Switch)",
+     "tag": "SW_L2_02",
+     "ip": "10.11.0.2",
+     "mac": "",
+     "produit": "SW-8G",
+     "port": "",
+     "about": "SW_CORE01",
+     "portAb": "1/1/12",
+     "comment": "",
+     "migre": true,
+     "nat": ""
+    },
+    {
+     "id": "x4d5e0000000f",
+     "vlan": "210",
+     "type": "Serveur",
+     "tag": "SRV_SCADA01",
+     "ip": "10.20.0.10",
+     "mac": "",
+     "produit": "SRV-R740",
+     "port": "",
+     "about": "SW_CORE01",
+     "portAb": "1/1/5",
+     "comment": "",
+     "migre": true,
+     "nat": ""
+    },
+    {
+     "id": "x4d5e00000010",
+     "vlan": "210",
+     "type": "Station de travail",
+     "tag": "PC_ING01",
+     "ip": "10.20.0.20",
+     "mac": "",
+     "produit": "WS-5000",
+     "port": "",
+     "about": "SW_CORE01",
+     "portAb": "1/1/8",
+     "comment": "",
+     "migre": true,
+     "nat": ""
+    },
+    {
+     "id": "x4d5e00000011",
+     "vlan": "210",
+     "type": "Serveur",
+     "tag": "VM_AD01",
+     "ip": "10.20.0.30",
+     "mac": "",
+     "produit": "Windows Server 2022",
+     "port": "",
+     "about": "HYP_OT01",
+     "portAb": "vNIC1",
+     "comment": "",
+     "migre": true,
+     "nat": ""
+    },
+    {
+     "id": "x4d5e00000012",
+     "vlan": "210",
+     "type": "Serveur",
+     "tag": "NAS_BCK01",
+     "ip": "10.20.0.40",
+     "mac": "",
+     "produit": "NAS-4B",
+     "port": "",
+     "about": "SW_CORE01",
+     "portAb": "1/1/6",
+     "comment": "",
+     "migre": true,
+     "nat": ""
+    },
+    {
+     "id": "x4d5e00000013",
+     "vlan": "220",
+     "type": "Serveur",
+     "tag": "VM_HIST01",
+     "ip": "10.22.0.31",
+     "mac": "",
+     "produit": "Windows Server 2019",
+     "port": "",
+     "about": "HYP_OT01",
+     "portAb": "vNIC2",
+     "comment": "",
+     "migre": true,
+     "nat": ""
+    },
+    {
+     "id": "x4d5e00000014",
+     "vlan": "240",
+     "type": "Pare-feu",
+     "tag": "FW_OT01",
+     "ip": "10.21.0.1",
+     "mac": "",
+     "produit": "FW-IND-200",
+     "port": "",
+     "about": "SW_CORE01",
+     "portAb": "1/1/1",
+     "comment": "",
+     "migre": true,
+     "nat": ""
+    },
+    {
+     "id": "x4d5e00000015",
+     "vlan": "240",
+     "type": "Commutateur (Switch)",
+     "tag": "SW_CORE01",
+     "ip": "10.21.0.10",
+     "mac": "",
+     "produit": "SW-24G-IND",
+     "port": "",
+     "about": "",
+     "portAb": "",
+     "comment": "",
+     "migre": true,
+     "nat": ""
+    },
+    {
+     "id": "x4d5e00000016",
+     "vlan": "240",
+     "type": "Hyperviseur",
+     "tag": "HYP_OT01",
+     "ip": "10.21.0.11",
+     "mac": "",
+     "produit": "SRV-R740",
+     "port": "",
+     "about": "SW_CORE01",
+     "portAb": "1/1/3",
+     "comment": "",
+     "migre": true,
+     "nat": ""
+    },
+    {
+     "id": "x4d5e00000017",
+     "vlan": "300",
+     "type": "Ordinateur de bureau",
+     "tag": "PC_BUREAU01",
+     "ip": "10.30.0.50",
+     "mac": "",
+     "produit": "WS-3000",
+     "port": "",
+     "about": "SW_CORE01",
+     "portAb": "1/1/20",
+     "comment": "",
+     "migre": true,
+     "nat": ""
+    }
+   ],
+   "flux": [
+    {
+     "id": "x4d5e00000018",
+     "comment": "Supervision : lecture et écriture Modbus des automates de la ligne 2",
+     "state": "on",
+     "action": "pass",
+     "log": "minor",
+     "utype": "",
+     "ether": "ipv4",
+     "src": "SRV_SCADA01",
+     "dst": "API_L2_01",
+     "port": "502",
+     "proto": "tcp",
+     "insp": "firewall",
+     "ntp": false,
+     "wsus": false,
+     "interco": true,
+     "fw": "FW_OT01",
+     "comment2": ""
+    },
+    {
+     "id": "x4d5e00000019",
+     "comment": "Poste d'ingénierie : programmation des automates (S7)",
+     "state": "on",
+     "action": "pass",
+     "log": "minor",
+     "utype": "",
+     "ether": "ipv4",
+     "src": "PC_ING01",
+     "dst": "API_L2_01",
+     "port": "102",
+     "proto": "tcp",
+     "insp": "firewall",
+     "ntp": false,
+     "wsus": false,
+     "interco": true,
+     "fw": "FW_OT01",
+     "comment2": ""
+    },
+    {
+     "id": "x4d5e0000001a",
+     "comment": "Historisation des mesures (OPC UA)",
+     "state": "on",
+     "action": "pass",
+     "log": "minor",
+     "utype": "",
+     "ether": "ipv4",
+     "src": "VM_HIST01",
+     "dst": "SRV_SCADA01",
+     "port": "4840",
+     "proto": "tcp",
+     "insp": "firewall",
+     "ntp": false,
+     "wsus": false,
+     "interco": false,
+     "fw": "",
+     "comment2": ""
+    },
+    {
+     "id": "x4d5e0000001b",
+     "comment": "",
+     "state": "on",
+     "action": "pass",
+     "log": "minor",
+     "utype": "",
+     "ether": "ipv4",
+     "src": "NAS_BCK01",
+     "dst": "API_L2_01",
+     "port": "any",
+     "proto": "tcp",
+     "insp": "firewall",
+     "ntp": false,
+     "wsus": false,
+     "interco": true,
+     "fw": "",
+     "comment2": ""
+    },
+    {
+     "id": "x4d5e0000001c",
+     "comment": "Règle de fin : tout le reste vers les automates est refusé",
+     "state": "on",
+     "action": "block",
+     "log": "minor",
+     "utype": "",
+     "ether": "ipv4",
+     "src": "any",
+     "dst": "API_L2_01",
+     "port": "any",
+     "proto": "any",
+     "insp": "firewall",
+     "ntp": false,
+     "wsus": false,
+     "interco": false,
+     "fw": "FW_OT01",
+     "comment2": ""
+    }
+   ],
+   "si": [
+    {
+     "id": "x4d5e0000001d",
+     "nom": "Supervision ligne 2",
+     "fonction": "Conduite, supervision et historisation de la ligne 2 : automates, poste SNCC, IHM et serveurs SCADA / historien.",
+     "perimetre": "Automates et OSM de la ligne 2, poste de supervision, IHM, serveur SCADA et historien virtualisé sur HYP_OT01.",
+     "vlans": [
+      "210",
+      "220"
+     ],
+     "d": "4",
+     "i": "4",
+     "c": "2",
+     "score": "72",
+     "maturite": "Intermédiaire",
+     "comment": "Fiche de la base de démonstration du site de Lyon.",
+     "sauv": [
+      {
+       "id": "xmvv11lvsoc289",
+       "c": "Sauvegarde quotidienne",
+       "v": "Quotidienne à 22 h (serveurs SCADA et historien), rétention 30 jours"
+      },
+      {
+       "id": "xmvv11lvsxle63",
+       "c": "Sauvegarde hors ligne",
+       "v": "Hebdomadaire sur disque déconnecté, rangé au coffre"
+      },
+      {
+       "id": "xmvv11lvsqkth0",
+       "c": "Test de restauration",
+       "v": "Annuel — dernier test réussi en avril 2026"
+      }
+     ],
+     "redon": [
+      {
+       "id": "xmvv11lvs9pdx8",
+       "e": "Hyperviseur",
+       "v": "Oui"
+      },
+      {
+       "id": "xmvv11lvsiul97",
+       "e": "Pare-feu",
+       "v": "Non"
+      },
+      {
+       "id": "xmvv11lvsmwpp2",
+       "e": "Switchs cœur",
+       "v": "Partielle"
+      },
+      {
+       "id": "xmvv11lvsn30zj",
+       "e": "Serveurs applicatifs",
+       "v": "Oui"
+      },
+      {
+       "id": "xmvv11lvsdbhtz",
+       "e": "Base de données",
+       "v": "Non"
+      }
+     ],
+     "risques": [
+      {
+       "id": "xmvv11lvspgyg7",
+       "d": "Cyberattaque externe",
+       "n": "Fort"
+      },
+      {
+       "id": "xmvv11lvsuxafz",
+       "d": "Erreur humaine",
+       "n": "Moyen"
+      },
+      {
+       "id": "xmvv11lvs1srb5",
+       "d": "Défaillance matérielle",
+       "n": "Moyen"
+      },
+      {
+       "id": "xmvv11lvsrt6yg",
+       "d": "Prestataires",
+       "n": "Fort"
+      },
+      {
+       "id": "xmvv11lvs47nmy",
+       "d": "Interconnexion IT/OT",
+       "n": "Critique"
+      }
+     ],
+     "prios": [
+      {
+       "id": "xmvv11lvs5cq1g",
+       "p": "P1",
+       "a": "Limiter le flux SRV_SCADA01 → automates (port 102) aux seuls automates de la ligne",
+       "delai": "3 mois"
+      },
+      {
+       "id": "xmvv11lvswtiz8",
+       "p": "P1",
+       "a": "Tester la restauration complète du serveur SCADA depuis la sauvegarde hors ligne",
+       "delai": "6 mois"
+      },
+      {
+       "id": "xmvv11lvs2z4b0",
+       "p": "P2",
+       "a": "Doubler le pare-feu process (FW_PROCESS01)",
+       "delai": "12 mois"
+      },
+      {
+       "id": "xmvv11lvsb6xk5",
+       "p": "Conforme",
+       "a": "Antivirus et mises à jour Windows des serveurs suivis mensuellement",
+       "delai": ""
+      }
+     ],
+     "raci": {
+      "taches": [
+       {
+        "id": "xmvv11lvservte",
+        "l": "Sauvegarde et restauration"
+       },
+       {
+        "id": "xmvv11lvsqmrf6",
+        "l": "Mises à jour de sécurité"
+       },
+       {
+        "id": "xmvv11lvs2igsq",
+        "l": "Gestion des comptes et des accès"
+       },
+       {
+        "id": "xmvv11lvsv2r7z",
+        "l": "Journalisation et supervision"
+       },
+       {
+        "id": "xmvv11lvs4fsgb",
+        "l": "Sauvegarde des configurations"
+       },
+       {
+        "id": "xmvv11lvs3pjs1",
+        "l": "Gestion des incidents"
+       },
+       {
+        "id": "xmvv11lvsa9m7w",
+        "l": "Gestion des changements"
+       }
+      ],
+      "acteurs": [
+       "Automaticien",
+       "Responsable de production",
+       "Responsable informatique",
+       "RSSI",
+       "Exploitant"
+      ],
+      "cases": {
+       "xmvv11lvservte|Responsable informatique": "R",
+       "xmvv11lvservte|Responsable de production": "A",
+       "xmvv11lvservte|Automaticien": "C",
+       "xmvv11lvservte|RSSI": "I",
+       "xmvv11lvsqmrf6|Responsable informatique": "R",
+       "xmvv11lvsqmrf6|Automaticien": "R",
+       "xmvv11lvsqmrf6|Responsable de production": "A",
+       "xmvv11lvsqmrf6|RSSI": "C",
+       "xmvv11lvsqmrf6|Exploitant": "I",
+       "xmvv11lvs2igsq|Responsable informatique": "R",
+       "xmvv11lvs2igsq|RSSI": "A",
+       "xmvv11lvs2igsq|Automaticien": "C",
+       "xmvv11lvs2igsq|Exploitant": "I",
+       "xmvv11lvsv2r7z|Responsable informatique": "R",
+       "xmvv11lvsv2r7z|RSSI": "A",
+       "xmvv11lvsv2r7z|Exploitant": "I",
+       "xmvv11lvs4fsgb|Automaticien": "R",
+       "xmvv11lvs4fsgb|Responsable de production": "A",
+       "xmvv11lvs4fsgb|Responsable informatique": "C",
+       "xmvv11lvs3pjs1|Exploitant": "R",
+       "xmvv11lvs3pjs1|Automaticien": "R",
+       "xmvv11lvs3pjs1|Responsable de production": "A",
+       "xmvv11lvs3pjs1|RSSI": "C",
+       "xmvv11lvs3pjs1|Responsable informatique": "C",
+       "xmvv11lvsa9m7w|Automaticien": "R",
+       "xmvv11lvsa9m7w|Responsable de production": "A",
+       "xmvv11lvsa9m7w|RSSI": "C",
+       "xmvv11lvsa9m7w|Responsable informatique": "C",
+       "xmvv11lvsa9m7w|Exploitant": "I"
+      }
+     }
+    }
+   ],
+   "proc": [
+    {
+     "id": "xmvjoh54ue3p7c",
+     "phase": "INTEGRATION D'UN NOUVEL EQUIPEMENT",
+     "section": "ENREGISTREMENTS DES DONNEES",
+     "etape": "Identification de l'équipement par étiquetage physique",
+     "moyens": "Etiquette dymo",
+     "lien": "",
+     "pid": "xmvv11l8xj7kid"
+    },
+    {
+     "id": "xmvjoh54uomwwh",
+     "phase": "INTEGRATION D'UN NOUVEL EQUIPEMENT",
+     "section": "ENREGISTREMENTS DES DONNEES",
+     "etape": "Enregistrement les informations de l'équipement",
+     "moyens": "- Saisir repères et données dans feuille \"Liste équipements\"",
+     "lien": "",
+     "pid": "xmvv11l8xj7kid"
+    },
+    {
+     "id": "xmvjoh54umibfc",
+     "phase": "INTEGRATION D'UN NOUVEL EQUIPEMENT",
+     "section": "CONFIGURATION ET SECURISATION",
+     "etape": "Suivre procédures de protection informatiques",
+     "moyens": "- se référer aux fichiers situé dans le dossier \"3.6 - PROCEDURES DE PROTECTION INFORMATIQUES\"",
+     "lien": "",
+     "pid": "xmvv11l8xj7kid"
+    },
+    {
+     "id": "xmvjoh54uote1n",
+     "phase": "INTEGRATION D'UN NOUVEL EQUIPEMENT",
+     "section": "CONFIGURATION ET SECURISATION",
+     "etape": "Configuration des accès administrateurs\n  ---> Saisir toutes les données dans la feuille \"Identifiants\"",
+     "moyens": "- Supprimer si possible compte admin par défaut\n- Créer un nouveau compte admin\n- Créer des comptes utilisateurs avec droits spécifiques si besoins",
+     "lien": "",
+     "pid": "xmvv11l8xj7kid"
+    },
+    {
+     "id": "xmvjoh54umvsxi",
+     "phase": "INTEGRATION D'UN NOUVEL EQUIPEMENT",
+     "section": "CONFIGURATION ET SECURISATION",
+     "etape": "Suppression des services non utiles",
+     "moyens": "- Supprimer tous les services et protocoles en les désactivant",
+     "lien": "",
+     "pid": "xmvv11l8xj7kid"
+    },
+    {
+     "id": "xmvjoh54ukl6hp",
+     "phase": "INTEGRATION D'UN NOUVEL EQUIPEMENT",
+     "section": "CONFIGURATION ET SECURISATION",
+     "etape": "Configuration réseaux",
+     "moyens": "- Saisir info dans la feuille \"Connexion IP\"",
+     "lien": "",
+     "pid": "xmvv11l8xj7kid"
+    },
+    {
+     "id": "xmvjoh54u9rs63",
+     "phase": "INTEGRATION D'UN NOUVEL EQUIPEMENT",
+     "section": "DOCUMENTATIONS",
+     "etape": "Classement de notices et documentations constructeurs",
+     "moyens": "- Créer un dossier pour chaque équipement dans le dossier \"2-Dossiers Equipements Docs et données\"\n- Récupérer et classer les notices et docs dans ce dossier",
+     "lien": "",
+     "pid": "xmvv11l8xj7kid"
+    },
+    {
+     "id": "xmvjoh54u2zivq",
+     "phase": "INTEGRATION D'UN NOUVEL EQUIPEMENT",
+     "section": "DOCUMENTATIONS",
+     "etape": "Mise à jour des plans et schémas",
+     "moyens": "- Mettre à jour les schémas d'armoire\n- Archiver les fichiers mis à jour",
+     "lien": "",
+     "pid": "xmvv11l8xj7kid"
+    },
+    {
+     "id": "xmvjoh54unfo1l",
+     "phase": "INTEGRATION D'UN NOUVEL EQUIPEMENT",
+     "section": "TRACABILITE",
+     "etape": "Tracer les modifications apportées",
+     "moyens": "- Renseigner le tableau de suivi des interventions",
+     "lien": "",
+     "pid": "xmvv11l8xj7kid"
+    },
+    {
+     "id": "xmvjoh54ud2upu",
+     "phase": "INTERVENTION SUR UN EQUIPEMENT EXISTANT",
+     "section": "CONFIGURATION ET SECURISATION",
+     "etape": "Mise à jour FIRMWARE",
+     "moyens": "",
+     "lien": "",
+     "pid": "xmvv11l8xj7kid"
+    },
+    {
+     "id": "xmvjoh54u8zqg5",
+     "phase": "INTERVENTION SUR UN EQUIPEMENT EXISTANT",
+     "section": "CONFIGURATION ET SECURISATION",
+     "etape": "Mise à jour SOFTWARE",
+     "moyens": "",
+     "lien": "",
+     "pid": "xmvv11l8xj7kid"
+    },
+    {
+     "id": "xmvjoh54uzcp7n",
+     "phase": "INTERVENTION SUR UN EQUIPEMENT EXISTANT",
+     "section": "DOCUMENTATIONS",
+     "etape": "Classement de notices et documentations constructeurs",
+     "moyens": "- Créer un dossier pour chaque équipement dans le dossier \"2-Dossiers Equipements Docs et données\"\n- Récupérer et classer les notices et docs dans ce dossier",
+     "lien": "",
+     "pid": "xmvv11l8xj7kid"
+    },
+    {
+     "id": "xmvjoh54uvcv7x",
+     "phase": "INTERVENTION SUR UN EQUIPEMENT EXISTANT",
+     "section": "DOCUMENTATIONS",
+     "etape": "Mise à jour des plans et schémas",
+     "moyens": "- Mettre à jour les schémas d'armoire\n- Archiver les fichiers mis à jour",
+     "lien": "",
+     "pid": "xmvv11l8xj7kid"
+    },
+    {
+     "id": "xmvjoh54u4hmzb",
+     "phase": "INTERVENTION SUR UN EQUIPEMENT EXISTANT",
+     "section": "TRACABILITE",
+     "etape": "Tracer les modifications apportées",
+     "moyens": "- Renseigner le tableau de suivi des interventions",
+     "lien": "",
+     "pid": "xmvv11l8xj7kid"
+    },
+    {
+     "id": "xmvjoh54ulo24i",
+     "phase": "SUPPRESSION D'UN EQUIPEMENT EXISTANT",
+     "section": "SUPPRESSION PHYSIQUE",
+     "etape": "Suppression de l'équipement",
+     "moyens": "",
+     "lien": "",
+     "pid": "xmvv11l8xj7kid"
+    },
+    {
+     "id": "xmvjoh54uc7buy",
+     "phase": "SUPPRESSION D'UN EQUIPEMENT EXISTANT",
+     "section": "SUPPRESSION PHYSIQUE",
+     "etape": "Suppression des liaisons avec le système",
+     "moyens": "",
+     "lien": "",
+     "pid": "xmvv11l8xj7kid"
+    },
+    {
+     "id": "xmvjoh54uho8uy",
+     "phase": "SUPPRESSION D'UN EQUIPEMENT EXISTANT",
+     "section": "DOCUMENTATIONS",
+     "etape": "Supprimer données équipements",
+     "moyens": "- Supprimer le dossier de l'équipement concerné qui se trouve dans le dossier \"2-Dossiers Equipements Docs et données\"",
+     "lien": "",
+     "pid": "xmvv11l8xj7kid"
+    },
+    {
+     "id": "xmvjoh54ujm78z",
+     "phase": "SUPPRESSION D'UN EQUIPEMENT EXISTANT",
+     "section": "DOCUMENTATIONS",
+     "etape": "Mise à jour des plans et schémas",
+     "moyens": "- Mettre à jour les schémas d'armoire\n- Archiver les fichiers mis à jour",
+     "lien": "",
+     "pid": "xmvv11l8xj7kid"
+    },
+    {
+     "id": "xmvjoh54ujk76g",
+     "phase": "SUPPRESSION D'UN EQUIPEMENT EXISTANT",
+     "section": "TRACABILITE",
+     "etape": "Tracer les modifications apportées",
+     "moyens": "- Renseigner le tableau de suivi des interventions",
+     "lien": "",
+     "pid": "xmvv11l8xj7kid"
+    }
+   ],
+   "procs": [
+    {
+     "id": "xmvv11l8xj7kid",
+     "model": "plm",
+     "code": "PRO-PLM-001",
+     "titre": "Cycle de vie des équipements (PLM)",
+     "domaine": "PLM – Cycle de vie",
+     "version": "1.0",
+     "statut": "Brouillon",
+     "proprio": "",
+     "approb": "",
+     "dateValid": "",
+     "revue": "",
+     "frequence": "Annuelle",
+     "objet": "Définir les étapes à suivre pour intégrer un nouvel équipement, intervenir sur un équipement existant ou le supprimer, afin de garantir la tenue à jour des inventaires, la sécurisation et la traçabilité.",
+     "perimetre": "Tous les équipements informatiques et industriels inventoriés dans WerbMap : coffrets, actifs réseau, machines physiques et virtuelles.",
+     "refsN": "ISO/IEC 27001:2022 – A.5.9 Inventaire des informations et autres actifs associés\nISO/IEC 27001:2022 – A.7.14 Élimination ou recyclage sécurisé(e) du matériel\nISO/IEC 27001:2022 – A.8.9 Gestion de la configuration",
+     "declencheur": "- Arrivée d'un nouvel équipement\n- Intervention sur un équipement (mise à jour, modification de configuration)\n- Retrait ou remplacement d'un équipement",
+     "lien": ""
+    }
+   ],
+   "isoNets": [],
+   "routes": [],
+   "nat": []
+  },
+  "versions": [
+   {
+    "v": 1,
+    "date": "2026-09-02T08:30:00.000Z",
+    "user": "admin.demo",
+    "nom": "Administrateur DEMO",
+    "comment": "Création de la base",
+    "changes": 2,
+    "hash": "fa8cdcb858e0665ae1451ecbcca58e40f61d378a8b5822b9cef50f563a1324c6"
+   },
+   {
+    "v": 2,
+    "date": "2026-10-14T14:05:00.000Z",
+    "user": "tech.demo",
+    "nom": "Technicien DEMO",
+    "comment": "Inventaire de la salle serveurs B et de la ligne 2",
+    "changes": 38,
+    "hash": "cac7a49dfa9921dd157b946f5216ca8f33482d1c662670b4dbeb401303a87f9c"
+   },
+   {
+    "v": 3,
+    "date": "2026-12-02T09:21:00.000Z",
+    "user": "admin.demo",
+    "nom": "Administrateur DEMO",
+    "comment": "Flux de sauvegarde et VLAN d'administration OT",
+    "changes": 2,
+    "hash": "4f8aeb404b1cb5340c1d46b19662a2776e3845fddda56c57a76f430c3cd466fc"
+   }
+  ],
+  "journal": [
+   {
+    "v": 1,
+    "ts": "2026-09-02T08:30:00.000Z",
+    "user": "admin.demo",
+    "obj": "Base",
+    "id": "WerbMap_LYON.json",
+    "champ": "Création",
+    "avant": "",
+    "apres": "base créée"
+   },
+   {
+    "v": 3,
+    "ts": "2026-12-02T09:12:04.000Z",
+    "user": "tech.demo",
+    "obj": "Flux",
+    "id": "FX-004",
+    "champ": "Ajout",
+    "avant": "",
+    "apres": "NAS_BCK01 vers API_L2_01 (sauvegarde des programmes)"
+   },
+   {
+    "v": 3,
+    "ts": "2026-12-02T09:20:41.000Z",
+    "user": "admin.demo",
+    "obj": "VLAN",
+    "id": "240",
+    "champ": "Statut",
+    "avant": "Réservé",
+    "apres": "En service"
+   }
+  ]
+ }
 }

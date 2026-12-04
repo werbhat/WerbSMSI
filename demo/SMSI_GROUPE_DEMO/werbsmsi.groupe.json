@@ -7,8 +7,8 @@
   "appVersion": "1.0.0",
   "auteur": "@WerbHat",
   "generateur": "WerbSMSI v1.0.0 – Développé par @WerbHat",
-  "creeLe": "2026-10-23",
-  "modifieLe": "2026-10-23T16:35:55Z",
+  "creeLe": "2026-11-25",
+  "modifieLe": "2026-11-25T16:35:55Z",
   "modifiePar": "werb_charte.py",
   "groupeId": "e6a47cd7-77fe-463f-b6ea-b50ff390bfc7",
   "portee": "groupe"
@@ -61,6 +61,26 @@
     "module": "werbexploitation",
     "fichier": "groupe/exploitation/Exploitation_Groupe.werbexploitation.json",
     "libelle": "Catalogue matériel et logiciel du groupe"
+   },
+   {
+    "module": "werbcyberarcade",
+    "fichier": "groupe/continuite/CyberArcade_GDI.werbcyberarcade.json",
+    "libelle": "Défis de cybersécurité du groupe"
+   },
+   {
+    "module": "werbveille",
+    "fichier": "groupe/continuite/Veille_Groupe.werbveille.json",
+    "libelle": "Veille de sécurité du groupe"
+   },
+   {
+    "module": "werbnis2",
+    "fichier": "groupe/conformite/NIS2_Groupe.werbnis2.json",
+    "libelle": "Audit NIS2 de l'entité GDI"
+   },
+   {
+    "module": "werbpresta",
+    "fichier": "groupe/conformite/Prestataires_Groupe.werbpresta.json",
+    "libelle": "Prestataires du groupe et modèle de questionnaire"
    }
   ]
  }
