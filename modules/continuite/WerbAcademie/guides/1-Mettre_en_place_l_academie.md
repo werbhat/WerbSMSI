@@ -7,6 +7,12 @@ L'académie est **une seule base pour tout le groupe** : le catalogue est conçu
 
 ---
 
+:::debutant En une phrase
+
+WerbAcademie sert à **concevoir** les formations de sécurité du groupe et à **prouver** qui les a suivies. Un seul catalogue pour tout le groupe, des personnes rattachées à un site, et un suivi de qui est à jour.
+
+:::
+
 ## 1. Créer l'académie et la rattacher au groupe
 
 1. **✨ Nouvelle académie** : elle contient d'emblée les **sept formations proposées** (hygiène numérique, usage de l'IA, clés USB, QR codes, mots de passe, le rôle des dirigeants, réservée à la population « Dirigeants », et la sensibilisation « Cyber : à la maison comme à l'usine », proposée en brouillon).
@@ -57,6 +63,8 @@ Les formations proposées sont **génériques**. Avant de les donner, complétez
 
 ---
 
+:::plus Animer avec les slides
+
 ## 4. Animer avec les slides
 
 Dans la fiche d'une formation, la carte **🖥️ Slides** produit la présentation à partir du contenu saisi : page de titre, objectif, programme, une diapo par diapo saisie, liens, quiz, conclusion.
@@ -66,6 +74,11 @@ Dans la fiche d'une formation, la carte **🖥️ Slides** produit la présentat
 
 Le **logo** de l'entreprise se règle une fois dans *📊 Pilotage › Identification* (logo commun du dossier `modeles/` de l'espace, ou fichier). Modifiez le contenu dans l'éditeur, pas dans les fichiers produits : la prochaine génération reprendrait l'ancien texte.
 
+
+:::
+
+:::plus Préparer le quiz
+
 ## 5. Préparer le quiz
 
 Dans la fiche d'une formation, la carte **Quiz** se modifie comme le reste : une question, ses choix (un par ligne), la ou les **bonnes réponses** à cocher et une **explication** qui apparaîtra dans le corrigé. Une question est juste quand toutes ses bonnes réponses, et elles seules, sont cochées. Le **seuil de réussite** (80 % par défaut) fixe le nombre de bonnes réponses exigé.
@@ -73,6 +86,9 @@ Dans la fiche d'une formation, la carte **Quiz** se modifie comme le reste : une
 **📝 Quiz papier (Word)** produit la feuille à distribuer (nom, date, cases à cocher) et, en option, le **corrigé** sur une page à part, réservé à l'animateur.
 
 ---
+
+
+:::
 
 ## 6. Animer une session et en garder la preuve
 
@@ -101,6 +117,8 @@ Le **modèle Word** de l'entreprise (*⚙️ Base › Modèle Word*) habille l'�
 
 ---
 
+:::expert Publier les indicateurs du groupe
+
 ## 8. Publier les indicateurs du groupe
 
 *⚙️ Base › Intégration WerbSMSI*, carte **Publication** : un aperçu montre, par site, les personnes, les formations exigées et leur état, et le taux de formations à jour. **📤 Publier les indicateurs** les écrit dans `publications/werbacademie.json` du groupe (`groupe:formations`).
@@ -108,3 +126,6 @@ Le **modèle Word** de l'entreprise (*⚙️ Base › Modèle Word*) habille l'�
 - **Aucun nom** n'est publié : seulement des comptes et des taux, par site, par population et pour les dirigeants. Sur un petit effectif, une ligne peut toutefois correspondre à une seule personne.
 - Publier est une **action explicite** : enregistrez d'abord l'académie ; republiez après chaque campagne de sessions.
 - Les indicateurs sont lus par le **portail** (tableau du groupe), **WerbPCR** (objectif R#1 « Responsabilités et sensibilisation »), **WerbNIS2** (articles 20 et 21) et **WerbGouvernance** (revue de direction).
+
+
+:::

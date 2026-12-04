@@ -10,6 +10,12 @@ WerbPCR tient le **plan de cybersécurité et de reprise** d'un site. Ce plan r�
 
 Le PCI réduit la probabilité et l'effet d'un incident, et permet de **tenir pendant** celui-ci ; le PRI organise le **retour à la normale**. Dans un comité, une revue ou un audit, parlez du **PCI** pour la prévention et la continuité, du **PRI** pour la restauration et le redémarrage. Ce guide traite du **Plan PCI**.
 
+:::debutant En une phrase
+
+Le **PCI** prévient l'incident et permet de **tenir** pendant l'arrêt (mode dégradé, contournements) ; le **PRI** explique comment **redémarrer**. WerbPCR tient les deux, par site.
+
+:::
+
 ## PCI ou PRI : qui fait quoi
 
 La frontière suit la chronologie d'un incident. Les normes de continuité (ISO 22301, ISO/IEC 27031) et les guides de l'ANSSI la placent au même endroit :
@@ -58,6 +64,8 @@ Un tableau par **valeur métier** : chaque événement redouté qui la menace, s
 
 Seule la **description** se saisit ici : précisez ce que l'événement veut dire concrètement pour le site (quelle ligne, quelle durée, quel client). Elle est gardée à chaque actualisation.
 
+:::plus Volets 2 à 5 du plan PCI
+
 ## 4. Plan PCI, volet 2 — Approche systémique
 
 Ce texte explique au lecteur du PCI **comment chaque système est analysé** : description, responsables, événements redoutés, risques, mesures de prévention, mesures de continuité ; il renvoie au PRI pour le retour au fonctionnement normal. Le texte proposé convient à la plupart des sites ; **✎ Modifier le texte** pour l'adapter, **↺ Rétablir le texte proposé** pour revenir en arrière.
@@ -84,9 +92,17 @@ Chaque fiche suit la structure du fil conducteur :
 
 Les objectifs **R#1 à R#10** sont proposés, chacun avec ses rubriques (par exemple, pour R#3 : segmentation réseau, accès distant, réseaux sans fil). Pour chaque rubrique : un titre, l'identifiant de l'action, une description et le lien vers l'élément de suivi dans WerbSMSI (par exemple l'action du plan d'actions de WerbGouvernance). Objectifs et rubriques se modifient, s'ajoutent, se suppriment et se réordonnent.
 
+
+:::
+
+:::expert Le document Word
+
 ## 8. Le document Word
 
 *📄 Document › Document Word* produit le plan, habillé du **modèle Word de l'entreprise** (modèle commun de l'espace `modeles/` ou fichier .docx). Il commence par les définitions du PCI et du PRI, puis présente le **Plan PCI** en partie 1 (chapitres PCI 1 à PCI 5). Le **Plan PRI** suit en partie 2 (chapitres PRI 1 à PRI 5).
+
+
+:::
 
 ## Bonnes pratiques
 

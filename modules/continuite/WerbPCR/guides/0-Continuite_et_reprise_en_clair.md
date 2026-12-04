@@ -7,6 +7,12 @@ Ce guide explique, sans jargon, les notions de continuité et de reprise : à qu
 
 ---
 
+:::debutant En une phrase
+
+Un jour, un système s'arrêtera : la question est **combien de temps** la production tiendra et **combien de temps** il faudra pour repartir. Les plans (PCI et PRI) se préparent **avant** l'incident.
+
+:::
+
 ## 1. Les plans : qui fait quoi
 
 | Sigle | Nom | Question |
@@ -60,6 +66,8 @@ Le **mode dégradé** est la façon de continuer **sans** le système, ou avec u
 
 ---
 
+:::plus Le bilan d'impact (BIA)
+
 ## 4. Le bilan d'impact (BIA)
 
 Avant d'écrire un plan, on se demande pour chaque système : **que se passe-t-il s'il s'arrête ?**
@@ -76,6 +84,9 @@ C'est le **bilan d'impact** (*Business Impact Analysis*). Il donne le RTO, le RP
 
 ---
 
+
+:::
+
 ## 5. Pourquoi tout se prépare avant
 
 Pendant l'incident, on manque de tout : de temps, d'informations, parfois de réseau et de personnes. Ce qui n'a pas été préparé ne se fera pas, ou se fera mal :
@@ -90,6 +101,8 @@ Après une **cyberattaque**, une règle de plus : on ne redémarre qu'une fois l
 
 ---
 
+:::plus Les erreurs fréquentes
+
 ## 6. Les erreurs fréquentes
 
 - **Un RTO fixé par l'informatique seule**, sans le métier : il est soit irréaliste, soit inutilement coûteux.
@@ -99,6 +112,9 @@ Après une **cyberattaque**, une règle de plus : on ne redémarre qu'une fois l
 - **Confondre continuité et reprise** : tenir pendant l'incident et revenir à la normale demandent des mesures différentes.
 
 ---
+
+
+:::
 
 ## 7. Dans WerbPCR
 

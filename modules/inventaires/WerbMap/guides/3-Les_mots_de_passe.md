@@ -5,6 +5,12 @@
 
 ---
 
+:::debutant La règle d'or
+
+**Aucun mot de passe dans WerbMap, ni dans un tableur** : un coffre-fort chiffré (par exemple KeePass) les range. Un mot de passe **long** (une phrase), **différent pour chaque compte**, et la double authentification dès qu'elle existe. Le reste du guide explique comment monter le coffre et organiser les comptes.
+
+:::
+
 ## 1. Pourquoi un coffre-fort, et pas un tableur
 
 | Habitude | Le problème |
@@ -18,6 +24,8 @@
 Un **gestionnaire de mots de passe** chiffre tous les secrets dans un seul fichier, protégé par un **mot de passe maître** (et idéalement un **fichier clé**). Il génère des mots de passe longs et uniques, les classe, et garde un historique.
 
 ---
+
+:::plus Créer le coffre avec KeePass
 
 ## 2. Créer le coffre avec KeePass
 
@@ -36,6 +44,9 @@ Un **gestionnaire de mots de passe** chiffre tous les secrets dans un seul fichi
 6. **Régler** : verrouillage automatique après quelques minutes d'inactivité, effacement du presse-papiers après 10 à 20 secondes.
 
 ---
+
+
+:::
 
 ## 3. Structurer le coffre en miroir de WerbMap
 
@@ -122,6 +133,8 @@ En pratique :
 
 ---
 
+:::expert Si le site utilise Active Directory
+
 ## 6. Si le site utilise Active Directory
 
 **Active Directory (AD)** est l'**annuaire** de Microsoft : il centralise, pour tout un **domaine** Windows, les comptes des personnes, les comptes de service, les ordinateurs, les groupes et leurs droits. Un utilisateur se connecte avec le même compte sur tous les postes du domaine ; les règles (verrouillage d'écran, mots de passe, logiciels autorisés) s'appliquent par **stratégies de groupe (GPO)**.
@@ -140,6 +153,9 @@ Quand un AD est utilisé :
 
 ---
 
+
+:::
+
 ## 7. Ce qui va dans WerbExploitation, et ce qui n'y va jamais
 
 WerbExploitation tient le **registre** des comptes sensibles (*👤 Comptes & accès*), **sans aucun mot de passe** :
@@ -152,6 +168,8 @@ Le registre dit **qui peut quoi** et permet la **revue des accès** ; le coffre 
 **Jamais** de mot de passe, d'indice de mot de passe ni de fichier clé dans WerbMap, WerbExploitation, un autre module, un ticket, un rapport ou un export Excel.
 
 ---
+
+:::expert Échanger un secret : la politique
 
 ## 8. Échanger un secret : la politique
 
@@ -172,6 +190,11 @@ Le registre dit **qui peut quoi** et permet la **revue des accès** ; le coffre 
 6. Pour les **données sensibles** (plans d'adressage, matrices de flux, exports WerbSMSI, sauvegardes de configuration) : partage restreint et chiffré, jamais en pièce jointe à un destinataire extérieur sans accord, classification indiquée.
 
 ---
+
+
+:::
+
+:::expert Surveillance et exigences envers les prestataires
 
 ## 9. Surveillance et exigences envers vos prestataires
 
@@ -219,6 +242,9 @@ Ces exigences répondent à NIS2 (article 21 : sécurité de la chaîne d'approv
 > **Le prestataire est souvent le maillon le moins visible**. Une intrusion par le compte de télémaintenance d'un fournisseur est l'un des scénarios d'attaque les plus courants dans l'industrie : le pare-feu le laisse passer, puisque le flux est autorisé (guide [Les étages de la cybersécurité](2-Les_etages_de_la_cybersecurite.md)).
 
 ---
+
+
+:::
 
 ## 10. Check-list
 

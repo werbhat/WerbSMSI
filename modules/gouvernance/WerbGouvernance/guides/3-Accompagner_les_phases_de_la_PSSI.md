@@ -11,6 +11,12 @@ La méthode générale, le catalogue et le plan type sont dans le guide [Élabor
 
 ---
 
+:::debutant Comment l'utiliser
+
+Ce guide s'ouvre à côté de l'**assistant PSSI** (bouton « Aide de la phase ») : on lit et on saisit en même temps. Pour chaque phase, il rappelle ce que demande la méthode de l'ANSSI. Ouvrez seulement la phase en cours.
+
+:::
+
 ## Les conditions de réussite
 
 La méthodologie de l'ANSSI pose, avant toute phase, des conditions sans lesquelles la démarche « n'a pas de sens » :
@@ -116,6 +122,8 @@ Durée proposée : 1 heure, avec le commanditaire.
 - [ ] La note de cadrage est validée par la direction générale, puis diffusée.
 
 ---
+
+:::plus Phase 1 — Éléments stratégiques
 
 ## Phase 1 — Éléments stratégiques
 
@@ -235,6 +243,11 @@ Si deux participants donnent des niveaux différents, retenez le plus élevé (r
 
 ---
 
+
+:::
+
+:::plus Phase 2 — Principes et règles
+
 ## Phase 2 — Principes et règles
 
 ### Ce que demande la méthode (ANSSI)
@@ -328,6 +341,11 @@ Une règle qui ne peut pas être appliquée aujourd'hui reste une règle : elle 
 - [ ] La synthèse des règles est validée par le comité ; la synthèse des impacts par la direction générale.
 
 ---
+
+
+:::
+
+:::plus Phase 3 — Finalisation
 
 ## Phase 3 — Finalisation
 
@@ -425,6 +443,9 @@ L'ANSSI recommande une diffusion « sous une forme simplifiée et didactique » 
 
 ---
 
+
+:::
+
 ## Après la PSSI : les quatre suites
 
 La méthodologie de l'ANSSI fixe quatre suites à l'élaboration :
@@ -436,8 +457,13 @@ La méthodologie de l'ANSSI fixe quatre suites à l'élaboration :
 
 ---
 
+:::expert Pour aller plus loin
+
 ## Pour aller plus loin
 
 - Guide [Élaborer la politique de sécurité (PSSI)](2-Elaborer_la_PSSI.md) : démarche, catalogue par domaine, plan type, check-list.
 - **Guide pour l'élaboration d'une PSSI**, DCSSI (aujourd'hui ANSSI), version du 3 mars 2004 : section 1 « Introduction », section 2 « Méthodologie », section 3 « Principes de sécurité », section 4 « Références SSI », et le mémento.
 - **ISO/IEC 27001:2022**, **ISO/IEC 27002:2022**, **NIS2** : voir WerbReferentiels.
+
+
+:::

@@ -9,6 +9,12 @@ Dans la suite, « **vous** » désigne le prestataire, « **le client** » l'ent
 
 ---
 
+:::debutant Pour qui
+
+Ce guide s'adresse au **prestataire** qui répond au questionnaire de cybersécurité de son client, puis planifie la mise en œuvre. Lisez « Pourquoi votre client vous pose ces questions » et « Bien répondre » ; le détail exigence par exigence s'ouvre au besoin.
+
+:::
+
 ## 1. Pourquoi votre client vous pose ces questions
 
 Une grande partie des attaques contre les sites industriels passe par un tiers : un accès de télémaintenance laissé ouvert, un mot de passe par défaut, une clé USB, le poste d'un intervenant compromis. Votre client a besoin de savoir que vos pratiques ne lui ouvrent pas de porte. Il y est souvent obligé : la directive **NIS2** demande aux entités concernées de maîtriser la sécurité de leur chaîne d'approvisionnement et de leurs prestataires.
@@ -39,6 +45,8 @@ Quelques règles :
 
 ---
 
+:::plus Les niveaux de maturité de l'IEC 62443-2-4
+
 ## 3. Les niveaux de maturité de l'IEC 62443-2-4
 
 L'IEC 62443-2-4 décrit la capacité d'un prestataire à tenir ses exigences selon **quatre niveaux de maturité**, issus du modèle CMMI :
@@ -66,6 +74,11 @@ Pour planifier le travail, WerbPresta propose de regrouper les 37 exigences en *
 Les paliers 1 à 3 couvrent les **26 exigences essentielles** ; le palier 4 couvre les **11 exigences renforcées**. Le niveau d'exigence demandé par le client (essentiel ou renforcé) figure dans le cahier d'exigences qu'il vous a remis.
 
 ---
+
+
+:::
+
+:::expert Exigence par exigence : comment y arriver
 
 ## 4. Exigence par exigence : comment y arriver
 
@@ -175,6 +188,11 @@ Pour chaque domaine : ce qu'il faut mettre en place, et la preuve à joindre à 
 
 ---
 
+
+:::
+
+:::plus Établir votre plan d'actions
+
 ## 5. Établir votre plan d'actions
 
 Après l'évaluation, le client vous transmet son rapport et la liste des **écarts** (réponses « partiel » ou « non »). Pour chacun, proposez une action datée :
@@ -193,6 +211,11 @@ Pour prioriser :
 
 ---
 
+
+:::
+
+:::expert Ressources utiles
+
 ## 6. Ressources utiles
 
 - **Guide d'hygiène informatique** de l'ANSSI : les mesures de base d'une organisation, sur https://cyber.gouv.fr
@@ -203,3 +226,6 @@ Pour prioriser :
 - **ISO/IEC 27001** : système de management de la sécurité de l'information, certifiable
 
 Pour l'équipe du site : la méthode d'évaluation est dans le guide [Établir le cahier d'exigences cyber d'un prestataire](2-Etablir_le_cahier_d_exigences.md).
+
+
+:::

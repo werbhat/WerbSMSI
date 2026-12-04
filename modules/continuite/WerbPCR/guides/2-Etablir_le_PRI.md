@@ -14,6 +14,12 @@ Le PRI s'appuie sur ce que publient les autres modules : les **systèmes d'infor
 
 ---
 
+:::debutant En une phrase
+
+Le **PRI** répond à une question : quand un système est tombé, **dans quel ordre et en combien de temps** le redémarre-t-on ? On part du bilan d'impact, on liste les dépendances, on fixe l'ordre, on écrit les procédures et on contrôle les sauvegardes.
+
+:::
+
 ## 1. Bilan d'impact (BIA)
 
 Pour chaque système d'information, fixez avec le **métier** (pas seulement avec l'informatique) :
@@ -54,6 +60,8 @@ Une **boucle** (A dépend de B qui dépend de A) est signalée : l'ordre ne peut
 
 ---
 
+:::plus Procédures de reprise
+
 ## 4. Procédures de reprise
 
 Une procédure par système, à rédiger avec ceux qui la mèneront :
@@ -65,6 +73,11 @@ Une procédure par système, à rédiger avec ceux qui la mèneront :
 Les **mesures de continuité de la fiche PCI** (rubrique g) et les **sauvegardes** du système sont rappelées en bas de la procédure : elles disent dans quel état on trouve le système (isolé, en mode dégradé) au moment où la reprise commence. La procédure ne les recopie pas.
 
 ---
+
+
+:::
+
+:::plus Contrôle des sauvegardes
 
 ## 5. Contrôle des sauvegardes
 
@@ -79,6 +92,9 @@ Pour chaque système, WerbPCR confronte le **RPO** aux sauvegardes reçues de We
 Une sauvegarde **jamais restaurée** reste une hypothèse. Une sauvegarde **joignable depuis le réseau** sera chiffrée avec le reste par un rançongiciel : gardez au moins une copie hors ligne. Ces points se corrigent dans WerbExploitation ; ⟳ Actualisez ensuite.
 
 ---
+
+
+:::
 
 ## 6. Faire vivre le PRI
 

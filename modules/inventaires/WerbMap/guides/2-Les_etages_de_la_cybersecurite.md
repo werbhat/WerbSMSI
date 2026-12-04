@@ -7,6 +7,12 @@
 
 ---
 
+:::debutant L'image à retenir
+
+Pensez à un **château** : plusieurs remparts, et aucun n'arrête tout à lui seul. Chaque outil de sécurité (pare-feu, antivirus, sauvegarde, détection…) protège un « étage » et laisse des angles morts que les autres couvrent. Pour débuter : lisez le principe, le récapitulatif en une page et « Par où commencer ? » ; le détail des étages est dans la zone suivante.
+
+:::
+
 ## 1. Le principe : la défense en profondeur
 
 Pensez à un **château fort**. Il n'a pas qu'un mur : des douves, un pont-levis, des remparts, des gardes à chaque porte, des guetteurs dans les tours, un donjon où l'on se replie, des réserves pour tenir un siège. Aucune de ces protections ne suffit seule ; ensemble, elles obligent l'assaillant à franchir **plusieurs obstacles**, ce qui laisse le temps de le **voir** et de **réagir**.
@@ -29,6 +35,8 @@ Pour chaque outil ci-dessous : **ce qu'il fait**, **ce qu'il ne fait pas**, et u
 
 ---
 
+:::plus Les étages en détail
+
 ## 2. Étage 0 — La gouvernance et l'humain
 
 Avant tout outil : des règles, des rôles et des personnes formées. La majorité des attaques commencent par **une personne trompée** (courriel piégé, faux appel du support, clé USB trouvée sur le parking).
@@ -46,6 +54,8 @@ Avant tout outil : des règles, des rôles et des personnes formées. La majorit
 - **L'image** : le **plan du château**. Les assaillants l'étudient ; les défenseurs doivent le connaître mieux qu'eux.
 
 ---
+
+:::expert Cloisonner le réseau
 
 ## 4. Étage 2 — Cloisonner le réseau
 
@@ -101,6 +111,9 @@ Le pare-feu se place **entre deux zones** (Internet et le site, la bureautique e
 
 ---
 
+
+:::
+
 ## 5. Étage 3 — Contrôler les identités
 
 ### L'annuaire des comptes : le registre des clés
@@ -126,6 +139,8 @@ Le pare-feu se place **entre deux zones** (Internet et le site, la bureautique e
 > **Principe clé : le moindre privilège.** Chacun n'a que les droits nécessaires à son travail, et seulement le temps nécessaire. Un compte administrateur utilisé pour lire ses courriels, c'est le passe-partout du château laissé sur la table de la cantine.
 
 ---
+
+:::expert Protéger les machines
 
 ## 6. Étage 4 — Protéger les machines
 
@@ -178,6 +193,9 @@ L'**EDR** (*Endpoint Detection and Response*, détection et réponse sur les pos
 
 ---
 
+
+:::
+
 ## 7. Étage 5 — Protéger les données
 
 ### Les sauvegardes : l'assurance-vie
@@ -194,6 +212,8 @@ L'**EDR** (*Endpoint Detection and Response*, détection et réponse sur les pos
 > **Lien avec WerbSMSI** : le registre des sauvegardes est tenu dans WerbExploitation et remonte dans la fiche SI de WerbMap.
 
 ---
+
+:::expert Détecter
 
 ## 8. Étage 6 — Détecter
 
@@ -224,6 +244,9 @@ L'**EDR** (*Endpoint Detection and Response*, détection et réponse sur les pos
 
 ---
 
+
+:::
+
 ## 9. Étage 7 — Répondre et reprendre
 
 - **Le plan de réponse à incident** : qui prévenir, qui décide, comment isoler, qui parle à l'extérieur, quelles obligations de déclaration. Écrit **avant** la crise, quand on a la tête froide.
@@ -244,6 +267,9 @@ L'**EDR** (*Endpoint Detection and Response*, détection et réponse sur les pos
 | **Audit** | Compare votre organisation à un référentiel (IEC 62443, NIS2, ISO 27001). | Vérifier chaque câble : il regarde surtout l'organisation et les preuves. | L'**inspection** des services de sécurité. |
 
 ---
+
+
+:::
 
 ## 11. Les idées reçues à oublier
 

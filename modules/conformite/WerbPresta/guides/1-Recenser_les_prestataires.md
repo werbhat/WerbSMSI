@@ -7,6 +7,12 @@ WerbPresta est la **liste de référence des prestataires** du site. Ce guide se
 
 ---
 
+:::debutant En une phrase
+
+Vos prestataires utilisent vos systèmes et les ont souvent configurés : ils font partie de votre **surface d'attaque**. WerbPresta garde la liste de référence de qui intervient, où et comment.
+
+:::
+
 ## 1. Créer la base et la rattacher au site
 
 1. **✨ Nouvelle base**, puis *⚙️ Base › Intégration WerbSMSI* : **Choisir l'espace…**, choisir le site, **Rattacher**.
@@ -40,6 +46,8 @@ Les comptes à privilège et les comptes génériques d'un prestataire s'énumè
 
 ---
 
+:::plus Lire la criticité
+
 ## 4. Lire la criticité
 
 Chaque fiche calcule une **criticité**, détaillée point par point :
@@ -56,6 +64,9 @@ Chaque fiche calcule une **criticité**, détaillée point par point :
 
 ---
 
+
+:::
+
 ## 5. Traiter les points d'attention
 
 WerbPresta signale, dans la fiche et au tableau de bord :
@@ -71,11 +82,16 @@ WerbPresta signale, dans la fiche et au tableau de bord :
 
 ---
 
+:::plus Au niveau du groupe
+
 ## 6. Au niveau du groupe
 
 Une base WerbPresta rattachée au **🏢 groupe** (*Intégration WerbSMSI*, choix « Groupe », fichier dans `groupe/conformite/`) ne tient pas de fiches : elle **consolide** les évaluations publiées par chaque site. Un même intégrateur présent sur plusieurs sites apparaît sur une seule ligne, avec son score par site, sa criticité la plus forte, ses accès à distance et ses écarts. C'est la vue de la direction ou du RSSI du groupe.
 
 La base du groupe tient aussi le **modèle de questionnaire commun** et le publie pour tous les sites. Chaque site le reçoit dans *📋 Modèle de questionnaire* et choisit de le reprendre : les cahiers d'exigences restent comparables d'un site à l'autre.
+
+
+:::
 
 ## 7. La suite
 

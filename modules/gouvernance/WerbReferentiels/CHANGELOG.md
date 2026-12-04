@@ -4,6 +4,11 @@ Toutes les évolutions notables de WerbReferentiels sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), numérotation [SemVer](https://semver.org/lang/fr/).
 
 
+## [1.9.3] — 2026-12
+
+### Modifié
+- Socle 1.17.0 : niveau de lecture des guides transmis par le portail.
+
 ## [1.9.2] — 2026-12
 
 ### Modifié

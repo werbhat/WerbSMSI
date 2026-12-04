@@ -5,6 +5,12 @@ WerbSMSI fonctionne **complet sans intelligence artificielle**. L'assistant IA e
 
 > Sans installation ni déclaration, rien ne change : le portail n'affiche aucun élément de l'assistant et n'envoie **aucune requête**.
 
+:::debutant À retenir
+
+Ce guide est **facultatif** : WerbSMSI fonctionne complet sans intelligence artificielle. L'assistant répond aux questions sur la démarche et les modules, **en citant ses sources**, sans que vos données quittent l'organisation. Tant qu'il n'est ni installé ni déclaré, il n'apparaît pas.
+
+:::
+
 ## 1. Ce que fait l'assistant, et ce qu'il ne fait pas
 
 | Il fait | Il ne fait pas |
@@ -16,6 +22,8 @@ WerbSMSI fonctionne **complet sans intelligence artificielle**. L'assistant IA e
 | Répondre selon vos droits : il ne s'appuie que sur ce que votre compte peut voir | Donner un avis juridique |
 
 Toute réponse porte la mention **« Réponse générée par une IA locale, à vérifier »**.
+
+:::plus Les trois conditions pour qu'il apparaisse
 
 ## 2. Les trois conditions pour qu'il apparaisse
 
@@ -30,6 +38,11 @@ Toute réponse porte la mention **« Réponse générée par une IA locale, à v
 | 🤖 Indisponible | Déclaré mais injoignable (arrêté, réseau) : le reste du portail fonctionne normalement |
 | 🤖 Identité refusée | La passerelle ne détient pas la clé déclarée : **aucune question ne lui est envoyée**. Prévenez l'administrateur du groupe |
 
+
+:::
+
+:::expert Déclarer l'assistant (administrateur du groupe)
+
 ## 3. Déclarer l'assistant (administrateur du groupe)
 
 *⚙️ Administration › Assistant IA* :
@@ -43,6 +56,9 @@ Toute réponse porte la mention **« Réponse générée par une IA locale, à v
 Chaque poste qui utilise l'assistant doit **approuver le certificat de l'autorité interne** du système IA (fichier `ac_werbsmsi_ai.crt`, commande indiquée lors de l'installation du kit), sans quoi Edge refuse la connexion et le bouton affiche « Indisponible ».
 
 Pour **arrêter** l'assistant : décocher *Assistant activé* et enregistrer. Le portail redevient exactement tel qu'il est sans IA.
+
+
+:::
 
 ## 4. Utiliser le panneau
 

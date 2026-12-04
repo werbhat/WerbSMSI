@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbRGPD v1.7.5 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbRGPD v1.8.0 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbRGPD</title>
 <meta name="application-name" content="WerbRGPD">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbRGPD v1.7.5 – Développé par @WerbHat">
+<meta name="generator" content="WerbRGPD v1.8.0 – Développé par @WerbHat">
 <meta name="description" content="Conformité RGPD d'un site : registre des traitements, violations de données (72 h), demandes d'exercice des droits, sous-traitants">
 <style>/*! WerbRGPD – Développé par @WerbHat */
 :root {
@@ -164,7 +164,7 @@ label.chk-in input { width: auto; }
 <div id="datalists" hidden></div>
 <input type="file" id="file-input" hidden>
 <script>window.BUILD_DATE="décembre 2026";</script>
-<script>window.WERB_GUIDES = [{ fichier: "1-Tenir_la_conformite_RGPD_du_site.md", texte: "<!-- WerbRGPD – Développé par @WerbHat -->\n# Tenir la conformité RGPD du site\n\nLe RGPD ne demande plus de déclarer ses fichiers : il demande d'**être conforme et de pouvoir le prouver** à tout moment. Pour un site industriel, la preuve tient en quatre registres : les traitements, les violations de données, les demandes des personnes et les sous-traitants. WerbRGPD les tient pour le site, relie chaque traitement à l'inventaire de WerbMap (où sont les données) et aux prestataires de WerbPresta (qui y accède), et calcule les délais que le règlement impose.\n\nLe référentiel **RGPD** de WerbReferentiels explique le règlement en détail ; ce guide explique comment s'en servir ici.\n\n## 1. Mettre en place\n\n1. **Intégration WerbSMSI** : ouvrez l'espace, rattachez la base au site. Les SI et actifs publiés par WerbMap et les prestataires publiés par WerbPresta sont copiés dans la base. Rangez la base dans `sites/<CODE>/conformite/`.\n2. **Organisme et référentiels** : indiquez le responsable de traitement (l'entité), le DPO du groupe, le **référent RGPD du site** et le contact pour l'exercice des droits.\n3. Les **catégories de personnes et de données** sont des listes de choix du groupe ; le site peut en ajouter.\n\n## 2. Le registre des traitements\n\nUne fiche par traitement, c'est-à-dire par **finalité** : « contrôle d'accès par badge », « vidéosurveillance », « journaux des opérateurs de la supervision », « gestion du personnel du site ». N'oubliez pas les traitements qu'on ne voit pas : badges, caméras, comptes nominatifs dans l'OT, registre des visiteurs, géolocalisation des véhicules.\n\n| Rubrique | Ce que le module vérifie |\n|---|---|\n| Finalité et **base légale** | Base choisie ; intérêt légitime documenté ; alerte si le consentement est la base pour des salariés |\n| Personnes, données, **données sensibles** | Exception de l'article 9 indiquée dès qu'une donnée sensible est cochée |\n| Destinataires, **sous-traitants**, transferts | Clause de l'article 28 signée ; garantie pour un transfert hors de l'Union |\n| **Durée de conservation** | Durée fixée |\n| Mesures de sécurité | Décrites |\n| **Où sont les données** | SI et actifs de WerbMap cochés ; signalé si un élément disparaît de WerbMap |\n| **AIPD** | Critères du CEPD cochés : à partir de deux (les données sensibles comptent pour un), l'AIPD est requise et suivie |\n\nUn traitement qui n'existe plus passe à l'état **Arrêté** (il reste au registre) ; l'**archivage** le sort du registre sans réattribuer son identifiant.\n\n## 3. Les violations de données\n\nToute violation est inscrite, **même sans notification** : c'est une obligation (article 33.5).\n\n1. **➕ Violation** : la date et l'heure de découverte sont posées à l'instant ; le délai de **72 heures** vers la CNIL en part.\n2. Décrivez les faits, la **nature** (confidentialité, intégrité, disponibilité) et les **traitements** touchés.\n3. Évaluez le **risque pour les personnes** :\n   - *aucun risque* : documentez pourquoi, pas de notification ;\n   - *risque* : notification à la CNIL ; le module affiche les **heures restantes**, puis le **retard** ;\n   - *risque élevé* : notification **et** information des personnes, ou motif de l'exception.\n4. Cochez **« Notifiée à la CNIL »** (la date et l'heure sont posées) et indiquez la référence. Une notification après 72 h demande un **motif du retard**.\n5. Si l'incident est aussi un **incident NIS2**, cochez-le : le signalement à l'ANSSI suit son propre calendrier (24 h, 72 h, un mois).\n\nLe tableau de bord met en tête les violations à notifier.\n\n## 4. Les demandes d'exercice des droits\n\n**➕ Demande** : date de réception, droit exercé, traitements concernés. Le module calcule l'échéance d'**un mois**, ou trois mois si vous cochez la prolongation (à motiver et à annoncer à la personne dans le premier mois). Une demande non répondue à l'échéance est signalée.\n\nDécrivez le demandeur sans données superflues (« salarié, atelier 2 ») : la base décrit la demande, elle n'est pas un fichier de personnes.\n\n## 5. Les sous-traitants\n\nLes prestataires publiés par WerbPresta apparaissent en bas de la page **Sous-traitants** : **➕ Sous-traitant** reprend ceux qui peuvent accéder à des données personnelles (télémaintenance, gardiennage, éditeur en SaaS). Suivez pour chacun la clause de l'article 28 (signée, en cours, absente), le transfert hors de l'Union et le délai de notification des violations prévu au contrat. Puis cochez-le dans la fiche des traitements qu'il touche.\n\n## 6. Prouver\n\n- Le **tableau de bord** liste les points d'attention : traitement incomplet, AIPD à faire, violation à notifier, demande en retard, sous-traitant sans clause.\n- **📊 Export Excel** produit le registre des traitements et les autres tableaux, à présenter en contrôle ou au DPO du groupe. Le classeur est en diffusion restreinte.\n\n## Bonnes pratiques\n\n- **Commencer par le terrain** : faire le tour du site avec le responsable sûreté, le responsable RH et le responsable OT, plutôt que de partir des logiciels.\n- **Appliquer les durées** : une purge automatique vaut mieux qu'une durée écrite ; pensez aux exports Excel et aux boîtes de messagerie.\n- **Préparer la violation avant qu'elle arrive** : qui décide, qui notifie, avec quel modèle ; exercez-vous une fois par an avec la procédure de crise.\n- **Comptes nominatifs dans l'OT** : meilleure sécurité et traçabilité légitime, à condition d'inscrire le traitement et de ne pas le détourner vers l'évaluation des personnes.\n" }];
+<script>window.WERB_GUIDES = [{ fichier: "1-Tenir_la_conformite_RGPD_du_site.md", texte: "<!-- WerbRGPD – Développé par @WerbHat -->\n# Tenir la conformité RGPD du site\n\nLe RGPD ne demande plus de déclarer ses fichiers : il demande d'**être conforme et de pouvoir le prouver** à tout moment. Pour un site industriel, la preuve tient en quatre registres : les traitements, les violations de données, les demandes des personnes et les sous-traitants. WerbRGPD les tient pour le site, relie chaque traitement à l'inventaire de WerbMap (où sont les données) et aux prestataires de WerbPresta (qui y accède), et calcule les délais que le règlement impose.\n\nLe référentiel **RGPD** de WerbReferentiels explique le règlement en détail ; ce guide explique comment s'en servir ici.\n\n:::debutant En une phrase\n\nLe RGPD ne demande plus de déclarer ses fichiers : il demande d'**être conforme et de pouvoir le prouver**. Quatre registres suffisent : traitements, violations de données, demandes des personnes, sous-traitants.\n\n:::\n\n## 1. Mettre en place\n\n1. **Intégration WerbSMSI** : ouvrez l'espace, rattachez la base au site. Les SI et actifs publiés par WerbMap et les prestataires publiés par WerbPresta sont copiés dans la base. Rangez la base dans `sites/<CODE>/conformite/`.\n2. **Organisme et référentiels** : indiquez le responsable de traitement (l'entité), le DPO du groupe, le **référent RGPD du site** et le contact pour l'exercice des droits.\n3. Les **catégories de personnes et de données** sont des listes de choix du groupe ; le site peut en ajouter.\n\n## 2. Le registre des traitements\n\nUne fiche par traitement, c'est-à-dire par **finalité** : « contrôle d'accès par badge », « vidéosurveillance », « journaux des opérateurs de la supervision », « gestion du personnel du site ». N'oubliez pas les traitements qu'on ne voit pas : badges, caméras, comptes nominatifs dans l'OT, registre des visiteurs, géolocalisation des véhicules.\n\n| Rubrique | Ce que le module vérifie |\n|---|---|\n| Finalité et **base légale** | Base choisie ; intérêt légitime documenté ; alerte si le consentement est la base pour des salariés |\n| Personnes, données, **données sensibles** | Exception de l'article 9 indiquée dès qu'une donnée sensible est cochée |\n| Destinataires, **sous-traitants**, transferts | Clause de l'article 28 signée ; garantie pour un transfert hors de l'Union |\n| **Durée de conservation** | Durée fixée |\n| Mesures de sécurité | Décrites |\n| **Où sont les données** | SI et actifs de WerbMap cochés ; signalé si un élément disparaît de WerbMap |\n| **AIPD** | Critères du CEPD cochés : à partir de deux (les données sensibles comptent pour un), l'AIPD est requise et suivie |\n\nUn traitement qui n'existe plus passe à l'état **Arrêté** (il reste au registre) ; l'**archivage** le sort du registre sans réattribuer son identifiant.\n\n:::plus Les violations de données\n\n## 3. Les violations de données\n\nToute violation est inscrite, **même sans notification** : c'est une obligation (article 33.5).\n\n1. **➕ Violation** : la date et l'heure de découverte sont posées à l'instant ; le délai de **72 heures** vers la CNIL en part.\n2. Décrivez les faits, la **nature** (confidentialité, intégrité, disponibilité) et les **traitements** touchés.\n3. Évaluez le **risque pour les personnes** :\n   - *aucun risque* : documentez pourquoi, pas de notification ;\n   - *risque* : notification à la CNIL ; le module affiche les **heures restantes**, puis le **retard** ;\n   - *risque élevé* : notification **et** information des personnes, ou motif de l'exception.\n4. Cochez **« Notifiée à la CNIL »** (la date et l'heure sont posées) et indiquez la référence. Une notification après 72 h demande un **motif du retard**.\n5. Si l'incident est aussi un **incident NIS2**, cochez-le : le signalement à l'ANSSI suit son propre calendrier (24 h, 72 h, un mois).\n\nLe tableau de bord met en tête les violations à notifier.\n\n\n:::\n\n:::plus Les demandes d'exercice des droits\n\n## 4. Les demandes d'exercice des droits\n\n**➕ Demande** : date de réception, droit exercé, traitements concernés. Le module calcule l'échéance d'**un mois**, ou trois mois si vous cochez la prolongation (à motiver et à annoncer à la personne dans le premier mois). Une demande non répondue à l'échéance est signalée.\n\nDécrivez le demandeur sans données superflues (« salarié, atelier 2 ») : la base décrit la demande, elle n'est pas un fichier de personnes.\n\n\n:::\n\n:::plus Les sous-traitants\n\n## 5. Les sous-traitants\n\nLes prestataires publiés par WerbPresta apparaissent en bas de la page **Sous-traitants** : **➕ Sous-traitant** reprend ceux qui peuvent accéder à des données personnelles (télémaintenance, gardiennage, éditeur en SaaS). Suivez pour chacun la clause de l'article 28 (signée, en cours, absente), le transfert hors de l'Union et le délai de notification des violations prévu au contrat. Puis cochez-le dans la fiche des traitements qu'il touche.\n\n\n:::\n\n:::plus Prouver\n\n## 6. Prouver\n\n- Le **tableau de bord** liste les points d'attention : traitement incomplet, AIPD à faire, violation à notifier, demande en retard, sous-traitant sans clause.\n- **📊 Export Excel** produit le registre des traitements et les autres tableaux, à présenter en contrôle ou au DPO du groupe. Le classeur est en diffusion restreinte.\n\n\n:::\n\n## Bonnes pratiques\n\n- **Commencer par le terrain** : faire le tour du site avec le responsable sûreté, le responsable RH et le responsable OT, plutôt que de partir des logiciels.\n- **Appliquer les durées** : une purge automatique vaut mieux qu'une durée écrite ; pensez aux exports Excel et aux boîtes de messagerie.\n- **Préparer la violation avant qu'elle arrive** : qui décide, qui notifie, avec quel modèle ; exercez-vous une fois par an avec la procédure de crise.\n- **Comptes nominatifs dans l'OT** : meilleure sécurité et traçabilité légitime, à condition d'inscrire le traitement et de ne pas le détourner vers l'évaluation des personnes.\n" }];
 window.WERB_EXEMPLE = { nom: "Exemple_LYON.werbrgpd.json", texte: "{\n \"format\": \"WERBRGPD\",\n \"schema\": 1,\n \"famille\": \"WERBSMSI\",\n \"meta\": {\n  \"produit\": \"WerbRGPD\",\n  \"appVersion\": \"1.0.0\",\n  \"auteur\": \"@WerbHat\",\n  \"generateur\": \"WerbRGPD v1.0.0 – Développé par @WerbHat\",\n  \"creeLe\": \"2026-01-15\",\n  \"modifieLe\": \"2026-01-15T08:00:00Z\",\n  \"modifiePar\": \"Exemple\",\n  \"groupeId\": \"e6a47cd7-77fe-463f-b6ea-b50ff390bfc7\",\n  \"portee\": \"site\",\n  \"site\": \"LYON\"\n },\n \"verrou\": null,\n \"journal\": [\n  {\n   \"date\": \"2026-01-15T08:00:00Z\",\n   \"par\": \"Exemple\",\n   \"action\": \"Création\",\n   \"objet\": \"Base\",\n   \"element\": \"\",\n   \"champ\": \"\",\n   \"avant\": \"\",\n   \"apres\": \"Base RGPD d'exemple fictive\"\n  }\n ],\n \"data\": {\n  \"site\": {\n   \"nom\": \"LYON – Usine de Lyon (fictive)\"\n  },\n  \"organisme\": {\n   \"responsable\": \"Groupe Démo Industrie (fictif)\",\n   \"dpo\": \"DPO du groupe (fictif)\",\n   \"referent\": \"Correspondant cybersécurité de site\",\n   \"contact\": \"rgpd@exemple.fr\"\n  },\n  \"traitements\": [\n   {\n    \"nom\": \"Contrôle d'accès par badge\",\n    \"finalite\": \"Contrôler l'accès au site et aux zones de production, sécurité des personnes et des biens.\",\n    \"base\": \"interet\",\n    \"interet\": \"Sécurité du site industriel ; impact limité : pas de biométrie, passages consultés par le seul service sécurité, conservation courte.\",\n    \"personnes\": [\n     \"Salariés\",\n     \"Intérimaires\",\n     \"Prestataires sur site\",\n     \"Visiteurs\"\n    ],\n    \"donnees\": [\n     \"Identité, état civil\",\n     \"Numéro de badge, identifiant\",\n     \"Photo\"\n    ],\n    \"sensibles\": [],\n    \"justifSensibles\": \"\",\n    \"destinataires\": \"Service sécurité ; ressources humaines en cas d'enquête ; société de gardiennage\",\n    \"sousTraitants\": [\n     \"ST-001\"\n    ],\n    \"horsUE\": false,\n    \"pays\": \"\",\n    \"garantie\": \"\",\n    \"conservation\": \"Badge : durée de l'habilitation ; passages : 3 mois\",\n    \"mesures\": \"Accès nominatifs au logiciel, journalisation, serveur en zone protégée, sauvegarde quotidienne\",\n    \"sis\": [],\n    \"actifs\": [],\n    \"criteres\": [],\n    \"aipd\": \"\",\n    \"aipdLe\": \"\",\n    \"responsable\": \"Responsable sûreté du site (fictif)\",\n    \"statut\": \"actif\",\n    \"majLe\": \"2026-01-15\",\n    \"commentaire\": \"\",\n    \"id\": \"TRT-001\"\n   },\n   {\n    \"nom\": \"Vidéosurveillance du site\",\n    \"finalite\": \"Sécurité des biens et des personnes ; sûreté des accès et des zones de stockage.\",\n    \"base\": \"interet\",\n    \"interet\": \"Prévention des vols et intrusions ; pas de caméra sur les postes de travail ni en salle de pause ; information par panneaux.\",\n    \"personnes\": [\n     \"Salariés\",\n     \"Intérimaires\",\n     \"Prestataires sur site\",\n     \"Visiteurs\",\n     \"Public, riverains\"\n    ],\n    \"donnees\": [\n     \"Images, vidéo\"\n    ],\n    \"sensibles\": [],\n    \"justifSensibles\": \"\",\n    \"destinataires\": \"Service sécurité ; forces de l'ordre sur réquisition\",\n    \"sousTraitants\": [\n     \"ST-001\"\n    ],\n    \"horsUE\": false,\n    \"pays\": \"\",\n    \"garantie\": \"\",\n    \"conservation\": \"30 jours, sauf extraction pour un incident\",\n    \"mesures\": \"Enregistreur en local technique fermé, accès nominatif aux images, journal des consultations\",\n    \"sis\": [],\n    \"actifs\": [],\n    \"criteres\": [\n     \"surveillance\",\n     \"vulnerables\"\n    ],\n    \"aipd\": \"faite\",\n    \"aipdLe\": \"2025-09-15\",\n    \"responsable\": \"Responsable sûreté du site (fictif)\",\n    \"statut\": \"actif\",\n    \"majLe\": \"2026-01-15\",\n    \"commentaire\": \"CSE informé et consulté en septembre 2025.\",\n    \"id\": \"TRT-002\"\n   },\n   {\n    \"nom\": \"Journaux des opérateurs de la supervision\",\n    \"finalite\": \"Traçabilité des commandes passées sur le procédé et cybersécurité de la supervision de la ligne 2.\",\n    \"base\": \"interet\",\n    \"interet\": \"Sécurité du procédé et des systèmes ; pas d'usage pour l'évaluation individuelle des opérateurs.\",\n    \"personnes\": [\n     \"Salariés\",\n     \"Intérimaires\",\n     \"Prestataires sur site\"\n    ],\n    \"donnees\": [\n     \"Numéro de badge, identifiant\",\n     \"Données de connexion, journaux\"\n    ],\n    \"sensibles\": [],\n    \"justifSensibles\": \"\",\n    \"destinataires\": \"Responsable de production, correspondant cybersécurité, intégrateur de la supervision (maintenance)\",\n    \"sousTraitants\": [\n     \"ST-002\"\n    ],\n    \"horsUE\": false,\n    \"pays\": \"\",\n    \"garantie\": \"\",\n    \"conservation\": \"12 mois\",\n    \"mesures\": \"Comptes nominatifs, journaux sur l'historien, accès en lecture limité\",\n    \"sis\": [\n     \"SI-SUPERVISION\"\n    ],\n    \"actifs\": [\n     \"SRV_SCADA01\",\n     \"VM_HIST01\"\n    ],\n    \"criteres\": [],\n    \"aipd\": \"\",\n    \"aipdLe\": \"\",\n    \"responsable\": \"Responsable de production (fictif)\",\n    \"statut\": \"actif\",\n    \"majLe\": \"2026-01-15\",\n    \"commentaire\": \"\",\n    \"id\": \"TRT-003\"\n   },\n   {\n    \"nom\": \"Gestion administrative du personnel du site\",\n    \"finalite\": \"Gestion des contrats, des absences, des habilitations et de la paie du personnel du site.\",\n    \"base\": \"contrat\",\n    \"interet\": \"\",\n    \"personnes\": [\n     \"Salariés\",\n     \"Intérimaires\"\n    ],\n    \"donnees\": [\n     \"Identité, état civil\",\n     \"Coordonnées\",\n     \"Vie professionnelle\",\n     \"Données économiques et financières\"\n    ],\n    \"sensibles\": [\n     \"Santé\"\n    ],\n    \"justifSensibles\": \"Obligations en droit du travail : aptitudes, accidents du travail (article 9.2 b) ; diagnostic réservé à la médecine du travail.\",\n    \"destinataires\": \"Ressources humaines du site et du groupe ; organismes sociaux ; éditeur du logiciel de paie\",\n    \"sousTraitants\": [\n     \"ST-003\"\n    ],\n    \"horsUE\": false,\n    \"pays\": \"\",\n    \"garantie\": \"\",\n    \"conservation\": \"Durée du contrat, puis archivage selon les délais de prescription (5 ans pour la paie)\",\n    \"mesures\": \"Logiciel RH en SaaS, authentification forte, droits par profil\",\n    \"sis\": [],\n    \"actifs\": [],\n    \"criteres\": [],\n    \"aipd\": \"\",\n    \"aipdLe\": \"\",\n    \"responsable\": \"Responsable RH du site (fictif)\",\n    \"statut\": \"actif\",\n    \"majLe\": \"2026-01-15\",\n    \"commentaire\": \"\",\n    \"id\": \"TRT-004\"\n   },\n   {\n    \"nom\": \"Registre des visiteurs\",\n    \"finalite\": \"Accueil et sécurité des visiteurs, plan de prévention.\",\n    \"base\": \"obligation\",\n    \"interet\": \"\",\n    \"personnes\": [\n     \"Visiteurs\",\n     \"Prestataires sur site\"\n    ],\n    \"donnees\": [\n     \"Identité, état civil\",\n     \"Coordonnées\"\n    ],\n    \"sensibles\": [],\n    \"justifSensibles\": \"\",\n    \"destinataires\": \"Accueil, service sécurité\",\n    \"sousTraitants\": [],\n    \"horsUE\": false,\n    \"pays\": \"\",\n    \"garantie\": \"\",\n    \"conservation\": \"\",\n    \"mesures\": \"Registre papier rangé à l'accueil\",\n    \"sis\": [],\n    \"actifs\": [],\n    \"criteres\": [],\n    \"aipd\": \"\",\n    \"aipdLe\": \"\",\n    \"responsable\": \"Accueil du site\",\n    \"statut\": \"actif\",\n    \"majLe\": \"2026-01-15\",\n    \"commentaire\": \"\",\n    \"id\": \"TRT-005\"\n   },\n   {\n    \"nom\": \"Géolocalisation des véhicules de maintenance\",\n    \"finalite\": \"Optimiser les interventions sur les sites distants et assurer la sécurité des techniciens isolés.\",\n    \"base\": \"interet\",\n    \"interet\": \"\",\n    \"personnes\": [\n     \"Salariés\"\n    ],\n    \"donnees\": [\n     \"Localisation\",\n     \"Identité, état civil\"\n    ],\n    \"sensibles\": [],\n    \"justifSensibles\": \"\",\n    \"destinataires\": \"Responsable maintenance\",\n    \"sousTraitants\": [],\n    \"horsUE\": false,\n    \"pays\": \"\",\n    \"garantie\": \"\",\n    \"conservation\": \"2 mois\",\n    \"mesures\": \"\",\n    \"sis\": [],\n    \"actifs\": [],\n    \"criteres\": [\n     \"surveillance\",\n     \"vulnerables\"\n    ],\n    \"aipd\": \"afaire\",\n    \"aipdLe\": \"\",\n    \"responsable\": \"Responsable maintenance (fictif)\",\n    \"statut\": \"projet\",\n    \"majLe\": \"2026-01-15\",\n    \"commentaire\": \"\",\n    \"id\": \"TRT-006\"\n   }\n  ],\n  \"violations\": [\n   {\n    \"id\": \"VIO-001\",\n    \"titre\": \"Export RH envoyé au mauvais destinataire\",\n    \"decouverteLe\": \"2026-03-10T10:15\",\n    \"description\": \"Fichier Excel des absences du mois envoyé par erreur à un fournisseur ; destinataire contacté, suppression confirmée par écrit.\",\n    \"natures\": [\n     \"confidentialite\"\n    ],\n    \"traitements\": [\n     \"TRT-004\"\n    ],\n    \"personnesNb\": \"42\",\n    \"risque\": \"risque\",\n    \"cnil\": true,\n    \"cnilLe\": \"2026-03-12T16:40\",\n    \"cnilRef\": \"(référence fictive)\",\n    \"retard\": \"\",\n    \"informees\": false,\n    \"informeesLe\": \"\",\n    \"motifNonInfo\": \"\",\n    \"nis2\": false,\n    \"mesures\": \"Suppression confirmée ; rappel des consignes d'envoi ; chiffrement des pièces jointes RH.\",\n    \"close\": true,\n    \"closeLe\": \"2026-04-02\"\n   },\n   {\n    \"id\": \"VIO-002\",\n    \"titre\": \"Perte d'une clé USB chiffrée\",\n    \"decouverteLe\": \"2026-06-03T08:30\",\n    \"description\": \"Clé USB chiffrée contenant des plannings d'équipe perdue lors d'un déplacement.\",\n    \"natures\": [\n     \"disponibilite\",\n     \"confidentialite\"\n    ],\n    \"traitements\": [\n     \"TRT-004\"\n    ],\n    \"personnesNb\": \"25\",\n    \"risque\": \"aucun\",\n    \"cnil\": false,\n    \"cnilLe\": \"\",\n    \"cnilRef\": \"\",\n    \"retard\": \"\",\n    \"informees\": false,\n    \"informeesLe\": \"\",\n    \"motifNonInfo\": \"\",\n    \"nis2\": false,\n    \"mesures\": \"Chiffrement intégral : données inexploitables ; copie disponible sur le serveur. Documentée sans notification.\",\n    \"close\": true,\n    \"closeLe\": \"2026-06-03\"\n   },\n   {\n    \"id\": \"VIO-003\",\n    \"titre\": \"Accès non autorisé à l'enregistreur vidéo\",\n    \"decouverteLe\": \"2026-11-02T09:00\",\n    \"description\": \"Compte par défaut de l'enregistreur vidéo resté actif ; connexion depuis un poste non autorisé constatée dans les journaux.\",\n    \"natures\": [\n     \"confidentialite\"\n    ],\n    \"traitements\": [\n     \"TRT-002\"\n    ],\n    \"personnesNb\": \"estimation : 150\",\n    \"risque\": \"risque\",\n    \"cnil\": false,\n    \"cnilLe\": \"\",\n    \"cnilRef\": \"\",\n    \"retard\": \"\",\n    \"informees\": false,\n    \"informeesLe\": \"\",\n    \"motifNonInfo\": \"\",\n    \"nis2\": false,\n    \"mesures\": \"Compte désactivé, mot de passe changé, enregistreur isolé du réseau bureautique.\",\n    \"close\": false,\n    \"closeLe\": \"\"\n   }\n  ],\n  \"demandes\": [\n   {\n    \"id\": \"DRT-001\",\n    \"recueLe\": \"2026-04-07\",\n    \"demandeur\": \"Salarié, atelier 2\",\n    \"droit\": \"acces\",\n    \"traitements\": [\n     \"TRT-001\"\n    ],\n    \"identite\": true,\n    \"prolongee\": false,\n    \"motifProlongation\": \"\",\n    \"statut\": \"repondue\",\n    \"reponduLe\": \"2026-04-21\",\n    \"reponse\": \"Extraction des passages des trois derniers mois transmise en main propre.\"\n   },\n   {\n    \"id\": \"DRT-002\",\n    \"recueLe\": \"2026-06-15\",\n    \"demandeur\": \"Ancien intérimaire\",\n    \"droit\": \"effacement\",\n    \"traitements\": [\n     \"TRT-004\",\n     \"TRT-001\"\n    ],\n    \"identite\": true,\n    \"prolongee\": false,\n    \"motifProlongation\": \"\",\n    \"statut\": \"repondue\",\n    \"reponduLe\": \"2026-07-02\",\n    \"reponse\": \"Badge et passages supprimés ; dossier de paie conservé (obligation légale), motif expliqué.\"\n   },\n   {\n    \"id\": \"DRT-003\",\n    \"recueLe\": \"2026-10-01\",\n    \"demandeur\": \"Salarié, maintenance\",\n    \"droit\": \"acces\",\n    \"traitements\": [\n     \"TRT-003\"\n    ],\n    \"identite\": false,\n    \"prolongee\": false,\n    \"motifProlongation\": \"\",\n    \"statut\": \"encours\",\n    \"reponduLe\": \"\",\n    \"reponse\": \"\"\n   }\n  ],\n  \"sousTraitants\": [\n   {\n    \"id\": \"ST-001\",\n    \"nom\": \"Société de gardiennage (fictive)\",\n    \"presta\": \"\",\n    \"service\": \"Gardiennage, levée de doute vidéo\",\n    \"contrat\": \"signe\",\n    \"contratLe\": \"2025-02-01\",\n    \"horsUE\": false,\n    \"pays\": \"\",\n    \"garantie\": \"\",\n    \"delaiH\": \"24\",\n    \"commentaire\": \"\"\n   },\n   {\n    \"id\": \"ST-002\",\n    \"nom\": \"Intégrateur fictif\",\n    \"presta\": \"PR-001\",\n    \"service\": \"Maintenance de la supervision (télémaintenance)\",\n    \"contrat\": \"encours\",\n    \"contratLe\": \"\",\n    \"horsUE\": false,\n    \"pays\": \"\",\n    \"garantie\": \"\",\n    \"delaiH\": \"\",\n    \"commentaire\": \"Avenant RGPD envoyé en octobre 2026.\"\n   },\n   {\n    \"id\": \"ST-003\",\n    \"nom\": \"Éditeur du logiciel de paie (fictif)\",\n    \"presta\": \"\",\n    \"service\": \"Logiciel RH et paie en SaaS\",\n    \"contrat\": \"signe\",\n    \"contratLe\": \"2024-11-12\",\n    \"horsUE\": true,\n    \"pays\": \"États-Unis (support)\",\n    \"garantie\": \"Clauses contractuelles types\",\n    \"delaiH\": \"48\",\n    \"commentaire\": \"\"\n   }\n  ],\n  \"archives\": {\n   \"traitements\": []\n  },\n  \"refs\": {\n   \"personnes\": [\n    \"Salariés\",\n    \"Intérimaires\",\n    \"Prestataires sur site\",\n    \"Visiteurs\",\n    \"Candidats\",\n    \"Clients\",\n    \"Contacts fournisseurs\",\n    \"Public, riverains\"\n   ],\n   \"donnees\": [\n    \"Identité, état civil\",\n    \"Coordonnées\",\n    \"Vie professionnelle\",\n    \"Numéro de badge, identifiant\",\n    \"Données de connexion, journaux\",\n    \"Images, vidéo\",\n    \"Localisation\",\n    \"Photo\",\n    \"Données économiques et financières\"\n   ]\n  },\n  \"listesGroupe\": {},\n  \"recus\": {\n   \"si\": {\n    \"items\": [\n     {\n      \"id\": \"SI-SUPERVISION\",\n      \"nom\": \"Supervision ligne 2\"\n     }\n    ],\n    \"majLe\": \"2026-01-15T08:00:00Z\"\n   },\n   \"actifs\": {\n    \"items\": [\n     {\n      \"id\": \"API_L2_01\",\n      \"type\": \"Automate\",\n      \"libelle\": \"Automate ligne 2\",\n      \"zone\": \"Z-PROC\"\n     },\n     {\n      \"id\": \"SW_CORE01\",\n      \"type\": \"Switch\",\n      \"libelle\": \"Commutateur de cœur OT\",\n      \"zone\": \"Z-SUP\"\n     },\n     {\n      \"id\": \"FW_OT01\",\n      \"type\": \"Pare-feu\",\n      \"libelle\": \"Pare-feu IT / OT\",\n      \"zone\": \"Z-SUP\"\n     },\n     {\n      \"id\": \"SRV_SCADA01\",\n      \"type\": \"Serveur\",\n      \"libelle\": \"Serveur de supervision\",\n      \"zone\": \"Z-SUP\"\n     },\n     {\n      \"id\": \"HYP_OT01\",\n      \"type\": \"Hyperviseur\",\n      \"libelle\": \"Hyperviseur OT\",\n      \"zone\": \"Z-SUP\"\n     },\n     {\n      \"id\": \"NAS_BCK01\",\n      \"type\": \"Serveur\",\n      \"libelle\": \"NAS de sauvegarde\",\n      \"zone\": \"Z-SUP\"\n     },\n     {\n      \"id\": \"PC_ING01\",\n      \"type\": \"Station de travail\",\n      \"libelle\": \"Poste d'ingénierie automatisme\",\n      \"zone\": \"Z-SUP\"\n     },\n     {\n      \"id\": \"VM_HIST01\",\n      \"type\": \"Machine virtuelle\",\n      \"libelle\": \"Historian\",\n      \"zone\": \"Z-SUP\"\n     },\n     {\n      \"id\": \"VM_AD01\",\n      \"type\": \"Machine virtuelle\",\n      \"libelle\": \"Contrôleur de domaine OT\",\n      \"zone\": \"Z-SUP\"\n     }\n    ],\n    \"majLe\": \"2026-01-15T08:00:00Z\"\n   },\n   \"prestataires\": {\n    \"items\": [\n     {\n      \"id\": \"PR-001\",\n      \"nom\": \"Intégrateur fictif\",\n      \"type\": \"Intégrateur\"\n     },\n     {\n      \"id\": \"PR-002\",\n      \"nom\": \"Mainteneur automatismes (fictif)\",\n      \"type\": \"Mainteneur\"\n     },\n     {\n      \"id\": \"PR-003\",\n      \"nom\": \"Télémaintenance pare-feu (fictive)\",\n      \"type\": \"Télémaintenance\"\n     }\n    ],\n    \"majLe\": \"2026-01-15T08:00:00Z\"\n   }\n  },\n  \"largeurs\": {}\n }\n}\n" };
 /*! WerbRGPD – Développé par @WerbHat */
 /* Identité du module : source unique utilisée par l'interface, le fichier de données et tous les exports.
@@ -173,7 +173,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbRGPD";
-  const version = "1.7.5";
+  const version = "1.8.0";
   return {
     id: "werbrgpd",
     produit, version, auteur: "@WerbHat", signature,
@@ -192,13 +192,13 @@ const WERB = Object.freeze((() => {
 window.WERB = WERB;
 console.info(`%c${WERB.produit}%c v${WERB.version} — ${WERB.signature}`, "font-weight:bold;color:#1f3864", "color:#595959");
 
-/*! WerbSMSI socle 1.16.0 – Développé par @WerbHat */
+/*! WerbSMSI socle 1.17.0 – Développé par @WerbHat */
 /* Fonctions communes à tous les modules WerbSMSI (charte 1.0).
    Copier ce fichier tel quel dans sources/src/ : ne pas le modifier dans un module,
    faire évoluer la version de la charte à la place.
    Prérequis : signature.js chargé avant (objet global WERB). */
 const WerbSocle = Object.freeze((() => {
-  const VERSION = "1.16.0";
+  const VERSION = "1.17.0";
   const FAMILLE = "WERBSMSI";
   const TAILLE_MAX = 20 * 1024 * 1024;
   const prefixe = () => `werb.${WERB.id}.`;
@@ -1388,12 +1388,16 @@ const WerbSocle = Object.freeze((() => {
   // En file://, Edge ne retient pas le dernier dossier choisi : on accepte donc le dossier de l'espace, du site ou du module.
   const nomInitial = nomDuLien();
   const ticketInitial = (d => (d && typeof d.t === "string" ? d.t : ""))(lireLien());
+  // Niveau de lecture des guides transmis par le portail (1.17.0, champ nv : decouverte, pratique ou expert), lu au chargement
+  const NIVEAUX_LECTURE = ["decouverte", "pratique", "expert"];
+  const niveauInitial = (d => (d && NIVEAUX_LECTURE.includes(d.nv) ? d.nv : ""))(lireLien());
   const lien = Object.freeze({
     // theme (facultatif) : mode choisi dans le portail (« clair » ou « sombre » ; « auto » n'est pas transmis), §7.5
     // utilisateur (facultatif, 1.10.0) : nom saisi une fois dans le portail ; le module n'affiche pas son écran « Votre nom », §5.5
     // sigle, organisation, siteNom (facultatifs, 1.12.0) : nommage des fichiers exportés et titres (§7.8) quand l'espace n'est pas ouvert dans le module
-    creer(url, { groupeId, fichier, site = "", libelle = "", espace: nomEspace = "", theme: th = "", utilisateur: u = "", sigle = "", organisation = "", siteNom = "", ticket: t = "" }) {
+    creer(url, { groupeId, fichier, site = "", libelle = "", espace: nomEspace = "", theme: th = "", utilisateur: u = "", sigle = "", organisation = "", siteNom = "", ticket: t = "", niveau: nv = "" }) {
       const d = { g: groupeId, f: fichier, s: site, l: libelle, e: nomEspace };
+      if (NIVEAUX_LECTURE.includes(nv)) d.nv = nv;
       if (sigle) d.gs = String(sigle); if (organisation) d.go = String(organisation); if (siteNom) d.sn = String(siteNom);
       if (th === "clair" || th === "sombre") d.th = th;
       if (nettoyerNom(u)) d.u = nettoyerNom(u);
@@ -1408,8 +1412,9 @@ const WerbSocle = Object.freeze((() => {
     // Lien vers un module sans base : seulement le thème choisi dans le portail (rien si « auto »)
     avecTheme(url, th) { return lien.avecContexte(url, { theme: th }); },
     // Lien vers un module sans base : thème et nom de l'utilisateur identifié dans le portail (1.10.0) ; url seule s'il n'y a rien à transmettre
-    avecContexte(url, { theme: th = "", utilisateur: u = "", sigle = "", organisation = "", ticket: t = "" } = {}) {
+    avecContexte(url, { theme: th = "", utilisateur: u = "", sigle = "", organisation = "", ticket: t = "", niveau: nv = "" } = {}) {
       const d = {};
+      if (NIVEAUX_LECTURE.includes(nv)) d.nv = nv;
       if (sigle) d.gs = String(sigle); if (organisation) d.go = String(organisation);
       if (th === "clair" || th === "sombre") d.th = th;
       if (nettoyerNom(u)) d.u = nettoyerNom(u);
@@ -1423,6 +1428,8 @@ const WerbSocle = Object.freeze((() => {
     utilisateur() { return nomInitial; },
     // Ticket du compte connecté dans le portail (1.13.0, §5.10), lu au chargement : à vérifier par comptes.verifierTicket() une fois l'espace ouvert
     ticket() { return ticketInitial; },
+    // Niveau de lecture des guides transmis par le portail (1.17.0), lu au chargement ; « » s'il n'y en a pas
+    niveau() { return niveauInitial; },
     nettoyerNom,
     effacer() { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* sans effet */ } },
     // Dossiers que l'utilisateur peut choisir pour atteindre la base : espace, puis chaque dossier du chemin (site, module).
@@ -1912,7 +1919,7 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
 })());
 window.WerbSocle = WerbSocle;
 
-/*! WerbSMSI guides 1.2.0 – Développé par @WerbHat */
+/*! WerbSMSI guides 1.4.0 – Développé par @WerbHat */
 /* Guides d'accompagnement des modules WerbSMSI (charte §7.4) : documents Markdown rangés dans le dossier guides/ du module,
    intégrés au livrable par le build (window.WERB_GUIDES = [{ fichier, texte }]) et affichés en mode lecture dans le menu ❓ Aide.
    Un fichier peut être rangé dans un sous-dossier (« 1-ANSSI/0-carte.md ») : les guides sont alors regroupés par dossier
@@ -1924,9 +1931,19 @@ window.WerbSocle = WerbSocle;
    interne, ancre ignorée). Tout le HTML du texte est échappé, sauf les commentaires
    <!-- … --> placés entre deux blocs, qui ne sont pas affichés ; le premier porte la signature du guide (charte §7.4).
    Thème clair / sombre (charte §7.5, 1.2.0) : fonds sur les variables communes (--card, --info-bg…, repli clair), valeurs sombres
-   propres au lecteur à l'écran seulement ; titres sous texte blanc sur --navy-fond ; impression en clair. */
+   propres au lecteur à l'écran seulement ; titres sous texte blanc sur --navy-fond ; impression en clair.
+   Images (1.3.0) : une ligne seule « ![légende](images/schema.svg) » affiche une figure légendée, agrandie au clic. L'image est
+   rangée dans le dossier des guides (images/ par exemple) et intégrée au livrable par le build en data: URI
+   (window.WERB_GUIDES_IMAGES = { "images/schema.svg": "data:image/svg+xml;base64,…" }) : rien n'est chargé hors de la page
+   (CSP img-src data:). Seuls les formats SVG, PNG, JPEG et WebP sont acceptés ; une image absente est signalée à sa place.
+   L'image porte son propre fond (opaque) : le lecteur n'en ajoute pas, et l'atténue légèrement en thème sombre.
+   Niveaux de lecture (1.4.0) : un guide s'adapte à son lecteur sans fichier séparé. Le texte de base est lisible par tous ; des zones
+   repliables, écrites « :::debutant Titre », « :::plus Titre » ou « :::expert Titre » et fermées par « ::: », s'ouvrent selon le niveau
+   choisi en haut du guide : 🌱 Découverte (zones « En termes simples » ouvertes), 🧭 Pratique (zones « Aller plus loin » ouvertes),
+   🛡️ Expert (zones « Aller plus loin » et « Pour les experts » ouvertes). Le niveau est gardé pour la session ; à défaut, celui que le portail transmet (parcours de l'espace),
+   sinon Pratique. Les titres d'une zone figurent au sommaire ; un lien du sommaire ouvre la zone qui le contient. */
 const WerbGuides = Object.freeze((() => {
-  const VERSION = "1.1.0";
+  const VERSION = "1.4.0";
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const sansAccent = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
 
@@ -1941,6 +1958,18 @@ const WerbGuides = Object.freeze((() => {
       if (p === "..") parts.pop(); else if (p && p !== ".") parts.push(p);
     }
     return parts.join("/");
+  }
+  // Image d'un guide, intégrée par le build : data: URI d'une image (SVG, PNG, JPEG, WebP), sinon null
+  const RE_IMAGE = /^data:image\/(?:svg\+xml|png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/;
+  function image(url) {
+    const imgs = globalThis.WERB_GUIDES_IMAGES && typeof globalThis.WERB_GUIDES_IMAGES === "object" ? globalThis.WERB_GUIDES_IMAGES : {};
+    const v = Object.prototype.hasOwnProperty.call(imgs, cheminRelatif(url)) ? imgs[cheminRelatif(url)] : null;
+    return typeof v === "string" && RE_IMAGE.test(v) ? v : null;
+  }
+  function figure(lib, url) {
+    const src = image(url);
+    if (!src) return `<p class="wg-absent-img" title="Image absente : ${esc(cheminRelatif(url))}">🖼 ${esc(lib || cheminRelatif(url))} (image absente)</p>`;
+    return `<figure class="wg-fig"><img src="${src}" alt="${esc(lib)}" data-werb-zoom title="Cliquer pour agrandir">${lib ? `<figcaption>${enLigne(lib)}</figcaption>` : ""}</figure>`;
   }
   function enLigne(s, liens = true) {
     const gardes = [];
@@ -1964,9 +1993,12 @@ const WerbGuides = Object.freeze((() => {
   const cellules = l => l.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map(c => c.trim().replace(/\\\|/g, "|"));
   const estSeparateur = l => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(l);
 
-  function rendre(md) {
+  const ZONES = { debutant: ["🌱", "En termes simples"], plus: ["🔎", "Aller plus loin"], expert: ["🛠️", "Pour les experts"] };
+  const RE_ZONE = /^\s*:::\s*(debutant|plus|expert)\b[ \t]*(.*)$/i, RE_FIN_ZONE = /^\s*:::\s*$/;
+  function rendre(md, ctx, zone = "") {
     const lignes = String(md || "").replace(/\r\n?/g, "\n").split("\n");
-    const sommaire = [], ancres = new Set();
+    const sommaire = ctx ? ctx.sommaire : [], ancres = ctx ? ctx.ancres : new Set();
+    ctx = ctx || { sommaire, ancres };
     let titre = "", signature = "";
     const ancre = t => {
       const base = "g-" + (sansAccent(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section");
@@ -1989,6 +2021,20 @@ const WerbGuides = Object.freeze((() => {
         continue;
       }
       let m;
+      if ((m = l.match(RE_ZONE))) {                                                 // zone repliable selon le niveau de lecture
+        const type = m[1].toLowerCase(), tit = m[2].trim(), corps = [];
+        let prof = 1;
+        i++;
+        while (i < lignes.length) {
+          if (RE_FIN_ZONE.test(lignes[i])) { if (--prof === 0) { i++; break; } }
+          else if (RE_ZONE.test(lignes[i])) prof++;
+          corps.push(lignes[i++]);
+        }
+        const [ico, lib] = ZONES[type];
+        html.push(`<details class="wg-niv wg-n-${type}"><summary><span class="wg-ni">${ico}</span><b>${lib}</b>${tit ? `<span class="wg-nt">${enLigne(tit, false)}</span>` : ""}</summary>`
+          + `<div class="wg-nc">${rendre(corps.join("\n"), ctx, type).html}</div></details>`);
+        continue;
+      }
       if ((m = l.match(/^\s*(`{3,}|~{3,})\s*([\w-]*)/))) {                       // bloc de code
         const fin = m[1], corps = [];
         i++;
@@ -2000,12 +2046,13 @@ const WerbGuides = Object.freeze((() => {
       if ((m = l.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/))) {                          // titre
         const niv = m[1].length, txt = m[2], a = ancre(txt);
         if (!titre && niv <= 2) titre = txt.replace(/[*_`]/g, "");
-        sommaire.push({ niv, texte: txt.replace(/[*_`]/g, ""), ancre: a });
+        sommaire.push({ niv, texte: txt.replace(/[*_`]/g, ""), ancre: a, zone });
         html.push(`<h${niv} id="${a}" class="wg-h${niv}">${enLigne(txt)}</h${niv}>`);
         i++;
         continue;
       }
       if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)) { html.push("<hr>"); i++; continue; } // filet
+      if ((m = l.match(/^\s*!\[([^\]]*)\]\(([^)\s]+)\)\s*$/))) { html.push(figure(m[1], m[2])); i++; continue; } // image seule sur sa ligne
       if (l.includes("|") && i + 1 < lignes.length && estSeparateur(lignes[i + 1])) { // tableau
         const tete = cellules(l), alig = cellules(lignes[i + 1]).map(c => c.endsWith(":") ? (c.startsWith(":") ? "center" : "right") : "");
         const st = k => alig[k] ? ` style="text-align:${alig[k]}"` : "";
@@ -2034,7 +2081,7 @@ const WerbGuides = Object.freeze((() => {
         continue;
       }
       const para = [];                                                             // paragraphe
-      while (i < lignes.length && lignes[i].trim() && !/^(#{1,6}\s|\s*>|\s*(`{3,}|~{3,}))/.test(lignes[i]) && !RE_LISTE.test(lignes[i])
+      while (i < lignes.length && lignes[i].trim() && !/^(#{1,6}\s|\s*>|\s*(`{3,}|~{3,})|\s*:::)/.test(lignes[i]) && !RE_LISTE.test(lignes[i])
         && !(lignes[i].includes("|") && i + 1 < lignes.length && estSeparateur(lignes[i + 1]))) para.push(lignes[i++]);
       html.push(`<p>${para.map((p, k) => enLigne(p.trim()) + (k < para.length - 1 && / {2,}$/.test(p) ? "<br>" : "")).join(" ")}</p>`);
     }
@@ -2055,6 +2102,40 @@ const WerbGuides = Object.freeze((() => {
     while (pile.length) h += `</li></${pile.pop().t}>`;
     return h;
   }
+
+  /* ---------------------------------------------------------------- niveau de lecture */
+  const NIVEAUX = [["decouverte", "🌱", "Découverte", "Les bases, sans jargon"], ["pratique", "🧭", "Pratique", "Le détail utile au quotidien"], ["expert", "🛡️", "Expert", "Tout, y compris le technique"]];
+  const niveauValide = n => NIVEAUX.some(x => x[0] === n);
+  let niveauMemoire = "", niveauSuggere = "";
+  const prefs = () => (globalThis.WerbSocle && globalThis.WerbSocle.preference) || null;
+  // Niveau courant : choix de l'utilisateur (session), sinon suggestion (parcours de l'espace), sinon celui du lien du portail, sinon Pratique
+  function niveau() {
+    const p = prefs(), choisi = p ? p.lire("guideNiveau", "") : niveauMemoire;
+    if (niveauValide(choisi)) return choisi;
+    if (niveauValide(niveauSuggere)) return niveauSuggere;
+    const l = globalThis.WerbSocle && globalThis.WerbSocle.lien && typeof globalThis.WerbSocle.lien.niveau === "function" ? globalThis.WerbSocle.lien.niveau() : "";
+    return niveauValide(l) ? l : "pratique";
+  }
+  const zoneOuverte = (type, n) => (type === "debutant" ? n === "decouverte" : type === "plus" ? n !== "decouverte" : n === "expert");
+  function appliquerNiveau(racine = typeof document !== "undefined" ? document : null) {
+    if (!racine) return;
+    const n = niveau();
+    racine.querySelectorAll("details.wg-niv").forEach(d => { d.open = zoneOuverte((/wg-n-(\w+)/.exec(d.className) || [])[1], n); });
+    racine.querySelectorAll("[data-werb-niveau]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.werbNiveau === n)));
+  }
+  function definirNiveau(n) {
+    if (!niveauValide(n)) return niveau();
+    const p = prefs();
+    if (p) p.ecrire("guideNiveau", n); else niveauMemoire = n;
+    appliquerNiveau();
+    return n;
+  }
+  // Niveau proposé par défaut (par exemple d'après le parcours de l'espace) : n'écrase jamais un choix fait dans la session
+  function suggerer(n) { niveauSuggere = niveauValide(n) ? n : ""; }
+  const selecteurNiveau = () => `<div class="wg-niveaux" role="group" aria-label="Niveau de lecture"><span class="wg-nv-t">Niveau de lecture</span>${NIVEAUX.map(([id, ico, lib, aide]) =>
+    `<button type="button" class="wg-nv" data-werb-niveau="${id}" aria-pressed="${id === niveau()}" title="${esc(aide)}"><span>${ico}</span> ${esc(lib)}</button>`).join("")}</div>`;
+  // Zones ouvertes selon le niveau courant (le HTML des guides est mis en cache, sans état)
+  const zonesSelonNiveau = html => html.replace(/<details class="wg-niv wg-n-(\w+)">/g, (m, t) => (zoneOuverte(t, niveau()) ? m.replace(">", " open>") : m));
 
   /* ---------------------------------------------------------------- guides du module */
   const EMOJIS = [[/correspondance|tableau crois[ée]/i, "🔀"], [/^(\d+\s*[-_. ]\s*)?carte\b/i, "🧭"], [/^sources?\b/i, "🔗"], [/obligation/i, "⚖️"], [/industriel/i, "🏭"], [/checklist|contr[oô]le|audit/i, "✅"], [/plan|feuille de route|mise en [oœ]uvre|[ée]tape/i, "🗺️"],
@@ -2080,8 +2161,9 @@ const WerbGuides = Object.freeze((() => {
       // Sommaire : les deux plus hauts niveaux de titres, sans le titre du document
       const titres = r.sommaire.slice(1), niveaux = [...new Set(titres.map(s => s.niv))].sort();
       const som = titres.filter(s => niveaux.indexOf(s.niv) > -1 && niveaux.indexOf(s.niv) < 2).map(s => ({ ...s, rang: niveaux.indexOf(s.niv) + 1 }));
+      const nbZones = (r.html.match(/<details class="wg-niv /g) || []).length;
       return Object.freeze({ id, fichier: chemin, dossier, titre, signature: r.signature, emoji: (EMOJIS.find(([re]) => re.test(titre) || re.test(nom)) || [, "📄"])[1],
-        html: r.html, sommaire: som, minutes: Math.max(1, Math.round(mots / 200)) });
+        html: r.html, sommaire: som, zones: nbZones, minutes: Math.max(1, Math.round(mots / 200)) });
     });
     return cache;
   }
@@ -2125,11 +2207,11 @@ const WerbGuides = Object.freeze((() => {
     const gs = duDossier(g.dossier);
     const n = gs.indexOf(g), prec = gs[n - 1], suiv = gs[n + 1];
     const etapes = gs.map((x, k) => `<button type="button" class="wg-pas${x === g ? " actif" : ""}" ${lien(x.id)} title="${esc(x.titre)}"><span class="wg-etape">${k + 1}</span>${x.emoji} ${esc(x.titre)}</button>`).join("");
-    const som = g.sommaire.map(s => `<a class="wg-s${s.rang}" data-werb-ancre="${s.ancre}">${esc(s.texte)}</a>`).join("");
+    const som = g.sommaire.map(s => `<a class="wg-s${s.rang}" data-werb-ancre="${s.ancre}">${s.zone ? `<span class="wg-sz">${ZONES[s.zone][0]}</span> ` : ""}${esc(s.texte)}</a>`).join("");
     const pied = `<div class="wg-pied">${prec ? `<button type="button" ${lien(prec.id)}>← ${esc(prec.titre)}</button>` : "<span></span>"}`
       + `${suiv ? `<button type="button" class="primary" ${lien(suiv.id)}>${esc(suiv.titre)} →</button>` : ""}</div>`;
-    return `<div class="wg"><div class="wg-tete"><div class="wg-pas-liste">${etapes}</div>${retour}</div>
-      <div class="wg-corps"><article class="wg-doc"><div class="wg-meta">${g.emoji} ${esc(mot)} ${n + 1} / ${gs.length} · ≈ ${g.minutes} min de lecture · <span class="wg-fichier">${esc(racine())}/${esc(g.fichier)}</span>${g.signature ? `<span class="wg-sig">${esc(g.signature)}</span>` : ""}</div>${liensInternes(g.html, lien)}${pied}</article>
+    return `<div class="wg"><div class="wg-tete"><div class="wg-pas-liste">${etapes}</div>${retour}</div>${g.zones ? `<div class="wg-barre-niveau">${selecteurNiveau()}<span class="wg-nv-a">🌱 en termes simples · 🔎 aller plus loin · 🛠️ pour les experts : les zones s'ouvrent selon le niveau.</span></div>` : ""}
+      <div class="wg-corps"><article class="wg-doc"><div class="wg-meta">${g.emoji} ${esc(mot)} ${n + 1} / ${gs.length} · ≈ ${g.minutes} min de lecture · <span class="wg-fichier">${esc(racine())}/${esc(g.fichier)}</span>${g.signature ? `<span class="wg-sig">${esc(g.signature)}</span>` : ""}</div>${liensInternes(zonesSelonNiveau(g.html), lien)}${pied}</article>
       ${som ? `<aside class="wg-som"><div class="wg-som-t">📑 Sommaire</div>${som}</aside>` : ""}</div></div>`;
   }
 
@@ -2182,15 +2264,42 @@ const WerbGuides = Object.freeze((() => {
 .wg-som .wg-s1{font-weight:600;margin-top:3px}
 .wg-som .wg-s2{padding-left:16px;color:var(--wg-m);font-size:12.5px}
 .wg-pied{display:flex;justify-content:space-between;gap:10px;margin-top:28px;padding-top:14px;border-top:1px solid var(--wg-l)}
+.wg-fig{margin:16px 0 18px;text-align:center}
+.wg-fig img{max-width:100%;height:auto;border:1px solid var(--wg-l);border-radius:8px;cursor:zoom-in}
+@media screen{:root[data-theme=sombre] .wg-fig img{filter:brightness(.88)}}
+.wg-fig figcaption{font-size:13px;color:var(--wg-m);margin-top:6px;font-style:italic}
+.wg-absent-img{color:var(--wg-m);border:1px dashed var(--wg-l);border-radius:6px;padding:8px 10px}
+.wg-zoom{position:fixed;inset:0;z-index:10000;background:rgba(10,14,20,.86);display:flex;align-items:center;justify-content:center;padding:2vh 2vw;cursor:zoom-out}
+.wg-zoom img{max-width:100%;max-height:100%;background:#fff;border-radius:6px;box-shadow:0 8px 40px rgba(0,0,0,.5)}
 .wg-cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0}
 .wg-carte{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line,#dfe3ea);border-left:5px solid var(--navy-2,#2e5090);background:var(--card,#fff);border-radius:8px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit;white-space:normal}
 .wg-carte:hover{background:var(--wg-f,#f6f8fc)}
 .wg-carte .wg-etape{background:var(--info-bg,#e8eef9);color:var(--navy,#1f3864)}
 .wg-ct{display:flex;flex-direction:column;gap:2px}
 .wg-ct small{color:var(--muted,#5d6676)}
+.wg-barre-niveau{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 12px}
+.wg-niveaux{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.wg-nv-t{font-size:12px;font-weight:700;color:var(--wg-m);margin-right:4px;text-transform:uppercase;letter-spacing:.04em}
+.wg-nv{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--wg-l);background:var(--wg-fond);color:inherit;border-radius:999px;padding:5px 13px;cursor:pointer;font:inherit;font-size:13px}
+.wg-nv:hover{border-color:var(--wg-b)}
+.wg-nv[aria-pressed=true]{background:var(--wg-h);border-color:var(--wg-h);color:#fff;font-weight:600}
+.wg-nv-a{font-size:12px;color:var(--wg-m)}
+.wg-niv{--wg-z:#6e94d6;margin:14px 0;border:1px solid var(--wg-z);border-left-width:5px;border-radius:10px;background:var(--wg-fond);overflow:hidden}
+.wg-n-debutant{--wg-z:#5fae72}.wg-n-plus{--wg-z:#5b86d0}.wg-n-expert{--wg-z:#9a7fd6}
+.wg-niv>summary{cursor:pointer;padding:9px 14px;display:flex;align-items:center;gap:8px;list-style:none;background:color-mix(in srgb,var(--wg-z) 13%,var(--wg-fond))}
+.wg-niv>summary::-webkit-details-marker{display:none}
+.wg-niv>summary::after{content:"▸";margin-left:auto;color:var(--wg-m);transition:transform .15s}
+.wg-niv[open]>summary::after{transform:rotate(90deg)}
+.wg-ni{font-size:17px}
+.wg-nt{color:var(--wg-m);font-weight:400}
+.wg-nt::before{content:"— "}
+.wg-nc{padding:2px 18px 12px}
+.wg-nc>:first-child{margin-top:10px}
+.wg-doc .wg-nc h2{margin-top:18px}
+.wg-sz{font-size:11px}
 .wmenu .wm-it[data-wnav^="guide:"],.wmenu .wm-it[data-wnav^="guide:"] span{white-space:normal;line-height:1.3}
 @media (max-width:1100px){.wg-corps{grid-template-columns:minmax(0,1fr)}.wg-som{position:static;max-height:none;order:-1}}
-@media print{.wg-tete,.wg-som,.wg-pied{display:none}.wg-doc{border:0;padding:0;max-width:none}}`;
+@media print{.wg-tete,.wg-som,.wg-pied,.wg-zoom,.wg-barre-niveau{display:none}.wg-niv{break-inside:auto;border-left-width:3px}.wg-doc{border:0;padding:0;max-width:none}.wg-fig{break-inside:avoid}.wg-fig img{border:0}}`;
 
   if (typeof document !== "undefined" && document.head && !document.getElementById("werb-guides-style")) {
     const st = document.createElement("style");
@@ -2199,15 +2308,38 @@ const WerbGuides = Object.freeze((() => {
     document.head.appendChild(st);
     // Sommaire : défilement vers la section sans toucher à l'adresse de la page
     document.addEventListener("click", e => {
+      // Image agrandie : un clic l'ouvre en plein écran, un second clic (ou Échap) la referme
+      const z = document.querySelector(".wg-zoom");
+      if (z && (e.target === z || z.contains(e.target))) { z.remove(); return; }
+      const im = e.target.closest && e.target.closest("img[data-werb-zoom]");
+      if (im) {
+        const fond = document.createElement("div");
+        fond.className = "wg-zoom";
+        fond.setAttribute("role", "dialog");
+        const grand = document.createElement("img");
+        grand.src = im.src; grand.alt = im.alt;
+        fond.appendChild(grand);
+        document.body.appendChild(fond);
+        return;
+      }
+      const nv = e.target.closest && e.target.closest("[data-werb-niveau]");
+      if (nv) { e.preventDefault(); definirNiveau(nv.dataset.werbNiveau); return; }
       const a = e.target.closest && e.target.closest("[data-werb-ancre]");
       if (!a) return;
       e.preventDefault();
       const cible = document.getElementById(a.dataset.werbAncre);
-      if (cible) cible.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (cible) {
+        for (let p = cible.closest("details.wg-niv"); p; p = p.parentElement && p.parentElement.closest("details.wg-niv")) p.open = true;   // zone repliée : ouverte pour montrer la section
+        cible.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     });
+    // Impression : toutes les zones sont ouvertes, puis rétablies selon le niveau
+    window.addEventListener("beforeprint", () => document.querySelectorAll("details.wg-niv").forEach(d => { d.open = true; }));
+    window.addEventListener("afterprint", () => appliquerNiveau());
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { const z = document.querySelector(".wg-zoom"); if (z) z.remove(); } });
   }
 
-  return { VERSION, rendre, guides: liste_guides, trouver, entrees, dossiers, cartes, vue };
+  return { VERSION, rendre, guides: liste_guides, trouver, entrees, dossiers, cartes, vue, NIVEAUX, niveau, definirNiveau, suggerer, appliquerNiveau };
 })());
 
 /*! WerbRGPD – Développé par @WerbHat */

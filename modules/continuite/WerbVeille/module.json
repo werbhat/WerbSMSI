@@ -2,7 +2,7 @@
   "charte": "1.0",
   "id": "werbveille",
   "produit": "WerbVeille",
-  "version": "1.15.4",
+  "version": "1.16.0",
   "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
@@ -15,7 +15,7 @@
   "entree": "application/WerbVeille.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "52a7b27193e0b981a7ccde8990ee2289af3c76f7fd33970579dbabdc3d44b115"
+    "valeur": "6f87a0fe499a3d3a47a9869b0dfcd063a7318a306ce47d8cbdbb0010ee22f3fa"
   },
   "donnees": {
     "format": "WERBVEILLE",

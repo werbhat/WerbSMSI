@@ -3,6 +3,11 @@
 Toutes les évolutions notables de WerbCyberArcade sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), numérotation [SemVer](https://semver.org/lang/fr/).
 
+## [1.11.0] — 2026-12
+
+### Ajouté
+- Guides à **niveaux de lecture** (composant des guides 1.4.0, socle 1.17.0) : sélecteur 🌱 Découverte / 🧭 Pratique / 🛡️ Expert, zones « En termes simples », « Aller plus loin » et « Pour les experts » repliables selon le niveau, niveau repris du parcours choisi dans le portail.
+
 ## [1.10.4] — 2026-12
 
 ### Modifié

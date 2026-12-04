@@ -4,6 +4,12 @@
 **Nom du fichier :** `checklist_audit_iec62443.md`  
 **Version :** 1.0
 
+:::debutant Comment l'utiliser
+
+Une liste de questions par thème (gouvernance, inventaire, accès, segmentation, correctifs, sauvegarde, détection, prestataires) à cocher lors d'un audit. Commencez par l'échelle d'évaluation, puis ne traitez que les thèmes du périmètre.
+
+:::
+
 ## 1. Objectif de l'audit
 
 Cette checklist permet de préparer un audit de cybersécurité industrielle, de recueillir les preuves et de suivre les écarts.
@@ -144,6 +150,8 @@ Un statut ne doit pas être attribué sans préciser le critère d'audit, le pé
 
 Ne pas calculer un score global sans méthode documentée de pondération et sans définir ce que le score signifie.
 
+:::plus Fiche d'écart
+
 ## 13. Fiche d'écart
 
 Pour chaque écart, renseigner :
@@ -159,6 +167,11 @@ Pour chaque écart, renseigner :
 - Échéance.
 - Validation de clôture.
 
+
+:::
+
+:::expert Conditions d'utilisation
+
 ## 14. Conditions d'utilisation
 
 Avant de considérer l'audit comme une évaluation de conformité IEC 62443, compléter la checklist avec les exigences exactes de l'édition applicable, les profils pertinents et les niveaux de sécurité visés.
@@ -166,3 +179,5 @@ Avant de considérer l'audit comme une évaluation de conformité IEC 62443, com
 ---
 
 **Fin de la checklist d'audit.**
+
+:::

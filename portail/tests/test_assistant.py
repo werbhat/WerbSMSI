@@ -93,6 +93,7 @@ def main() -> int:
         resultats_outils = []                                   # phase 4 : ce que le portail renvoie à la passerelle
         pg.on("request", lambda r: r.url.endswith("/resultat_outil") and resultats_outils.append(json.loads(r.post_data)))
         pg.goto(f"{origine}/portail/WerbSMSI.html")
+        pg.evaluate("() => { const b = document.querySelector(\"[data-act=debutComplet]\"); if (b) b.click(); }")   # accès complet (l'accueil épuré est testé dans test_debut.py)
         pg.wait_for_timeout(300)
         for f in ("#ident-fen [data-act=identFermer]", "#demo-fen [data-act=demoFermer]"):
             if pg.locator(f).count():

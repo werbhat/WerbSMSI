@@ -7,7 +7,17 @@ Bienvenue à bord. Ce guide vous emmène **du dossier vide au premier tableau de
 
 > **Vous découvrez WerbSMSI ?** Faites d'abord le trajet dans l'**espace de démonstration** livré avec WerbSMSI (`demo/SMSI_GROUPE_DEMO`) : le portail le propose à l'ouverture, et ses comptes sont tout prêts (`admin.demo` / `Demo-Admin-2026`). Rien de ce que vous y faites ne touche vos vraies données. Pour le contexte (ce qu'est un SMSI, qui fait quoi, la feuille de route sur douze mois), lisez [Démarrer avec WerbSMSI](1-Demarrer_avec_WerbSMSI.md).
 
+> **Vous ne savez pas par où commencer ?** À l'ouverture du portail, sans espace ouvert, deux choix s'affichent : **Ouvrir l'espace** (si vous avez déjà le dossier) ou **Je commence**. Ce dernier explique en quelques lignes ce qu'est un SMSI, propose un **questionnaire de 8 questions** (environ 2 minutes, rien n'est enregistré) puis un **parcours selon votre niveau** — *Néophyte*, *Quelques bases* ou *Expérimenté* — avec une **feuille de route visuelle** (stations, allers-retours, modules à utiliser). Il vous accompagne ensuite pour **créer l'espace** : seuls les modules de votre parcours restent affichés (les autres se réaffichent dans ⚙️ Administration › Paramètres), et la feuille de route reste dans le menu **Ma feuille de route**.
+
 ---
+
+:::debutant L'essentiel en trente secondes
+
+WerbSMSI se met en place en trois gestes : **1.** choisir un dossier protégé sur votre drive, c'est *l'espace* ; **2.** créer le premier compte administrateur ; **3.** ouvrir un premier module et y enregistrer une première base.
+
+Le reste (comptes d'équipe, droits, raccourcis, publications) peut attendre : ouvrez les zones « Aller plus loin » quand vous en aurez besoin. Vous préférez être guidé ? Depuis l'accueil du portail, **Je commence** pose quelques questions puis crée l'espace avec vous.
+
+:::
 
 ## 🚉 Départ — Préparer le voyage
 
@@ -117,6 +127,8 @@ Une fois connecté :
 
 ---
 
+:::plus Les badges : comptes et droits
+
 ## 🎫 Station 4 — Distribuer les badges
 
 ⏱ 20 minutes · 👤 un administrateur du groupe
@@ -165,6 +177,9 @@ Les garde-fous de la page :
 
 ---
 
+
+:::
+
 ## 📦 Station 5 — Poser la première base
 
 ⏱ 15 minutes par base · 👤 un éditeur du site (exemple : WerbExploitation à LYON)
@@ -207,6 +222,8 @@ WerbReferentiels n'a pas de base : il se consulte. Quelques modules ont leurs mo
 - [ ] Elle est déclarée : sa puce est verte dans le portail
 
 ---
+
+:::plus Raccourcis et circulation des données
 
 ## 🚀 Station 6 — Prendre le raccourci
 
@@ -258,6 +275,9 @@ Ces synthèses nourrissent :
 
 ---
 
+
+:::
+
 ## 🏁 Terminus — Le rythme de croisière
 
 Vous voilà arrivé : l'espace est bâti, les badges distribués, les bases posées, les synthèses circulent. La suite se joue dans la durée :
@@ -266,6 +286,8 @@ Vous voilà arrivé : l'espace est bâti, les badges distribués, les bases pos�
 - **revoir les droits** chaque trimestre : export de la matrice, désactivation des comptes qui partent, journal des comptes ;
 - **sauvegarder l'espace** (bouton du bandeau, *Administration › Sauvegarde et restauration*) avant toute grosse opération ;
 - suivre la feuille de route sur douze mois du guide [Démarrer avec WerbSMSI](1-Demarrer_avec_WerbSMSI.md).
+
+:::plus Si quelque chose bloque
 
 ### 🩺 Si quelque chose bloque en chemin
 
@@ -281,6 +303,11 @@ Vous voilà arrivé : l'espace est bâti, les badges distribués, les bases pos�
 | « Le dossier … ne mène pas à … » | Dossier choisi hors du chemin de la base : choisissez l'espace, le site ou le dossier du module |
 | Mot de passe oublié | Un administrateur du groupe en donne un nouveau (🔑 dans *Comptes et droits*) |
 
+
+:::
+
+:::expert Bon à savoir
+
 ### 🔐 Bon à savoir
 
 - Aucune donnée n'est conservée dans le navigateur. Seule exception, l'option **🔗 Raccourcis** : le portail y garde la **référence** au dossier de l'espace (pas son contenu), effacée à la fermeture du portail ou de l'espace.
@@ -288,3 +315,6 @@ Vous voilà arrivé : l'espace est bâti, les badges distribués, les bases pos�
 - Les comptes tracent et guident ; la confidentialité reste celle des droits du drive.
 
 Bonne route ! 🛣️
+
+
+:::

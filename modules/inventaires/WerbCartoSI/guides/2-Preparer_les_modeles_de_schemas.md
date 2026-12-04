@@ -3,6 +3,12 @@
 
 Des schémas dessinés chacun à sa façon se relisent mal : on ne sait plus quelle version on a sous les yeux, ni qui l'a validée, ni s'il est diffusable. Un **modèle commun** règle cela une fois pour toutes : même format de page, même légende, et surtout un **cartouche** (titre, site, version, date, classification, propriétaire) que WerbCartoSI remplit tout seul à la création.
 
+:::debutant En une phrase
+
+Un **modèle commun** de schéma (même format, même légende, un **cartouche** avec titre, site, version et validation) évite des schémas illisibles ou impossibles à vérifier. On le prépare une fois pour tous les sites.
+
+:::
+
 ## 1. Le principe
 
 1. L'entreprise prépare un ou plusieurs **modèles Visio** (.vstx de préférence, ou .vsdx) avec un cartouche contenant des **balises**.
@@ -57,6 +63,8 @@ Si le fichier a été enregistré ailleurs, la fiche le signale (« introuvable 
 
 > Le module n'écrit jamais dans le dossier des modèles et ne copie jamais un modèle dans sa base : il le lit, en fait une copie remplie, et c'est vous qui choisissez où l'enregistrer.
 
+:::plus Les modèles fournis
+
 ## 5. Les modèles fournis
 
 Cinq modèles d'exemple accompagnent le module (dossier `exemples/modeles/`, et `modeles/schemas/` de l'espace de démonstration). Copiez-les dans `modeles/schemas/` de votre espace, adaptez-les à la charte graphique de l'entreprise, puis décrivez-les.
@@ -96,6 +104,11 @@ En remplissant la planche :
 
 Le schéma montre l'architecture voulue. La preuve que les sauvegardes tournent et sont testées reste le registre des sauvegardes de WerbExploitation.
 
+
+:::
+
+:::expert Partir d'une ébauche générée depuis WerbMap
+
 ## 6. Partir d'une ébauche générée depuis WerbMap
 
 Pour un premier schéma « Zones et conduits », inutile de partir d'une page blanche : *Modèles de schémas › Ébauche « Zones et conduits » depuis WerbMap* dessine les **zones** du site (couleur de criticité, SL-T), leurs **actifs** (TAG) et les **conduits** entre zones, avec le **pare-feu** que désigne la matrice de flux. Un conduit sans pare-feu est tracé en rouge pointillé : c'est un point à traiter, dans la matrice ou sur le terrain.
@@ -107,9 +120,17 @@ Pour un premier schéma « Zones et conduits », inutile de partir d'une page bl
 
 L'ébauche ne remplace pas le dessin : elle évite la saisie et garantit que les TAG et les zones sont ceux de l'inventaire.
 
+
+:::
+
+:::expert Ouvrir directement dans Visio (essai)
+
 ## 7. Ouvrir directement dans Visio (essai)
 
 *Référentiels et paramètres* › **Ouverture directe dans Visio (essai)** ajoute un bouton « 🖉 Ouvrir dans Visio » aux fiches des schémas Visio. Il utilise le lien `ms-visio:` d'Office : Edge demande l'autorisation d'ouvrir Visio. Selon la version d'Office, cela fonctionne pour un fichier sur SharePoint ou OneDrive, et pas toujours pour un fichier d'un lecteur réseau. Essayez sur votre poste avant de le recommander ; la copie du chemin reste la méthode sûre.
+
+
+:::
 
 ## Bonnes pratiques
 

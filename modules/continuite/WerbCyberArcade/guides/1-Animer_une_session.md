@@ -3,6 +3,12 @@
 
 WerbCyberArcade est un jeu de quiz pour prendre les bons réflexes de cybersécurité, **à la maison comme au travail**. Il se joue seul, en binôme ou en équipes, sur un poste ou projeté en salle. Il fonctionne hors ligne et n'enregistre rien : ni réponse, ni score, ni nom de joueur ne quittent la page.
 
+:::debutant En une phrase
+
+WerbCyberArcade est un **jeu de quiz** pour prendre les bons réflexes de cybersécurité, seul, en binôme ou en équipe. Il fonctionne hors ligne et **n'enregistre rien** : ni réponse, ni score, ni nom.
+
+:::
+
 ## D'où viennent les questions
 
 Les défis sont rédigés pour le jeu à partir de trois guides publics, reformulés et jamais recopiés :
@@ -38,11 +44,16 @@ Le mode **🗺️ Parcours** enchaîne trois niveaux de cinq défis, du débutan
 
 En fin de partie, **🎯 Rejouer mes erreurs** relance aussitôt les défis manqués, sans chrono, pour fixer la bonne réponse. Une révision ne donne ni code défi, ni score, ni attestation.
 
+:::plus L'attestation de sensibilisation
+
 ## L'attestation de sensibilisation
 
 Depuis le bilan, **🎓 Établir mon attestation** ouvre une page sobre, prête à imprimer ou à enregistrer en PDF : nom du participant (obligatoire), organisation, date, partie jouée, résultat, thèmes abordés, guides sources, code défi et version du jeu, avec deux zones de signature (participant, équipe SMSI). Elle rappelle les exigences qu'elle aide à couvrir : **ISO/IEC 27001 A.6.3** (sensibilisation), **NIS2 4.2-EI/EE** (programme de sensibilisation des utilisateurs) et la **mesure 2** du guide d'hygiène de l'ANSSI.
 
 Le jeu n'enregistre rien : c'est le participant qui imprime, enregistre ou envoie son attestation (**📧 Envoyer à l'équipe SMSI** prépare le courriel). L'équipe SMSI la classe dans son registre de sensibilisation. Le code défi imprimé permet, au besoin, de rejouer exactement la même partie.
+
+
+:::
 
 ## Les deux modes
 
@@ -59,6 +70,8 @@ On choisit aussi le terrain (maison, travail ou les deux) et le nombre de défis
 
 Pour un tournoi, faites jouer chaque équipe à tour de rôle : la page **🏆 Meilleurs scores** classe les parties de la session. Elle s'efface à la fermeture de l'onglet.
 
+:::plus Lancer un défi entre collègues
+
 ## Lancer un défi entre collègues
 
 Chaque partie a un **code défi**, affiché au bilan (par exemple `WCA-200-K3Q9ZP`). Saisi dans **🎯 Relever un défi** sur l'accueil, il redonne **exactement les mêmes défis**, dans le même ordre et avec les mêmes règles : la comparaison des scores est équitable.
@@ -72,6 +85,9 @@ Au bilan, l'encart **📣 Défier mes collègues** propose :
 Le nom du joueur figure en tête du bilan et sur la fiche ; s'il n'a pas été saisi avant la partie, un champ permet de l'ajouter. Rien n'est envoyé sans vous, et rien n'est enregistré.
 
 Idée d'animation : un **défi de la semaine**. L'animateur joue une partie, envoie le code à toute l'équipe ; chacun relève le défi et répond avec sa fiche de score. Un même code n'est garanti que pour une même version du jeu.
+
+
+:::
 
 ## Après la session
 
@@ -90,6 +106,8 @@ Les pages du joueur (accueil, partie, bilan, scores, bons réflexes) ont un habi
 | `1` à `4` | Choisir une réponse de quiz |
 | `V` / `F` | Vrai / Faux |
 | `Entrée` | Valider un « Repère le piège » ou un « Bon réflexe », puis passer au défi suivant |
+
+:::expert Créer et modifier les défis (équipe SMSI)
 
 ## Créer les défis de votre entreprise (équipe SMSI)
 
@@ -126,3 +144,6 @@ Les défis sont rangés dans `sources/src/questions.js`, dans le dépôt du modu
 Les scènes « Repère le piège » sont fictives : numéros, adresses, noms de personnes et de sites sont inventés. Gardez cette règle pour toute nouvelle scène.
 
 **Importer une bibliothèque de quiz (JSON).** `python outils\importer_quiz.py <bibliotheque.json>` convertit chaque question (terrain, thème, niveau, bonne réponse, trois mauvaises, explication, source) en quiz du jeu et écrit `sources/src/questions_bibliotheque.js`. Les tables de l'outil font correspondre les thèmes, corrigent les sources (rattachement à une mesure ou une règle précise) et écartent les doublons ; une source « exemple fictif » ou une attribution vague à l'ANSSI arrête l'import avec la liste des questions à traiter. Les défis propres à votre entreprise ne vont pas dans le catalogue de base : créez-les dans l'éditeur des défis de l'entreprise.
+
+
+:::

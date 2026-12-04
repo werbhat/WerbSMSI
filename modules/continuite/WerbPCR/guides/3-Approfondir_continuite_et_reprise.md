@@ -5,6 +5,12 @@ Ce guide va plus loin que [Continuité et reprise en clair](0-Continuite_et_repr
 
 ---
 
+:::debutant Pour qui
+
+Ce guide va plus loin que « Continuité et reprise en clair » : indicateurs de temps, bilan d'impact, stratégies de sauvegarde et de reprise, tests, crise. Au niveau Découverte, lisez le premier chapitre ; le reste s'ouvre à la demande.
+
+:::
+
 ## 1. Les indicateurs de temps et leurs relations
 
 ### Les définitions
@@ -85,6 +91,8 @@ Le bilan d'impact (BIA) relie les activités de l'entreprise aux systèmes qui l
 
 ---
 
+:::plus Du RPO et du RTO aux stratégies
+
 ## 3. Du RPO à la stratégie de sauvegarde
 
 ### Les types de sauvegarde
@@ -153,6 +161,11 @@ Le RTO réel après une attaque est souvent bien plus long qu'après une panne :
 
 ---
 
+
+:::
+
+:::expert Concevoir pour durer : supprimer les points uniques de défaillance
+
 ## 5. Concevoir pour durer : supprimer les points uniques de défaillance
 
 Un point unique de défaillance est un élément dont la panne arrête tout. Pour chaque système critique, cherchez-les :
@@ -168,6 +181,11 @@ Un point unique de défaillance est un élément dont la panne arrête tout. Pou
 | **Lieux** | Un seul local technique | Répartition sur deux locaux, protection incendie et eau |
 
 ---
+
+
+:::
+
+:::plus Tester les plans
 
 ## 6. Tester les plans
 
@@ -192,6 +210,11 @@ Pour chaque test :
 
 ---
 
+
+:::
+
+:::expert La crise et la communication
+
 ## 7. La crise et la communication
 
 Un incident majeur se gère aussi par la décision et la communication :
@@ -202,6 +225,9 @@ Un incident majeur se gère aussi par la décision et la communication :
 - les **notifications** obligatoires : pour une entité concernée par NIS2, une alerte précoce à l'autorité dans les 24 heures, une notification dans les 72 heures et un rapport final dans le mois ; pour une violation de données personnelles, la CNIL dans les 72 heures (WerbRGPD).
 
 ---
+
+
+:::
 
 ## 8. Faire vivre les plans
 
@@ -223,6 +249,8 @@ Un incident majeur se gère aussi par la décision et la communication :
 
 ---
 
+:::expert Références
+
 ## 9. Références
 
 - **ISO 22301:2019** : exigences d'un système de management de la continuité d'activité ; **ISO 22313** : lignes directrices pour sa mise en œuvre.
@@ -232,6 +260,9 @@ Un incident majeur se gère aussi par la décision et la communication :
 - **NIST SP 800-34** (révision 1) : guide de planification de la continuité des systèmes d'information.
 
 ---
+
+
+:::
 
 ## 10. Dans WerbPCR
 

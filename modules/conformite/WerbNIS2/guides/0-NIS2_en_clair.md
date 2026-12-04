@@ -7,6 +7,12 @@ La directive européenne **NIS2** (directive (UE) 2022/2555) élargit fortement 
 
 ---
 
+:::debutant En une phrase
+
+**NIS2** est la directive européenne qui oblige de nombreuses entreprises à protéger leurs systèmes et à déclarer leurs incidents. Ce guide dit, sans jargon, si vous êtes concerné, ce qui est demandé et par où commencer.
+
+:::
+
 ## 1. Pourquoi NIS2
 
 La première directive (NIS, 2016) visait quelques centaines d'opérateurs. Depuis, les attaques par rançongiciel ont touché des hôpitaux, des collectivités, des industriels et leurs fournisseurs. NIS2 étend les obligations à **des milliers d'entités** de taille moyenne et grande, dans de nombreux secteurs, et rend la direction responsable.
@@ -63,6 +69,8 @@ Les organes de direction **approuvent** les mesures de gestion des risques, **su
 
 ---
 
+:::plus Les sanctions
+
 ## 4. Les sanctions
 
 | Catégorie | Amende maximale prévue par la directive |
@@ -73,6 +81,9 @@ Les organes de direction **approuvent** les mesures de gestion des risques, **su
 S'y ajoutent des injonctions, des audits imposés et, pour les entités essentielles, la possibilité d'écarter temporairement un dirigeant. Le risque le plus concret reste toutefois l'incident lui-même : arrêt de production, perte de clients, coût de la reprise.
 
 ---
+
+
+:::
 
 ## 5. Par où commencer
 
@@ -87,6 +98,8 @@ Une organisation qui tient déjà un SMSI (ISO/IEC 27001) ou une démarche IEC 6
 
 ---
 
+:::plus Les idées reçues
+
 ## 6. Les idées reçues
 
 - **« Nous sommes trop petits. »** Le critère de taille ne suffit pas toujours, et les clients soumis à NIS2 répercutent leurs exigences sur leurs fournisseurs.
@@ -95,6 +108,9 @@ Une organisation qui tient déjà un SMSI (ISO/IEC 27001) ou une démarche IEC 6
 - **« L'informatique industrielle n'est pas concernée. »** Les systèmes qui supportent les activités du périmètre le sont, qu'ils soient de bureau ou industriels.
 
 ---
+
+
+:::
 
 ## 7. Dans WerbNIS2
 

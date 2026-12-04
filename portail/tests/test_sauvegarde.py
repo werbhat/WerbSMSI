@@ -85,6 +85,7 @@ def main() -> int:
         pg.on("pageerror", lambda e: erreurs.append(str(e)))
         pg.on("dialog", lambda d: d.accept())
         pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/portail/WerbSMSI.html")
+        pg.evaluate("() => { const b = document.querySelector(\"[data-act=debutComplet]\"); if (b) b.click(); }")   # accès complet (l'accueil épuré est testé dans test_debut.py)
         pg.wait_for_timeout(200); pg.locator("#ident-fen [data-act=identFermer]").click() if pg.locator("#ident-fen").count() else None; pg.wait_for_timeout(150); pg.locator("#demo-fen [data-act=demoFermer]").click() if pg.locator("#demo-fen").count() else None   # invitation à la démo (portail 1.8.0)
         opfs = lambda action, chemin, data=None: pg.evaluate(OPFS, [action, chemin, base64.b64encode(data).decode() if data is not None else None])
         lire = lambda chemin: base64.b64decode(opfs("lire", chemin))

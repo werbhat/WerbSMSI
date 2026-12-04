@@ -74,6 +74,7 @@ def main() -> int:
         pg.on("pageerror", lambda e: erreurs.append(str(e)))
         pg.on("dialog", lambda d: d.accept())
         pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/portail/WerbSMSI.html")
+        pg.evaluate("() => { const b = document.querySelector(\"[data-act=debutComplet]\"); if (b) b.click(); }")   # accès complet (l'accueil épuré est testé dans test_debut.py)
         pg.wait_for_timeout(200)
         if pg.locator("#ident-fen").count():
             pg.locator("#ident-fen [data-act=identFermer]").click()

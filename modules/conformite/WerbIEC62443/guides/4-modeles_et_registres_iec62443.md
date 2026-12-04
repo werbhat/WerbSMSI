@@ -4,6 +4,12 @@
 **Nom du fichier :** `modeles_et_registres_iec62443.md`  
 **Version :** 1.0
 
+:::debutant Comment l'utiliser
+
+Des **modèles prêts à copier** : fiche du système, inventaire des actifs OT, registres des zones et des conduits, des risques… Commencez par les trois premiers ; les autres modèles s'ouvrent au besoin.
+
+:::
+
 ## 1. Objet du document
 
 Ce document contient des modèles Markdown réutilisables pour constituer un dossier de cybersécurité industrielle.
@@ -116,6 +122,8 @@ Les exemples sont des gabarits à compléter. Les valeurs de démonstration ne d
 Toute règle réseau doit être justifiée par un besoin documenté. Les détails techniques doivent être conservés dans un référentiel à accès contrôlé.
 
 ---
+
+:::plus Les autres modèles (risques, traitement, preuves, changements, vulnérabilités, comptes, dérogations, sauvegarde, tableau de bord)
 
 ## 6. Modèle — Registre des risques
 
@@ -339,6 +347,11 @@ Les objectifs doivent être définis à partir des risques, de la situation de r
 
 ---
 
+
+:::
+
+:::expert Règles de gestion documentaire et références
+
 ## 15. Règles de gestion documentaire
 
 Pour tous les registres :
@@ -362,3 +375,5 @@ Pour tous les registres :
 ---
 
 **Fin des modèles et registres IEC 62443.**
+
+:::

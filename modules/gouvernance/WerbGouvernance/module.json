@@ -2,7 +2,7 @@
   "charte": "1.0",
   "id": "werbgouvernance",
   "produit": "WerbGouvernance",
-  "version": "1.23.6",
+  "version": "1.24.0",
   "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
@@ -14,7 +14,7 @@
   "entree": "application/WerbGouvernance.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "fb15d307d8be94cec3d363effac58567d64265dd79e99964a1f45daee5ccafdd"
+    "valeur": "f3da93e6301145280ed8ce2b83d715d143af0cd5713e0e516844cc936ec919f1"
   },
   "donnees": {
     "format": "WERBGOUVERNANCE",

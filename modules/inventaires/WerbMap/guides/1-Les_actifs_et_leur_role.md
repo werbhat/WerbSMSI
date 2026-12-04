@@ -7,6 +7,12 @@
 
 ---
 
+:::debutant L'idée en trois phrases
+
+Un **actif**, c'est tout équipement ou logiciel qui contribue à faire tourner votre activité. N'importe lequel peut devenir une **porte d'entrée** pour un attaquant, y compris ceux qu'on oublie (caméras, badgeuses, imprimantes). L'inventaire de WerbMap sert à n'en oublier aucun et à savoir, pour chacun, ce qu'il fait, qui en dépend et qui peut l'atteindre.
+
+:::
+
 ## 1. Pourquoi tout inventorier ?
 
 Une règle simple guide toute la cybersécurité : **on ne protège pas ce qu'on ne connaît pas.**
@@ -44,6 +50,8 @@ Dans les tableaux ci-dessous, la colonne « Sécurité » indique :
 - **Non** : il ne protège rien par lui-même ; il faut le protéger.
 
 ---
+
+:::plus Les familles d'actifs, une par une
 
 ## 3. L'infrastructure réseau : les routes et les carrefours
 
@@ -123,6 +131,9 @@ L'**OT** (*Operational Technology*) regroupe les équipements qui pilotent le pr
 | **Appareil IoT** | Objet connecté (badgeuse, machine à café, capteur de présence…). | **Non** | Fabriqué au moindre coût, rarement mis à jour : la porte de service idéale. |
 
 ---
+
+
+:::
 
 ## 9. Ce qu'il faut renseigner dans WerbMap, et pourquoi
 

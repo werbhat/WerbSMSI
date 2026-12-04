@@ -7,6 +7,12 @@ Il s'adresse au **référent cyber** ou au **responsable de la veille** du site,
 
 ---
 
+:::debutant En une phrase
+
+**WerbVeille Droid** est l'application Android qui reçoit les alertes de la veille d'un site sur un téléphone. Pour débuter : lisez « En bref » et la mise en service pas à pas ; clés, certificats et sécurité détaillés sont dans les zones suivantes.
+
+:::
+
 ## 1. En bref
 
 WerbVeille, sur le poste WerbSMSI, connaît le **parc** du site : les produits installés (reçus de WerbExploitation) et les mots-clés de veille. Le téléphone, lui, sait télécharger les **flux publics** de vulnérabilités (catalogue **KEV** de la CISA, CVE récentes du **NVD**) et les **actualités** des sources RSS de la veille. Le rôle de l'application est de les rapprocher **sur le téléphone**, à la fréquence choisie (toutes les 6 heures par défaut), et de prévenir par une notification **sans détail**.
@@ -52,6 +58,8 @@ Le fichier ne circule que **dans un sens** : de WerbVeille vers le téléphone. 
 
 ---
 
+:::plus Les clés et les certificats : qui sert à quoi
+
 ## 2. Les clés et les certificats : qui sert à quoi
 
 Quatre éléments cryptographiques interviennent. Les confondre est la cause la plus fréquente des refus d'import.
@@ -71,6 +79,9 @@ Quatre éléments cryptographiques interviennent. Les confondre est la cause la 
 **Le principe en une phrase** : WerbVeille **chiffre avec le certificat du téléphone** (que lui seul peut ouvrir) et **signe avec la clé d'émetteur** (que le téléphone a épinglée) ; le téléphone refuse tout fichier qui ne lui est pas destiné ou qui ne vient pas de l'émetteur épinglé.
 
 ---
+
+
+:::
 
 ## 3. Avant de commencer
 
@@ -131,6 +142,8 @@ Quatre éléments cryptographiques interviennent. Les confondre est la cause la 
 5. La première vérification se lance aussitôt : l'onglet **Alertes** se remplit. Cette première fois, il n'y a **pas de notification** (tout l'existant serait signalé d'un coup) ; ensuite, seules les **nouvelles** alertes sont notifiées.
 
 ---
+
+:::plus Utiliser l'application au quotidien
 
 ## 5. Utiliser l'application au quotidien
 
@@ -245,6 +258,9 @@ Un RSSI du groupe peut suivre **tous les sites** sur un seul téléphone :
 
 Un téléphone déjà utilisé pour un site doit **oublier l'émetteur** (*⚙ Réglages*) avant de recevoir l'export du groupe : il n'en accepte qu'un.
 
+
+:::
+
 ## 6. Mettre à jour le parc du téléphone
 
 Le téléphone ne voit que le parc du **dernier export**. Refaire un export (§ 4.5) puis l'importer (§ 4.6) quand :
@@ -256,6 +272,8 @@ Le téléphone ne voit que le parc du **dernier export**. Refaire un export (§ 
 Conseil : un export **chaque mois** et après chaque changement notable du parc. La colonne *Dernier export* de WerbVeille aide à suivre.
 
 ---
+
+:::expert Gérer les clés dans la durée
 
 ## 7. Gérer les clés dans la durée
 
@@ -309,6 +327,11 @@ Elle ne concerne que l'**installation et les mises à jour de l'application**, p
 
 ---
 
+
+:::
+
+:::expert Sécurité : ce qui circule et ce qui est protégé
+
 ## 8. Sécurité : ce qui circule et ce qui est protégé
 
 | Élément | Où il se trouve | Protection |
@@ -332,6 +355,11 @@ Elle ne concerne que l'**installation et les mises à jour de l'application**, p
 - Avant tout usage sur un parc réel : **validation du RSSI** (voir la feuille de route du projet WerbVeilleDroid).
 
 ---
+
+
+:::
+
+:::plus Messages et solutions
 
 ## 9. Messages et solutions
 
@@ -372,6 +400,11 @@ Elle ne concerne que l'**installation et les mises à jour de l'application**, p
 
 ---
 
+
+:::
+
+:::plus Listes de contrôle
+
 ## 10. Listes de contrôle
 
 **Mise en service d'un téléphone**
@@ -390,6 +423,9 @@ Elle ne concerne que l'**installation et les mises à jour de l'application**, p
 - [ ] Empreinte de l'émetteur notée
 
 ---
+
+
+:::
 
 ## 11. Glossaire
 

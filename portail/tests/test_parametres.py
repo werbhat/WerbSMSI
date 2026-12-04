@@ -82,6 +82,7 @@ def main() -> int:
 
         def ouvrir_portail():
             pg.goto(url)
+            pg.evaluate("() => { const b = document.querySelector(\"[data-act=debutComplet]\"); if (b) b.click(); }")   # accès complet (l'accueil épuré est testé dans test_debut.py)
             pg.wait_for_timeout(200)
             pg.locator("#ident-fen [data-act=identFermer]").click() if pg.locator("#ident-fen").count() else None; pg.wait_for_timeout(150)   # identification (portail 1.16.0) : « Plus tard »
             if pg.locator("#demo-fen").count():

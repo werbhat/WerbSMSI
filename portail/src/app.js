@@ -160,7 +160,7 @@
   // Lien qui ouvre le module sur une base de l'espace (#werbsmsi=…) ; null si le module ne sait pas l'ouvrir.
   function lienBase(m, b, site = "") {
     const url = lienModule(m);
-    return url && m.manifeste.ouvertureParLien ? WerbSocle.lien.creer(url, { groupeId: P.groupe.groupeId, fichier: b.chemin, site, libelle: b.libelle || "", espace: E.nom, theme: WerbSocle.theme.mode, utilisateur: P.utilisateur, ticket: connecte() ? P.ticket : "",
+    return url && m.manifeste.ouvertureParLien ? WerbSocle.lien.creer(url, { groupeId: P.groupe.groupeId, fichier: b.chemin, site, libelle: b.libelle || "", espace: E.nom, theme: WerbSocle.theme.mode, niveau: niveauLecture(), utilisateur: P.utilisateur, ticket: connecte() ? P.ticket : "",
       sigle: P.groupe.sigle || "", organisation: P.groupe.organisation || "", siteNom: ((P.groupe.sites || []).find(x => x.code === site) || {}).nom || "" }) : null;   // sigle, organisation, nom du site : nommage des exports (§7.8)
   }
   // Verrou valable d'une base (charte §5.7) : texte « Ouverte par X depuis 14:32 », sinon « »
@@ -199,7 +199,7 @@
 
   function tuileModule(m, niveau) {
     const man = m.manifeste;
-    const lien = lienModule(m) && WerbSocle.lien.avecContexte(lienModule(m), { theme: WerbSocle.theme.mode, utilisateur: P.utilisateur, ticket: connecte() ? P.ticket : "",
+    const lien = lienModule(m) && WerbSocle.lien.avecContexte(lienModule(m), { theme: WerbSocle.theme.mode, niveau: niveauLecture(), utilisateur: P.utilisateur, ticket: connecte() ? P.ticket : "",
       sigle: E.ouvert && P.groupe ? P.groupe.sigle || "" : "", organisation: E.ouvert && P.groupe ? P.groupe.organisation || "" : "" });   // thème (§7.5), nom (§5.5), nommage des exports (§7.8)
     const etat = { publie: ["publié", "b-ok"], "a-integrer": ["à intégrer", "b-warn"], "a-creer": ["à créer", ""] }[m.etat] || [m.etat, ""];
     return `<div class="tile"><h3>${esc(man ? man.produit : libelleModule(m.id))}</h3>
@@ -261,6 +261,7 @@
   VUES.accueil = () => `<div class="hero"><h1>🛡️ WerbSMSI</h1><p class="sub">${esc(WERB.description)}</p>
     ${guideEnRoute() ? `<div class="infobox" data-en-route>🛣️ <b>Première utilisation ?</b> Suivez <a href="#" data-nav="${esc(guideEnRoute().id)}">« ${esc(guideEnRoute().titre)} »</a> : du dossier vide au tableau de bord, en sept stations (espace, comptes, premières bases, publications). <a href="${esc(lienGuideOnglet(guideEnRoute()))}" target="_blank" rel="noopener" data-guide-onglet="accueil">↗ L'ouvrir dans un nouvel onglet</a>, pour le suivre à côté du portail.</div>` : ""}
     ${guideDemarrer() ? `<div class="infobox">🧭 <b>Dirigeant, ou nouveau dans la cybersécurité ?</b> Commencez par le guide <a href="#" data-nav="${esc(guideDemarrer().id)}">« ${esc(guideDemarrer().titre)} »</a> : le SMSI en termes simples, qui fait quoi, et une feuille de route réaliste sur douze mois.</div>` : ""}
+    ${E.ouvert && profilEspace() ? `<div class="infobox" data-parcours-espace>${PROFILS[profilEspace()].emoji} <b>Votre parcours : ${esc(PROFILS[profilEspace()].nom)}.</b> <a href="#" data-nav="route">Voir ma feuille de route</a> — seuls les modules du parcours sont affichés.</div>` : ""}
     ${E.ouvert ? "" : `<div class="infobox">Ouvrez l'espace <code>SMSI_&lt;GROUPE&gt;</code> du drive protégé pour voir le groupe, les sites et la consolidation. Le dossier est redemandé à chaque session.</div>`}
     ${E.disponible ? "" : `<div class="warnbox">Ce navigateur ne permet pas d'ouvrir un dossier : utilisez Microsoft Edge.</div>`}
     <div class="row" style="margin-bottom:16px"><button class="primary" data-act="espace"${E.disponible ? "" : " disabled"}>${E.ouvert ? "Changer d'espace…" : "Ouvrir l'espace…"}</button>
@@ -710,7 +711,7 @@ ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIE
       ${F.onglet === "espace" ? ongletEspace() : F.onglet === "site" ? ongletSite() : ongletModule()}`;
   };
 
-  async function creerEspace() {
+  async function creerEspace(parametres) {
     const f = F.espace, sites = f.sites.filter(s => s.code || s.nom), nomDossier = `SMSI_${f.sigle}`;
     const parent = await showDirectoryPicker({ mode: "readwrite", id: "werbsmsi-parent" });
     try {
@@ -734,7 +735,8 @@ ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIE
     }
     await ecrire("werbsmsi.groupe.json", docEspace("WERBSMSI-GROUPE", metaEspace(gid, "groupe"), {
       groupeId: gid, organisation: f.organisation.trim(), sigle: f.sigle, entites: [], classification: f.classification, responsable: f.responsable.trim(),
-      sites: sites.map(s => ({ code: s.code, nom: s.nom.trim(), dossier: `sites/${s.code}`, entite: s.entite.trim(), actif: true })), bases: [] }));
+      sites: sites.map(s => ({ code: s.code, nom: s.nom.trim(), dossier: `sites/${s.code}`, entite: s.entite.trim(), actif: true })), bases: [],
+      ...(parametres ? { parametres } : {}) }));   // parcours (profil, modules masqués) choisi dans « Je commence »
     await ecrire("DROITS.md", DROITS_MD);
     await E.adopter(racine);
     // Sources publiques du groupe : catalogue de départ publié d'emblée (groupe:sourcesPubliques), à compléter dans ⚙️ Administration
@@ -851,7 +853,7 @@ ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIE
     const tGroupe = [...(voitGroupe() || sitesVus.length ? [["grc", "Tableau de bord GRC"]] : []), ...(voitGroupe() ? [["groupe", P.groupe.sigle || "Vue groupe"]] : [])];
     const tAdmin = E.ouvert ? (adminEspace() ? [["comptes", "Comptes et droits"], ["sauvegarde", "Sauvegarde et restauration"], ["listes", "Listes de choix du groupe"], ["sources", "Sources publiques"], ["parametres", "Paramètres"], ...(window.WerbAssistant ? [["ia", "Assistant IA"]] : [])] : [])
       : [["sauvegarde", "Sauvegarde et restauration"], ["listes", "Listes de choix du groupe"], ["sources", "Sources publiques"], ["parametres", "Paramètres"]];
-    MENU.splice(0, MENU.length, { g: "accueil", i: "🏠", l: "Accueil", c: "bleu", t: [["accueil", "Rubriques et modules"]] },
+    MENU.splice(0, MENU.length, { g: "accueil", i: "🏠", l: "Accueil", c: "bleu", t: [["accueil", "Rubriques et modules"], ...(profilEspace() ? [["route", "Ma feuille de route"]] : [])] },
       ...(P.groupe && !attente ? [...(tGroupe.length ? [{ g: "groupe", i: "🏢", l: "Groupe", c: "violet", t: tGroupe }] : []),
         ...(sitesVus.length ? [{ g: "sites", i: "📍", l: "Sites", c: "vert", t: sitesVus.map(s => ["site:" + s.code, s.code]) }] : [])] : []),
       ...(attente ? [] : [{ g: "outils", i: "🛠️", l: "Outils", c: "orange", t: [...(!E.ouvert || adminEspace() ? [["assistant", "Mise en place"]] : []), ["verif", "Vérifier les modules"], ["modeles", "Modèles de documents"]] },
@@ -867,6 +869,10 @@ ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIE
     if (P.chargement) { m.innerHTML = `<p class="muted">Lecture de l'espace…</p>`; return; }
     if (E.ouvert && P.compte && !connecte()) { fermerSession(); P.messageConnexion = `Session expirée (${CPT.TICKET_H} h) : reconnectez-vous.`; }
     let vue = (P.vue === "groupe" || P.vue === "site") && !P.groupe ? "accueil" : P.vue;
+    if (!E.ouvert && vue === "accueil" && !D.classique) vue = "debut";   // premiers pas : ni bandeau ni menu, deux choix
+    else if (E.ouvert && ECRANS_PLEIN.includes(vue)) vue = "accueil";
+    $("#app").classList.toggle("plein", !E.ouvert && ECRANS_PLEIN.includes(vue));
+    WerbGuides.suggerer(niveauLecture());   // niveau de lecture des guides d'après le parcours (un choix fait dans la session l'emporte)
     if (E.ouvert && P.groupe && !connecte()) vue = "connexion";
     else if (!autorise(vue)) vue = "refuse";
     m.innerHTML = VUES[vue]();
@@ -1943,7 +1949,8 @@ ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIE
     const ancien = P.utilisateur; P.utilisateur = c.nom;
     if (!SV.auteur || SV.auteur === ancien) SV.auteur = c.nom;
     if (!LG.auteur || LG.auteur === ancien) LG.auteur = c.nom;
-    if (P.vue === "accueil" || !autorise(P.vue)) { P.vue = voitGroupe() ? "groupe" : (sitesAccessibles()[0] ? "site" : "accueil"); if (P.vue === "site") P.site = sitesAccessibles()[0].code; }   // page demandée à l'ouverture si les droits le permettent
+    if (D.nouveau && profilEspace()) { D.nouveau = false; P.vue = "route"; }   // espace créé avec « Je commence » : on arrive sur la feuille de route
+    else if (P.vue === "accueil" || !autorise(P.vue)) { P.vue = voitGroupe() ? "groupe" : (sitesAccessibles()[0] ? "site" : "accueil"); if (P.vue === "site") P.site = sitesAccessibles()[0].code; }   // page demandée à l'ouverture si les droits le permettent
   }
   function fermerSession() { P.compte = null; P.expire = 0; P.ticket = ""; CP.brouillon = null; }
   // Après relecture de l'espace : le compte connecté reprend ses droits du fichier ; désactivé ou supprimé : déconnexion
@@ -2149,6 +2156,251 @@ ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIE
     if (nav) { P.vue = nav.dataset.nav; render(); $("#main").scrollTop = 0; return; }
     const act = e.target.closest("[data-act]");
     if (act && ACTIONS[act.dataset.act]) ACTIONS[act.dataset.act](act, e);
+  });
+
+  /* ===================================================== premiers pas (1.27.0) : page d'accueil épurée, « Je commence », questionnaire, parcours par profil
+     Sans espace ouvert, le portail n'affiche que le logo, le nom et deux choix : ouvrir l'espace (utilisateur expérimenté) ou commencer pas à pas.
+     Le profil (néophyte, quelques bases, expérimenté) oriente une feuille de route visuelle, puis la création de l'espace, où seuls les modules du
+     parcours restent affichés (⚙️ Administration › Paramètres : modulesMasques, réversible). Rien n'est enregistré avant la création de l'espace. */
+  const D = { classique: false, q: 0, reponses: [], profil: "", nouveau: false,
+    espace: { organisation: "", sigle: "", sigleManuel: false, siteNom: "", siteCode: "", codeManuel: false, responsable: "" } };
+  const ECRANS_PLEIN = ["debut", "bienvenue", "questionnaire", "profil", "miseEnRoute"];
+  const QUESTIONS = [
+    { q: "Qui s'occupe de la sécurité informatique chez vous ?",
+      r: ["Personne en particulier, ou je ne sais pas", "Quelqu'un, en plus de son travail habituel", "Une personne ou une équipe dont c'est le rôle (RSSI, correspondant sécurité)"] },
+    { q: "Savez-vous précisément ce que vous devez protéger (serveurs, postes, automates, applications) ?",
+      r: ["Pas vraiment", "J'ai une liste partielle, dans un tableur par exemple", "Nous avons un inventaire tenu à jour"] },
+    { q: "Savez-vous quelles activités ou quelles données sont vitales pour votre organisation ?",
+      r: ["Je n'y ai jamais vraiment réfléchi", "Oui, mais de manière informelle", "Oui, elles sont identifiées et classées par importance"] },
+    { q: "Avez-vous déjà réalisé une analyse de risques (EBIOS RM, ISO 27005…) ?",
+      r: ["Jamais", "Une fois, ou de façon informelle", "Oui, et elle est revue régulièrement"] },
+    { q: "Une réglementation ou un référentiel s'impose-t-il à vous (NIS2, ISO 27001, IEC 62443, RGPD) ?",
+      r: ["Je ne sais pas", "Oui, mais nous n'avons pas encore commencé", "Oui, la démarche est en cours ou terminée"] },
+    { q: "Existe-t-il des règles de sécurité écrites (politique, procédures, charte) ?",
+      r: ["Non", "Quelques documents, pas toujours suivis", "Oui, approuvées et connues des équipes"] },
+    { q: "Que se passerait-il en cas de cyberattaque ou de panne grave ?",
+      r: ["Nous ne saurions pas comment réagir", "Nous avons des sauvegardes, rarement testées", "Un plan de reprise existe et a été testé"] },
+    { q: "Les équipes sont-elles sensibilisées à la cybersécurité ?",
+      r: ["Jamais", "De temps en temps", "Régulièrement, avec un suivi"] },
+  ];
+  // Profils : modules gardés à l'écran (les autres sont masqués à la création de l'espace) et feuille de route (étapes, modules, livrable, aller-retour)
+  const PROFILS = {
+    neophyte: { id: "neophyte", emoji: "🌱", nom: "Néophyte", accroche: "Je découvre la cybersécurité", teinte: "vert",
+      resume: "Vous démarrez : l'objectif est d'avancer simplement, sans jargon, en partant de ce qui compte vraiment pour votre organisation.",
+      modules: ["werbreferentiels", "werbgouvernance", "werbebios", "werbmap", "werbassets", "werbacademie", "werbcyberarcade"],
+      etapes: [
+        { n: 1, titre: "Comprendre le terrain", objectif: "Lire « Démarrer avec WerbSMSI » : à quoi sert un SMSI, qui fait quoi, par où commencer.", modules: ["werbreferentiels"],
+          livrable: "Vous savez ce que le SMSI vous apporte et dans quel ordre avancer." },
+        { n: 2, titre: "Dire ce qui compte", objectif: "Lister les valeurs importantes pour l'organisation : production, données clients, sûreté, image, continuité de service…", modules: ["werbebios"],
+          livrable: "Une courte liste de valeurs, classées par importance." },
+        { n: 3, titre: "Inventorier ce qui les porte", objectif: "Pour chaque valeur, noter les éléments qui la font tourner : machines, applications, réseaux, locaux, prestataires.", modules: ["werbmap", "werbassets"],
+          livrable: "Un premier inventaire, rattaché à chaque valeur." },
+        { n: 4, titre: "Revenir, compléter, corriger", objectif: "L'inventaire fait apparaître des valeurs oubliées, et les valeurs précisent ce qu'il faut inventorier : faites des allers-retours.", modules: ["werbebios", "werbmap"],
+          livrable: "Des valeurs et un inventaire qui se répondent.", retour: "Reprenez les étapes 2 et 3 autant de fois que nécessaire : chaque passage rend le tableau plus juste." },
+        { n: 5, titre: "Premiers réflexes", objectif: "Nommer un responsable, partager les règles de base, sensibiliser les équipes.", modules: ["werbgouvernance", "werbacademie", "werbcyberarcade"],
+          livrable: "Un responsable identifié et des équipes sensibilisées." },
+      ] },
+    intermediaire: { id: "intermediaire", emoji: "🧭", nom: "Quelques bases", accroche: "J'ai déjà des notions et une première organisation", teinte: "bleu",
+      resume: "Vous avez des repères : l'objectif est de structurer, relier les informations entre elles et de couvrir vos obligations.",
+      modules: ["werbgouvernance", "werbreferentiels", "werbmap", "werbassets", "werbcartosi", "werbebios", "werbnis2", "werbrgpd", "werbpresta", "werbexploitation", "werbpcr", "werbveille", "werbacademie"],
+      etapes: [
+        { n: 1, titre: "Cadrer", objectif: "Rôles, responsabilités, politique de sécurité, socle de mesures du groupe.", modules: ["werbgouvernance", "werbreferentiels"],
+          livrable: "Un cadre écrit et des responsables identifiés." },
+        { n: 2, titre: "Cartographier", objectif: "Inventaire des actifs, réseaux, zones et flux, puis schémas d'architecture.", modules: ["werbmap", "werbassets", "werbcartosi"],
+          livrable: "Un inventaire à jour et des schémas partagés." },
+        { n: 3, titre: "Évaluer les risques", objectif: "Valeurs métier, biens supports, sources de risque et scénarios, avec une échelle commune au groupe.", modules: ["werbebios"],
+          livrable: "Un registre de risques hiérarchisé.", retour: "Chaque évolution de l'inventaire peut changer un risque : revenir à l'étape 3 après l'étape 2." },
+        { n: 4, titre: "Se mettre en conformité", objectif: "Mesurer l'écart avec NIS2 et le RGPD, suivre les prestataires.", modules: ["werbnis2", "werbrgpd", "werbpresta"],
+          livrable: "Un taux de conformité et un plan d'actions." },
+        { n: 5, titre: "Faire fonctionner", objectif: "Mises à jour, sauvegardes, certificats, changements, comptes et accès.", modules: ["werbexploitation"],
+          livrable: "Des registres d'exploitation tenus au quotidien." },
+        { n: 6, titre: "Se préparer à l'incident", objectif: "Plan de continuité, veille sur les vulnérabilités, sensibilisation.", modules: ["werbpcr", "werbveille", "werbacademie"],
+          livrable: "Un plan de reprise et une veille active.", retour: "Chaque trimestre : repartir de l'étape 2 pour mettre l'ensemble à jour." },
+      ] },
+    experimente: { id: "experimente", emoji: "🛡️", nom: "Expérimenté", accroche: "Je pilote déjà un SMSI", teinte: "violet",
+      resume: "Vous maîtrisez la démarche : tous les modules sont disponibles, pour consolider, contrôler et améliorer en continu.",
+      modules: [],   // vide : aucun module masqué
+      etapes: [
+        { n: 1, titre: "Gouverner", objectif: "Politique, rôles, socle de mesures, référentiels et échelles communes.", modules: ["werbgouvernance", "werbreferentiels"], livrable: "Un cadre commun à tous les sites." },
+        { n: 2, titre: "Connaître son SI", objectif: "Inventaires, réseaux, brassage et schémas d'architecture, par site.", modules: ["werbmap", "werbassets", "werbcartosi"], livrable: "Une cartographie fiable et à jour." },
+        { n: 3, titre: "Comprendre les risques", objectif: "Analyse de risques EBIOS RM, barèmes du groupe, plans de traitement.", modules: ["werbebios"], livrable: "Des risques hiérarchisés et traités." },
+        { n: 4, titre: "Maîtriser les exigences", objectif: "NIS2, IEC 62443, RGPD, prestataires : écarts et plans d'actions.", modules: ["werbnis2", "werbiec62443", "werbpresta", "werbrgpd"], livrable: "Une conformité mesurée, site par site." },
+        { n: 5, titre: "Contrôler le terrain", objectif: "Exploitation, recettes réseau, tests d'intrusion, remédiations.", modules: ["werbexploitation", "werbrecette", "werbpentest"], livrable: "Des contrôles et des preuves." },
+        { n: 6, titre: "Assurer la résilience", objectif: "Plans de continuité et de reprise, veille de vulnérabilités.", modules: ["werbpcr", "werbveille"], livrable: "Une capacité de reprise testée." },
+        { n: 7, titre: "Faire vivre le SMSI", objectif: "Formation, sensibilisation, revues de direction, tableau de bord GRC.", modules: ["werbacademie", "werbcyberarcade", "werbgouvernance"],
+          livrable: "Une amélioration continue.", retour: "Boucle d'amélioration : les constats des étapes 5 et 6 alimentent l'étape 1 et l'étape 3." },
+      ] },
+  };
+  // Niveau de lecture des guides (🌱 Découverte, 🧭 Pratique, 🛡️ Expert) déduit du parcours de l'espace ou du questionnaire ; transmis aux modules et aux guides du portail
+  const niveauLecture = () => ({ neophyte: "decouverte", intermediaire: "pratique", experimente: "expert" }[profilEspace() || D.profil] || "");
+  const profilEspace = () => { const p = P.groupe && P.groupe.parametres && P.groupe.parametres.profil; return PROFILS[p] ? p : ""; };
+  const scoreQuestionnaire = () => D.reponses.reduce((s, v) => s + (v || 0), 0);
+  const profilDeScore = s => (s <= 5 ? "neophyte" : s <= 11 ? "intermediaire" : "experimente");
+  const modulesMasquesDe = p => (PROFILS[p].modules.length ? REG.modules.map(m => m.id).filter(id => !PROFILS[p].modules.includes(id)) : []);
+  const puceModule = id => { const m = moduleParId(id); return `<span class="pm">${esc(m ? nomModule(m) : id)}</span>`; };
+  function miniRoute(p) {
+    const e = PROFILS[p].etapes;
+    return `<div class="mini-route" aria-label="Aperçu du parcours">${e.map(x => `<span class="mr-n" title="${esc(x.titre)}">${x.n}</span>${x.retour ? `<span class="mr-b" title="Aller-retour">↺</span>` : ""}`).join('<span class="mr-f">›</span>')}</div>`;
+  }
+  // Feuille de route visuelle : une station par étape, reliées par un chemin ; les allers-retours sont signalés entre les stations
+  function routeHtml(p) {
+    const pr = PROFILS[p];
+    return `<ol class="route" data-route="${esc(p)}">${pr.etapes.map(e => `<li class="st"><span class="st-n">${e.n}</span><div class="st-c"><h3>${esc(e.titre)}</h3><p>${esc(e.objectif)}</p>
+      <div class="st-m">${e.modules.map(puceModule).join("")}</div><p class="st-l">🎯 <b>Résultat attendu :</b> ${esc(e.livrable)}</p></div></li>${e.retour ? `<li class="st-r" aria-label="Aller-retour">↺ ${esc(e.retour)}</li>` : ""}`).join("")}</ol>`;
+  }
+  const retourDebut = () => `<div class="dbt-nav"><a href="#" data-act="debutRetour">← Retour à l'accueil</a></div>`;
+  const marque = grand => `<div class="dbt-marque${grand ? " grand" : ""}"><img class="dbt-logo" src="${WerbSocle.LOGO}" alt="@WerbHat"><span class="dbt-nom">WerbSMSI</span></div>`;
+  const FIL_DEBUT = [["bienvenue", "Bienvenue"], ["questionnaire", "Questionnaire"], ["profil", "Votre parcours"], ["miseEnRoute", "Votre espace"]];
+  const hautPage = vue => { const i = FIL_DEBUT.findIndex(x => x[0] === vue);
+    return `<header class="dbt-haut">${marque(false)}<ol class="dbt-fil" aria-label="Étapes">${FIL_DEBUT.map(([, l], k) => `<li class="${k < i ? "fait" : k === i ? "ici" : ""}"${k === i ? ' aria-current="step"' : ""}><span>${k < i ? "✓" : k + 1}</span>${esc(l)}</li>`).join("")}</ol></header>`; };
+
+  // Page d'accueil épurée (aucun espace ouvert) : logo, nom, deux choix
+  VUES.debut = () => `<div class="dbt"><div class="dbt-c">
+    ${marque(true)}
+    <p class="dbt-sous">Piloter la sécurité de l'information, pas à pas.</p>
+    ${E.disponible ? "" : `<div class="warnbox">Ce navigateur ne permet pas d'ouvrir un dossier : utilisez Microsoft Edge.</div>`}
+    <div class="dbt-choix"><button class="primary dbt-b" data-act="espace"${E.disponible ? "" : " disabled"}>📂 Ouvrir l'espace</button><button class="dbt-b" data-act="debutJeCommence">🌱 Je commence</button></div>
+    <p class="dbt-bas"><a href="#" data-act="debutComplet">Accès complet au portail</a></p></div></div>`;
+
+  VUES.bienvenue = () => `<div class="dbt dbt-page"><div class="dbt-p">${hautPage("bienvenue")}${retourDebut()}
+    <h1>Bienvenue sur WerbSMSI</h1>
+    <p class="dbt-intro">Un <b>SMSI</b> (système de management de la sécurité de l'information) est simplement une façon organisée de protéger ce qui compte pour votre organisation :
+      savoir ce que l'on possède, ce que l'on risque, ce que l'on doit respecter, puis s'améliorer régulièrement. On n'a pas besoin de tout faire d'un coup.</p>
+    <p class="dbt-intro">Chacun démarre à son niveau. WerbSMSI propose trois parcours :</p>
+    <div class="niveaux">${Object.values(PROFILS).map(p => `<div class="niv niv-${esc(p.teinte)}"><span class="niv-e">${p.emoji}</span><h3>${esc(p.nom)}</h3><p>${esc(p.accroche)}</p></div>`).join("")}</div>
+    <p class="dbt-intro">Pour vous proposer le bon parcours, un court questionnaire suffit : <b>8 questions, environ 2 minutes</b>, sans bonne ni mauvaise réponse. Vos réponses ne sont pas enregistrées.</p>
+    <div class="row"><button class="primary dbt-b" data-act="qDemarrer">▶ Démarrer le questionnaire</button><button data-act="profilDirect">Je connais déjà mon niveau</button></div></div></div>`;
+
+  VUES.questionnaire = () => {
+    const n = QUESTIONS.length, i = D.q, q = QUESTIONS[i];
+    return `<div class="dbt dbt-page"><div class="dbt-p">${hautPage("questionnaire")}<div class="row dbt-nav"><a href="#" data-act="qPrecedent">← ${i ? "Question précédente" : "Retour"}</a><span class="spacer"></span><a href="#" data-act="debutRetour">Quitter</a></div>
+      <p class="qz-n">Question ${i + 1} sur ${n}</p><div class="qz-prog" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${i}"><i style="width:${Math.round(100 * i / n)}%"></i></div>
+      <h1 class="qz-q">${esc(q.q)}</h1>
+      <div class="qz-rs">${q.r.map((t, v) => `<button class="qz-r${D.reponses[i] === v ? " choisi" : ""}" data-act="qRepondre" data-v="${v}"><span class="qz-l">${"ABC"[v]}</span>${esc(t)}</button>`).join("")}</div></div></div>`;
+  };
+
+  VUES.profil = () => {
+    const p = D.profil, pr = p ? PROFILS[p] : null;
+    if (!pr) return `<div class="dbt dbt-page"><div class="dbt-p">${hautPage("profil")}${retourDebut()}<h1>Choisissez votre niveau</h1><p class="dbt-intro">Vous pourrez changer de parcours à tout moment.</p>
+      <div class="niveaux">${Object.values(PROFILS).map(x => `<button class="niv niv-${esc(x.teinte)} niv-b" data-act="profilChoisir" data-p="${esc(x.id)}"><span class="niv-e">${x.emoji}</span><h3>${esc(x.nom)}</h3><p>${esc(x.accroche)}</p></button>`).join("")}</div></div></div>`;
+    const s = D.reponses.length === QUESTIONS.length ? scoreQuestionnaire() : null, mq = modulesMasquesDe(p);
+    return `<div class="dbt dbt-page"><div class="dbt-p dbt-large">${hautPage("profil")}${retourDebut()}
+      <p class="qz-n">${s !== null ? `Résultat du questionnaire : ${s} point(s) sur ${QUESTIONS.length * 2}` : "Parcours choisi"}</p>
+      <h1>${pr.emoji} Votre parcours : ${esc(pr.nom)}</h1><p class="dbt-intro">${esc(pr.resume)}</p>
+      ${miniRoute(p)}
+      <div class="row"><span class="small muted">Ce n'est pas un jugement : choisissez un autre parcours si celui-ci ne vous convient pas.</span>
+        ${Object.values(PROFILS).filter(x => x.id !== p).map(x => `<button class="small" data-act="profilChoisir" data-p="${esc(x.id)}">${x.emoji} ${esc(x.nom)}</button>`).join("")}</div>
+      <h2 class="dbt-h2">Votre feuille de route</h2>${routeHtml(p)}
+      <div class="card dbt-mods"><b>${mq.length ? `${PROFILS[p].modules.length} modules affichés au départ` : "Tous les modules sont affichés"}</b>
+        <p class="small muted">${mq.length ? `Pour ne pas vous noyer, les ${mq.length} autres modules restent masqués ; vous pourrez les réafficher à tout moment dans ⚙️ Administration › Paramètres.` : "Aucun module n'est masqué."}</p>
+        <div class="st-m">${(pr.modules.length ? pr.modules : REG.modules.map(m => m.id)).map(puceModule).join("")}</div></div>
+      <div class="row dbt-cta"><button class="primary dbt-b" data-act="miseEnRoute"${E.disponible ? "" : " disabled"}>🏗️ Créer mon espace avec ce parcours</button>
+        <button class="dbt-b" data-act="espace"${E.disponible ? "" : " disabled"}>📂 J'ai déjà un espace : l'ouvrir</button><button data-act="qDemarrer">↺ Refaire le questionnaire</button></div></div></div>`;
+  };
+
+  // Accompagnement à la création de l'espace : quatre champs, le reste est proposé
+  const initiales = t => { const m = String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^A-Za-z0-9]+/).filter(Boolean);
+    return (m.length > 1 ? m.map(w => w[0]).join("") : (m[0] || "").slice(0, 4)).toUpperCase().slice(0, 6); };
+  function espaceDeMiseEnRoute() {
+    const d = D.espace;
+    return { organisation: d.organisation.trim(), sigle: d.sigle, classification: CLASSIFICATIONS[0], responsable: d.responsable.trim(),
+      sites: [{ code: d.siteCode, nom: d.siteNom.trim(), entite: "", correspondant: "" }] };
+  }
+  function majMiseEnRoute() {
+    const d = D.espace, err = erreursEspace(espaceDeMiseEnRoute()), ok = !Object.keys(err).length;
+    const set = (sel, t) => { const e = document.querySelector(sel); if (e) e.textContent = t; };
+    set("#me-dossier", `SMSI_${d.sigle || "<SIGLE>"}`);
+    const b = document.querySelector("[data-act=meCreer]"); if (b) b.disabled = !ok || !E.disponible;
+    set("#me-aide", ok ? "Choisissez ensuite le dossier du drive protégé qui contiendra l'espace." : "Renseignez l'organisation et le premier site.");
+  }
+  // Aide détaillée : où créer le dossier de l'espace pour qu'il soit protégé, et comment le déplacer ensuite
+  const aideSecurite = () => `<div class="card aide-secu" data-aide-secu><h2>🔐 Où créer le dossier pour qu'il soit protégé ?</h2>
+    <p class="small muted">La sécurité de vos données repose d'abord sur <b>l'endroit</b> où le dossier est créé et sur <b>les droits</b> de cet endroit : les comptes de WerbSMSI adaptent les écrans, mais ils ne remplacent pas les droits du drive.</p>
+    <details open><summary>Choisir l'emplacement</summary>
+      <ul>
+        <li><b>À privilégier :</b> un drive d'entreprise protégé (SharePoint synchronisé, partage réseau) où les droits se règlent <b>dossier par dossier</b> et où l'historique des versions est activable.</li>
+        <li><b>À éviter :</b> le bureau d'un poste, une clé USB non chiffrée, un cloud grand public ou un dossier partagé avec tout le monde : les bases contiennent des vulnérabilités, des comptes et l'architecture de vos systèmes.</li>
+        <li>Le sélecteur de dossier d'Edge vous demande le <b>dossier parent</b> ; WerbSMSI y crée <code>SMSI_&lt;SIGLE&gt;</code>. Choisissez donc le dossier du drive qui doit le contenir, pas le dossier de l'espace lui-même.</li>
+        <li>Edge demande l'autorisation de modifier le dossier : acceptez, elle ne vaut que pour la session.</li>
+      </ul></details>
+    <details><summary>Droits à appliquer ensuite (fichier DROITS.md créé avec l'espace)</summary>
+      <div class="tablewrap"><table class="t"><thead><tr><th>Dossier ou fichier</th><th>Équipe SMSI du groupe</th><th>Équipe d'un site</th><th>Autres sites</th></tr></thead><tbody>
+        <tr><td><code>werbsmsi.groupe.json</code>, <code>werbsmsi.comptes.json</code>, <code>publications/</code></td><td>lecture-écriture</td><td>lecture</td><td>lecture</td></tr>
+        <tr><td><code>groupe/</code></td><td>lecture-écriture</td><td>aucun</td><td>aucun</td></tr>
+        <tr><td><code>sites/&lt;CODE&gt;/</code></td><td>lecture (écriture si le groupe administre)</td><td>lecture-écriture sur son site</td><td>aucun</td></tr></tbody></table></div>
+      <ul><li>Désactivez l'<b>héritage des droits</b> sur <code>groupe/</code> et sur chaque <code>sites/&lt;CODE&gt;/</code>.</li>
+        <li>Activez l'<b>historique des versions</b> du drive : il sert de sauvegarde des bases. WerbSMSI propose en plus une sauvegarde chiffrée (⚙️ Administration › Sauvegarde et restauration).</li>
+        <li>Les mots de passe des comptes ne sont jamais écrits en clair : ils sont chiffrés dans <code>werbsmsi.comptes.json</code>, que seule l'équipe SMSI du groupe peut modifier.</li></ul></details>
+    <details><summary>Déplacer le dossier plus tard pour améliorer la sécurité</summary>
+      <p class="small">Vous pouvez créer l'espace dans un premier emplacement (pour essayer) puis le déplacer vers un emplacement plus protégé : <b>WerbSMSI ne mémorise aucun chemin</b>, il redemande le dossier à chaque session et reconnaît un espace à son fichier <code>werbsmsi.groupe.json</code>. Les bases y sont rangées avec des chemins relatifs, donc rien n'est à reconfigurer.</p>
+      <ol class="small"><li>Demandez à chacun de <b>fermer ses bases</b> (un message « Ouvert par … » signale une base en cours d'édition) et fermez l'espace dans le portail.</li>
+        <li><b>Déplacez le dossier entier</b> <code>SMSI_&lt;SIGLE&gt;</code> vers le nouvel emplacement, avec tout son contenu (<code>groupe/</code>, <code>sites/</code>, <code>publications/</code>, <code>modeles/</code>, les fichiers <code>werbsmsi.*.json</code> et <code>DROITS.md</code>). Gardez son nom.</li>
+        <li>Réappliquez les <b>droits</b> du tableau ci-dessus sur le nouvel emplacement : un déplacement ne les emporte pas toujours.</li>
+        <li>Dans le portail, <b>Ouvrir l'espace</b> puis choisissez le nouveau dossier ; faites de même dans les modules lorsqu'ils le demandent.</li>
+        <li>Une fois tout vérifié, supprimez l'ancien emplacement et ses copies (corbeille du drive comprise).</li></ol>
+      <p class="small muted">Avant un déplacement important, faites une sauvegarde chiffrée de l'espace (⚙️ Administration › Sauvegarde et restauration). Le guide « En route avec WerbSMSI » détaille les droits du drive : <a href="#" data-nav="recueil">l'ouvrir dans un nouvel onglet ↗</a>.</p></details></div>`;
+  VUES.miseEnRoute = () => {
+    const d = D.espace, p = D.profil || "neophyte", pr = PROFILS[p], err = erreursEspace(espaceDeMiseEnRoute()), ok = !Object.keys(err).length;
+    return `<div class="dbt dbt-page"><div class="dbt-p">${hautPage("miseEnRoute")}${retourDebut()}<h1>🏗️ Créons votre espace</h1>
+      <p class="dbt-intro">L'espace est un dossier de votre drive protégé où WerbSMSI range vos bases. Quatre informations suffisent, le reste est proposé.</p>
+      <div class="card me">
+        <label class="f" for="me-org">Nom de votre organisation *</label><input id="me-org" data-dme="organisation" value="${esc(d.organisation)}" placeholder="Groupe Industrie" autocomplete="off">
+        <label class="f" for="me-sigle">Sigle (nom du dossier) *</label><input id="me-sigle" data-dme="sigle" value="${esc(d.sigle)}" placeholder="GDI" style="text-transform:uppercase" autocomplete="off">
+        <label class="f" for="me-site">Votre premier site (usine, agence, bureau…) *</label><input id="me-site" data-dme="siteNom" value="${esc(d.siteNom)}" placeholder="Usine de Lyon" autocomplete="off">
+        <label class="f" for="me-code">Code du site *</label><input id="me-code" data-dme="siteCode" value="${esc(d.siteCode)}" placeholder="LYON" style="text-transform:uppercase" autocomplete="off">
+        <label class="f" for="me-resp">Responsable de la sécurité (facultatif)</label><input id="me-resp" data-dme="responsable" value="${esc(d.responsable)}" placeholder="Prénom NOM" autocomplete="off">
+      </div>
+      <div class="card"><b>Ce qui va être créé</b><p class="small">Le dossier <code id="me-dossier">SMSI_${esc(d.sigle || "<SIGLE>")}</code> avec le site, les dossiers de rangement et la liste de modules de votre parcours ${pr.emoji} <b>${esc(pr.nom)}</b> :
+        ${pr.modules.length ? `${pr.modules.length} modules affichés, ${modulesMasquesDe(p).length} masqués (réversible dans ⚙️ Administration › Paramètres).` : "tous les modules affichés."}</p>
+        <p class="small muted">Ensuite : création du compte administrateur, puis votre feuille de route pour avancer étape par étape.</p></div>
+      ${aideSecurite()}
+      <div class="row"><button class="primary dbt-b" data-act="meCreer"${ok && E.disponible ? "" : " disabled"}>📁 Choisir le dossier et créer l'espace</button><span class="small muted" id="me-aide">${ok ? "Choisissez ensuite le dossier du drive protégé qui contiendra l'espace." : "Renseignez l'organisation et le premier site."}</span></div>
+      ${E.disponible ? "" : `<div class="warnbox">Ce navigateur ne permet pas d'ouvrir un dossier : utilisez Microsoft Edge.</div>`}</div></div>`;
+  };
+  // Feuille de route dans le portail (espace ouvert) : même représentation, avec le rappel des modules affichés
+  VUES.route = () => {
+    const p = profilEspace() || D.profil || "";
+    if (!p) return `<h1>🧭 Ma feuille de route</h1><div class="infobox">Aucun parcours n'est enregistré pour cet espace. <a href="#" data-act="debutComplet">Découvrir les parcours</a> depuis l'accueil, ou créez un espace avec « Je commence ».</div>`;
+    const pr = PROFILS[p];
+    return `<h1>${pr.emoji} Ma feuille de route — ${esc(pr.nom)}</h1><p class="sub">${esc(pr.resume)}</p>${miniRoute(p)}${routeHtml(p)}
+      <p class="small muted">Les modules hors parcours sont masqués pour simplifier l'écran ; ils se réaffichent dans <a href="#" data-nav="parametres">⚙️ Administration › Paramètres</a>.</p>`;
+  };
+
+  Object.assign(ACTIONS, {
+    debutJeCommence() { P.vue = "bienvenue"; render(); window.scrollTo(0, 0); },
+    debutComplet(el, e) { if (e) e.preventDefault(); D.classique = true; P.vue = "accueil"; render(); },
+    debutRetour(el, e) { if (e) e.preventDefault(); D.classique = false; P.vue = "accueil"; render(); },
+    qDemarrer() { D.q = 0; D.reponses = []; D.profil = ""; P.vue = "questionnaire"; render(); },
+    qPrecedent(el, e) { if (e) e.preventDefault(); if (D.q > 0) { D.q--; render(); } else { P.vue = "bienvenue"; render(); } },
+    qRepondre(el) {
+      D.reponses[D.q] = +el.dataset.v;
+      if (D.q < QUESTIONS.length - 1) { D.q++; render(); return; }
+      D.profil = profilDeScore(scoreQuestionnaire()); P.vue = "profil"; render(); window.scrollTo(0, 0);
+    },
+    profilDirect() { D.profil = ""; D.reponses = []; P.vue = "profil"; render(); },
+    profilChoisir(el) { D.profil = el.dataset.p; P.vue = "profil"; render(); window.scrollTo(0, 0); },
+    miseEnRoute() { if (!D.profil) D.profil = "neophyte"; P.vue = "miseEnRoute"; render(); },
+    async meCreer() {
+      const f = espaceDeMiseEnRoute();
+      if (Object.keys(erreursEspace(f)).length) { toast("Complétez les champs signalés.", "err"); return; }
+      try {
+        F.espace = f;
+        const r = await creerEspace({ profil: D.profil, modulesMasques: modulesMasquesDe(D.profil).sort() });
+        await chargerEspace(); await majRaccourci(); P.vue = "accueil"; D.nouveau = true;
+        F.espace = { organisation: "", sigle: "", classification: CLASSIFICATIONS[0], responsable: "", sites: [{ code: "", nom: "", entite: "", correspondant: "" }] };
+        toast(`Espace créé : ${r.nom}. Appliquez les droits décrits dans DROITS.md.`, "ok");
+      } catch (e) { P.chargement = false; if (e.name !== "AbortError") toast("Création impossible : " + e.message, "err"); }
+      render();
+    },
+  });
+  document.addEventListener("input", e => {
+    const k = e.target.dataset && e.target.dataset.dme; if (!k) return;
+    const d = D.espace; d[k] = k === "sigle" || k === "siteCode" ? e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, "") : e.target.value;
+    if (k === "sigle") d.sigleManuel = true;
+    if (k === "siteCode") d.codeManuel = true;
+    if (k === "organisation" && !d.sigleManuel) { d.sigle = initiales(d.organisation); const s = document.getElementById("me-sigle"); if (s) s.value = d.sigle; }
+    if (k === "siteNom" && !d.codeManuel) { d.siteCode = initiales(d.siteNom); const c = document.getElementById("me-code"); if (c) c.value = d.siteCode; }
+    majMiseEnRoute();
   });
 
   /* ===================================================== assistant IA optionnel (WerbSMSI.AI, assistant.js) : éteint sans déclaration */

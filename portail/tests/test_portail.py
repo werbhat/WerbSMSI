@@ -113,6 +113,7 @@ def main() -> int:
         ctx.on("page", lambda pg: pg.on("dialog", lambda d: d.accept()))
         page.on("dialog", lambda d: d.accept())
         page.goto(base + "portail/WerbSMSI.html")
+        page.evaluate("() => { const b = document.querySelector(\"[data-act=debutComplet]\"); if (b) b.click(); }")   # accès complet (l'accueil épuré est testé dans test_debut.py)
         page.evaluate("localStorage.setItem('werb.werbmap.preference', '1')")
 
         print("— Accueil")

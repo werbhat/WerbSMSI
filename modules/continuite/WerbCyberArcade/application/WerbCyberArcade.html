@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbCyberArcade v1.10.4 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbCyberArcade v1.11.0 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbCyberArcade</title>
 <meta name="application-name" content="WerbCyberArcade">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbCyberArcade v1.10.4 – Développé par @WerbHat">
+<meta name="generator" content="WerbCyberArcade v1.11.0 – Développé par @WerbHat">
 <meta name="description" content="Jeu de quiz de sensibilisation cyber, maison et travail (guides ANSSI, Cybermalveillance.gouv.fr) ; défis de l'entreprise publiés par l'équipe SMSI">
 <style>/*! WerbCyberArcade – Développé par @WerbHat */
 /* Variables communes (charte §7.5) : valeurs claires ici, valeurs sombres des variables communes fournies par le socle ;
@@ -579,7 +579,7 @@ ul.wca-erreur { margin: 6px 0; padding-left: 20px; }
   <main id="main"></main>
 </div>
 <script>window.BUILD_DATE="décembre 2026";</script>
-<script>window.WERB_GUIDES = [{ fichier: "1-Animer_une_session.md", texte: "<!-- WerbCyberArcade – Développé par @WerbHat -->\n# Animer une session WerbCyberArcade\n\nWerbCyberArcade est un jeu de quiz pour prendre les bons réflexes de cybersécurité, **à la maison comme au travail**. Il se joue seul, en binôme ou en équipes, sur un poste ou projeté en salle. Il fonctionne hors ligne et n'enregistre rien : ni réponse, ni score, ni nom de joueur ne quittent la page.\n\n## D'où viennent les questions\n\nLes défis sont rédigés pour le jeu à partir de trois guides publics, reformulés et jamais recopiés :\n\n| Terrain | Guide | Ce qu'il couvre |\n|---|---|---|\n| 🏠 À la maison | *Cyber guide famille* de Cybermalveillance.gouv.fr (10 bonnes pratiques) | Mots de passe, sauvegardes, mises à jour, antivirus, achats en ligne, messages suspects, réseaux sociaux, Wi-Fi publics, objets connectés, cyberharcèlement |\n| 🏢 Au travail | *Guide d'hygiène informatique* de l'ANSSI (42 mesures) | Les mesures qui concernent chaque collaborateur : poste de travail, messagerie, clés USB, déplacements, réaction à un incident, comptes et données, ingénierie sociale, architecture |\n| 🏠 🏢 Les deux | *Les essentiels — hygiène numérique des téléphones mobiles* de l'ANSSI (10 règles) | Mises à jour et redémarrage, appareils inconnus, interfaces sans fil, autorisations, réunions sensibles, séparation des usages, messageries chiffrées |\n\nCertains défis, surtout en Hacker mode, citent une **référence nommée** : une norme ou un référentiel (OWASP, MITRE ATT&CK, RFC), un texte (RGPD, Code pénal) ou une bonne pratique reconnue. Chaque défi porte un **niveau** — 🟢 débutant, 🟠 intermédiaire, 🔴 expert — affiché en étiquette pendant la partie.\n\nAprès chaque réponse, le jeu affiche l'explication et la source exacte (numéro de la bonne pratique ou de la mesure). La page **📚 Sources** du menu donne les références complètes et les liens vers les guides.\n\n## Les quatre types de défis\n\n- **🧠 Quiz** : une seule bonne réponse parmi quatre. Les réponses sont mélangées à chaque partie.\n- **⚖️ Vrai ou faux** : une affirmation à juger vite.\n- **🎣 Repère le piège** : un faux SMS, un faux courriel ou un faux site. Le joueur touche tous les éléments suspects (expéditeur, lien, urgence, demande de mot de passe…), puis valide. Une fausse alerte coûte des points.\n- **🧩 Bon réflexe** : remettre dans l'ordre les étapes d'une bonne réaction, par exemple face à un poste attaqué.\n\n## 💀 Hacker mode (niveau expert)\n\nPour les informaticiens, administrateurs et référents sécurité : un quatrième terrain, **💀 Hacker mode**, avec sa propre liste de défis tirés des mesures techniques du guide d'hygiène de l'ANSSI — comptes d'administration, authentification forte, cloisonnement du réseau, protocoles sécurisés, Wi-Fi d'entreprise, journalisation. Le chrono est 30 % plus court et les points multipliés par 1,5 ; l'écran passe en terminal vert. « Les deux » ne mélange que maison et travail : le Hacker mode se choisit à part. Ses bons réflexes ont leur page (**🛡️ Bons réflexes › 💀 Hacker mode**). L'équipe SMSI peut créer ses propres défis experts dans l'éditeur (terrain *💀 Hacker mode*).\n\n## Difficulté et parcours (1.8.0)\n\nChaque défi a un niveau : 🟢 débutant, 🟠 intermédiaire ou 🔴 expert. À l'accueil, **Quelle difficulté ?** limite la partie à un niveau (le nombre de défis disponibles s'affiche) ; « Toutes » mélange les trois. Pour un public novice, commencez en 🟢 ; pour une équipe informatique, 🔴 ou le Hacker mode.\n\nLe mode **🗺️ Parcours** enchaîne trois niveaux de cinq défis, du débutant à l'expert. Il faut **70 %** de réussite (quatre défis sur cinq) pour débloquer le niveau suivant, qui rend une vie au passage ; sinon la partie s'arrête. Chrono, vies et combos sont ceux de l'arcade. C'est un bon format de démonstration en ouverture de session : la difficulté monte d'elle-même.\n\n## Rejouer ses erreurs\n\nEn fin de partie, **🎯 Rejouer mes erreurs** relance aussitôt les défis manqués, sans chrono, pour fixer la bonne réponse. Une révision ne donne ni code défi, ni score, ni attestation.\n\n## L'attestation de sensibilisation\n\nDepuis le bilan, **🎓 Établir mon attestation** ouvre une page sobre, prête à imprimer ou à enregistrer en PDF : nom du participant (obligatoire), organisation, date, partie jouée, résultat, thèmes abordés, guides sources, code défi et version du jeu, avec deux zones de signature (participant, équipe SMSI). Elle rappelle les exigences qu'elle aide à couvrir : **ISO/IEC 27001 A.6.3** (sensibilisation), **NIS2 4.2-EI/EE** (programme de sensibilisation des utilisateurs) et la **mesure 2** du guide d'hygiène de l'ANSSI.\n\nLe jeu n'enregistre rien : c'est le participant qui imprime, enregistre ou envoie son attestation (**📧 Envoyer à l'équipe SMSI** prépare le courriel). L'équipe SMSI la classe dans son registre de sensibilisation. Le code défi imprimé permet, au besoin, de rejouer exactement la même partie.\n\n## Les deux modes\n\n- **🕹️ Arcade** : chrono, trois vies, combos. Une bonne réponse vaut 100 points plus un bonus de temps, multipliés par le combo (jusqu'à ×4). Une erreur coûte une vie ; la partie s'arrête à la troisième. Idéal pour une session en équipes.\n- **📖 Entraînement** : sans chrono ni vies, pour lire les explications à son rythme.\n\nOn choisit aussi le terrain (maison, travail ou les deux) et le nombre de défis (10, 20 ou tous). Une partie de 10 défis comprend toujours au moins un « Repère le piège » et un « Bon réflexe » ; deux de chaque à partir de 20.\n\n## Déroulé conseillé d'une session de 30 minutes\n\n1. **Introduction (5 min)** : pourquoi la cybersécurité concerne tout le monde, au bureau comme à la maison. Les mêmes réflexes protègent les deux.\n2. **Partie en équipes (15 min)** : projeter le jeu, mode Arcade, 10 ou 20 défis, terrain « Les deux ». Saisir le nom de l'équipe avant de jouer. Faire voter les équipes, puis lire l'explication à voix haute.\n3. **Débriefing (10 min)** : afficher le bilan de fin de partie. Les thèmes en rouge et la liste « Les défis manqués » nourrissent la discussion. La page **🛡️ Bons réflexes** sert de support de synthèse.\n\nPour un tournoi, faites jouer chaque équipe à tour de rôle : la page **🏆 Meilleurs scores** classe les parties de la session. Elle s'efface à la fermeture de l'onglet.\n\n## Lancer un défi entre collègues\n\nChaque partie a un **code défi**, affiché au bilan (par exemple `WCA-200-K3Q9ZP`). Saisi dans **🎯 Relever un défi** sur l'accueil, il redonne **exactement les mêmes défis**, dans le même ordre et avec les mêmes règles : la comparaison des scores est équitable.\n\nAu bilan, l'encart **📣 Défier mes collègues** propose :\n\n- **📧 Envoyer par courriel** : la messagerie du poste s'ouvre avec un message prêt (score, rang, code défi, marche à suivre). Ajoutez vos collègues en destinataires, puis envoyez.\n- **🖼 Télécharger la fiche** : une image de la fiche de score (nom, rang, score, code défi), à joindre au courriel ou à publier sur l'intranet.\n- **📋 Copier le message** : pour Teams ou une messagerie en ligne.\n\nLe nom du joueur figure en tête du bilan et sur la fiche ; s'il n'a pas été saisi avant la partie, un champ permet de l'ajouter. Rien n'est envoyé sans vous, et rien n'est enregistré.\n\nIdée d'animation : un **défi de la semaine**. L'animateur joue une partie, envoie le code à toute l'équipe ; chacun relève le défi et répond avec sa fiche de score. Un même code n'est garanti que pour une même version du jeu.\n\n## Après la session\n\n- **🖨 PDF** (bandeau) imprime la page affichée : le bilan d'une partie, ou la fiche des bons réflexes à distribuer.\n- Depuis **🛡️ Bons réflexes**, le bouton **S'entraîner** lance une partie sur un seul thème, sans chrono : utile pour revoir un point faible.\n- Pour un suivi des formations dans WerbSMSI, enregistrez la session dans **WerbAcademie** (date, public, thème).\n\n## L'habillage rétro\n\nLes pages du joueur (accueil, partie, bilan, scores, bons réflexes) ont un habillage de borne d'arcade : ciel étoilé, grille « synthwave », titre en pixels, envahisseurs, cœurs pixel, points qui s'envolent, « STAGE CLEAR » ou « GAME OVER » en fin de partie. Le bouton **🔇 Son coupé** active des sons 8 bits et le bouton **🎵 Musique coupée** une musique de fond rétro en boucle (tous deux coupés par défaut : pensez-y en salle, la musique se met en pause si l'onglet est masqué ; en Hacker mode, elle est ralentie et assourdie). Les animations s'arrêtent si Windows demande de limiter les animations (*Paramètres › Accessibilité › Effets visuels*). L'administration, les sources et l'aide gardent l'affichage standard.\n\n## Au clavier\n\n| Touche | Effet |\n|---|---|\n| `1` à `4` | Choisir une réponse de quiz |\n| `V` / `F` | Vrai / Faux |\n| `Entrée` | Valider un « Repère le piège » ou un « Bon réflexe », puis passer au défi suivant |\n\n## Créer les défis de votre entreprise (équipe SMSI)\n\n**Le plus simple : un fichier à côté du jeu.** Le jeu est un fichier HTML ; posé sur un partage de fichiers de l'entreprise, il suffit de déposer à côté le fichier de défis :\n\n1. Ouvrir WerbCyberArcade, **⚙️ Administration › Défis de l'entreprise**, **✨ Nouvelle base** (puis **💾 Enregistrer**, pour retrouver ses défis la fois suivante avec **📂 Ouvrir une base**).\n2. Renseigner le **nom de l'entreprise**, créer les défis (voir ci-dessous), les **▶ Essayer**.\n3. **⬇ Exporter le fichier de défis** : enregistrer `defis_entreprise.css` **dans le même dossier que `WerbCyberArcade.html`**, sous ce nom exact.\n4. C'est tout : chaque joueur qui ouvre le jeu a les défis de l'entreprise, sans cliquer ni autoriser quoi que ce soit. Pour une mise à jour, exporter de nouveau et remplacer le fichier.\n\nLe fichier ne contient que des données (il ne peut ni exécuter de code ni changer l'apparence du jeu) ; ne le modifiez pas à la main, refaites-le depuis l'éditeur. Gardez le dossier du partage en lecture seule pour les joueurs.\n\n**Avec le portail WerbSMSI**, l'équipe SMSI peut aussi publier les défis dans l'espace du groupe :\n\nLes 66 défis du jeu viennent des guides publics. Pour parler **de chez vous** — qui appeler, où signaler, la charte informatique, un piège déjà reçu — l'équipe SMSI du groupe crée ses propres défis, **sans rien installer ni reconstruire** :\n\n1. Ouvrir WerbCyberArcade depuis la **puce « groupe »** du module dans le portail (l'espace est alors transmis), puis **⚙️ Administration › Défis de l'entreprise**.\n2. **✨ Nouvelle base** la première fois, puis **💾 Enregistrer** dans `groupe/continuite/` de l'espace ; les fois suivantes, **📂 Ouvrir la base demandée par le portail**. La base a le verrou commun : un collègue qui l'ouvre en même temps la voit en lecture seule.\n3. **➕ Nouveau** : choisir le type (quiz, vrai ou faux, repère le piège, bon réflexe), remplir le formulaire — énoncé, réponses (la bonne d'abord), scène et indices, ou étapes dans l'ordre —, l'explication et une **source interne** (charte, procédure). **✔ Appliquer** ; un défi incomplet est signalé ⚠ avec les points à corriger.\n4. **▶ Essayer** : le défi tel que les joueurs le verront, sans compter dans les scores.\n5. **📤 Publier** : les défis prêts partent dans `publications/werbcyberarcade.json` (version 1, 2, 3…). La base est enregistrée aussitôt avec le numéro de version.\n\nLes joueurs qui ouvrent le jeu depuis le portail reçoivent les défis sans rien faire. L'état des défis chargés (fichier ou espace), la case pour les mêler ou non aux défis du jeu sur un poste et le chargement depuis l'espace sont dans **⚙️ Administration › Défis de l'entreprise** : la page du joueur n'en montre rien ; les défis y ont leur thème, **🏢 Règles de l'entreprise**, dans les bons réflexes.\n\nÀ retenir :\n\n- **Rien de confidentiel** : la publication est lisible par tous les sites. Ni adresse IP, ni mot de passe, ni nom de serveur, ni vulnérabilité réelle ; des scènes « piège » fictives.\n- **Code défi** : une partie qui contient les défis de l'entreprise a un code en `-E<version>`. Après une nouvelle publication, les anciens codes ne peuvent plus être relevés avec les défis de l'entreprise : prévenez les joueurs d'un défi en cours.\n\n## Ajouter ou modifier des défis du jeu de base\n\nLes défis sont rangés dans `sources/src/questions.js`, dans le dépôt du module. Chacun porte un identifiant unique, un terrain (`maison`, `travail` ou `hacker`), un thème, un type, un niveau (`debutant`, `intermediaire` ou `expert`) et sa source (`[\"famille\", n]`, `[\"hygiene\", n]`, `[\"mobiles\", n]` ou `[\"texte\", \"référence\"]`). Toute modification du catalogue change son empreinte : les codes défi déjà partagés sont alors refusés, avec une explication. Pour un quiz, la bonne réponse est la première de la liste : le jeu mélange l'ordre à l'affichage. Reconstruire ensuite le module, puis le publier (`werb_charte.py construire`, `empreinte`, `audit`, `publier`).\n\nLes scènes « Repère le piège » sont fictives : numéros, adresses, noms de personnes et de sites sont inventés. Gardez cette règle pour toute nouvelle scène.\n\n**Importer une bibliothèque de quiz (JSON).** `python outils\\importer_quiz.py <bibliotheque.json>` convertit chaque question (terrain, thème, niveau, bonne réponse, trois mauvaises, explication, source) en quiz du jeu et écrit `sources/src/questions_bibliotheque.js`. Les tables de l'outil font correspondre les thèmes, corrigent les sources (rattachement à une mesure ou une règle précise) et écartent les doublons ; une source « exemple fictif » ou une attribution vague à l'ANSSI arrête l'import avec la liste des questions à traiter. Les défis propres à votre entreprise ne vont pas dans le catalogue de base : créez-les dans l'éditeur des défis de l'entreprise.\n" }];
+<script>window.WERB_GUIDES = [{ fichier: "1-Animer_une_session.md", texte: "<!-- WerbCyberArcade – Développé par @WerbHat -->\n# Animer une session WerbCyberArcade\n\nWerbCyberArcade est un jeu de quiz pour prendre les bons réflexes de cybersécurité, **à la maison comme au travail**. Il se joue seul, en binôme ou en équipes, sur un poste ou projeté en salle. Il fonctionne hors ligne et n'enregistre rien : ni réponse, ni score, ni nom de joueur ne quittent la page.\n\n:::debutant En une phrase\n\nWerbCyberArcade est un **jeu de quiz** pour prendre les bons réflexes de cybersécurité, seul, en binôme ou en équipe. Il fonctionne hors ligne et **n'enregistre rien** : ni réponse, ni score, ni nom.\n\n:::\n\n## D'où viennent les questions\n\nLes défis sont rédigés pour le jeu à partir de trois guides publics, reformulés et jamais recopiés :\n\n| Terrain | Guide | Ce qu'il couvre |\n|---|---|---|\n| 🏠 À la maison | *Cyber guide famille* de Cybermalveillance.gouv.fr (10 bonnes pratiques) | Mots de passe, sauvegardes, mises à jour, antivirus, achats en ligne, messages suspects, réseaux sociaux, Wi-Fi publics, objets connectés, cyberharcèlement |\n| 🏢 Au travail | *Guide d'hygiène informatique* de l'ANSSI (42 mesures) | Les mesures qui concernent chaque collaborateur : poste de travail, messagerie, clés USB, déplacements, réaction à un incident, comptes et données, ingénierie sociale, architecture |\n| 🏠 🏢 Les deux | *Les essentiels — hygiène numérique des téléphones mobiles* de l'ANSSI (10 règles) | Mises à jour et redémarrage, appareils inconnus, interfaces sans fil, autorisations, réunions sensibles, séparation des usages, messageries chiffrées |\n\nCertains défis, surtout en Hacker mode, citent une **référence nommée** : une norme ou un référentiel (OWASP, MITRE ATT&CK, RFC), un texte (RGPD, Code pénal) ou une bonne pratique reconnue. Chaque défi porte un **niveau** — 🟢 débutant, 🟠 intermédiaire, 🔴 expert — affiché en étiquette pendant la partie.\n\nAprès chaque réponse, le jeu affiche l'explication et la source exacte (numéro de la bonne pratique ou de la mesure). La page **📚 Sources** du menu donne les références complètes et les liens vers les guides.\n\n## Les quatre types de défis\n\n- **🧠 Quiz** : une seule bonne réponse parmi quatre. Les réponses sont mélangées à chaque partie.\n- **⚖️ Vrai ou faux** : une affirmation à juger vite.\n- **🎣 Repère le piège** : un faux SMS, un faux courriel ou un faux site. Le joueur touche tous les éléments suspects (expéditeur, lien, urgence, demande de mot de passe…), puis valide. Une fausse alerte coûte des points.\n- **🧩 Bon réflexe** : remettre dans l'ordre les étapes d'une bonne réaction, par exemple face à un poste attaqué.\n\n## 💀 Hacker mode (niveau expert)\n\nPour les informaticiens, administrateurs et référents sécurité : un quatrième terrain, **💀 Hacker mode**, avec sa propre liste de défis tirés des mesures techniques du guide d'hygiène de l'ANSSI — comptes d'administration, authentification forte, cloisonnement du réseau, protocoles sécurisés, Wi-Fi d'entreprise, journalisation. Le chrono est 30 % plus court et les points multipliés par 1,5 ; l'écran passe en terminal vert. « Les deux » ne mélange que maison et travail : le Hacker mode se choisit à part. Ses bons réflexes ont leur page (**🛡️ Bons réflexes › 💀 Hacker mode**). L'équipe SMSI peut créer ses propres défis experts dans l'éditeur (terrain *💀 Hacker mode*).\n\n## Difficulté et parcours (1.8.0)\n\nChaque défi a un niveau : 🟢 débutant, 🟠 intermédiaire ou 🔴 expert. À l'accueil, **Quelle difficulté ?** limite la partie à un niveau (le nombre de défis disponibles s'affiche) ; « Toutes » mélange les trois. Pour un public novice, commencez en 🟢 ; pour une équipe informatique, 🔴 ou le Hacker mode.\n\nLe mode **🗺️ Parcours** enchaîne trois niveaux de cinq défis, du débutant à l'expert. Il faut **70 %** de réussite (quatre défis sur cinq) pour débloquer le niveau suivant, qui rend une vie au passage ; sinon la partie s'arrête. Chrono, vies et combos sont ceux de l'arcade. C'est un bon format de démonstration en ouverture de session : la difficulté monte d'elle-même.\n\n## Rejouer ses erreurs\n\nEn fin de partie, **🎯 Rejouer mes erreurs** relance aussitôt les défis manqués, sans chrono, pour fixer la bonne réponse. Une révision ne donne ni code défi, ni score, ni attestation.\n\n:::plus L'attestation de sensibilisation\n\n## L'attestation de sensibilisation\n\nDepuis le bilan, **🎓 Établir mon attestation** ouvre une page sobre, prête à imprimer ou à enregistrer en PDF : nom du participant (obligatoire), organisation, date, partie jouée, résultat, thèmes abordés, guides sources, code défi et version du jeu, avec deux zones de signature (participant, équipe SMSI). Elle rappelle les exigences qu'elle aide à couvrir : **ISO/IEC 27001 A.6.3** (sensibilisation), **NIS2 4.2-EI/EE** (programme de sensibilisation des utilisateurs) et la **mesure 2** du guide d'hygiène de l'ANSSI.\n\nLe jeu n'enregistre rien : c'est le participant qui imprime, enregistre ou envoie son attestation (**📧 Envoyer à l'équipe SMSI** prépare le courriel). L'équipe SMSI la classe dans son registre de sensibilisation. Le code défi imprimé permet, au besoin, de rejouer exactement la même partie.\n\n\n:::\n\n## Les deux modes\n\n- **🕹️ Arcade** : chrono, trois vies, combos. Une bonne réponse vaut 100 points plus un bonus de temps, multipliés par le combo (jusqu'à ×4). Une erreur coûte une vie ; la partie s'arrête à la troisième. Idéal pour une session en équipes.\n- **📖 Entraînement** : sans chrono ni vies, pour lire les explications à son rythme.\n\nOn choisit aussi le terrain (maison, travail ou les deux) et le nombre de défis (10, 20 ou tous). Une partie de 10 défis comprend toujours au moins un « Repère le piège » et un « Bon réflexe » ; deux de chaque à partir de 20.\n\n## Déroulé conseillé d'une session de 30 minutes\n\n1. **Introduction (5 min)** : pourquoi la cybersécurité concerne tout le monde, au bureau comme à la maison. Les mêmes réflexes protègent les deux.\n2. **Partie en équipes (15 min)** : projeter le jeu, mode Arcade, 10 ou 20 défis, terrain « Les deux ». Saisir le nom de l'équipe avant de jouer. Faire voter les équipes, puis lire l'explication à voix haute.\n3. **Débriefing (10 min)** : afficher le bilan de fin de partie. Les thèmes en rouge et la liste « Les défis manqués » nourrissent la discussion. La page **🛡️ Bons réflexes** sert de support de synthèse.\n\nPour un tournoi, faites jouer chaque équipe à tour de rôle : la page **🏆 Meilleurs scores** classe les parties de la session. Elle s'efface à la fermeture de l'onglet.\n\n:::plus Lancer un défi entre collègues\n\n## Lancer un défi entre collègues\n\nChaque partie a un **code défi**, affiché au bilan (par exemple `WCA-200-K3Q9ZP`). Saisi dans **🎯 Relever un défi** sur l'accueil, il redonne **exactement les mêmes défis**, dans le même ordre et avec les mêmes règles : la comparaison des scores est équitable.\n\nAu bilan, l'encart **📣 Défier mes collègues** propose :\n\n- **📧 Envoyer par courriel** : la messagerie du poste s'ouvre avec un message prêt (score, rang, code défi, marche à suivre). Ajoutez vos collègues en destinataires, puis envoyez.\n- **🖼 Télécharger la fiche** : une image de la fiche de score (nom, rang, score, code défi), à joindre au courriel ou à publier sur l'intranet.\n- **📋 Copier le message** : pour Teams ou une messagerie en ligne.\n\nLe nom du joueur figure en tête du bilan et sur la fiche ; s'il n'a pas été saisi avant la partie, un champ permet de l'ajouter. Rien n'est envoyé sans vous, et rien n'est enregistré.\n\nIdée d'animation : un **défi de la semaine**. L'animateur joue une partie, envoie le code à toute l'équipe ; chacun relève le défi et répond avec sa fiche de score. Un même code n'est garanti que pour une même version du jeu.\n\n\n:::\n\n## Après la session\n\n- **🖨 PDF** (bandeau) imprime la page affichée : le bilan d'une partie, ou la fiche des bons réflexes à distribuer.\n- Depuis **🛡️ Bons réflexes**, le bouton **S'entraîner** lance une partie sur un seul thème, sans chrono : utile pour revoir un point faible.\n- Pour un suivi des formations dans WerbSMSI, enregistrez la session dans **WerbAcademie** (date, public, thème).\n\n## L'habillage rétro\n\nLes pages du joueur (accueil, partie, bilan, scores, bons réflexes) ont un habillage de borne d'arcade : ciel étoilé, grille « synthwave », titre en pixels, envahisseurs, cœurs pixel, points qui s'envolent, « STAGE CLEAR » ou « GAME OVER » en fin de partie. Le bouton **🔇 Son coupé** active des sons 8 bits et le bouton **🎵 Musique coupée** une musique de fond rétro en boucle (tous deux coupés par défaut : pensez-y en salle, la musique se met en pause si l'onglet est masqué ; en Hacker mode, elle est ralentie et assourdie). Les animations s'arrêtent si Windows demande de limiter les animations (*Paramètres › Accessibilité › Effets visuels*). L'administration, les sources et l'aide gardent l'affichage standard.\n\n## Au clavier\n\n| Touche | Effet |\n|---|---|\n| `1` à `4` | Choisir une réponse de quiz |\n| `V` / `F` | Vrai / Faux |\n| `Entrée` | Valider un « Repère le piège » ou un « Bon réflexe », puis passer au défi suivant |\n\n:::expert Créer et modifier les défis (équipe SMSI)\n\n## Créer les défis de votre entreprise (équipe SMSI)\n\n**Le plus simple : un fichier à côté du jeu.** Le jeu est un fichier HTML ; posé sur un partage de fichiers de l'entreprise, il suffit de déposer à côté le fichier de défis :\n\n1. Ouvrir WerbCyberArcade, **⚙️ Administration › Défis de l'entreprise**, **✨ Nouvelle base** (puis **💾 Enregistrer**, pour retrouver ses défis la fois suivante avec **📂 Ouvrir une base**).\n2. Renseigner le **nom de l'entreprise**, créer les défis (voir ci-dessous), les **▶ Essayer**.\n3. **⬇ Exporter le fichier de défis** : enregistrer `defis_entreprise.css` **dans le même dossier que `WerbCyberArcade.html`**, sous ce nom exact.\n4. C'est tout : chaque joueur qui ouvre le jeu a les défis de l'entreprise, sans cliquer ni autoriser quoi que ce soit. Pour une mise à jour, exporter de nouveau et remplacer le fichier.\n\nLe fichier ne contient que des données (il ne peut ni exécuter de code ni changer l'apparence du jeu) ; ne le modifiez pas à la main, refaites-le depuis l'éditeur. Gardez le dossier du partage en lecture seule pour les joueurs.\n\n**Avec le portail WerbSMSI**, l'équipe SMSI peut aussi publier les défis dans l'espace du groupe :\n\nLes 66 défis du jeu viennent des guides publics. Pour parler **de chez vous** — qui appeler, où signaler, la charte informatique, un piège déjà reçu — l'équipe SMSI du groupe crée ses propres défis, **sans rien installer ni reconstruire** :\n\n1. Ouvrir WerbCyberArcade depuis la **puce « groupe »** du module dans le portail (l'espace est alors transmis), puis **⚙️ Administration › Défis de l'entreprise**.\n2. **✨ Nouvelle base** la première fois, puis **💾 Enregistrer** dans `groupe/continuite/` de l'espace ; les fois suivantes, **📂 Ouvrir la base demandée par le portail**. La base a le verrou commun : un collègue qui l'ouvre en même temps la voit en lecture seule.\n3. **➕ Nouveau** : choisir le type (quiz, vrai ou faux, repère le piège, bon réflexe), remplir le formulaire — énoncé, réponses (la bonne d'abord), scène et indices, ou étapes dans l'ordre —, l'explication et une **source interne** (charte, procédure). **✔ Appliquer** ; un défi incomplet est signalé ⚠ avec les points à corriger.\n4. **▶ Essayer** : le défi tel que les joueurs le verront, sans compter dans les scores.\n5. **📤 Publier** : les défis prêts partent dans `publications/werbcyberarcade.json` (version 1, 2, 3…). La base est enregistrée aussitôt avec le numéro de version.\n\nLes joueurs qui ouvrent le jeu depuis le portail reçoivent les défis sans rien faire. L'état des défis chargés (fichier ou espace), la case pour les mêler ou non aux défis du jeu sur un poste et le chargement depuis l'espace sont dans **⚙️ Administration › Défis de l'entreprise** : la page du joueur n'en montre rien ; les défis y ont leur thème, **🏢 Règles de l'entreprise**, dans les bons réflexes.\n\nÀ retenir :\n\n- **Rien de confidentiel** : la publication est lisible par tous les sites. Ni adresse IP, ni mot de passe, ni nom de serveur, ni vulnérabilité réelle ; des scènes « piège » fictives.\n- **Code défi** : une partie qui contient les défis de l'entreprise a un code en `-E<version>`. Après une nouvelle publication, les anciens codes ne peuvent plus être relevés avec les défis de l'entreprise : prévenez les joueurs d'un défi en cours.\n\n## Ajouter ou modifier des défis du jeu de base\n\nLes défis sont rangés dans `sources/src/questions.js`, dans le dépôt du module. Chacun porte un identifiant unique, un terrain (`maison`, `travail` ou `hacker`), un thème, un type, un niveau (`debutant`, `intermediaire` ou `expert`) et sa source (`[\"famille\", n]`, `[\"hygiene\", n]`, `[\"mobiles\", n]` ou `[\"texte\", \"référence\"]`). Toute modification du catalogue change son empreinte : les codes défi déjà partagés sont alors refusés, avec une explication. Pour un quiz, la bonne réponse est la première de la liste : le jeu mélange l'ordre à l'affichage. Reconstruire ensuite le module, puis le publier (`werb_charte.py construire`, `empreinte`, `audit`, `publier`).\n\nLes scènes « Repère le piège » sont fictives : numéros, adresses, noms de personnes et de sites sont inventés. Gardez cette règle pour toute nouvelle scène.\n\n**Importer une bibliothèque de quiz (JSON).** `python outils\\importer_quiz.py <bibliotheque.json>` convertit chaque question (terrain, thème, niveau, bonne réponse, trois mauvaises, explication, source) en quiz du jeu et écrit `sources/src/questions_bibliotheque.js`. Les tables de l'outil font correspondre les thèmes, corrigent les sources (rattachement à une mesure ou une règle précise) et écartent les doublons ; une source « exemple fictif » ou une attribution vague à l'ANSSI arrête l'import avec la liste des questions à traiter. Les défis propres à votre entreprise ne vont pas dans le catalogue de base : créez-les dans l'éditeur des défis de l'entreprise.\n\n\n:::\n" }];
 window.WERB_EXEMPLE = { nom: "Exemple.werbcyberarcade.json", texte: "{\n \"format\": \"WERBCYBERARCADE\",\n \"schema\": 1,\n \"famille\": \"WERBSMSI\",\n \"meta\": {\n  \"produit\": \"WerbCyberArcade\",\n  \"appVersion\": \"1.2.0\",\n  \"auteur\": \"@WerbHat\",\n  \"generateur\": \"WerbCyberArcade v1.2.0 – Développé par @WerbHat\",\n  \"creeLe\": \"2026-11-26\",\n  \"modifieLe\": \"2026-11-26T09:00:00Z\",\n  \"modifiePar\": \"Exemple\",\n  \"portee\": \"groupe\"\n },\n \"verrou\": null,\n \"journal\": [],\n \"data\": {\n  \"titre\": \"Les réflexes cyber de la maison Exemple\",\n  \"versionPubliee\": 0,\n  \"publieLe\": \"\",\n  \"defis\": [\n   {\n    \"id\": \"E01\",\n    \"type\": \"qcm\",\n    \"lieu\": \"travail\",\n    \"theme\": \"entreprise\",\n    \"q\": \"Votre poste affiche un message de rançon. Quel numéro interne appeler en premier ?\",\n    \"choix\": [\n     \"Le support informatique, poste 4242 (24 h / 24)\",\n     \"Le standard de l'accueil\",\n     \"Le numéro indiqué dans le message de rançon\",\n     \"Personne : on attend le lendemain\"\n    ],\n    \"expl\": \"Le support informatique déclenche la procédure d'incident. Ne contactez jamais l'attaquant ; débranchez le poste du réseau sans l'éteindre.\",\n    \"source\": \"Procédure de gestion des incidents, § 2 (exemple fictif)\"\n   },\n   {\n    \"id\": \"E02\",\n    \"type\": \"vf\",\n    \"lieu\": \"travail\",\n    \"theme\": \"entreprise\",\n    \"q\": \"La charte informatique autorise l'installation d'une extension de navigateur trouvée sur Internet, si elle est gratuite.\",\n    \"vrai\": false,\n    \"expl\": \"Toute installation passe par une demande au support : les extensions peuvent lire les pages consultées, mots de passe compris.\",\n    \"source\": \"Charte informatique, article 4 (exemple fictif)\"\n   },\n   {\n    \"id\": \"E03\",\n    \"type\": \"piege\",\n    \"lieu\": \"travail\",\n    \"theme\": \"messagerie\",\n    \"forme\": \"courriel\",\n    \"q\": \"Ce courriel arrive à la paie, la veille du virement des salaires. Touchez les indices suspects.\",\n    \"entete\": \"De : Camille Exemple <camille.exemple.rh@messagerie-perso.example>\",\n    \"indiceEntete\": \"Une adresse personnelle, pas l'adresse professionnelle de la collègue.\",\n    \"segments\": [\n     {\n      \"t\": \"Bonjour,\",\n      \"s\": false,\n      \"pq\": \"\"\n     },\n     {\n      \"t\": \"j'ai changé de banque : voici mon nouveau RIB,\",\n      \"s\": true,\n      \"pq\": \"Changement de coordonnées bancaires par simple courriel.\"\n     },\n     {\n      \"t\": \"à appliquer dès ce mois-ci, c'est urgent.\",\n      \"s\": true,\n      \"pq\": \"L'urgence empêche la vérification.\"\n     },\n     {\n      \"t\": \"Merci beaucoup !\",\n      \"s\": false,\n      \"pq\": \"\"\n     }\n    ],\n    \"expl\": \"Un changement de RIB se vérifie toujours en appelant la personne à son numéro habituel, et suit le formulaire RH.\",\n    \"source\": \"Procédure paie, changement de coordonnées bancaires (exemple fictif)\"\n   }\n  ]\n }\n}\n" };
 /*! WerbCyberArcade – Développé par @WerbHat */
 /* Identité du module : source unique utilisée par l'interface et la page À propos.
@@ -589,7 +589,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbCyberArcade";
-  const version = "1.10.4";
+  const version = "1.11.0";
   return {
     id: "werbcyberarcade",
     produit, version, auteur: "@WerbHat", signature,
@@ -608,13 +608,13 @@ const WERB = Object.freeze((() => {
 window.WERB = WERB;
 console.info(`%c${WERB.produit}%c v${WERB.version} — ${WERB.signature}`, "font-weight:bold;color:#1f3864", "color:#595959");
 
-/*! WerbSMSI socle 1.16.0 – Développé par @WerbHat */
+/*! WerbSMSI socle 1.17.0 – Développé par @WerbHat */
 /* Fonctions communes à tous les modules WerbSMSI (charte 1.0).
    Copier ce fichier tel quel dans sources/src/ : ne pas le modifier dans un module,
    faire évoluer la version de la charte à la place.
    Prérequis : signature.js chargé avant (objet global WERB). */
 const WerbSocle = Object.freeze((() => {
-  const VERSION = "1.16.0";
+  const VERSION = "1.17.0";
   const FAMILLE = "WERBSMSI";
   const TAILLE_MAX = 20 * 1024 * 1024;
   const prefixe = () => `werb.${WERB.id}.`;
@@ -1804,12 +1804,16 @@ const WerbSocle = Object.freeze((() => {
   // En file://, Edge ne retient pas le dernier dossier choisi : on accepte donc le dossier de l'espace, du site ou du module.
   const nomInitial = nomDuLien();
   const ticketInitial = (d => (d && typeof d.t === "string" ? d.t : ""))(lireLien());
+  // Niveau de lecture des guides transmis par le portail (1.17.0, champ nv : decouverte, pratique ou expert), lu au chargement
+  const NIVEAUX_LECTURE = ["decouverte", "pratique", "expert"];
+  const niveauInitial = (d => (d && NIVEAUX_LECTURE.includes(d.nv) ? d.nv : ""))(lireLien());
   const lien = Object.freeze({
     // theme (facultatif) : mode choisi dans le portail (« clair » ou « sombre » ; « auto » n'est pas transmis), §7.5
     // utilisateur (facultatif, 1.10.0) : nom saisi une fois dans le portail ; le module n'affiche pas son écran « Votre nom », §5.5
     // sigle, organisation, siteNom (facultatifs, 1.12.0) : nommage des fichiers exportés et titres (§7.8) quand l'espace n'est pas ouvert dans le module
-    creer(url, { groupeId, fichier, site = "", libelle = "", espace: nomEspace = "", theme: th = "", utilisateur: u = "", sigle = "", organisation = "", siteNom = "", ticket: t = "" }) {
+    creer(url, { groupeId, fichier, site = "", libelle = "", espace: nomEspace = "", theme: th = "", utilisateur: u = "", sigle = "", organisation = "", siteNom = "", ticket: t = "", niveau: nv = "" }) {
       const d = { g: groupeId, f: fichier, s: site, l: libelle, e: nomEspace };
+      if (NIVEAUX_LECTURE.includes(nv)) d.nv = nv;
       if (sigle) d.gs = String(sigle); if (organisation) d.go = String(organisation); if (siteNom) d.sn = String(siteNom);
       if (th === "clair" || th === "sombre") d.th = th;
       if (nettoyerNom(u)) d.u = nettoyerNom(u);
@@ -1824,8 +1828,9 @@ const WerbSocle = Object.freeze((() => {
     // Lien vers un module sans base : seulement le thème choisi dans le portail (rien si « auto »)
     avecTheme(url, th) { return lien.avecContexte(url, { theme: th }); },
     // Lien vers un module sans base : thème et nom de l'utilisateur identifié dans le portail (1.10.0) ; url seule s'il n'y a rien à transmettre
-    avecContexte(url, { theme: th = "", utilisateur: u = "", sigle = "", organisation = "", ticket: t = "" } = {}) {
+    avecContexte(url, { theme: th = "", utilisateur: u = "", sigle = "", organisation = "", ticket: t = "", niveau: nv = "" } = {}) {
       const d = {};
+      if (NIVEAUX_LECTURE.includes(nv)) d.nv = nv;
       if (sigle) d.gs = String(sigle); if (organisation) d.go = String(organisation);
       if (th === "clair" || th === "sombre") d.th = th;
       if (nettoyerNom(u)) d.u = nettoyerNom(u);
@@ -1839,6 +1844,8 @@ const WerbSocle = Object.freeze((() => {
     utilisateur() { return nomInitial; },
     // Ticket du compte connecté dans le portail (1.13.0, §5.10), lu au chargement : à vérifier par comptes.verifierTicket() une fois l'espace ouvert
     ticket() { return ticketInitial; },
+    // Niveau de lecture des guides transmis par le portail (1.17.0), lu au chargement ; « » s'il n'y en a pas
+    niveau() { return niveauInitial; },
     nettoyerNom,
     effacer() { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* sans effet */ } },
     // Dossiers que l'utilisateur peut choisir pour atteindre la base : espace, puis chaque dossier du chemin (site, module).
@@ -2328,7 +2335,7 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
 })());
 window.WerbSocle = WerbSocle;
 
-/*! WerbSMSI guides 1.3.0 – Développé par @WerbHat */
+/*! WerbSMSI guides 1.4.0 – Développé par @WerbHat */
 /* Guides d'accompagnement des modules WerbSMSI (charte §7.4) : documents Markdown rangés dans le dossier guides/ du module,
    intégrés au livrable par le build (window.WERB_GUIDES = [{ fichier, texte }]) et affichés en mode lecture dans le menu ❓ Aide.
    Un fichier peut être rangé dans un sous-dossier (« 1-ANSSI/0-carte.md ») : les guides sont alors regroupés par dossier
@@ -2345,9 +2352,14 @@ window.WerbSocle = WerbSocle;
    rangée dans le dossier des guides (images/ par exemple) et intégrée au livrable par le build en data: URI
    (window.WERB_GUIDES_IMAGES = { "images/schema.svg": "data:image/svg+xml;base64,…" }) : rien n'est chargé hors de la page
    (CSP img-src data:). Seuls les formats SVG, PNG, JPEG et WebP sont acceptés ; une image absente est signalée à sa place.
-   L'image porte son propre fond (opaque) : le lecteur n'en ajoute pas, et l'atténue légèrement en thème sombre. */
+   L'image porte son propre fond (opaque) : le lecteur n'en ajoute pas, et l'atténue légèrement en thème sombre.
+   Niveaux de lecture (1.4.0) : un guide s'adapte à son lecteur sans fichier séparé. Le texte de base est lisible par tous ; des zones
+   repliables, écrites « :::debutant Titre », « :::plus Titre » ou « :::expert Titre » et fermées par « ::: », s'ouvrent selon le niveau
+   choisi en haut du guide : 🌱 Découverte (zones « En termes simples » ouvertes), 🧭 Pratique (zones « Aller plus loin » ouvertes),
+   🛡️ Expert (zones « Aller plus loin » et « Pour les experts » ouvertes). Le niveau est gardé pour la session ; à défaut, celui que le portail transmet (parcours de l'espace),
+   sinon Pratique. Les titres d'une zone figurent au sommaire ; un lien du sommaire ouvre la zone qui le contient. */
 const WerbGuides = Object.freeze((() => {
-  const VERSION = "1.3.0";
+  const VERSION = "1.4.0";
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const sansAccent = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
 
@@ -2397,9 +2409,12 @@ const WerbGuides = Object.freeze((() => {
   const cellules = l => l.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map(c => c.trim().replace(/\\\|/g, "|"));
   const estSeparateur = l => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(l);
 
-  function rendre(md) {
+  const ZONES = { debutant: ["🌱", "En termes simples"], plus: ["🔎", "Aller plus loin"], expert: ["🛠️", "Pour les experts"] };
+  const RE_ZONE = /^\s*:::\s*(debutant|plus|expert)\b[ \t]*(.*)$/i, RE_FIN_ZONE = /^\s*:::\s*$/;
+  function rendre(md, ctx, zone = "") {
     const lignes = String(md || "").replace(/\r\n?/g, "\n").split("\n");
-    const sommaire = [], ancres = new Set();
+    const sommaire = ctx ? ctx.sommaire : [], ancres = ctx ? ctx.ancres : new Set();
+    ctx = ctx || { sommaire, ancres };
     let titre = "", signature = "";
     const ancre = t => {
       const base = "g-" + (sansAccent(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section");
@@ -2422,6 +2437,20 @@ const WerbGuides = Object.freeze((() => {
         continue;
       }
       let m;
+      if ((m = l.match(RE_ZONE))) {                                                 // zone repliable selon le niveau de lecture
+        const type = m[1].toLowerCase(), tit = m[2].trim(), corps = [];
+        let prof = 1;
+        i++;
+        while (i < lignes.length) {
+          if (RE_FIN_ZONE.test(lignes[i])) { if (--prof === 0) { i++; break; } }
+          else if (RE_ZONE.test(lignes[i])) prof++;
+          corps.push(lignes[i++]);
+        }
+        const [ico, lib] = ZONES[type];
+        html.push(`<details class="wg-niv wg-n-${type}"><summary><span class="wg-ni">${ico}</span><b>${lib}</b>${tit ? `<span class="wg-nt">${enLigne(tit, false)}</span>` : ""}</summary>`
+          + `<div class="wg-nc">${rendre(corps.join("\n"), ctx, type).html}</div></details>`);
+        continue;
+      }
       if ((m = l.match(/^\s*(`{3,}|~{3,})\s*([\w-]*)/))) {                       // bloc de code
         const fin = m[1], corps = [];
         i++;
@@ -2433,7 +2462,7 @@ const WerbGuides = Object.freeze((() => {
       if ((m = l.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/))) {                          // titre
         const niv = m[1].length, txt = m[2], a = ancre(txt);
         if (!titre && niv <= 2) titre = txt.replace(/[*_`]/g, "");
-        sommaire.push({ niv, texte: txt.replace(/[*_`]/g, ""), ancre: a });
+        sommaire.push({ niv, texte: txt.replace(/[*_`]/g, ""), ancre: a, zone });
         html.push(`<h${niv} id="${a}" class="wg-h${niv}">${enLigne(txt)}</h${niv}>`);
         i++;
         continue;
@@ -2468,7 +2497,7 @@ const WerbGuides = Object.freeze((() => {
         continue;
       }
       const para = [];                                                             // paragraphe
-      while (i < lignes.length && lignes[i].trim() && !/^(#{1,6}\s|\s*>|\s*(`{3,}|~{3,}))/.test(lignes[i]) && !RE_LISTE.test(lignes[i])
+      while (i < lignes.length && lignes[i].trim() && !/^(#{1,6}\s|\s*>|\s*(`{3,}|~{3,})|\s*:::)/.test(lignes[i]) && !RE_LISTE.test(lignes[i])
         && !(lignes[i].includes("|") && i + 1 < lignes.length && estSeparateur(lignes[i + 1]))) para.push(lignes[i++]);
       html.push(`<p>${para.map((p, k) => enLigne(p.trim()) + (k < para.length - 1 && / {2,}$/.test(p) ? "<br>" : "")).join(" ")}</p>`);
     }
@@ -2489,6 +2518,40 @@ const WerbGuides = Object.freeze((() => {
     while (pile.length) h += `</li></${pile.pop().t}>`;
     return h;
   }
+
+  /* ---------------------------------------------------------------- niveau de lecture */
+  const NIVEAUX = [["decouverte", "🌱", "Découverte", "Les bases, sans jargon"], ["pratique", "🧭", "Pratique", "Le détail utile au quotidien"], ["expert", "🛡️", "Expert", "Tout, y compris le technique"]];
+  const niveauValide = n => NIVEAUX.some(x => x[0] === n);
+  let niveauMemoire = "", niveauSuggere = "";
+  const prefs = () => (globalThis.WerbSocle && globalThis.WerbSocle.preference) || null;
+  // Niveau courant : choix de l'utilisateur (session), sinon suggestion (parcours de l'espace), sinon celui du lien du portail, sinon Pratique
+  function niveau() {
+    const p = prefs(), choisi = p ? p.lire("guideNiveau", "") : niveauMemoire;
+    if (niveauValide(choisi)) return choisi;
+    if (niveauValide(niveauSuggere)) return niveauSuggere;
+    const l = globalThis.WerbSocle && globalThis.WerbSocle.lien && typeof globalThis.WerbSocle.lien.niveau === "function" ? globalThis.WerbSocle.lien.niveau() : "";
+    return niveauValide(l) ? l : "pratique";
+  }
+  const zoneOuverte = (type, n) => (type === "debutant" ? n === "decouverte" : type === "plus" ? n !== "decouverte" : n === "expert");
+  function appliquerNiveau(racine = typeof document !== "undefined" ? document : null) {
+    if (!racine) return;
+    const n = niveau();
+    racine.querySelectorAll("details.wg-niv").forEach(d => { d.open = zoneOuverte((/wg-n-(\w+)/.exec(d.className) || [])[1], n); });
+    racine.querySelectorAll("[data-werb-niveau]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.werbNiveau === n)));
+  }
+  function definirNiveau(n) {
+    if (!niveauValide(n)) return niveau();
+    const p = prefs();
+    if (p) p.ecrire("guideNiveau", n); else niveauMemoire = n;
+    appliquerNiveau();
+    return n;
+  }
+  // Niveau proposé par défaut (par exemple d'après le parcours de l'espace) : n'écrase jamais un choix fait dans la session
+  function suggerer(n) { niveauSuggere = niveauValide(n) ? n : ""; }
+  const selecteurNiveau = () => `<div class="wg-niveaux" role="group" aria-label="Niveau de lecture"><span class="wg-nv-t">Niveau de lecture</span>${NIVEAUX.map(([id, ico, lib, aide]) =>
+    `<button type="button" class="wg-nv" data-werb-niveau="${id}" aria-pressed="${id === niveau()}" title="${esc(aide)}"><span>${ico}</span> ${esc(lib)}</button>`).join("")}</div>`;
+  // Zones ouvertes selon le niveau courant (le HTML des guides est mis en cache, sans état)
+  const zonesSelonNiveau = html => html.replace(/<details class="wg-niv wg-n-(\w+)">/g, (m, t) => (zoneOuverte(t, niveau()) ? m.replace(">", " open>") : m));
 
   /* ---------------------------------------------------------------- guides du module */
   const EMOJIS = [[/correspondance|tableau crois[ée]/i, "🔀"], [/^(\d+\s*[-_. ]\s*)?carte\b/i, "🧭"], [/^sources?\b/i, "🔗"], [/obligation/i, "⚖️"], [/industriel/i, "🏭"], [/checklist|contr[oô]le|audit/i, "✅"], [/plan|feuille de route|mise en [oœ]uvre|[ée]tape/i, "🗺️"],
@@ -2514,8 +2577,9 @@ const WerbGuides = Object.freeze((() => {
       // Sommaire : les deux plus hauts niveaux de titres, sans le titre du document
       const titres = r.sommaire.slice(1), niveaux = [...new Set(titres.map(s => s.niv))].sort();
       const som = titres.filter(s => niveaux.indexOf(s.niv) > -1 && niveaux.indexOf(s.niv) < 2).map(s => ({ ...s, rang: niveaux.indexOf(s.niv) + 1 }));
+      const nbZones = (r.html.match(/<details class="wg-niv /g) || []).length;
       return Object.freeze({ id, fichier: chemin, dossier, titre, signature: r.signature, emoji: (EMOJIS.find(([re]) => re.test(titre) || re.test(nom)) || [, "📄"])[1],
-        html: r.html, sommaire: som, minutes: Math.max(1, Math.round(mots / 200)) });
+        html: r.html, sommaire: som, zones: nbZones, minutes: Math.max(1, Math.round(mots / 200)) });
     });
     return cache;
   }
@@ -2559,11 +2623,11 @@ const WerbGuides = Object.freeze((() => {
     const gs = duDossier(g.dossier);
     const n = gs.indexOf(g), prec = gs[n - 1], suiv = gs[n + 1];
     const etapes = gs.map((x, k) => `<button type="button" class="wg-pas${x === g ? " actif" : ""}" ${lien(x.id)} title="${esc(x.titre)}"><span class="wg-etape">${k + 1}</span>${x.emoji} ${esc(x.titre)}</button>`).join("");
-    const som = g.sommaire.map(s => `<a class="wg-s${s.rang}" data-werb-ancre="${s.ancre}">${esc(s.texte)}</a>`).join("");
+    const som = g.sommaire.map(s => `<a class="wg-s${s.rang}" data-werb-ancre="${s.ancre}">${s.zone ? `<span class="wg-sz">${ZONES[s.zone][0]}</span> ` : ""}${esc(s.texte)}</a>`).join("");
     const pied = `<div class="wg-pied">${prec ? `<button type="button" ${lien(prec.id)}>← ${esc(prec.titre)}</button>` : "<span></span>"}`
       + `${suiv ? `<button type="button" class="primary" ${lien(suiv.id)}>${esc(suiv.titre)} →</button>` : ""}</div>`;
-    return `<div class="wg"><div class="wg-tete"><div class="wg-pas-liste">${etapes}</div>${retour}</div>
-      <div class="wg-corps"><article class="wg-doc"><div class="wg-meta">${g.emoji} ${esc(mot)} ${n + 1} / ${gs.length} · ≈ ${g.minutes} min de lecture · <span class="wg-fichier">${esc(racine())}/${esc(g.fichier)}</span>${g.signature ? `<span class="wg-sig">${esc(g.signature)}</span>` : ""}</div>${liensInternes(g.html, lien)}${pied}</article>
+    return `<div class="wg"><div class="wg-tete"><div class="wg-pas-liste">${etapes}</div>${retour}</div>${g.zones ? `<div class="wg-barre-niveau">${selecteurNiveau()}<span class="wg-nv-a">🌱 en termes simples · 🔎 aller plus loin · 🛠️ pour les experts : les zones s'ouvrent selon le niveau.</span></div>` : ""}
+      <div class="wg-corps"><article class="wg-doc"><div class="wg-meta">${g.emoji} ${esc(mot)} ${n + 1} / ${gs.length} · ≈ ${g.minutes} min de lecture · <span class="wg-fichier">${esc(racine())}/${esc(g.fichier)}</span>${g.signature ? `<span class="wg-sig">${esc(g.signature)}</span>` : ""}</div>${liensInternes(zonesSelonNiveau(g.html), lien)}${pied}</article>
       ${som ? `<aside class="wg-som"><div class="wg-som-t">📑 Sommaire</div>${som}</aside>` : ""}</div></div>`;
   }
 
@@ -2629,9 +2693,29 @@ const WerbGuides = Object.freeze((() => {
 .wg-carte .wg-etape{background:var(--info-bg,#e8eef9);color:var(--navy,#1f3864)}
 .wg-ct{display:flex;flex-direction:column;gap:2px}
 .wg-ct small{color:var(--muted,#5d6676)}
+.wg-barre-niveau{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 12px}
+.wg-niveaux{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.wg-nv-t{font-size:12px;font-weight:700;color:var(--wg-m);margin-right:4px;text-transform:uppercase;letter-spacing:.04em}
+.wg-nv{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--wg-l);background:var(--wg-fond);color:inherit;border-radius:999px;padding:5px 13px;cursor:pointer;font:inherit;font-size:13px}
+.wg-nv:hover{border-color:var(--wg-b)}
+.wg-nv[aria-pressed=true]{background:var(--wg-h);border-color:var(--wg-h);color:#fff;font-weight:600}
+.wg-nv-a{font-size:12px;color:var(--wg-m)}
+.wg-niv{--wg-z:#6e94d6;margin:14px 0;border:1px solid var(--wg-z);border-left-width:5px;border-radius:10px;background:var(--wg-fond);overflow:hidden}
+.wg-n-debutant{--wg-z:#5fae72}.wg-n-plus{--wg-z:#5b86d0}.wg-n-expert{--wg-z:#9a7fd6}
+.wg-niv>summary{cursor:pointer;padding:9px 14px;display:flex;align-items:center;gap:8px;list-style:none;background:color-mix(in srgb,var(--wg-z) 13%,var(--wg-fond))}
+.wg-niv>summary::-webkit-details-marker{display:none}
+.wg-niv>summary::after{content:"▸";margin-left:auto;color:var(--wg-m);transition:transform .15s}
+.wg-niv[open]>summary::after{transform:rotate(90deg)}
+.wg-ni{font-size:17px}
+.wg-nt{color:var(--wg-m);font-weight:400}
+.wg-nt::before{content:"— "}
+.wg-nc{padding:2px 18px 12px}
+.wg-nc>:first-child{margin-top:10px}
+.wg-doc .wg-nc h2{margin-top:18px}
+.wg-sz{font-size:11px}
 .wmenu .wm-it[data-wnav^="guide:"],.wmenu .wm-it[data-wnav^="guide:"] span{white-space:normal;line-height:1.3}
 @media (max-width:1100px){.wg-corps{grid-template-columns:minmax(0,1fr)}.wg-som{position:static;max-height:none;order:-1}}
-@media print{.wg-tete,.wg-som,.wg-pied,.wg-zoom{display:none}.wg-doc{border:0;padding:0;max-width:none}.wg-fig{break-inside:avoid}.wg-fig img{border:0}}`;
+@media print{.wg-tete,.wg-som,.wg-pied,.wg-zoom,.wg-barre-niveau{display:none}.wg-niv{break-inside:auto;border-left-width:3px}.wg-doc{border:0;padding:0;max-width:none}.wg-fig{break-inside:avoid}.wg-fig img{border:0}}`;
 
   if (typeof document !== "undefined" && document.head && !document.getElementById("werb-guides-style")) {
     const st = document.createElement("style");
@@ -2654,16 +2738,24 @@ const WerbGuides = Object.freeze((() => {
         document.body.appendChild(fond);
         return;
       }
+      const nv = e.target.closest && e.target.closest("[data-werb-niveau]");
+      if (nv) { e.preventDefault(); definirNiveau(nv.dataset.werbNiveau); return; }
       const a = e.target.closest && e.target.closest("[data-werb-ancre]");
       if (!a) return;
       e.preventDefault();
       const cible = document.getElementById(a.dataset.werbAncre);
-      if (cible) cible.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (cible) {
+        for (let p = cible.closest("details.wg-niv"); p; p = p.parentElement && p.parentElement.closest("details.wg-niv")) p.open = true;   // zone repliée : ouverte pour montrer la section
+        cible.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     });
+    // Impression : toutes les zones sont ouvertes, puis rétablies selon le niveau
+    window.addEventListener("beforeprint", () => document.querySelectorAll("details.wg-niv").forEach(d => { d.open = true; }));
+    window.addEventListener("afterprint", () => appliquerNiveau());
     document.addEventListener("keydown", e => { if (e.key === "Escape") { const z = document.querySelector(".wg-zoom"); if (z) z.remove(); } });
   }
 
-  return { VERSION, rendre, guides: liste_guides, trouver, entrees, dossiers, cartes, vue };
+  return { VERSION, rendre, guides: liste_guides, trouver, entrees, dossiers, cartes, vue, NIVEAUX, niveau, definirNiveau, suggerer, appliquerNiveau };
 })());
 
 /*! WerbCyberArcade – Développé par @WerbHat */

@@ -7,6 +7,12 @@ Ce guide explique le vocabulaire, la façon de juger une alerte et la suite à l
 
 ---
 
+:::debutant En une phrase
+
+Chaque semaine, des failles sont découvertes, y compris dans les automates et les pare-feu, et certaines sont exploitées en quelques jours. La **veille** consiste à repérer celles qui touchent **vos équipements** et à décider quoi faire.
+
+:::
+
 ## 1. Pourquoi une veille sur ses propres équipements
 
 - **Le temps joue contre vous.** Entre la publication d'une faille et son exploitation, il s'écoule parfois moins d'une semaine. Une mise à jour en industriel demande souvent un arrêt planifié : il faut le savoir tôt pour s'y préparer.
@@ -31,6 +37,8 @@ Ce guide explique le vocabulaire, la façon de juger une alerte et la suite à l
 
 ---
 
+:::plus Les bonnes sources
+
 ## 3. Les bonnes sources
 
 - **Les autorités** : CERT-FR (avis, alertes, bulletins d'actualité), et les avis industriels publiés par d'autres CERT nationaux.
@@ -40,6 +48,9 @@ Ce guide explique le vocabulaire, la façon de juger une alerte et la suite à l
 Mieux vaut **peu de sources fiables**, bien filtrées, que cinquante flux que personne ne lit.
 
 ---
+
+
+:::
 
 ## 4. Juger une alerte : cinq questions
 
@@ -58,6 +69,8 @@ Mieux vaut **peu de sources fiables**, bien filtrées, que cinquante flux que pe
 
 ---
 
+:::plus Après la décision
+
 ## 5. Après la décision
 
 Une alerte n'est traitée que lorsque la suite est **tracée** :
@@ -70,6 +83,11 @@ Une alerte n'est traitée que lorsque la suite est **tracée** :
 
 ---
 
+
+:::
+
+:::plus Les erreurs fréquentes
+
 ## 6. Les erreurs fréquentes
 
 - **Trop de sources, aucun tri** : la veille devient du bruit et on cesse de la lire.
@@ -79,6 +97,9 @@ Une alerte n'est traitée que lorsque la suite est **tracée** :
 - **S'arrêter à la note CVSS** sans regarder l'exposition et l'exploitation réelle.
 
 ---
+
+
+:::
 
 ## 7. Dans WerbVeille
 

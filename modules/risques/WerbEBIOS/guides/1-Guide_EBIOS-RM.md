@@ -7,6 +7,12 @@
 **Usage :** analyse, appréciation et traitement des risques numériques  
 **Classification recommandée :** Confidentiel
 
+:::debutant EBIOS RM en une minute
+
+C'est la méthode de l'ANSSI pour analyser les risques en **cinq ateliers** : **1.** ce qui compte et le socle de sécurité, **2.** qui pourrait nous attaquer, **3.** par quels chemins (scénarios stratégiques), **4.** comment concrètement (scénarios opérationnels), **5.** que décide-t-on (traitement). On peut démarrer par l'atelier 1 seul.
+
+:::
+
 ## 1. Objet du document
 
 Ce guide définit une démarche opérationnelle pour conduire une analyse de risques cyber selon EBIOS Risk Manager (EBIOS RM).
@@ -129,6 +135,8 @@ Identifier les exigences issues :
 - Liste des événements redoutés et gravités.
 - Évaluation du socle de sécurité.
 - Registre des hypothèses.
+
+:::plus Les ateliers 2 à 5
 
 ## 5. Atelier 2 — Sources de risque
 
@@ -270,6 +278,11 @@ Les options peuvent inclure la réduction, l'évitement, le partage ou transfert
 - Décisions d'acceptation.
 - Cadre de suivi.
 
+
+:::
+
+:::expert Cotation et acceptation
+
 ## 9. Cotation et acceptation
 
 Les échelles sont adaptées au contexte et approuvées avant les ateliers.
@@ -291,6 +304,9 @@ Exemple d'échelle de vraisemblance :
 Ces échelles sont des exemples internes, et non des échelles universelles imposées par EBIOS RM.
 
 Une matrice gravité/vraisemblance peut aider à prioriser les risques. Elle ne remplace pas le jugement métier, les critères d'acceptation ni les obligations applicables.
+
+
+:::
 
 ## 10. Gouvernance et amélioration continue
 

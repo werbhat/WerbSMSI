@@ -10,6 +10,12 @@ La dernière partie explique comment tenir WerbAssets pour que ces deux idées d
 
 ---
 
+:::debutant L'idée à retenir
+
+Un équipement **mal connu se répare lentement** : une configuration non documentée ou un câble mal repéré allongent toujours l'arrêt après une panne ou une attaque. WerbAssets garde, pour chaque asset, sa fiche et son raccordement ; **durcir** veut dire réduire ce qu'un attaquant peut exploiter dès la première configuration.
+
+:::
+
 ## 1. Ce que l'on ne connaît pas allonge la reprise
 
 ### Le RTO se joue avant l'incident
@@ -69,6 +75,8 @@ C'est exactement ce que tient une fiche WerbAssets.
 
 ---
 
+:::plus Durcir un asset : de quoi parle-t-on ?
+
 ## 2. Durcir un asset : de quoi parle-t-on ?
 
 Un équipement sort de l'usine configuré pour **fonctionner partout, facilement** : comptes par défaut, mots de passe connus de tous, services ouverts, tous les ports actifs. C'est pratique pour l'installer, et tout aussi pratique pour un attaquant.
@@ -100,6 +108,11 @@ Un équipement sort de l'usine configuré pour **fonctionner partout, facilement
 Durcir ne doit rien casser : c'est pour cela qu'on teste, et que le bon moment pour le faire est le suivant.
 
 ---
+
+
+:::
+
+:::expert Durcir dès la première configuration
 
 ## 3. Durcir dès la première configuration
 
@@ -145,6 +158,9 @@ Quand il faut le faire quand même :
 6. **Mettre à jour la fiche** et sauvegarder la nouvelle configuration.
 
 ---
+
+
+:::
 
 ## 4. Bien tenir WerbAssets
 

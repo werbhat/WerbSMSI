@@ -8,6 +8,12 @@
 
 ---
 
+:::debutant En termes simples
+
+**IEC 62443** est la famille de normes de cybersécurité des systèmes industriels (automates, supervision, réseaux d'usine). Trois idées : découper l'installation en **zones** reliées par des **conduits** contrôlés, viser un **niveau de sécurité** par zone, et tenir le tout **sur tout le cycle de vie**. Pour débuter, lisez les chapitres 1 à 3 puis le 10 (zones et conduits).
+
+:::
+
 ## Sommaire
 
 1. Introduction générale
@@ -307,6 +313,8 @@ Une architecture sécurisée à sa mise en service peut devenir vulnérable si l
 
 # 4. IEC 62443-1-x : concepts, terminologie et modèles
 
+:::plus Les normes de la série en détail
+
 ## 4.1 Objectif
 
 Les documents de la série 1-x fournissent les concepts nécessaires à une compréhension commune de la cybersécurité industrielle.
@@ -465,6 +473,11 @@ L'évaluation doit s'appuyer sur les exigences applicables au service et sur des
 
 # 6. IEC 62443-3-2 : analyse des risques industriels
 
+
+:::
+
+:::plus Analyser les risques, étape par étape
+
 ## 6.1 Objectif
 
 IEC 62443-3-2 traite de l'appréciation des risques de cybersécurité lors de la conception d'un système industriel.
@@ -606,6 +619,11 @@ Ces éléments doivent être maintenus à jour lorsque l'architecture ou les ris
 ---
 
 # 7. IEC 62443-3-3 : exigences de sécurité des systèmes
+
+
+:::
+
+:::expert Les sept exigences fondamentales (FR 1 à FR 7)
 
 ## 7.1 Objectif
 
@@ -749,6 +767,11 @@ Les exigences détaillées doivent être consultées dans l'édition officielle 
 
 # 8. Les niveaux de sécurité SL 1 à SL 4
 
+
+:::
+
+:::expert Les niveaux de sécurité (SL)
+
 ## 8.1 Objectif
 
 Les niveaux de sécurité permettent de caractériser les capacités de sécurité nécessaires face à différents niveaux de menace.
@@ -810,6 +833,11 @@ Une installation peut disposer de composants performants sans être suffisamment
 ---
 
 # 9. IEC 62443-4-x : sécurité des produits industriels
+
+
+:::
+
+:::expert Les produits : IEC 62443-4-1 et 4-2
 
 ## 9.1 IEC 62443-4-1 — Cycle de développement sécurisé
 
@@ -903,6 +931,9 @@ Une déclaration de conformité ou un certificat doit être examiné en fonction
 ---
 
 # 10. Architecture industrielle : zones et conduits
+
+
+:::
 
 ## 10.1 Objectif de la segmentation
 
@@ -1131,6 +1162,8 @@ Le processus peut comprendre :
 
 # 12. Gestion des incidents industriels
 
+:::plus Réponse aux incidents OT
+
 ## 12.1 Objectif
 
 La gestion des incidents OT vise à détecter, qualifier, contenir et résoudre les événements susceptibles d'affecter la cybersécurité ou le fonctionnement industriel.
@@ -1204,6 +1237,11 @@ Les règles de notification doivent être déterminées en fonction des obligati
 ---
 
 # 13. Documentation et preuves attendues
+
+
+:::
+
+:::plus La documentation attendue
 
 ## 13.1 Principe général
 
@@ -1289,6 +1327,9 @@ Les preuves doivent correspondre au périmètre et aux exigences effectivement �
 ---
 
 # 14. Méthodologie de mise en œuvre
+
+
+:::
 
 ## 14.1 Phase 1 — Cadrage
 
@@ -1377,6 +1418,8 @@ La sécurité doit être réexaminée lorsque l'architecture, les fonctions, les
 ---
 
 # 15. Préparation à un audit IEC 62443
+
+:::plus Évaluer et auditer
 
 ## 15.1 Définir l'objet de l'évaluation
 
@@ -1467,6 +1510,11 @@ Les déclarations de conformité doivent toujours préciser le périmètre conce
 
 # 16. Correspondance avec ISO/IEC 27001, NIS2, LPM et ANSSI
 
+
+:::
+
+:::expert Correspondances avec ISO 27001, NIS2 et la LPM
+
 ## 16.1 Complémentarité entre ISO/IEC 27001 et IEC 62443
 
 ISO/IEC 27001 et IEC 62443 sont complémentaires.
@@ -1538,6 +1586,11 @@ La matrice doit être validée à partir des textes officiels et actualisée lor
 ---
 
 # 17. Exemple pratique : sécurisation d'un système industriel
+
+
+:::
+
+:::plus Exemple fil rouge
 
 ## 17.1 Contexte fictif
 
@@ -1686,6 +1739,11 @@ La conformité doit être évaluée selon le document applicable, son édition, 
 
 ---
 
+
+:::
+
+:::expert Références documentaires
+
 ## Références documentaires
 
 Pour une utilisation normative ou un projet d'évaluation, consulter les éditions officielles applicables :
@@ -1712,3 +1770,5 @@ Les références, éditions, amendements et statuts doivent être vérifiés dan
 - ANSSI — Référentiels et recommandations de cybersécurité : https://cyber.gouv.fr/
 
 **Note :** ce guide est une synthèse pédagogique et opérationnelle. Il ne reproduit pas les textes normatifs intégraux et ne constitue pas, à lui seul, une preuve de conformité à IEC 62443.
+
+:::

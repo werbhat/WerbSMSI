@@ -5,6 +5,12 @@ Exiger une bonne hygiène de vos équipes sans l'exiger de vos prestataires lais
 
 ---
 
+:::debutant En une phrase
+
+Les exigences de cybersécurité envers un prestataire s'écrivent **avant de signer** : dans le cahier des charges, le contrat ou un plan d'assurance sécurité. WerbPresta fournit un questionnaire et suit les réponses.
+
+:::
+
 ## 1. Le modèle de questionnaire
 
 *📋 Exigences › Modèle de questionnaire* regroupe les exigences en **13 domaines**, inspirés de la norme **IEC 62443-2-4** (exigences envers les prestataires d'intégration et de maintenance des systèmes industriels, domaines SP.01 à SP.12), de **NIS2** (articles 21 et 23) et de l'**ISO 27001** (relations avec les fournisseurs) :
@@ -36,6 +42,8 @@ Gardez la fiche à jour : si le prestataire obtient un accès à distance, les e
 
 ---
 
+:::plus Les documents
+
 ## 3. Les documents
 
 - **📄 Cahier d'exigences (Word)** : objet, périmètre de la prestation (SI, zones, actifs, accès, données), niveau d'exigence et sa justification, exigences retenues par domaine, modalités (réponse au questionnaire, écarts, vérification, échange des secrets). À annexer au contrat.
@@ -48,6 +56,9 @@ Les deux documents s'habillent du **modèle Word de l'entreprise** (*📋 Exigen
 Le cahier de WerbPresta traite de l'**organisation et des pratiques** du prestataire. Les **exigences techniques d'un projet** (exigences IEC 62443-3-3 allouées aux composants et aux zones) font l'objet du cahier distinct de **WerbIEC62443** : les deux se complètent.
 
 ---
+
+
+:::
 
 ## 4. Évaluer le prestataire
 
@@ -69,6 +80,8 @@ La carte **Suivi** de la fiche garde la trace des **documents reçus** (plan d'a
 
 Le tableau de bord signale : un prestataire critique jamais évalué, une évaluation de plus de 12 mois, des écarts en retard, un score faible, un document expiré.
 
+:::plus Partager avec les autres modules
+
 ## 6. Partager avec les autres modules
 
 *⚙️ Base › Intégration WerbSMSI › 📤 Publier* (base enregistrée) met à disposition du site la **synthèse** de chaque prestataire : périmètre, criticité, accès à distance, niveau d'exigence, score par domaine, nombre d'écarts. **Ni contact, ni compte, ni commentaire, ni réponse détaillée** : les détails restent dans WerbPresta.
@@ -78,3 +91,6 @@ Le tableau de bord signale : un prestataire critique jamais évalué, une évalu
 - **WerbPCR** propose les prestataires comme **dépendances externes** du plan de reprise (PRI).
 
 Republiez après chaque évaluation ou changement de périmètre.
+
+
+:::

@@ -5,6 +5,14 @@ Vous dirigez une entreprise, ou on vient de vous confier « la cyber », et le s
 
 > WerbSMSI est un outil. Il structure le travail, garde les preuves et évite d'oublier des étapes ; il ne remplace ni l'engagement de la direction, ni le temps des équipes, ni l'avis d'un expert quand il faut trancher.
 
+:::debutant Si vous n'avez que deux minutes
+
+- Un SMSI n'est pas un logiciel : c'est une **habitude**. Savoir ce qu'on a, ce qu'on risque, décider, agir, vérifier, puis recommencer chaque année.
+- On commence **petit** : une liste de ce qui compte pour l'entreprise, puis l'inventaire de ce qui la porte (voir « Vos premiers pas cette semaine » plus bas).
+- Vous n'avez **pas à tout utiliser** : à l'accueil du portail, **Je commence** propose un parcours adapté à votre niveau (néophyte, quelques bases ou expérimenté).
+
+:::
+
 ## 1. Pourquoi s'en occuper maintenant
 
 Dans une entreprise et notamment dans l'industrie, une attaque informatique n'est plus seulement un problème de messagerie : un rançongiciel qui chiffre le serveur de supervision **arrête la production**, parfois pendant des semaines. Les causes sont presque toujours les mêmes : un courriel piégé ouvert par un collaborateur, un accès à distance de prestataire mal protégé, un mot de passe par défaut, un poste non mis à jour, une sauvegarde qui n'avait jamais été testée.
@@ -52,6 +60,19 @@ Les mots que vous entendrez :
 | **NIS2** | La directive européenne qui impose des mesures de cybersécurité à de nombreuses entreprises |
 | **PCI / PRI** | Plan de continuité informatique (continuer à fonctionner) / plan de reprise informatique (redémarrer après un incident) |
 | **RTO / RPO** | Durée d'arrêt acceptable avant redémarrage / quantité de données qu'on accepte de perdre (depuis la dernière sauvegarde) |
+
+:::expert Le cycle et les normes
+
+| Temps | ISO/IEC 27001:2022 | Autres repères |
+|---|---|---|
+| **Planifier** | 4 Contexte de l'organisation, 5 Leadership, 6 Planification (appréciation et traitement des risques, objectifs), 7 Support | EBIOS RM, ateliers 1 à 3 ; ISO/IEC 27005 |
+| **Faire** | 8 Fonctionnement (mise en œuvre du plan de traitement) | Annexe A de l'ISO 27001 ; NIS2, article 21, paragraphe 2 ; IEC 62443-3-3 |
+| **Vérifier** | 9 Évaluation des performances (surveillance, audit interne, revue de direction) | EBIOS RM, atelier 5 (suivi) ; tests d'intrusion |
+| **Améliorer** | 10 Amélioration (non-conformités, actions correctives) | Revue de direction annuelle |
+
+Les modules WerbSMSI produisent les enregistrements que ces clauses attendent (registre de risques, plan d'actions, revues, preuves de contrôle). Les correspondances sont **indicatives** : une exigence est satisfaite quand l'activité est réellement faite, pas quand un champ est rempli.
+
+:::
 
 ## 3. WerbSMSI en un coup d'œil
 
@@ -145,6 +166,8 @@ On ne protège pas ce qu'on ne connaît pas.
 
 **Résultat** : une liste de risques classés et des décisions écrites (réduire, accepter, transférer).
 
+:::plus Les phases 3 à 5 de la feuille de route
+
 ### Phase 3 — Fixer les règles et le plan (mois 3 à 6)
 
 - **WerbGouvernance** : la **politique** de sécurité, le **socle de mesures** exigé sur tous les sites, le **plan d'actions** du groupe.
@@ -176,6 +199,11 @@ On ne protège pas ce qu'on ne connaît pas.
 
 **Résultat** : une démarche qui tourne seule, et des preuves pour vos clients, votre assureur ou un audit.
 
+
+:::
+
+:::plus Le rythme de croisière
+
 ## 6. Le rythme de croisière
 
 | Rythme | Activité | Module |
@@ -186,6 +214,9 @@ On ne protège pas ce qu'on ne connaît pas.
 | À chaque changement | Recette réseau, mise à jour de l'inventaire ; nouveau prestataire : cahier d'exigences avant le premier accès | WerbRecette, WerbMap, WerbPresta |
 | Chaque année | Revue de direction, mise à jour EBIOS, évaluation des prestataires, test de restauration, test d'intrusion, exercice de reprise, audit NIS2 | WerbGouvernance, WerbEBIOS, WerbPresta, WerbPentest, WerbPCR, WerbNIS2 |
 | Tous les deux ans | Renouvellement des formations (délai réglable par formation) ; suppression des personnes parties au-delà de la durée de conservation | WerbAcademie |
+
+
+:::
 
 ## 7. Ce que le dirigeant doit faire
 
@@ -228,6 +259,8 @@ Les questions à poser à votre référent :
 6. Vérifier qu'une **sauvegarde hors ligne** existe pour le système le plus critique, et planifier un test de restauration.
 7. Fixer la date de la première sensibilisation *Hygiène numérique* (**WerbAcademie**).
 
+:::expert Pour aller plus loin
+
 ## 10. Pour aller plus loin
 
 - Les **guides de chaque module** (menu ❓ Aide de chaque outil) détaillent leur utilisation pas à pas, notamment :
@@ -238,3 +271,6 @@ Les questions à poser à votre référent :
 - **WerbReferentiels** présente les référentiels de l'ANSSI, du NIST, NIS2 et l'ISO 27001, avec leurs sources officielles.
 - L'**ANSSI** (cyber.gouv.fr) publie des guides gratuits, notamment le *Guide d'hygiène informatique* et les guides sur la *cybersécurité des systèmes industriels*.
 - En cas d'incident : alertez votre référent, isolez sans éteindre, et contactez les dispositifs d'assistance nationaux (cybermalveillance.gouv.fr, CERT-FR pour les entités concernées).
+
+
+:::

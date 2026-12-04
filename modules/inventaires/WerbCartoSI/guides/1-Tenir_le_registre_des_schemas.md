@@ -5,6 +5,12 @@ Un auditeur NIS2, ISO 27001 ou IEC 62443 pose toujours les mêmes questions : **
 
 WerbCartoSI tient le **registre** des schémas d'un site. Il ne dessine pas : les schémas restent dans leurs fichiers (Visio, PDF…) ; le registre dit **ce qu'ils démontrent, qui en répond, quand ils ont été revus, et où ils sont**.
 
+:::debutant En une phrase
+
+WerbCartoSI ne dessine pas vos schémas : il tient le **registre** qui dit ce que chaque schéma démontre, qui en répond, quand il a été revu et où il se trouve. C'est ce qu'un auditeur demande en premier.
+
+:::
+
 ## 1. Le principe : un schéma, une fiche, une ou plusieurs exigences
 
 | Notion | Ce que c'est | Exemple |
@@ -41,6 +47,8 @@ Deux façons de commencer : **depuis un modèle** (*Modèles de schémas* › �
 
 > Un navigateur ne peut pas lancer Visio directement sur un fichier du disque : c'est pourquoi le module copie le chemin complet plutôt que d'ouvrir le fichier.
 
+:::plus Lier le schéma à l'inventaire WerbMap
+
 ## 4. Lier le schéma à l'inventaire WerbMap
 
 Quand l'espace est ouvert et que le site a publié son inventaire depuis WerbMap, la fiche propose un **Périmètre WerbMap** : cochez les **SI**, les **zones** et, si besoin, les **actifs** (par leur TAG) que le schéma représente.
@@ -48,6 +56,9 @@ Quand l'espace est ouvert et que le site a publié son inventaire depuis WerbMap
 - *Couverture des exigences* montre alors la **couverture de chaque SI** : un SI sans schéma approuvé est signalé au tableau de bord. C'est la question que pose l'auditeur : « montrez-moi le schéma de ce système ».
 - Si un SI, une zone ou un actif disparaît de WerbMap (renommé ou retiré), la fiche le signale : le schéma est probablement à revoir.
 - Les données reçues sont copiées dans la base : la fiche reste lisible sans l'espace.
+
+
+:::
 
 ## 5. Approuver et revoir
 
@@ -77,6 +88,8 @@ Chaque approbation y est aussi inscrite, avec l'approbateur. L'auditeur voit ain
 
 Un schéma qui n'a plus lieu d'être : **Obsolète** (il reste visible et tracé) ou **archivage** (*Liste à plat*, sélection, 🗄 Archiver : il sort du registre, son identifiant n'est jamais réattribué).
 
+:::plus Couverture par SI et exigences non applicables
+
 ## 6. Couverture par SI et exigences non applicables
 
 Une exigence couverte « quelque part » ne suffit pas : l'auditeur choisit un système et demande **son** schéma. *Couverture des exigences › Couverture par SI* croise les SI publiés par WerbMap et les exigences.
@@ -103,6 +116,11 @@ La décision se **revoit** comme un schéma (même fréquence) : *✔ Revue fait
 
 > Non applicable n'est pas « pas encore fait ». Une exigence qui s'applique mais n'a pas de schéma reste non couverte : c'est un écart à traiter, pas à masquer.
 
+
+:::
+
+:::expert Suivre et prouver
+
 ## 7. Suivre et prouver
 
 - Le **tableau de bord** liste les points d'attention : exigence non couverte, schéma sans propriétaire, sans lien, introuvable dans l'espace, revue dépassée.
@@ -114,6 +132,9 @@ La décision se **revoit** comme un schéma (même fréquence) : *✔ Revue fait
 
 - Un schéma de flux montre les conduits ; l'auditeur demande aussi **chaque flux** : source, destination, port, qui le filtre, pourquoi. La fiche d'un schéma `EX-FLUX` ou `EX-ZONES` reprend en **annexe** les règles de la matrice de flux de WerbMap qui touchent son périmètre, et signale celles à examiner : flux entre zones sans pare-feu, sans justification, règle « any ». Corrigez-les dans WerbMap, publiez, puis 📊 *Annexe Excel* pour joindre la matrice au schéma.
 - *📊 Pilotage › Dossier de preuve* rassemble tout pour l'audit : une page par catégorie d'exigence, avec l'objectif, les repères, la décision de non-applicabilité, les schémas (approbation, contrôles, empreinte), la couverture par SI et la matrice des flux. 🖨 *Imprimer / PDF* ; le jour de l'audit, ouvrez les schémas depuis leur fichier : l'empreinte montre que c'est la version approuvée.
+
+
+:::
 
 ## Bonnes pratiques
 

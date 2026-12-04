@@ -2,7 +2,7 @@
   "charte": "1.0",
   "id": "werbcartosi",
   "produit": "WerbCartoSI",
-  "version": "1.17.5",
+  "version": "1.18.0",
   "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
@@ -14,7 +14,7 @@
   "entree": "application/WerbCartoSI.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "a51e86c2081191427f8f1b3a07871fd21b4f238b0f872a0052caa6150bc9e00f"
+    "valeur": "b4b36a85c3a2c0474ea9a7c59e9dbce9195efcb6c2bbbc59403cf48756b51a8f"
   },
   "donnees": {
     "format": "WERBCARTOSI",

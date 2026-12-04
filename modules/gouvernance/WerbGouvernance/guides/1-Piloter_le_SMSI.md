@@ -7,6 +7,12 @@ Ce guide s'adresse au dirigeant, au RSSI qui débute et aux correspondants de si
 
 ---
 
+:::debutant L'idée à retenir
+
+Piloter la sécurité, c'est comme piloter la qualité : des **objectifs**, des **responsables**, des **règles communes**, des **contrôles**, des **décisions**, et une amélioration d'année en année (la « roue » du SMSI).
+
+:::
+
 ## 1. Le SMSI en une image : la roue
 
 | Étape | Ce qu'on fait | Dans WerbGouvernance |
@@ -66,6 +72,8 @@ Une procédure utile est **courte, à jour et connue** de ceux qui l'appliquent.
 
 ---
 
+:::plus La revue de direction et le plan d'actions
+
 ## 6. La revue de direction et le plan d'actions
 
 La **revue de direction** (ISO/IEC 27001 § 9.3) est le rendez-vous où la direction **regarde l'état de la sécurité et décide**. Au moins une fois par an. Elle s'appuie sur des éléments d'entrée :
@@ -80,6 +88,9 @@ La **revue de direction** (ISO/IEC 27001 § 9.3) est le rendez-vous où la direc
 Elle produit des **décisions** : moyens, priorités, risques acceptés. Chaque décision devient une **action** du plan, avec un responsable et une échéance. Une action en retard est relancée, replanifiée ou abandonnée **explicitement** : jamais oubliée.
 
 ---
+
+
+:::
 
 ## 7. Ce que le dirigeant doit suivre
 
@@ -104,6 +115,8 @@ Le dirigeant n'a pas besoin de connaître les détails techniques. Il doit pouvo
 
 ---
 
+:::plus Dans WerbGouvernance
+
 ## 9. Dans WerbGouvernance
 
 1. **Politique et périmètre** : renseignez l'organisation, le périmètre et la politique (version, approbation, prochaine revue).
@@ -115,3 +128,6 @@ Le dirigeant n'a pas besoin de connaître les détails techniques. Il doit pouvo
 7. **Plan d'actions** : une action par décision ou par écart, avec origine, site, responsable, échéance et statut.
 
 > **En résumé** : piloter la sécurité, c'est décider qui fait quoi, fixer des règles communes, regarder régulièrement où l'on en est, et décider. WerbGouvernance garde la trace de chacune de ces étapes.
+
+
+:::

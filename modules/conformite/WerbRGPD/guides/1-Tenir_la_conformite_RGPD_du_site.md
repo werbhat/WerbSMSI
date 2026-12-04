@@ -5,6 +5,12 @@ Le RGPD ne demande plus de déclarer ses fichiers : il demande d'**être conform
 
 Le référentiel **RGPD** de WerbReferentiels explique le règlement en détail ; ce guide explique comment s'en servir ici.
 
+:::debutant En une phrase
+
+Le RGPD ne demande plus de déclarer ses fichiers : il demande d'**être conforme et de pouvoir le prouver**. Quatre registres suffisent : traitements, violations de données, demandes des personnes, sous-traitants.
+
+:::
+
 ## 1. Mettre en place
 
 1. **Intégration WerbSMSI** : ouvrez l'espace, rattachez la base au site. Les SI et actifs publiés par WerbMap et les prestataires publiés par WerbPresta sont copiés dans la base. Rangez la base dans `sites/<CODE>/conformite/`.
@@ -27,6 +33,8 @@ Une fiche par traitement, c'est-à-dire par **finalité** : « contrôle d'accè
 
 Un traitement qui n'existe plus passe à l'état **Arrêté** (il reste au registre) ; l'**archivage** le sort du registre sans réattribuer son identifiant.
 
+:::plus Les violations de données
+
 ## 3. Les violations de données
 
 Toute violation est inscrite, **même sans notification** : c'est une obligation (article 33.5).
@@ -42,20 +50,38 @@ Toute violation est inscrite, **même sans notification** : c'est une obligation
 
 Le tableau de bord met en tête les violations à notifier.
 
+
+:::
+
+:::plus Les demandes d'exercice des droits
+
 ## 4. Les demandes d'exercice des droits
 
 **➕ Demande** : date de réception, droit exercé, traitements concernés. Le module calcule l'échéance d'**un mois**, ou trois mois si vous cochez la prolongation (à motiver et à annoncer à la personne dans le premier mois). Une demande non répondue à l'échéance est signalée.
 
 Décrivez le demandeur sans données superflues (« salarié, atelier 2 ») : la base décrit la demande, elle n'est pas un fichier de personnes.
 
+
+:::
+
+:::plus Les sous-traitants
+
 ## 5. Les sous-traitants
 
 Les prestataires publiés par WerbPresta apparaissent en bas de la page **Sous-traitants** : **➕ Sous-traitant** reprend ceux qui peuvent accéder à des données personnelles (télémaintenance, gardiennage, éditeur en SaaS). Suivez pour chacun la clause de l'article 28 (signée, en cours, absente), le transfert hors de l'Union et le délai de notification des violations prévu au contrat. Puis cochez-le dans la fiche des traitements qu'il touche.
+
+
+:::
+
+:::plus Prouver
 
 ## 6. Prouver
 
 - Le **tableau de bord** liste les points d'attention : traitement incomplet, AIPD à faire, violation à notifier, demande en retard, sous-traitant sans clause.
 - **📊 Export Excel** produit le registre des traitements et les autres tableaux, à présenter en contrôle ou au DPO du groupe. Le classeur est en diffusion restreinte.
+
+
+:::
 
 ## Bonnes pratiques
 

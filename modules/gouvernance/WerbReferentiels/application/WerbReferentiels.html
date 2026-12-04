@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbReferentiels v1.9.2 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbReferentiels v1.9.3 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbReferentiels</title>
 <meta name="application-name" content="WerbReferentiels">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbReferentiels v1.9.2 – Développé par @WerbHat">
+<meta name="generator" content="WerbReferentiels v1.9.3 – Développé par @WerbHat">
 <meta name="description" content="Référentiels cyber par nature d'exigence : réglementation (NIS2, CRA, RGPD), normes (ISO 27001, IEC 62443), guides (ANSSI, NIST) — cartes, correspondances">
 <style>/*! WerbReferentiels – Développé par @WerbHat */
 :root { --navy: #1f3864; --navy-2: #2e5090; --ink: #1d2330; --muted: #5d6676; --line: #dfe3ea; --bg: #f3f5f9; --card: #fff; --rf-trait: #9fb3d6; }
@@ -244,7 +244,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbReferentiels";
-  const version = "1.9.2";
+  const version = "1.9.3";
   return {
     id: "werbreferentiels",
     produit, version, auteur: "@WerbHat", signature,
@@ -259,13 +259,13 @@ const WERB = Object.freeze((() => {
 window.WERB = WERB;
 console.info(`%c${WERB.produit}%c v${WERB.version} — ${WERB.signature}`, "font-weight:bold;color:#1f3864", "color:#595959");
 
-/*! WerbSMSI socle 1.16.0 – Développé par @WerbHat */
+/*! WerbSMSI socle 1.17.0 – Développé par @WerbHat */
 /* Fonctions communes à tous les modules WerbSMSI (charte 1.0).
    Copier ce fichier tel quel dans sources/src/ : ne pas le modifier dans un module,
    faire évoluer la version de la charte à la place.
    Prérequis : signature.js chargé avant (objet global WERB). */
 const WerbSocle = Object.freeze((() => {
-  const VERSION = "1.16.0";
+  const VERSION = "1.17.0";
   const FAMILLE = "WERBSMSI";
   const TAILLE_MAX = 20 * 1024 * 1024;
   const prefixe = () => `werb.${WERB.id}.`;
@@ -1455,12 +1455,16 @@ const WerbSocle = Object.freeze((() => {
   // En file://, Edge ne retient pas le dernier dossier choisi : on accepte donc le dossier de l'espace, du site ou du module.
   const nomInitial = nomDuLien();
   const ticketInitial = (d => (d && typeof d.t === "string" ? d.t : ""))(lireLien());
+  // Niveau de lecture des guides transmis par le portail (1.17.0, champ nv : decouverte, pratique ou expert), lu au chargement
+  const NIVEAUX_LECTURE = ["decouverte", "pratique", "expert"];
+  const niveauInitial = (d => (d && NIVEAUX_LECTURE.includes(d.nv) ? d.nv : ""))(lireLien());
   const lien = Object.freeze({
     // theme (facultatif) : mode choisi dans le portail (« clair » ou « sombre » ; « auto » n'est pas transmis), §7.5
     // utilisateur (facultatif, 1.10.0) : nom saisi une fois dans le portail ; le module n'affiche pas son écran « Votre nom », §5.5
     // sigle, organisation, siteNom (facultatifs, 1.12.0) : nommage des fichiers exportés et titres (§7.8) quand l'espace n'est pas ouvert dans le module
-    creer(url, { groupeId, fichier, site = "", libelle = "", espace: nomEspace = "", theme: th = "", utilisateur: u = "", sigle = "", organisation = "", siteNom = "", ticket: t = "" }) {
+    creer(url, { groupeId, fichier, site = "", libelle = "", espace: nomEspace = "", theme: th = "", utilisateur: u = "", sigle = "", organisation = "", siteNom = "", ticket: t = "", niveau: nv = "" }) {
       const d = { g: groupeId, f: fichier, s: site, l: libelle, e: nomEspace };
+      if (NIVEAUX_LECTURE.includes(nv)) d.nv = nv;
       if (sigle) d.gs = String(sigle); if (organisation) d.go = String(organisation); if (siteNom) d.sn = String(siteNom);
       if (th === "clair" || th === "sombre") d.th = th;
       if (nettoyerNom(u)) d.u = nettoyerNom(u);
@@ -1475,8 +1479,9 @@ const WerbSocle = Object.freeze((() => {
     // Lien vers un module sans base : seulement le thème choisi dans le portail (rien si « auto »)
     avecTheme(url, th) { return lien.avecContexte(url, { theme: th }); },
     // Lien vers un module sans base : thème et nom de l'utilisateur identifié dans le portail (1.10.0) ; url seule s'il n'y a rien à transmettre
-    avecContexte(url, { theme: th = "", utilisateur: u = "", sigle = "", organisation = "", ticket: t = "" } = {}) {
+    avecContexte(url, { theme: th = "", utilisateur: u = "", sigle = "", organisation = "", ticket: t = "", niveau: nv = "" } = {}) {
       const d = {};
+      if (NIVEAUX_LECTURE.includes(nv)) d.nv = nv;
       if (sigle) d.gs = String(sigle); if (organisation) d.go = String(organisation);
       if (th === "clair" || th === "sombre") d.th = th;
       if (nettoyerNom(u)) d.u = nettoyerNom(u);
@@ -1490,6 +1495,8 @@ const WerbSocle = Object.freeze((() => {
     utilisateur() { return nomInitial; },
     // Ticket du compte connecté dans le portail (1.13.0, §5.10), lu au chargement : à vérifier par comptes.verifierTicket() une fois l'espace ouvert
     ticket() { return ticketInitial; },
+    // Niveau de lecture des guides transmis par le portail (1.17.0), lu au chargement ; « » s'il n'y en a pas
+    niveau() { return niveauInitial; },
     nettoyerNom,
     effacer() { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* sans effet */ } },
     // Dossiers que l'utilisateur peut choisir pour atteindre la base : espace, puis chaque dossier du chemin (site, module).
@@ -1979,7 +1986,7 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
 })());
 window.WerbSocle = WerbSocle;
 
-/*! WerbSMSI guides 1.2.0 – Développé par @WerbHat */
+/*! WerbSMSI guides 1.4.0 – Développé par @WerbHat */
 /* Guides d'accompagnement des modules WerbSMSI (charte §7.4) : documents Markdown rangés dans le dossier guides/ du module,
    intégrés au livrable par le build (window.WERB_GUIDES = [{ fichier, texte }]) et affichés en mode lecture dans le menu ❓ Aide.
    Un fichier peut être rangé dans un sous-dossier (« 1-ANSSI/0-carte.md ») : les guides sont alors regroupés par dossier
@@ -1991,9 +1998,19 @@ window.WerbSocle = WerbSocle;
    interne, ancre ignorée). Tout le HTML du texte est échappé, sauf les commentaires
    <!-- … --> placés entre deux blocs, qui ne sont pas affichés ; le premier porte la signature du guide (charte §7.4).
    Thème clair / sombre (charte §7.5, 1.2.0) : fonds sur les variables communes (--card, --info-bg…, repli clair), valeurs sombres
-   propres au lecteur à l'écran seulement ; titres sous texte blanc sur --navy-fond ; impression en clair. */
+   propres au lecteur à l'écran seulement ; titres sous texte blanc sur --navy-fond ; impression en clair.
+   Images (1.3.0) : une ligne seule « ![légende](images/schema.svg) » affiche une figure légendée, agrandie au clic. L'image est
+   rangée dans le dossier des guides (images/ par exemple) et intégrée au livrable par le build en data: URI
+   (window.WERB_GUIDES_IMAGES = { "images/schema.svg": "data:image/svg+xml;base64,…" }) : rien n'est chargé hors de la page
+   (CSP img-src data:). Seuls les formats SVG, PNG, JPEG et WebP sont acceptés ; une image absente est signalée à sa place.
+   L'image porte son propre fond (opaque) : le lecteur n'en ajoute pas, et l'atténue légèrement en thème sombre.
+   Niveaux de lecture (1.4.0) : un guide s'adapte à son lecteur sans fichier séparé. Le texte de base est lisible par tous ; des zones
+   repliables, écrites « :::debutant Titre », « :::plus Titre » ou « :::expert Titre » et fermées par « ::: », s'ouvrent selon le niveau
+   choisi en haut du guide : 🌱 Découverte (zones « En termes simples » ouvertes), 🧭 Pratique (zones « Aller plus loin » ouvertes),
+   🛡️ Expert (zones « Aller plus loin » et « Pour les experts » ouvertes). Le niveau est gardé pour la session ; à défaut, celui que le portail transmet (parcours de l'espace),
+   sinon Pratique. Les titres d'une zone figurent au sommaire ; un lien du sommaire ouvre la zone qui le contient. */
 const WerbGuides = Object.freeze((() => {
-  const VERSION = "1.1.0";
+  const VERSION = "1.4.0";
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const sansAccent = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
 
@@ -2008,6 +2025,18 @@ const WerbGuides = Object.freeze((() => {
       if (p === "..") parts.pop(); else if (p && p !== ".") parts.push(p);
     }
     return parts.join("/");
+  }
+  // Image d'un guide, intégrée par le build : data: URI d'une image (SVG, PNG, JPEG, WebP), sinon null
+  const RE_IMAGE = /^data:image\/(?:svg\+xml|png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/;
+  function image(url) {
+    const imgs = globalThis.WERB_GUIDES_IMAGES && typeof globalThis.WERB_GUIDES_IMAGES === "object" ? globalThis.WERB_GUIDES_IMAGES : {};
+    const v = Object.prototype.hasOwnProperty.call(imgs, cheminRelatif(url)) ? imgs[cheminRelatif(url)] : null;
+    return typeof v === "string" && RE_IMAGE.test(v) ? v : null;
+  }
+  function figure(lib, url) {
+    const src = image(url);
+    if (!src) return `<p class="wg-absent-img" title="Image absente : ${esc(cheminRelatif(url))}">🖼 ${esc(lib || cheminRelatif(url))} (image absente)</p>`;
+    return `<figure class="wg-fig"><img src="${src}" alt="${esc(lib)}" data-werb-zoom title="Cliquer pour agrandir">${lib ? `<figcaption>${enLigne(lib)}</figcaption>` : ""}</figure>`;
   }
   function enLigne(s, liens = true) {
     const gardes = [];
@@ -2031,9 +2060,12 @@ const WerbGuides = Object.freeze((() => {
   const cellules = l => l.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map(c => c.trim().replace(/\\\|/g, "|"));
   const estSeparateur = l => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(l);
 
-  function rendre(md) {
+  const ZONES = { debutant: ["🌱", "En termes simples"], plus: ["🔎", "Aller plus loin"], expert: ["🛠️", "Pour les experts"] };
+  const RE_ZONE = /^\s*:::\s*(debutant|plus|expert)\b[ \t]*(.*)$/i, RE_FIN_ZONE = /^\s*:::\s*$/;
+  function rendre(md, ctx, zone = "") {
     const lignes = String(md || "").replace(/\r\n?/g, "\n").split("\n");
-    const sommaire = [], ancres = new Set();
+    const sommaire = ctx ? ctx.sommaire : [], ancres = ctx ? ctx.ancres : new Set();
+    ctx = ctx || { sommaire, ancres };
     let titre = "", signature = "";
     const ancre = t => {
       const base = "g-" + (sansAccent(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section");
@@ -2056,6 +2088,20 @@ const WerbGuides = Object.freeze((() => {
         continue;
       }
       let m;
+      if ((m = l.match(RE_ZONE))) {                                                 // zone repliable selon le niveau de lecture
+        const type = m[1].toLowerCase(), tit = m[2].trim(), corps = [];
+        let prof = 1;
+        i++;
+        while (i < lignes.length) {
+          if (RE_FIN_ZONE.test(lignes[i])) { if (--prof === 0) { i++; break; } }
+          else if (RE_ZONE.test(lignes[i])) prof++;
+          corps.push(lignes[i++]);
+        }
+        const [ico, lib] = ZONES[type];
+        html.push(`<details class="wg-niv wg-n-${type}"><summary><span class="wg-ni">${ico}</span><b>${lib}</b>${tit ? `<span class="wg-nt">${enLigne(tit, false)}</span>` : ""}</summary>`
+          + `<div class="wg-nc">${rendre(corps.join("\n"), ctx, type).html}</div></details>`);
+        continue;
+      }
       if ((m = l.match(/^\s*(`{3,}|~{3,})\s*([\w-]*)/))) {                       // bloc de code
         const fin = m[1], corps = [];
         i++;
@@ -2067,12 +2113,13 @@ const WerbGuides = Object.freeze((() => {
       if ((m = l.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/))) {                          // titre
         const niv = m[1].length, txt = m[2], a = ancre(txt);
         if (!titre && niv <= 2) titre = txt.replace(/[*_`]/g, "");
-        sommaire.push({ niv, texte: txt.replace(/[*_`]/g, ""), ancre: a });
+        sommaire.push({ niv, texte: txt.replace(/[*_`]/g, ""), ancre: a, zone });
         html.push(`<h${niv} id="${a}" class="wg-h${niv}">${enLigne(txt)}</h${niv}>`);
         i++;
         continue;
       }
       if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)) { html.push("<hr>"); i++; continue; } // filet
+      if ((m = l.match(/^\s*!\[([^\]]*)\]\(([^)\s]+)\)\s*$/))) { html.push(figure(m[1], m[2])); i++; continue; } // image seule sur sa ligne
       if (l.includes("|") && i + 1 < lignes.length && estSeparateur(lignes[i + 1])) { // tableau
         const tete = cellules(l), alig = cellules(lignes[i + 1]).map(c => c.endsWith(":") ? (c.startsWith(":") ? "center" : "right") : "");
         const st = k => alig[k] ? ` style="text-align:${alig[k]}"` : "";
@@ -2101,7 +2148,7 @@ const WerbGuides = Object.freeze((() => {
         continue;
       }
       const para = [];                                                             // paragraphe
-      while (i < lignes.length && lignes[i].trim() && !/^(#{1,6}\s|\s*>|\s*(`{3,}|~{3,}))/.test(lignes[i]) && !RE_LISTE.test(lignes[i])
+      while (i < lignes.length && lignes[i].trim() && !/^(#{1,6}\s|\s*>|\s*(`{3,}|~{3,})|\s*:::)/.test(lignes[i]) && !RE_LISTE.test(lignes[i])
         && !(lignes[i].includes("|") && i + 1 < lignes.length && estSeparateur(lignes[i + 1]))) para.push(lignes[i++]);
       html.push(`<p>${para.map((p, k) => enLigne(p.trim()) + (k < para.length - 1 && / {2,}$/.test(p) ? "<br>" : "")).join(" ")}</p>`);
     }
@@ -2122,6 +2169,40 @@ const WerbGuides = Object.freeze((() => {
     while (pile.length) h += `</li></${pile.pop().t}>`;
     return h;
   }
+
+  /* ---------------------------------------------------------------- niveau de lecture */
+  const NIVEAUX = [["decouverte", "🌱", "Découverte", "Les bases, sans jargon"], ["pratique", "🧭", "Pratique", "Le détail utile au quotidien"], ["expert", "🛡️", "Expert", "Tout, y compris le technique"]];
+  const niveauValide = n => NIVEAUX.some(x => x[0] === n);
+  let niveauMemoire = "", niveauSuggere = "";
+  const prefs = () => (globalThis.WerbSocle && globalThis.WerbSocle.preference) || null;
+  // Niveau courant : choix de l'utilisateur (session), sinon suggestion (parcours de l'espace), sinon celui du lien du portail, sinon Pratique
+  function niveau() {
+    const p = prefs(), choisi = p ? p.lire("guideNiveau", "") : niveauMemoire;
+    if (niveauValide(choisi)) return choisi;
+    if (niveauValide(niveauSuggere)) return niveauSuggere;
+    const l = globalThis.WerbSocle && globalThis.WerbSocle.lien && typeof globalThis.WerbSocle.lien.niveau === "function" ? globalThis.WerbSocle.lien.niveau() : "";
+    return niveauValide(l) ? l : "pratique";
+  }
+  const zoneOuverte = (type, n) => (type === "debutant" ? n === "decouverte" : type === "plus" ? n !== "decouverte" : n === "expert");
+  function appliquerNiveau(racine = typeof document !== "undefined" ? document : null) {
+    if (!racine) return;
+    const n = niveau();
+    racine.querySelectorAll("details.wg-niv").forEach(d => { d.open = zoneOuverte((/wg-n-(\w+)/.exec(d.className) || [])[1], n); });
+    racine.querySelectorAll("[data-werb-niveau]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.werbNiveau === n)));
+  }
+  function definirNiveau(n) {
+    if (!niveauValide(n)) return niveau();
+    const p = prefs();
+    if (p) p.ecrire("guideNiveau", n); else niveauMemoire = n;
+    appliquerNiveau();
+    return n;
+  }
+  // Niveau proposé par défaut (par exemple d'après le parcours de l'espace) : n'écrase jamais un choix fait dans la session
+  function suggerer(n) { niveauSuggere = niveauValide(n) ? n : ""; }
+  const selecteurNiveau = () => `<div class="wg-niveaux" role="group" aria-label="Niveau de lecture"><span class="wg-nv-t">Niveau de lecture</span>${NIVEAUX.map(([id, ico, lib, aide]) =>
+    `<button type="button" class="wg-nv" data-werb-niveau="${id}" aria-pressed="${id === niveau()}" title="${esc(aide)}"><span>${ico}</span> ${esc(lib)}</button>`).join("")}</div>`;
+  // Zones ouvertes selon le niveau courant (le HTML des guides est mis en cache, sans état)
+  const zonesSelonNiveau = html => html.replace(/<details class="wg-niv wg-n-(\w+)">/g, (m, t) => (zoneOuverte(t, niveau()) ? m.replace(">", " open>") : m));
 
   /* ---------------------------------------------------------------- guides du module */
   const EMOJIS = [[/correspondance|tableau crois[ée]/i, "🔀"], [/^(\d+\s*[-_. ]\s*)?carte\b/i, "🧭"], [/^sources?\b/i, "🔗"], [/obligation/i, "⚖️"], [/industriel/i, "🏭"], [/checklist|contr[oô]le|audit/i, "✅"], [/plan|feuille de route|mise en [oœ]uvre|[ée]tape/i, "🗺️"],
@@ -2147,8 +2228,9 @@ const WerbGuides = Object.freeze((() => {
       // Sommaire : les deux plus hauts niveaux de titres, sans le titre du document
       const titres = r.sommaire.slice(1), niveaux = [...new Set(titres.map(s => s.niv))].sort();
       const som = titres.filter(s => niveaux.indexOf(s.niv) > -1 && niveaux.indexOf(s.niv) < 2).map(s => ({ ...s, rang: niveaux.indexOf(s.niv) + 1 }));
+      const nbZones = (r.html.match(/<details class="wg-niv /g) || []).length;
       return Object.freeze({ id, fichier: chemin, dossier, titre, signature: r.signature, emoji: (EMOJIS.find(([re]) => re.test(titre) || re.test(nom)) || [, "📄"])[1],
-        html: r.html, sommaire: som, minutes: Math.max(1, Math.round(mots / 200)) });
+        html: r.html, sommaire: som, zones: nbZones, minutes: Math.max(1, Math.round(mots / 200)) });
     });
     return cache;
   }
@@ -2192,11 +2274,11 @@ const WerbGuides = Object.freeze((() => {
     const gs = duDossier(g.dossier);
     const n = gs.indexOf(g), prec = gs[n - 1], suiv = gs[n + 1];
     const etapes = gs.map((x, k) => `<button type="button" class="wg-pas${x === g ? " actif" : ""}" ${lien(x.id)} title="${esc(x.titre)}"><span class="wg-etape">${k + 1}</span>${x.emoji} ${esc(x.titre)}</button>`).join("");
-    const som = g.sommaire.map(s => `<a class="wg-s${s.rang}" data-werb-ancre="${s.ancre}">${esc(s.texte)}</a>`).join("");
+    const som = g.sommaire.map(s => `<a class="wg-s${s.rang}" data-werb-ancre="${s.ancre}">${s.zone ? `<span class="wg-sz">${ZONES[s.zone][0]}</span> ` : ""}${esc(s.texte)}</a>`).join("");
     const pied = `<div class="wg-pied">${prec ? `<button type="button" ${lien(prec.id)}>← ${esc(prec.titre)}</button>` : "<span></span>"}`
       + `${suiv ? `<button type="button" class="primary" ${lien(suiv.id)}>${esc(suiv.titre)} →</button>` : ""}</div>`;
-    return `<div class="wg"><div class="wg-tete"><div class="wg-pas-liste">${etapes}</div>${retour}</div>
-      <div class="wg-corps"><article class="wg-doc"><div class="wg-meta">${g.emoji} ${esc(mot)} ${n + 1} / ${gs.length} · ≈ ${g.minutes} min de lecture · <span class="wg-fichier">${esc(racine())}/${esc(g.fichier)}</span>${g.signature ? `<span class="wg-sig">${esc(g.signature)}</span>` : ""}</div>${liensInternes(g.html, lien)}${pied}</article>
+    return `<div class="wg"><div class="wg-tete"><div class="wg-pas-liste">${etapes}</div>${retour}</div>${g.zones ? `<div class="wg-barre-niveau">${selecteurNiveau()}<span class="wg-nv-a">🌱 en termes simples · 🔎 aller plus loin · 🛠️ pour les experts : les zones s'ouvrent selon le niveau.</span></div>` : ""}
+      <div class="wg-corps"><article class="wg-doc"><div class="wg-meta">${g.emoji} ${esc(mot)} ${n + 1} / ${gs.length} · ≈ ${g.minutes} min de lecture · <span class="wg-fichier">${esc(racine())}/${esc(g.fichier)}</span>${g.signature ? `<span class="wg-sig">${esc(g.signature)}</span>` : ""}</div>${liensInternes(zonesSelonNiveau(g.html), lien)}${pied}</article>
       ${som ? `<aside class="wg-som"><div class="wg-som-t">📑 Sommaire</div>${som}</aside>` : ""}</div></div>`;
   }
 
@@ -2249,15 +2331,42 @@ const WerbGuides = Object.freeze((() => {
 .wg-som .wg-s1{font-weight:600;margin-top:3px}
 .wg-som .wg-s2{padding-left:16px;color:var(--wg-m);font-size:12.5px}
 .wg-pied{display:flex;justify-content:space-between;gap:10px;margin-top:28px;padding-top:14px;border-top:1px solid var(--wg-l)}
+.wg-fig{margin:16px 0 18px;text-align:center}
+.wg-fig img{max-width:100%;height:auto;border:1px solid var(--wg-l);border-radius:8px;cursor:zoom-in}
+@media screen{:root[data-theme=sombre] .wg-fig img{filter:brightness(.88)}}
+.wg-fig figcaption{font-size:13px;color:var(--wg-m);margin-top:6px;font-style:italic}
+.wg-absent-img{color:var(--wg-m);border:1px dashed var(--wg-l);border-radius:6px;padding:8px 10px}
+.wg-zoom{position:fixed;inset:0;z-index:10000;background:rgba(10,14,20,.86);display:flex;align-items:center;justify-content:center;padding:2vh 2vw;cursor:zoom-out}
+.wg-zoom img{max-width:100%;max-height:100%;background:#fff;border-radius:6px;box-shadow:0 8px 40px rgba(0,0,0,.5)}
 .wg-cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0}
 .wg-carte{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line,#dfe3ea);border-left:5px solid var(--navy-2,#2e5090);background:var(--card,#fff);border-radius:8px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit;white-space:normal}
 .wg-carte:hover{background:var(--wg-f,#f6f8fc)}
 .wg-carte .wg-etape{background:var(--info-bg,#e8eef9);color:var(--navy,#1f3864)}
 .wg-ct{display:flex;flex-direction:column;gap:2px}
 .wg-ct small{color:var(--muted,#5d6676)}
+.wg-barre-niveau{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 12px}
+.wg-niveaux{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.wg-nv-t{font-size:12px;font-weight:700;color:var(--wg-m);margin-right:4px;text-transform:uppercase;letter-spacing:.04em}
+.wg-nv{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--wg-l);background:var(--wg-fond);color:inherit;border-radius:999px;padding:5px 13px;cursor:pointer;font:inherit;font-size:13px}
+.wg-nv:hover{border-color:var(--wg-b)}
+.wg-nv[aria-pressed=true]{background:var(--wg-h);border-color:var(--wg-h);color:#fff;font-weight:600}
+.wg-nv-a{font-size:12px;color:var(--wg-m)}
+.wg-niv{--wg-z:#6e94d6;margin:14px 0;border:1px solid var(--wg-z);border-left-width:5px;border-radius:10px;background:var(--wg-fond);overflow:hidden}
+.wg-n-debutant{--wg-z:#5fae72}.wg-n-plus{--wg-z:#5b86d0}.wg-n-expert{--wg-z:#9a7fd6}
+.wg-niv>summary{cursor:pointer;padding:9px 14px;display:flex;align-items:center;gap:8px;list-style:none;background:color-mix(in srgb,var(--wg-z) 13%,var(--wg-fond))}
+.wg-niv>summary::-webkit-details-marker{display:none}
+.wg-niv>summary::after{content:"▸";margin-left:auto;color:var(--wg-m);transition:transform .15s}
+.wg-niv[open]>summary::after{transform:rotate(90deg)}
+.wg-ni{font-size:17px}
+.wg-nt{color:var(--wg-m);font-weight:400}
+.wg-nt::before{content:"— "}
+.wg-nc{padding:2px 18px 12px}
+.wg-nc>:first-child{margin-top:10px}
+.wg-doc .wg-nc h2{margin-top:18px}
+.wg-sz{font-size:11px}
 .wmenu .wm-it[data-wnav^="guide:"],.wmenu .wm-it[data-wnav^="guide:"] span{white-space:normal;line-height:1.3}
 @media (max-width:1100px){.wg-corps{grid-template-columns:minmax(0,1fr)}.wg-som{position:static;max-height:none;order:-1}}
-@media print{.wg-tete,.wg-som,.wg-pied{display:none}.wg-doc{border:0;padding:0;max-width:none}}`;
+@media print{.wg-tete,.wg-som,.wg-pied,.wg-zoom,.wg-barre-niveau{display:none}.wg-niv{break-inside:auto;border-left-width:3px}.wg-doc{border:0;padding:0;max-width:none}.wg-fig{break-inside:avoid}.wg-fig img{border:0}}`;
 
   if (typeof document !== "undefined" && document.head && !document.getElementById("werb-guides-style")) {
     const st = document.createElement("style");
@@ -2266,15 +2375,38 @@ const WerbGuides = Object.freeze((() => {
     document.head.appendChild(st);
     // Sommaire : défilement vers la section sans toucher à l'adresse de la page
     document.addEventListener("click", e => {
+      // Image agrandie : un clic l'ouvre en plein écran, un second clic (ou Échap) la referme
+      const z = document.querySelector(".wg-zoom");
+      if (z && (e.target === z || z.contains(e.target))) { z.remove(); return; }
+      const im = e.target.closest && e.target.closest("img[data-werb-zoom]");
+      if (im) {
+        const fond = document.createElement("div");
+        fond.className = "wg-zoom";
+        fond.setAttribute("role", "dialog");
+        const grand = document.createElement("img");
+        grand.src = im.src; grand.alt = im.alt;
+        fond.appendChild(grand);
+        document.body.appendChild(fond);
+        return;
+      }
+      const nv = e.target.closest && e.target.closest("[data-werb-niveau]");
+      if (nv) { e.preventDefault(); definirNiveau(nv.dataset.werbNiveau); return; }
       const a = e.target.closest && e.target.closest("[data-werb-ancre]");
       if (!a) return;
       e.preventDefault();
       const cible = document.getElementById(a.dataset.werbAncre);
-      if (cible) cible.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (cible) {
+        for (let p = cible.closest("details.wg-niv"); p; p = p.parentElement && p.parentElement.closest("details.wg-niv")) p.open = true;   // zone repliée : ouverte pour montrer la section
+        cible.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     });
+    // Impression : toutes les zones sont ouvertes, puis rétablies selon le niveau
+    window.addEventListener("beforeprint", () => document.querySelectorAll("details.wg-niv").forEach(d => { d.open = true; }));
+    window.addEventListener("afterprint", () => appliquerNiveau());
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { const z = document.querySelector(".wg-zoom"); if (z) z.remove(); } });
   }
 
-  return { VERSION, rendre, guides: liste_guides, trouver, entrees, dossiers, cartes, vue };
+  return { VERSION, rendre, guides: liste_guides, trouver, entrees, dossiers, cartes, vue, NIVEAUX, niveau, definirNiveau, suggerer, appliquerNiveau };
 })());
 
 /*! WerbReferentiels – Développé par @WerbHat */

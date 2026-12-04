@@ -3,6 +3,12 @@
 
 Un auditeur ne demande pas « un schéma » : il demande **la preuve** que le SI est connu, cloisonné, filtré, administré proprement, joignable de l'extérieur seulement par un chemin maîtrisé, et qu'il peut repartir après un sinistre. Chacune de ces preuves a son schéma. Ce guide les présente un par un : **à quoi sert le schéma, ce que l'auditeur y cherche, ce qu'il doit montrer, ce qu'il ne doit pas contenir**, et les exigences précises des référentiels qu'il aide à démontrer.
 
+:::debutant En une phrase
+
+Un auditeur demande la **preuve** que le SI est connu, cloisonné, filtré, administré proprement, joignable de l'extérieur par un chemin maîtrisé, et qu'il peut redémarrer après un sinistre. Chaque preuve a son schéma, repéré par un code « EX- ».
+
+:::
+
 ## 1. Lire les codes « EX- »
 
 **EX = exigence.** `EX-ZONES` se lit « exigence : zones et conduits ». Les huit codes proposés sont des **catégories d'exigence** : ce qu'un schéma doit **démontrer**, quel que soit son dessin. Ce ne sont ni des exemples, ni des numéros de schéma (les schémas sont numérotés `SCH-001`, `SCH-002`…).
@@ -46,6 +52,8 @@ Chaque exemple est dessiné sur une **usine fictive** (« Site EXEMPLE ») : deu
 Cliquez sur une image pour l'agrandir.
 
 **Par où commencer ?** Dans cet ordre, chaque schéma s'appuie sur le précédent : cartographie, zones et conduits, flux, accès distants, administration, sauvegarde et reprise, puis plan d'adressage et locaux.
+
+:::plus Les huit schémas attendus, un par un
 
 ## 3. EX-CARTO — Cartographie du SI
 
@@ -268,6 +276,9 @@ Cliquez sur une image pour l'agrandir.
 | Directive (UE) 2022/2555 | Art. 21 §2 : approche « tous risques », qui couvre l'environnement physique des SI |
 | ISO/IEC 27001:2022 | A.7.1 à A.7.4 (périmètres, entrées, bureaux et salles, surveillance), A.7.5 (menaces physiques et environnementales), A.7.8 (emplacement du matériel), A.7.11 (services généraux), A.7.12 (câblage) |
 | ANSSI, guide d'hygiène | Mesure 26 : contrôler et protéger l'accès aux salles serveurs et aux locaux techniques |
+
+
+:::
 
 ## 11. Avant d'approuver un schéma
 

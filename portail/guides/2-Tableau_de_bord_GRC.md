@@ -7,6 +7,12 @@ Il ne contient aucune donnée propre : il **lit les publications** que les modul
 
 > Seules les synthèses remontent des sites : niveaux de risque, taux de conformité, compteurs. Les scénarios, les preuves, les commentaires et les noms restent dans les bases des sites.
 
+:::debutant En une phrase
+
+Une page unique qui montre, pour tous vos sites, **où en sont les risques, la conformité et les points d'attention**, à partir de ce que chaque module a publié. Pour la lire : commencez par **« À traiter »**, puis ouvrez un chiffre pour voir d'où il vient.
+
+:::
+
 ## 1. Lire la page
 
 - **Périmètre** (en haut à droite) : *Groupe* pour tous les sites lisibles, ou un site. Tout le tableau suit ce choix. Un site absent ou fermé par les droits du drive est signalé et laissé de côté.
@@ -18,6 +24,8 @@ Il ne contient aucune donnée propre : il **lit les publications** que les modul
 - **Fraîcheur des publications** : la date de dernière publication de chaque module, pour le groupe et chaque site.
 
 **⟳ Relire** relit les publications sans fermer l'espace, par exemple après une publication faite dans un autre onglet.
+
+:::plus D'où viennent les chiffres
 
 ## 2. D'où viennent les chiffres
 
@@ -36,6 +44,11 @@ Il ne contient aucune donnée propre : il **lit les publications** que les modul
 | Formation | `groupe:formations` | WerbAcademie |
 
 Si le groupe n'a pas publié la matrice de ses échelles (WerbEBIOS avant 1.21.0), les couleurs des cases sont estimées et la page le signale.
+
+
+:::
+
+:::plus Les règles de « À traiter »
 
 ## 3. Règles de « À traiter »
 
@@ -61,6 +74,11 @@ Si le groupe n'a pas publié la matrice de ses échelles (WerbEBIOS avant 1.21.0
 
 Une ligne en retard (échéance passée) affiche son échéance en rouge.
 
+
+:::
+
+:::expert Les seuils
+
 ## 4. Seuils
 
 | Seuil | Valeur |
@@ -69,6 +87,9 @@ Une ligne en retard (échéance passée) affiche son échéance en rouge.
 | Formations exigées à jour | 80 % : vert au-dessus, orange de 50 à 79 %, rouge en dessous |
 | Publication à jour | moins de 90 jours (point orange après 60 jours) |
 | Acceptation à renouveler | dans les 60 jours |
+
+
+:::
 
 ## 5. Pour que le tableau soit complet
 

@@ -4,6 +4,12 @@
 **Nom du fichier :** `plan_de_mise_en_oeuvre_iec62443.md`  
 **Version :** 1.0
 
+:::debutant Comment l'utiliser
+
+Un plan de projet en phases (cadrage, inventaire, risques, zones et conduits, traitement, mise en œuvre, vérification, exploitation). Lisez les principes et les deux premières phases ; ouvrez les suivantes quand le projet y arrive.
+
+:::
+
 ## 1. Objectif
 
 Ce document définit une feuille de route pour déployer une démarche de cybersécurité industrielle inspirée de la série IEC 62443.
@@ -77,6 +83,8 @@ Livrables :
 - Liste des équipements obsolètes.
 
 Critère de sortie : les actifs et interfaces critiques sont identifiés et les inconnues restantes sont consignées.
+
+:::plus Phases 3 à 8
 
 ## 6. Phase 3 — Analyse de risques
 
@@ -196,6 +204,11 @@ Mettre en place un cycle de suivi régulier comprenant :
 - Réévaluation des risques lors des changements significatifs.
 - Audits internes périodiques.
 
+
+:::
+
+:::plus Planning, indicateurs et clôture
+
 ## 12. Planning indicatif
 
 |Phase|Période indicative|Résultat attendu|
@@ -241,3 +254,5 @@ La clôture d'un projet ne signifie pas que le système est définitivement séc
 ---
 
 **Fin du plan de mise en œuvre.**
+
+:::

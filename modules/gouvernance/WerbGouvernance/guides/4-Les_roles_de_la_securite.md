@@ -7,6 +7,12 @@ Le guide [Piloter la sécurité du groupe sans être expert](1-Piloter_le_SMSI.m
 
 ---
 
+:::debutant En une phrase
+
+Chaque rôle de la sécurité a une **mission**, des **tâches** selon leur rythme, des **décisions** qui lui reviennent et des pièges à éviter. Dans une petite structure, une même personne peut tenir plusieurs rôles, à condition de respecter la séparation des tâches.
+
+:::
+
 ## 1. Les principes de conduite communs à tous les rôles
 
 ### La posture : la sécurité sert l'entreprise
@@ -129,6 +135,8 @@ La directive **NIS2** (article 20) rend les organes de direction des entités co
 
 ---
 
+:::plus Les rôles du site
+
 ## 3. Les rôles du site
 
 ### Directeur de site
@@ -198,6 +206,11 @@ La directive **NIS2** (article 20) rend les organes de direction des entités co
 
 ---
 
+
+:::
+
+:::plus Les rôles transverses
+
 ## 4. Les rôles transverses
 
 | Rôle | Mission | Tâches clés | Piège |
@@ -208,6 +221,11 @@ La directive **NIS2** (article 20) rend les organes de direction des entités co
 | **Cellule de crise** | Décider pendant un incident majeur | Qualifier, décider, communiquer, notifier les autorités, tenir la main courante | Improviser les contacts et les rôles le jour de la crise |
 
 ---
+
+
+:::
+
+:::expert La séparation des tâches
 
 ## 5. La séparation des tâches
 
@@ -222,6 +240,11 @@ Quelques cumuls à éviter, même dans une petite structure. Quand ils ne peuven
 | Demander et approuver un paiement ou une modification sensible | Fraude ou erreur non détectée | Double validation |
 
 ---
+
+
+:::
+
+:::plus Qui fait quoi : matrice des activités clés
 
 ## 6. Qui fait quoi : matrice des activités clés
 
@@ -245,6 +268,9 @@ Quelques cumuls à éviter, même dans une petite structure. Quand ils ne peuven
 Adaptez la matrice à votre organisation et faites-la valider par le comité : elle peut figurer dans la partie III de la PSSI (organisation et responsabilités).
 
 ---
+
+
+:::
 
 ## 7. Dans WerbGouvernance
 

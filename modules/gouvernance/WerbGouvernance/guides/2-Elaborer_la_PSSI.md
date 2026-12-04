@@ -11,6 +11,12 @@ Ce guide suit la démarche en quatre phases du guide d'élaboration de PSSI de l
 
 ---
 
+:::debutant En une phrase
+
+La **PSSI** est le document par lequel la direction dit ce que l'on protège, pourquoi, contre quoi, qui en répond et quelles règles chacun applique. Une bonne PSSI est un **choix** de règles proportionnées, pas un catalogue recopié.
+
+:::
+
 ## 1. Ce qu'est une PSSI, et ce qu'elle n'est pas
 
 | Une PSSI, c'est… | Ce n'est pas… |
@@ -90,6 +96,8 @@ Deux à quatre pages, validées par la direction :
 6. Livrables attendus
 
 ---
+
+:::plus Les phases 1 à 3 en détail
 
 ## 4. Phase 1 — Éléments stratégiques
 
@@ -316,6 +324,9 @@ La PSSI fixe la cible ; le plan d'action dit comment l'atteindre depuis la situa
 
 ---
 
+
+:::
+
 ## 7. Après la signature : faire vivre la PSSI
 
 | Suite | Ce qu'on fait | Dans WerbSMSI |
@@ -330,6 +341,8 @@ Dans un **groupe multi-sites**, la PSSI du groupe pose le cadre commun ; chaque 
 
 ---
 
+:::plus L'assistant de WerbGouvernance
+
 ## 8. L'assistant de WerbGouvernance
 
 **📜 PSSI › Assistant PSSI** suit cette démarche à l'écran : une page par phase, avec le « pourquoi » et un exemple industriel, et une **validation** du comité à la fin de chaque phase. Le bouton **❓ Aide de la phase** ouvre à côté le guide [Accompagner chaque phase de la PSSI](3-Accompagner_les_phases_de_la_PSSI.md) : méthode d'atelier, questions à poser, pièges et critères de validation.
@@ -339,6 +352,9 @@ Dans un **groupe multi-sites**, la PSSI du groupe pose le cadre commun ; chaque 
 - Chaque règle retenue devient, d'un clic, une **mesure du socle** publiée aux sites : la PSSI pilote ce que les sites appliquent.
 - **Phase 3** rassemble le tout dans le **document PSSI** selon le plan type ci-dessus, en PDF et en Word au modèle de l'entreprise. La relecture en cinq points et la validation des phases 0 à 2 précèdent l'**approbation**, qui inscrit la PSSI dans *Politique et périmètre* (prochaine revue à un an). Les règles retenues qui ne sont pas encore en place deviennent des actions du *Plan d'actions*.
 - **PSSI › Charte utilisateur** produit la version courte pour tous, à partir des règles retenues qui concernent les utilisateurs : textes à la première personne, modifiables, en PDF et en Word.
+
+
+:::
 
 ## 9. Les erreurs les plus fréquentes
 
@@ -373,6 +389,8 @@ Dans un **groupe multi-sites**, la PSSI du groupe pose le cadre commun ; chaque 
 
 ---
 
+:::expert Pour aller plus loin
+
 ## Pour aller plus loin
 
 - **Guide pour l'élaboration d'une PSSI**, ANSSI (DCSSI), 2004 : méthode en quatre phases, référentiel de principes et références, disponible sur https://cyber.gouv.fr
@@ -380,3 +398,6 @@ Dans un **groupe multi-sites**, la PSSI du groupe pose le cadre commun ; chaque 
 - **Guide d'hygiène informatique** de l'ANSSI : les mesures essentielles, voir WerbReferentiels › ANSSI
 - **NIS2**, **RGPD**, **CRA** : voir les référentiels correspondants dans WerbReferentiels
 - Guide [Piloter la sécurité du groupe sans être expert](1-Piloter_le_SMSI.md) : la place de la PSSI dans la roue du SMSI
+
+
+:::
