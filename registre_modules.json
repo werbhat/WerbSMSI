@@ -145,7 +145,7 @@
       "chemin": "modules/gouvernance/WerbGouvernance",
       "depot": "../WerbGouvernance",
       "etat": "publie",
-      "version": "1.24.0",
+      "version": "1.26.0",
       "etape": "gouverner"
     },
     {

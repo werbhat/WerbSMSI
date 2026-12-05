@@ -2173,7 +2173,7 @@ ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIE
      Sans espace ouvert, le portail n'affiche que le logo, le nom et deux choix : ouvrir l'espace (utilisateur expérimenté) ou commencer pas à pas.
      Le profil (néophyte, quelques bases, expérimenté) oriente une feuille de route visuelle, puis la création de l'espace, où seuls les modules du
      parcours restent affichés (⚙️ Administration › Paramètres : modulesMasques, réversible). Rien n'est enregistré avant la création de l'espace. */
-  const D = { classique: false, q: 0, reponses: [], profil: "", nouveau: false,
+  const D = { classique: false, q: 0, reponses: [], profil: "", nouveau: false, cadrage: { reponses: {} },
     espace: { organisation: "", sigle: "", sigleManuel: false, siteNom: "", siteCode: "", codeManuel: false, responsable: "" } };
   const ECRANS_PLEIN = ["debut", "bienvenue", "questionnaire", "profil", "miseEnRoute"];
   const QUESTIONS = [
@@ -2352,6 +2352,23 @@ ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIE
         <li>Dans le portail, <b>Ouvrir l'espace</b> puis choisissez le nouveau dossier ; faites de même dans les modules lorsqu'ils le demandent.</li>
         <li>Une fois tout vérifié, supprimez l'ancien emplacement et ses copies (corbeille du drive comprise).</li></ol>
       <p class="small muted">Avant un déplacement important, faites une sauvegarde chiffrée de l'espace (⚙️ Administration › Sauvegarde et restauration). Le guide « En route avec WerbSMSI » détaille les droits du drive : <a href="#" data-nav="recueil">l'ouvrir dans un nouvel onglet ↗</a>.</p></details></div>`;
+  /* Cadrage de la direction (1.30.0) : questions écrites du questionnaire « Lancer la gouvernance » de WerbGouvernance, niveau Découverte.
+     Facultatif. Les réponses sont écrites dans werbsmsi.groupe.json (parametres.lancement) ; WerbGouvernance les propose à la reprise,
+     puis prépare la politique, les rôles, les prestataires et le plan d'actions, toujours après relecture. Rien n'est écrit ailleurs. */
+  const LCQ = () => (window.WERB_LANCEMENT ? window.WERB_LANCEMENT.BLOCS.map(b => Object.assign({}, b, { questions: b.questions.filter(q => q.min === "decouverte") })).filter(b => b.questions.length) : []);
+  const cadrageReponses = () => Object.fromEntries(Object.entries(D.cadrage.reponses).filter(([, v]) => String(v).trim()).map(([k, v]) => [k, String(v).trim().slice(0, 6000)]));
+  const cadrageChamp = q => {
+    const v = D.cadrage.reponses[q.id] || "", id = `cq-${q.id}`;
+    const c = q.type === "choix" ? `<select id="${id}" data-cq="${q.id}">${["— à choisir", ...q.options].map((o, i) => `<option value="${i ? esc(o) : ""}"${(i ? o : "") === v ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>`
+      : q.type === "court" ? `<input id="${id}" data-cq="${q.id}" value="${esc(v)}" placeholder="${esc(q.exemple)}" autocomplete="off">`
+      : `<textarea id="${id}" data-cq="${q.id}" rows="${q.lignes || 3}" placeholder="${esc(q.type === "lignes" ? "Une ligne par élément" : "Écrivez ici…")}">${esc(v)}</textarea>`;
+    return `<div class="cq"><label class="f" for="${id}">${esc(q.q)}</label><p class="small muted">${esc(q.aide)}</p>${c}
+      <details class="small"><summary>Exemple de réponse</summary><p>${esc(q.exemple).replace(/\n/g, "<br>")}</p></details></div>`;
+  };
+  const cadrageCarte = () => { const blocs = LCQ(); if (!blocs.length) return "";
+    return `<details class="card" data-cadrage><summary><b>🧭 Cadrage de la direction</b> <span class="small muted">(facultatif, recommandé)</span></summary>
+      <p class="small">Quelques questions, auxquelles la direction répond <b>par écrit, avec ses mots</b>. Elles seront transmises à WerbGouvernance, qui préparera la politique, les rôles, les prestataires et le plan d'actions. <b>Rien n'est écrit sans votre relecture</b>, et vous pouvez répondre plus tard.</p>
+      ${blocs.map(b => `<h3>${b.icone} ${esc(b.titre)}</h3>${b.questions.map(cadrageChamp).join("")}`).join("")}</details>`; };
   VUES.miseEnRoute = () => {
     const d = D.espace, p = D.profil || "neophyte", pr = PROFILS[p], err = erreursEspace(espaceDeMiseEnRoute()), ok = !Object.keys(err).length;
     return `<div class="dbt dbt-page"><div class="dbt-p">${hautPage("miseEnRoute")}${retourDebut()}<h1>🏗️ Créons votre espace</h1>
@@ -2366,6 +2383,7 @@ ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIE
       <div class="card"><b>Ce qui va être créé</b><p class="small">Le dossier <code id="me-dossier">SMSI_${esc(d.sigle || "<SIGLE>")}</code> avec le site, les dossiers de rangement et la liste de modules de votre parcours ${pr.emoji} <b>${esc(pr.nom)}</b> :
         ${pr.modules.length ? `${pr.modules.length} modules affichés, ${modulesMasquesDe(p).length} masqués (réversible dans ⚙️ Administration › Paramètres).` : "tous les modules affichés."}</p>
         <p class="small muted">Ensuite : création du compte administrateur, puis votre feuille de route pour avancer étape par étape.</p></div>
+      ${cadrageCarte()}
       ${aideSecurite()}
       <div class="row"><button class="primary dbt-b" data-act="meCreer"${ok && E.disponible ? "" : " disabled"}>📁 Choisir le dossier et créer l'espace</button><span class="small muted" id="me-aide">${ok ? "Choisissez ensuite le dossier du drive protégé qui contiendra l'espace." : "Renseignez l'organisation et le premier site."}</span></div>
       ${E.disponible ? "" : `<div class="warnbox">Ce navigateur ne permet pas d'ouvrir un dossier : utilisez Microsoft Edge.</div>`}</div></div>`;
@@ -2376,8 +2394,12 @@ ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIE
     if (!p) return `<h1>🧭 Ma feuille de route</h1><div class="infobox">Aucun parcours n'est enregistré pour cet espace. <a href="#" data-act="debutComplet">Découvrir les parcours</a> depuis l'accueil, ou créez un espace avec « Je commence ».</div>`;
     const pr = PROFILS[p];
     return `<h1>${pr.emoji} Ma feuille de route — ${esc(pr.nom)}</h1><p class="sub">${esc(pr.resume)}</p>${miniRoute(p)}${routeHtml(p)}
-      <p class="small muted">Les modules hors parcours sont masqués pour simplifier l'écran ; ils se réaffichent dans <a href="#" data-nav="parametres">⚙️ Administration › Paramètres</a>.</p>`;
+      <p class="small muted">Les modules hors parcours sont masqués pour simplifier l'écran ; ils se réaffichent dans <a href="#" data-nav="parametres">⚙️ Administration › Paramètres</a>.</p>${cadrageRappel()}`;
   };
+  // Cadrage de la direction déjà renseigné dans « Créons votre espace » : rappel et suite dans WerbGouvernance
+  const cadrageRappel = () => { const l = P.groupe && P.groupe.parametres && P.groupe.parametres.lancement, n = l && l.reponses ? Object.keys(l.reponses).length : 0;
+    return `<div class="infobox" data-cadrage-rappel>🧭 <b>Cadrage de la direction</b> : ${n ? `${n} réponse(s) transmise(s) avec l'espace.` : "pas encore de réponse."}
+      Ouvrez <b>WerbGouvernance › 🚀 Lancer la gouvernance</b>${n ? " : elles y sont reprises, et le module prépare la politique, les rôles, les prestataires et le plan d'actions" : " pour répondre aux questions et préparer la politique, les rôles, les prestataires et le plan d'actions"}, après votre relecture.</div>`; };
 
   Object.assign(ACTIONS, {
     debutDemo() { fenetreDemo(); },
@@ -2399,7 +2421,9 @@ ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIE
       if (Object.keys(erreursEspace(f)).length) { toast("Complétez les champs signalés.", "err"); return; }
       try {
         F.espace = f;
-        const r = await creerEspace({ profil: D.profil, modulesMasques: modulesMasquesDe(D.profil).sort() });
+        const rep = cadrageReponses();
+        const r = await creerEspace({ profil: D.profil, modulesMasques: modulesMasquesDe(D.profil).sort(), ...(Object.keys(rep).length ? { lancement: { niveau: niveauLecture(), reponses: rep } } : {}) });
+        D.cadrage = { reponses: {} };
         await chargerEspace(); await majRaccourci(); P.vue = "accueil"; D.nouveau = true;
         F.espace = { organisation: "", sigle: "", classification: CLASSIFICATIONS[0], responsable: "", sites: [{ code: "", nom: "", entite: "", correspondant: "" }] };
         toast(`Espace créé : ${r.nom}. Appliquez les droits décrits dans DROITS.md.`, "ok");
@@ -2407,6 +2431,9 @@ ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIE
       render();
     },
   });
+  const cadrageSaisie = e => { const q = e.target.dataset && e.target.dataset.cq; if (q) D.cadrage.reponses[q] = e.target.value; };
+  document.addEventListener("input", cadrageSaisie);
+  document.addEventListener("change", cadrageSaisie);
   document.addEventListener("input", e => {
     const k = e.target.dataset && e.target.dataset.dme; if (!k) return;
     const d = D.espace; d[k] = k === "sigle" || k === "siteCode" ? e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, "") : e.target.value;

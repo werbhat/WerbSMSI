@@ -8,6 +8,28 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.26.0] — 2026-12
+
+### Ajouts
+
+- **Import d'un questionnaire Word rempli** (« ⇧ Importer un questionnaire Word rempli ») : le document généré par « Version vierge » ou « Avec mes réponses », rempli à la main puis enregistré, est relu question par question (texte de la question, puis cadre de réponse). Les réponses reconnues sont proposées à la relecture : une réponse nouvelle est cochée, une réponse déjà saisie ne l'est pas (avertissement), une réponse identique est signalée. Les questions à choix se remplissent en remplaçant ☐ par ☒. Le niveau des questions monte si une réponse importée n'est visible qu'à un niveau supérieur. Fichier illisible ou sans question reconnue : message clair, rien n'est modifié. Chaque import est tracé au journal.
+- Consigne du document Word : cases à cocher et texte des questions à ne pas modifier.
+- Tests de l'aller-retour Word dans `tests/test_lancement.py`.
+
+## [1.25.0] — 2026-12
+
+### Ajouts
+
+- **Questionnaire « Lancer la gouvernance »** (menu 🚀 Lancer) pour accompagner la direction au démarrage : 8 blocs de questions écrites (organisation, engagement de la direction, périmètre, rôles, exigences, prestataires, point de départ, pilotage), chacune avec une aide et un exemple de réponse, rédigées en données (`lancement-catalogue.js`).
+- **Trois niveaux de questions** : Découverte (l'essentiel), Pratique, Expert ; le niveau transmis par le portail est repris.
+- **Propositions relues avant écriture** : les réponses préparent le nom et le périmètre de l'organisation, le résumé de la politique, les rôles (direction, pilote, suppléant), les prestataires cadre, le plan d'actions (une action par sujet d'inquiétude), la fréquence de la revue de direction et l'assistant PSSI (cadrage, enjeux, interfaces, systèmes industriels, obligations applicables). Une zone vide est cochée d'office, une zone renseignée ne l'est pas ; chaque proposition est modifiable ; les listes sont ajoutées sans doublon ; chaque application est tracée au journal.
+- **Questionnaire en document** : version vierge à imprimer ou à remplir en réunion (cadres de réponse, aides et exemples), ou version avec les réponses saisies ; PDF au modèle de l'entreprise et Word (.docx), tracés au journal ; nouveau bloc « reponse » du composant documents.
+- **Assistant IA facultatif** : si l'assistant local est activé (trois verrous du portail), un bouton « ✨ Reformuler avec l'assistant » prépare dans son panneau une question limitée à UNE proposition (2 000 caractères au plus) ; l'utilisateur la relit, l'envoie et copie la réponse s'il la retient. Éteint par défaut : aucun bouton, aucune requête.
+- **Reprise du cadrage saisi dans le portail** : les réponses écrites dans « Créons votre espace » (werbsmsi.groupe.json › parametres.lancement) sont proposées en un clic à l'ouverture du questionnaire (bandeau), puis relues comme les autres.
+- Les réponses sont conservées dans la base (`lancement`) pour être rejouées à la revue suivante ; origine d'action « Questionnaire de lancement ».
+- Guide « Lancer la gouvernance avec le questionnaire » à trois niveaux de lecture ; suggestion de démarrage au tableau de bord d'une base vierge.
+- Test `tests/test_lancement.py`.
+
 ## [1.24.0] — 2026-12
 
 ### Ajouté
