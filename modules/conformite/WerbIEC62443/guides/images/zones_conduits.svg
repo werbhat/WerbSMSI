@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="500" fill="#ffffff"/>
+  <text x="450" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#16325c">Zones et conduits : exemple d'une ligne de production (fictive)</text>
+  <!-- zone entreprise -->
+  <rect x="20" y="50" width="250" height="120" rx="10" fill="#e8eef8" stroke="#16325c" stroke-width="2"/>
+  <text x="32" y="72" font-size="13" font-weight="700" fill="#16325c">Z1 · Réseau d'entreprise (IT)</text>
+  <text x="32" y="92" font-size="12" fill="#222">messagerie, ERP, postes bureautiques</text>
+  <text x="32" y="110" font-size="12" fill="#222">SL-T : hors périmètre IACS</text>
+  <!-- DMZ -->
+  <rect x="330" y="50" width="240" height="120" rx="10" fill="#fff3dc" stroke="#b36b00" stroke-width="2"/>
+  <text x="342" y="72" font-size="13" font-weight="700" fill="#7a4800">Z2 · Zone démilitarisée industrielle</text>
+  <text x="342" y="92" font-size="12" fill="#222">serveur de rebond, historien miroir,</text>
+  <text x="342" y="108" font-size="12" fill="#222">relais de mises à jour</text>
+  <text x="342" y="126" font-size="12" fill="#222">SL-T 2 (exemple)</text>
+  <!-- maintenance distante -->
+  <rect x="630" y="50" width="250" height="120" rx="10" fill="#f1e9fb" stroke="#6a3fa0" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="642" y="72" font-size="13" font-weight="700" fill="#4b2a78">Z6 · Accès distants (prestataires)</text>
+  <text x="642" y="92" font-size="12" fill="#222">portables de maintenance, VPN</text>
+  <text x="642" y="110" font-size="12" fill="#222">SL-T 3 pour FR 1 et FR 2 (exemple)</text>
+  <!-- conduits haut -->
+  <line x1="270" y1="110" x2="330" y2="110" stroke="#16325c" stroke-width="5"/>
+  <text x="300" y="100" text-anchor="middle" font-size="11" fill="#16325c" font-weight="700">C1</text>
+  <line x1="570" y1="110" x2="630" y2="110" stroke="#6a3fa0" stroke-width="5"/>
+  <text x="600" y="100" text-anchor="middle" font-size="11" fill="#6a3fa0" font-weight="700">C5</text>
+  <!-- zone supervision -->
+  <rect x="150" y="230" width="360" height="110" rx="10" fill="#e6f4ea" stroke="#1d7a3a" stroke-width="2"/>
+  <text x="162" y="252" font-size="13" font-weight="700" fill="#1d5c2e">Z3 · Supervision et ingénierie</text>
+  <text x="162" y="272" font-size="12" fill="#222">SCADA, IHM, poste d'ingénierie, historien</text>
+  <text x="162" y="290" font-size="12" fill="#222">SL-T 2 (exemple)</text>
+  <line x1="450" y1="170" x2="450" y2="230" stroke="#b36b00" stroke-width="5"/>
+  <text x="462" y="205" font-size="11" fill="#7a4800" font-weight="700">C2 (pare-feu, flux filtrés)</text>
+  <line x1="740" y1="170" x2="740" y2="285" stroke="#6a3fa0" stroke-width="5"/>
+  <line x1="740" y1="285" x2="510" y2="285" stroke="#6a3fa0" stroke-width="5"/>
+  <text x="752" y="230" font-size="11" fill="#6a3fa0" font-weight="700">C6 (accès contrôlé,</text>
+  <text x="752" y="244" font-size="11" fill="#6a3fa0" font-weight="700">session enregistrée)</text>
+  <!-- contrôle -->
+  <rect x="20" y="390" width="400" height="95" rx="10" fill="#fff6f6" stroke="#b02a2a" stroke-width="2"/>
+  <text x="32" y="412" font-size="13" font-weight="700" fill="#8a1f1f">Z4 · Contrôle-commande</text>
+  <text x="32" y="432" font-size="12" fill="#222">automates (PLC), variateurs, réseau de terrain</text>
+  <text x="32" y="450" font-size="12" fill="#222">SL-T 3 pour FR 3 et FR 5 (exemple)</text>
+  <rect x="470" y="390" width="410" height="95" rx="10" fill="#fdecec" stroke="#8a1f1f" stroke-width="3"/>
+  <text x="482" y="412" font-size="13" font-weight="700" fill="#8a1f1f">Z5 · Sécurité fonctionnelle (SIS)</text>
+  <text x="482" y="432" font-size="12" fill="#222">automates de sécurité, arrêts d'urgence</text>
+  <text x="482" y="450" font-size="12" fill="#222">zone séparée (ZCR 3.3), SL-T le plus élevé</text>
+  <line x1="330" y1="340" x2="330" y2="390" stroke="#1d7a3a" stroke-width="5"/>
+  <text x="342" y="370" font-size="11" fill="#1d5c2e" font-weight="700">C3 (réseau d'usine filtré)</text>
+  <line x1="450" y1="340" x2="560" y2="390" stroke="#8a1f1f" stroke-width="4" stroke-dasharray="3 3"/>
+  <text x="520" y="362" font-size="11" fill="#8a1f1f" font-weight="700">C4 (liaison minimale)</text>
+  <text x="450" y="496" text-anchor="middle" font-size="10" fill="#555">Un trait épais = un conduit. Chaque zone a son propre niveau de sécurité cible. Exemple pédagogique, pas un modèle à copier.</text>
+</svg>

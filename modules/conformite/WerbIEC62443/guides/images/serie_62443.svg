@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="470" fill="#ffffff"/>
+  <text x="450" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#16325c">La série IEC 62443 : qui lit quelle partie ?</text>
+  <!-- colonnes -->
+  <g font-size="13" fill="#16325c" font-weight="700" text-anchor="middle">
+    <rect x="20" y="50" width="205" height="46" rx="8" fill="#e8eef8" stroke="#16325c"/><text x="122" y="70">1 · Généralités</text><text x="122" y="88" font-weight="400" font-size="12">tout le monde</text>
+    <rect x="240" y="50" width="205" height="46" rx="8" fill="#e6f4ea" stroke="#1d7a3a"/><text x="342" y="70">2 · Politiques et procédures</text><text x="342" y="88" font-weight="400" font-size="12">propriétaire, prestataires</text>
+    <rect x="460" y="50" width="205" height="46" rx="8" fill="#fff3dc" stroke="#b36b00"/><text x="562" y="70">3 · Système</text><text x="562" y="88" font-weight="400" font-size="12">intégrateur, propriétaire</text>
+    <rect x="680" y="50" width="200" height="46" rx="8" fill="#fde8e8" stroke="#b02a2a"/><text x="780" y="70">4 · Composants / produits</text><text x="780" y="88" font-weight="400" font-size="12">fabricant</text>
+  </g>
+  <g font-size="12" fill="#222">
+    <rect x="20" y="106" width="205" height="300" rx="8" fill="#f7f9fd" stroke="#9db0d1"/>
+    <text x="32" y="130" font-weight="700">1-1 Concepts et modèles</text><text x="32" y="147">zones, conduits, SL, FR</text>
+    <text x="32" y="177" font-weight="700">1-5 Profils de sécurité</text>
+    <text x="32" y="194">(spécification technique, 2023)</text>
+    <text x="32" y="236" font-weight="700">6-1 Évaluation des prestataires</text>
+    <text x="32" y="253">(méthode associée à la 2-4)</text>
+    <rect x="240" y="106" width="205" height="300" rx="8" fill="#f4fbf6" stroke="#8fc7a0"/>
+    <text x="252" y="130" font-weight="700">2-1 Programme de sécurité</text><text x="252" y="147">du propriétaire d'actifs (éd. 2024)</text>
+    <text x="252" y="177" font-weight="700">2-2 Dispositif de protection</text>
+    <text x="252" y="194">(rapport technique de l'ISA, 2025)</text>
+    <text x="252" y="224" font-weight="700">2-3 Gestion des correctifs</text><text x="252" y="241">(rapport technique, 2015)</text>
+    <text x="252" y="271" font-weight="700">2-4 Prestataires de services</text><text x="252" y="288">(intégration, maintenance)</text>
+    <rect x="460" y="106" width="205" height="300" rx="8" fill="#fffaf0" stroke="#e0b873"/>
+    <text x="472" y="130" font-weight="700">3-1 Technologies de sécurité</text><text x="472" y="147">(rapport technique, 2009)</text>
+    <text x="472" y="177" font-weight="700">3-2 Analyse de risques</text><text x="472" y="194">zones, conduits, SL-T (2020)</text>
+    <text x="472" y="224" font-weight="700">3-3 Exigences du système</text><text x="472" y="241">7 FR, SR / RE, SL-C (2013)</text>
+    <rect x="680" y="106" width="200" height="300" rx="8" fill="#fff6f6" stroke="#e3a1a1"/>
+    <text x="692" y="130" font-weight="700">4-1 Développement sécurisé</text><text x="692" y="147">du produit (2018)</text>
+    <text x="692" y="177" font-weight="700">4-2 Exigences techniques</text><text x="692" y="194">des composants (2019)</text>
+  </g>
+  <text x="450" y="436" text-anchor="middle" font-size="13" fill="#16325c" font-weight="700">Lecture : on part du risque (3-2), on choisit les exigences (3-3), on achète des composants conformes (4-2, 4-1),</text>
+  <text x="450" y="456" text-anchor="middle" font-size="13" fill="#16325c" font-weight="700">et on fait vivre le tout avec un programme de sécurité (2-1, 2-3, 2-4).</text>
+</svg>

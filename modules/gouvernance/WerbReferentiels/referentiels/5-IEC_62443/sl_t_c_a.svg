@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="360" fill="#ffffff"/>
+  <text x="450" y="28" text-anchor="middle" font-size="18" font-weight="700" fill="#16325c">Trois notions à ne jamais confondre : SL-T, SL-C, SL-A</text>
+  <rect x="20" y="50" width="270" height="170" rx="10" fill="#fff3dc" stroke="#b36b00" stroke-width="2"/>
+  <text x="155" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#7a4800">SL-T · Cible</text>
+  <text x="155" y="100" text-anchor="middle" font-size="12" fill="#222">Ce que la zone doit atteindre.</text>
+  <text x="155" y="118" text-anchor="middle" font-size="12" fill="#222">Décidé par le propriétaire</text>
+  <text x="155" y="136" text-anchor="middle" font-size="12" fill="#222">après l'analyse de risques (3-2).</text>
+  <text x="155" y="170" text-anchor="middle" font-size="12" fill="#7a4800" font-weight="700">« Quel niveau me faut-il ? »</text>
+  <rect x="315" y="50" width="270" height="170" rx="10" fill="#e8eef8" stroke="#16325c" stroke-width="2"/>
+  <text x="450" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#16325c">SL-C · Capacité</text>
+  <text x="450" y="100" text-anchor="middle" font-size="12" fill="#222">Ce qu'un système (3-3) ou un</text>
+  <text x="450" y="118" text-anchor="middle" font-size="12" fill="#222">composant (4-2) sait faire,</text>
+  <text x="450" y="136" text-anchor="middle" font-size="12" fill="#222">correctement configuré.</text>
+  <text x="450" y="170" text-anchor="middle" font-size="12" fill="#16325c" font-weight="700">« Que sait faire le produit ? »</text>
+  <rect x="610" y="50" width="270" height="170" rx="10" fill="#e6f4ea" stroke="#1d7a3a" stroke-width="2"/>
+  <text x="745" y="76" text-anchor="middle" font-size="16" font-weight="700" fill="#1d5c2e">SL-A · Atteint</text>
+  <text x="745" y="100" text-anchor="middle" font-size="12" fill="#222">Ce que la zone délivre vraiment,</text>
+  <text x="745" y="118" text-anchor="middle" font-size="12" fill="#222">une fois installée, configurée</text>
+  <text x="745" y="136" text-anchor="middle" font-size="12" fill="#222">et exploitée. Il peut baisser.</text>
+  <text x="745" y="170" text-anchor="middle" font-size="12" fill="#1d5c2e" font-weight="700">« Où en suis-je vraiment ? »</text>
+  <text x="450" y="262" text-anchor="middle" font-size="15" font-weight="700" fill="#16325c">Objectif permanent : SL-A ≥ SL-T</text>
+  <text x="450" y="288" text-anchor="middle" font-size="12" fill="#222">On choisit des composants dont le SL-C est suffisant, on les intègre, on compense les écarts,</text>
+  <text x="450" y="306" text-anchor="middle" font-size="12" fill="#222">puis on contrôle régulièrement que le SL-A n'a pas baissé (correctifs, dérives, nouvelles menaces).</text>
+  <text x="450" y="340" text-anchor="middle" font-size="11" fill="#555">Un niveau se lit par exigence fondamentale : c'est un vecteur de sept valeurs (FR 1 à FR 7), pas un chiffre unique.</text>
+</svg>

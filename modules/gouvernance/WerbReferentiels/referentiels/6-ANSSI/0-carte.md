@@ -9,11 +9,19 @@ L'ANSSI est l'autorité nationale française de cybersécurité : elle publie de
   - Politique de sécurité des SI (PSSI)
 - Hygiène informatique
   - [42 mesures en 10 thèmes](1-hygiene_informatique.md)
+  - [Les 42 mesures, une par une (standard, renforcé, recoupements)](1b-hygiene_mesure_par_mesure.md)
   - Deux niveaux : standard et renforcé
   - Outil de suivi pour l'autodiagnostic
-- Systèmes industriels
-  - [Classification en 3 classes](2-systemes_industriels.md)
-  - Mesures principales et mesures détaillées
+- Systèmes industriels (guides version 2.0, 2025)
+  - [Panorama : quel guide lire pour quoi](1c-panorama_publications_systemes_industriels.md)
+  - [Classification en 4 classes](2-systemes_industriels.md)
+  - [Les faiblesses courantes d'une installation](3-faiblesses_installations_industrielles.md)
+  - [Mesures organisationnelles](4-mesures_organisationnelles.md) et [mesures techniques](5-mesures_techniques.md)
+  - [Liste de contrôle par classe (C1 à C4)](6-checklist_par_classe.md)
+  - [Correspondance avec l'IEC 62443](7-correspondance_ANSSI_IEC62443.md)
+  - [Doctrine de détection](7b-detection_systemes_industriels.md)
+  - [Internet industriel des objets (IIoT)](7c-iiot_approche_ssi.md)
+  - [Prestataires d'intégration et de maintenance](7d-prestataires_integration_maintenance.md)
   - Articulation avec IEC 62443 (module WerbIEC62443)
 - Produits et prestataires qualifiés
   - PASSI : audit de sécurité
@@ -24,9 +32,15 @@ L'ANSSI est l'autorité nationale française de cybersécurité : elle publie de
 - Réglementation
   - LPM : opérateurs d'importance vitale (OIV) et leurs SIIV
   - [NIS2 : entités essentielles et importantes](../1-NIS2/0-carte.md)
+- Bases de l'informatique
+  - [Sauvegarde : les fondamentaux](8-sauvegarde_fondamentaux.md)
+  - [Journalisation : architecture d'un système de journalisation](9-journalisation.md)
+  - [Ordinateurs reconditionnés et fin de vie des postes](10-reconditionnement_et_fin_de_vie.md)
 - Crise et incidents
   - CERT-FR : alertes et avis de sécurité
-  - Fiches réflexes en cas d'incident
+  - [Fiches réflexes : quelle fiche pour quel incident ?](11-fiches_reflexes_CERT-FR.md)
+- NIS 2
+  - [ReCyF : le référentiel cyber France](../1-NIS2/2-ReCyF_referentiel_cyber_France.md) et [ReCyF en pratique](../1-NIS2/3-ReCyF_en_pratique.md)
 - [Sources officielles](sources.md)
 
 ## Comment s'en servir dans le SMSI

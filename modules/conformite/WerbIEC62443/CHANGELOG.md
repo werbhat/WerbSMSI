@@ -6,6 +6,17 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.21.1] — 2026-12
+
+### Modifié
+- Guide approfondi : titres des cinq fascicules raccourcis et distincts (« Les enjeux de l'IEC 62443 », « Programme de sécurité et prestataires », « Zones et conduits (3-2) », « Exigences du système (3-3) », « Produits et cas pratique ») pour rester lisibles dans le menu ❓ Aide.
+
+## [1.21.0] — 2026-12
+
+### Ajouté
+- **Guide approfondi de l'IEC 62443 en cinq fascicules** pour accompagner un novice jusqu'au détail des exigences : 1. enjeux, vocabulaire, plan de la série et concepts de la partie 1-1 ; 2. programme de sécurité (2-1, éditions 2010 et 2024), correctifs (2-3), prestataires et niveaux de maturité (2-4), technologies (3-1) ; 3. analyse de risques de la partie 3-2 (ZCR 1 à 7, zones, conduits, SL-T, spécification des exigences) ; 4. les 7 exigences fondamentales, les 51 exigences système et les 49 renforcements de la partie 3-3, avec leur niveau d'entrée ; 5. développement sécurisé (4-1, 47 exigences), exigences des composants (4-2), certifications, règlement européen sur la cyber-résilience, cas pratique complet, questionnaire et glossaire. Trois schémas (plan de la série, zones et conduits, SL-T / SL-C / SL-A).
+- Les fascicules s'appuient sur les textes des normes de la bibliothèque documentaire de l'auteur et sur des sources publiques (ISA, IEC, ANSSI, synthèses techniques) ; les exigences sont reformulées, jamais recopiées.
+
 ## [1.20.0] — 2026-12
 
 ### Ajouté

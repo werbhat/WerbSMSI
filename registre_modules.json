@@ -153,7 +153,7 @@
       "chemin": "modules/gouvernance/WerbReferentiels",
       "depot": "../WerbReferentiels",
       "etat": "publie",
-      "version": "1.9.3",
+      "version": "1.13.0",
       "etape": "gouverner"
     },
     {
@@ -201,7 +201,7 @@
       "chemin": "modules/conformite/WerbIEC62443",
       "depot": "../WerbIEC62443",
       "etat": "publie",
-      "version": "1.20.0",
+      "version": "1.21.1",
       "etape": "exigences"
     },
     {

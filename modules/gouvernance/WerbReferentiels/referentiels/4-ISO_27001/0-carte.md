@@ -24,6 +24,13 @@ ISO/IEC 27001:2022 fixe les exigences d'un système de management de la sécurit
   - ISO/IEC 27035 : gestion des incidents
 - Pages du référentiel
   - [Guide ISO/IEC 27000 et 27001](1-Guide_ISO_IEC_27000.md)
+  - Guide approfondi pour débutants, en six fascicules
+    - [1. Les enjeux, la famille 27000 et la version 2022](2-Approfondi_1_Les_enjeux.md)
+    - [2. Les clauses 4 à 10, une par une](3-Approfondi_2_Les_clauses_4_a_10.md)
+    - [3. Gérer les risques (ISO/IEC 27005:2022)](4-Approfondi_3_Gerer_les_risques_27005.md)
+    - [4. Annexe A : mesures organisationnelles et liées aux personnes (45)](5-Approfondi_4_Annexe_A_organisationnelles_et_personnes.md)
+    - [5. Annexe A : mesures physiques et technologiques (48)](6-Approfondi_5_Annexe_A_physiques_et_technologiques.md)
+    - [6. Mettre en œuvre, auditer, certifier](7-Approfondi_6_Mettre_en_oeuvre_auditer_certifier.md)
   - [Sources officielles](sources.md)
 
 ## Le cycle du SMSI

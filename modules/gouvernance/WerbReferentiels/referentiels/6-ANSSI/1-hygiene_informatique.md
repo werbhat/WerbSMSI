@@ -100,4 +100,6 @@ Synthèse du *Guide d'hygiène informatique — Renforcer la sécurité de son s
 - **Preuves** : registres de WerbExploitation pour les mesures 5 et 6 (comptes et habilitations), 34 et 35 (mises à jour, applicatifs), 37 (sauvegardes).
 - **Correspondances** : chaque mesure est reliée aux exigences NIS2 et ISO/IEC 27001 dans le [tableau de correspondances](../correspondances.md).
 
+Pour le détail de chaque mesure (standard, renforcé, recoupements avec les autres référentiels), voir [les 42 mesures, une par une](1b-hygiene_mesure_par_mesure.md).
+
 Retour à la [carte ANSSI](0-carte.md).

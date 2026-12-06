@@ -4,6 +4,42 @@ Toutes les évolutions notables de WerbReferentiels sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), numérotation [SemVer](https://semver.org/lang/fr/).
 
 
+## [1.13.0] — 2026-12
+
+### Ajouté
+- **ISO/IEC 27001 : guide approfondi en six fascicules** pour accompagner un novice : 1. enjeux, famille 27000, version 2022 ; 2. les clauses 4 à 10 (exigences, informations documentées, preuves, pièges) ; 3. gestion des risques selon l'**ISO/IEC 27005:2022** (deux approches, critères, options de traitement, déclaration d'applicabilité, plan de traitement, risque résiduel, registre, exemple complet) ; 4 et 5. **les 93 mesures de l'Annexe A, une par une** (en clair, preuves typiques, correspondance avec la version 2013 relevée dans le guide ISACA, 11 mesures nouvelles signalées, recoupements avec ANSSI, IEC 62443, ReCyF) ; 6. mise en œuvre, audit interne, revue de direction, certification, transition 2013 → 2022, cas pratique, questionnaire, glossaire, sources et limites. Carte et sources ISO 27001 complétées.
+
+## [1.12.1] — 2026-12
+
+### Corrigé
+- ANSSI : les pages sur les systèmes industriels avaient toutes le même intitulé dans le menu (le lecteur ne garde que le texte avant le tiret). Titres distincts ; panorama des publications placé juste après l'hygiène ; détection, IIoT et prestataires regroupés avec les pages industrielles.
+
+## [1.12.0] — 2026-12
+
+### Ajouté
+- **ANSSI, systèmes industriels : les autres guides** : panorama des publications (référence, date, statut, quel guide lire pour quoi, guides remplacés), **doctrine de détection** (ANSSI-PA-084), **approche SSI pour l'IIoT** (ANSSI-PG-109, 2025), **prestataires d'intégration et de maintenance** (2016), guide de **formation** (2015). Carte et sources ANSSI complétées.
+
+## [1.11.1] — 2026-12
+
+### Modifié
+- IEC 62443 : titres des cinq fascicules du guide approfondi raccourcis et distincts dans le menu.
+
+## [1.11.0] — 2026-12
+
+### Corrigé
+- **ANSSI, systèmes industriels** : la page de classification décrivait la méthode de 2014 (trois classes, gravité et vraisemblance). Elle est réécrite d'après la **version 2.0** (ANSSI-PA-107, mars 2025) : quatre classes, gravité maximale sur quatre échelles, trois activités, surclassement, dépendances fonctionnelles, lien avec EBIOS Risk Manager et l'IEC 62443.
+
+### Ajouté
+- **ANSSI, systèmes industriels** (guide de mesures détaillées v2.0, ANSSI-PA-108, novembre 2025) : faiblesses courantes d'une installation, mesures organisationnelles et mesures techniques par thème, **liste de contrôle des 223 entrées (214 recommandations et 9 variantes) par classe C1 à C4**, correspondance ANSSI ↔ IEC 62443 (parties 2-1 et 3-3).
+- **ANSSI, bases de l'informatique** : les 42 mesures d'hygiène une par une (standard, renforcé, recoupements), sauvegarde (fondamentaux), journalisation, ordinateurs reconditionnés et fin de vie, fiches réflexes CERT-FR (index, licence CC BY-NC-SA respectée).
+- **NIS2** : **ReCyF** (référentiel cyber France v2.5 du 17/03/2026 : 20 objectifs, 152 moyens acceptables de conformité, piliers, entités importantes et essentielles) et fiches « ReCyF en pratique » (gestion des identités, architectures sécurisées).
+- Cartes ANSSI et NIS2 et pages de sources mises à jour (licences, exceptions).
+
+## [1.10.0] — 2026-12
+
+### Ajouté
+- **IEC 62443 : guide approfondi en cinq fascicules** pour accompagner un novice jusqu'au détail de chaque partie (1-1, 2-1, 2-3, 2-4, 3-1, 3-2, 3-3, 4-1, 4-2), des 7 exigences fondamentales et des 51 exigences système, avec certifications, cas pratique, questionnaire et glossaire ; trois schémas ; liens ajoutés à la carte et aux sources de la page IEC 62443.
+
 ## [1.9.3] — 2026-12
 
 ### Modifié

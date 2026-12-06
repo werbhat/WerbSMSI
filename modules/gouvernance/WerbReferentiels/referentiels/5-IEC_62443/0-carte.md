@@ -26,6 +26,12 @@ La série IEC 62443 (ISA/IEC 62443) traite la cybersécurité des systèmes d'au
   - [Checklist d'audit](2-checklist_audit_iec62443.md)
   - [Plan de mise en œuvre](3-plan_de_mise_en_oeuvre_iec62443.md)
   - [Modèles et registres](4-modeles_et_registres_iec62443.md)
+  - Guide approfondi pour débutants, en cinq fascicules
+    - [1. Les enjeux, le vocabulaire et le plan de la série](5-Approfondi_1_Comprendre_les_enjeux_et_la_serie.md)
+    - [2. Programme de sécurité, correctifs et prestataires (2-1, 2-3, 2-4, 3-1)](6-Approfondi_2_Programme_de_securite_et_prestataires.md)
+    - [3. Analyser les risques : zones et conduits (3-2)](7-Approfondi_3_Analyser_les_risques_zones_et_conduits.md)
+    - [4. Les exigences techniques du système (3-3)](8-Approfondi_4_Exigences_du_systeme.md)
+    - [5. Produits, certification et cas pratique (4-1, 4-2)](9-Approfondi_5_Produits_certification_et_cas_pratique.md)
   - [Sources officielles](sources.md)
 
 ## Les 7 exigences fondamentales (IEC 62443-3-3)

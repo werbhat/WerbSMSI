@@ -9,8 +9,11 @@ Les normes IEC sont payantes et protégées par le droit d'auteur. Les pages ci-
 | ISA — présentation de la série ISA/IEC 62443 | https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards |
 | IEC Webstore — IEC 62443-3-2:2020 (analyse de risques, zones et conduits) | https://webstore.iec.ch/en/publication/30727 |
 | IEC Webstore — IEC TS 62443-1-5:2023 (profils de sécurité) | https://webstore.iec.ch/en/publication/67461 |
+| Wikipédia — IEC 62443 (parties, états, certifications) | https://en.wikipedia.org/wiki/IEC_62443 |
 | ANSSI — La cybersécurité des systèmes industriels (classification) | https://messervices.cyber.gouv.fr/guides/la-cybersecurite-des-systemes-industriels |
 | ANSSI — La cybersécurité des systèmes industriels (mesures détaillées) | https://messervices.cyber.gouv.fr/guides/la-cybersecurite-des-systemes-industriels-mesures-detaillees |
+
+Le [guide approfondi en cinq fascicules](5-Approfondi_1_Comprendre_les_enjeux_et_la_serie.md) donne la liste détaillée des sources consultées (textes des normes et pages publiques).
 
 ## Bon usage
 

@@ -16,6 +16,7 @@ Liens ouverts dans un nouvel onglet. Les textes européens sont disponibles en f
 | Ressource | Lien |
 |---|---|
 | Présentation de NIS2 par l'ANSSI | https://cyber.gouv.fr/directive-nis-2 |
+| ReCyF — Référentiel de cybersécurité France v2.5 (17/03/2026, document de travail) | https://messervices.cyber.gouv.fr/documents-ressources/20260317_NIS_V2_ReCyF_v2.5.pdf |
 | MonEspaceNIS2 : tester son assujettissement, se déclarer, suivre les textes | https://monespacenis2.cyber.gouv.fr/ |
 
 ## Bon usage
