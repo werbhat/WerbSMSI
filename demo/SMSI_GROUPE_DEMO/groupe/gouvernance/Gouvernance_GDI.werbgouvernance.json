@@ -414,6 +414,757 @@
     "statut": "Terminée",
     "commentaire": ""
    }
+  ],
+  "politiques": [
+   {
+    "id": "POL-001",
+    "code": "SAU",
+    "theme": "CON",
+    "titre": "Politique de sauvegarde et de reprise",
+    "objet": "Garantir que les données, configurations et programmes nécessaires au rétablissement des systèmes sont sauvegardés, protégés et restaurables.",
+    "proprietaire": "RSSI groupe",
+    "statut": "approuvee",
+    "version": "1.0",
+    "dateApprobation": "2026-10-15",
+    "approbateur": "Directeur général (fictif)",
+    "prochaineRevue": "2027-10-15",
+    "creeLe": "2026-09-20",
+    "noteVersion": "",
+    "commentaire": "",
+    "portee": {
+     "sites": "tous",
+     "description": "Tous les sites du groupe (fictif)."
+    },
+    "regles": [
+     {
+      "id": "POL-SAU-01",
+      "texte": "Les données, configurations et programmes nécessaires au rétablissement de chaque système sont sauvegardés selon une périodicité définie avec son propriétaire.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "tous",
+      "preuve": "Registre des sauvegardes",
+      "refs": [
+       "ISO27001:A.8.13",
+       "NIS2:21.2.c",
+       "IEC62443-3-3:SR 7.3"
+      ],
+      "portee": [],
+      "derogable": true,
+      "controle": "",
+      "origine": "modèle:SAU",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-SAU-02",
+      "texte": "Une copie de sauvegarde au moins est conservée hors du réseau de production, à l'abri d'un rançongiciel (copie hors ligne, déconnectée ou non modifiable).",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "serveurs",
+      "preuve": "Schéma des sauvegardes, preuve d'isolement",
+      "refs": [
+       "ISO27001:A.8.13",
+       "NIS2:21.2.c"
+      ],
+      "portee": [],
+      "derogable": false,
+      "controle": "",
+      "origine": "modèle:SAU",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-SAU-03",
+      "texte": "Une restauration est testée au moins une fois par an pour chaque système critique ; le résultat est consigné.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "tous",
+      "preuve": "Compte rendu du test de restauration",
+      "refs": [
+       "ISO27001:A.8.13",
+       "ISO27001:A.5.30"
+      ],
+      "portee": [],
+      "derogable": true,
+      "controle": "sauvegardes.test",
+      "origine": "modèle:SAU",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-SAU-04",
+      "texte": "Les programmes des automates, les configurations des équipements réseau et industriels et les projets de supervision sont sauvegardés après chaque modification.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "automates",
+      "preuve": "Registre des sauvegardes, dépôt des programmes",
+      "refs": [
+       "IEC62443-3-3:SR 7.3"
+      ],
+      "portee": [],
+      "derogable": true,
+      "controle": "",
+      "origine": "modèle:SAU",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-SAU-05",
+      "texte": "Les supports de sauvegarde sont inventoriés ; leur mise au rebut est effacée de façon sûre et tracée.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "tous",
+      "preuve": "Inventaire des supports",
+      "refs": [
+       "ISO27001:A.7.10"
+      ],
+      "portee": [],
+      "derogable": true,
+      "controle": "",
+      "origine": "modèle:SAU",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-SAU-06",
+      "texte": "Les sauvegardes sont chiffrées et leur accès est limité à un petit nombre de comptes nominatifs.",
+      "nature": "obligatoire",
+      "niveau": "renforce",
+      "cibles": "tous",
+      "preuve": "Configuration du logiciel de sauvegarde, liste des comptes",
+      "refs": [
+       "ISO27001:A.8.24",
+       "NIS2:21.2.h"
+      ],
+      "portee": [],
+      "derogable": true,
+      "controle": "",
+      "origine": "modèle:SAU",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-SAU-07",
+      "texte": "Tout échec de sauvegarde est détecté et traité sous un jour ouvré.",
+      "nature": "obligatoire",
+      "niveau": "renforce",
+      "cibles": "tous",
+      "preuve": "Tableau de suivi des sauvegardes",
+      "refs": [
+       "ISO27001:A.8.13"
+      ],
+      "portee": [],
+      "derogable": true,
+      "controle": "",
+      "origine": "modèle:SAU",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-SAU-08",
+      "texte": "La durée de conservation est définie par type de données et respecte les obligations légales et contractuelles.",
+      "nature": "recommande",
+      "niveau": "essentiel",
+      "cibles": "tous",
+      "preuve": "Règle de rétention",
+      "refs": [
+       "ISO27001:A.5.33"
+      ],
+      "portee": [],
+      "derogable": true,
+      "controle": "",
+      "origine": "modèle:SAU",
+      "statut": "active",
+      "versionRetrait": ""
+     }
+    ],
+    "figee": [
+     {
+      "id": "POL-SAU-01",
+      "texte": "Les données, configurations et programmes nécessaires au rétablissement de chaque système sont sauvegardés selon une périodicité définie avec son propriétaire.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "tous",
+      "preuve": "Registre des sauvegardes",
+      "statut": "active"
+     },
+     {
+      "id": "POL-SAU-02",
+      "texte": "Une copie de sauvegarde au moins est conservée hors du réseau de production, à l'abri d'un rançongiciel (copie hors ligne, déconnectée ou non modifiable).",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "serveurs",
+      "preuve": "Schéma des sauvegardes, preuve d'isolement",
+      "statut": "active"
+     },
+     {
+      "id": "POL-SAU-03",
+      "texte": "Une restauration est testée au moins une fois par an pour chaque système critique ; le résultat est consigné.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "tous",
+      "preuve": "Compte rendu du test de restauration",
+      "statut": "active"
+     },
+     {
+      "id": "POL-SAU-04",
+      "texte": "Les programmes des automates, les configurations des équipements réseau et industriels et les projets de supervision sont sauvegardés après chaque modification.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "automates",
+      "preuve": "Registre des sauvegardes, dépôt des programmes",
+      "statut": "active"
+     },
+     {
+      "id": "POL-SAU-05",
+      "texte": "Les supports de sauvegarde sont inventoriés ; leur mise au rebut est effacée de façon sûre et tracée.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "tous",
+      "preuve": "Inventaire des supports",
+      "statut": "active"
+     },
+     {
+      "id": "POL-SAU-06",
+      "texte": "Les sauvegardes sont chiffrées et leur accès est limité à un petit nombre de comptes nominatifs.",
+      "nature": "obligatoire",
+      "niveau": "renforce",
+      "cibles": "tous",
+      "preuve": "Configuration du logiciel de sauvegarde, liste des comptes",
+      "statut": "active"
+     },
+     {
+      "id": "POL-SAU-07",
+      "texte": "Tout échec de sauvegarde est détecté et traité sous un jour ouvré.",
+      "nature": "obligatoire",
+      "niveau": "renforce",
+      "cibles": "tous",
+      "preuve": "Tableau de suivi des sauvegardes",
+      "statut": "active"
+     },
+     {
+      "id": "POL-SAU-08",
+      "texte": "La durée de conservation est définie par type de données et respecte les obligations légales et contractuelles.",
+      "nature": "recommande",
+      "niveau": "essentiel",
+      "cibles": "tous",
+      "preuve": "Règle de rétention",
+      "statut": "active"
+     }
+    ],
+    "versions": [
+     {
+      "version": "1.0",
+      "date": "2026-10-15",
+      "par": "Prénom NOM (fictif)",
+      "commentaire": "Première version approuvée",
+      "ajoutees": 8,
+      "modifiees": 0,
+      "retirees": 0,
+      "total": 8
+     }
+    ],
+    "doc": {
+     "lien": {
+      "type": "https",
+      "valeur": "https://intranet.exemple/smsi/politiques/POL-001_SAU_v1.0.pdf"
+     },
+     "empreinte": {
+      "sha256": "8f974e57257a65f66f0e3a60a35b868d7e3d77c1183dcd28adba2fdb854fd781",
+      "taille": 184320,
+      "le": "2026-10-15T09:00:00Z",
+      "version": "1.0",
+      "source": "poste"
+     },
+     "historique": [
+      {
+       "date": "2026-10-15T09:00:00Z",
+       "evenement": "Document de la politique lié",
+       "version": "1.0",
+       "precedente": "",
+       "par": "Prénom NOM (fictif)",
+       "approbateur": "",
+       "commentaire": "",
+       "fichier": "https://intranet.exemple/smsi/politiques/POL-001_SAU_v1.0.pdf"
+      },
+      {
+       "date": "2026-10-15T09:30:00Z",
+       "evenement": "Approbation",
+       "version": "1.0",
+       "precedente": "",
+       "par": "Prénom NOM (fictif)",
+       "approbateur": "Directeur général (fictif)",
+       "commentaire": "Empreinte relevée depuis un fichier du poste",
+       "fichier": "https://intranet.exemple/smsi/politiques/POL-001_SAU_v1.0.pdf",
+       "controles": [
+        "Identification et description : titre, code, version, date, propriétaire (§ 7.5.2 a)",
+        "Règles formulées une par une, vérifiables, avec leur nature (interdit, obligatoire, recommandé) et leur niveau",
+        "Preuve attendue indiquée pour chaque règle obligatoire ou interdite",
+        "Portée définie : sites concernés et cibles (prestataires, postes, automates, serveurs, réseau)",
+        "Revue et approbation du caractère approprié et adéquat (§ 7.5.2 c)",
+        "Diffusion, accès, conservation et maîtrise des modifications organisés (§ 7.5.3)"
+       ],
+       "empreinte": "8f974e57257a65f66f0e3a60a35b868d7e3d77c1183dcd28adba2fdb854fd781"
+      }
+     ]
+    }
+   },
+   {
+    "id": "POL-002",
+    "code": "FOU",
+    "theme": "FOU",
+    "titre": "Politique relative aux prestataires et à la télémaintenance",
+    "objet": "Encadrer l'intervention des prestataires et des fournisseurs sur les systèmes : poste, logiciels, traçabilité, accès à distance, organisation et échanges.",
+    "proprietaire": "RSSI groupe",
+    "statut": "approuvee",
+    "version": "1.0",
+    "dateApprobation": "2026-10-15",
+    "approbateur": "Directeur général (fictif)",
+    "prochaineRevue": "2027-10-15",
+    "creeLe": "2026-09-20",
+    "noteVersion": "",
+    "commentaire": "",
+    "portee": {
+     "sites": "tous",
+     "description": "Tous les sites du groupe (fictif)."
+    },
+    "regles": [
+     {
+      "id": "POL-FOU-01",
+      "texte": "Il est interdit d'utiliser le poste ou le matériel du prestataire pour configurer, programmer ou charger un automate ou un équipement de production ; seul un poste mis à disposition par le client peut être utilisé.",
+      "nature": "interdit",
+      "niveau": "essentiel",
+      "cibles": "prestataires",
+      "preuve": "Registre d'intervention, contrôle sur site",
+      "refs": [
+       "ISO27001:A.5.19",
+       "NIS2:21.2.d"
+      ],
+      "portee": [],
+      "derogable": false,
+      "controle": "",
+      "origine": "modèle:FOU",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-FOU-02",
+      "texte": "Le prestataire utilise le logiciel fourni par le client, dans la version imposée (à préciser) ; toute autre version est interdite sans accord écrit.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "prestataires",
+      "preuve": "Liste des versions autorisées",
+      "refs": [
+       "ISO27001:A.8.19",
+       "NIS2:21.2.d"
+      ],
+      "portee": [],
+      "derogable": true,
+      "controle": "",
+      "origine": "modèle:FOU",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-FOU-03",
+      "texte": "Chaque intervention est tracée dans le registre d'intervention du site : date, intervenant, système concerné, nature, résultat et retour arrière éventuel.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "prestataires",
+      "preuve": "Registre d'intervention",
+      "refs": [
+       "ISO27001:A.5.22",
+       "ISO27001:A.8.15"
+      ],
+      "portee": [],
+      "derogable": true,
+      "controle": "",
+      "origine": "modèle:FOU",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-FOU-04",
+      "texte": "Toute intervention à distance est annoncée avant son début au contact exploitation (délai à préciser) et la session est fermée dès la fin de l'intervention.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "prestataires",
+      "preuve": "Registre d'intervention, journaux de connexion",
+      "refs": [
+       "ISO27001:A.5.19",
+       "NIS2:21.2.d"
+      ],
+      "portee": [],
+      "derogable": true,
+      "controle": "",
+      "origine": "modèle:FOU",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-FOU-05",
+      "texte": "Aucun accès permanent à distance (modem, VPN, outil de prise de main) n'est laissé ouvert en dehors d'une intervention.",
+      "nature": "interdit",
+      "niveau": "essentiel",
+      "cibles": "prestataires",
+      "preuve": "Revue des accès à distance",
+      "refs": [
+       "ISO27001:A.6.7",
+       "NIS2:21.2.d"
+      ],
+      "portee": [],
+      "derogable": false,
+      "controle": "externes.fin",
+      "origine": "modèle:FOU",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-FOU-06",
+      "texte": "Les comptes des prestataires sont nominatifs, limités dans le temps et désactivés à la fin de la mission.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "prestataires",
+      "preuve": "Liste des comptes de prestataires",
+      "refs": [
+       "ISO27001:A.5.18"
+      ],
+      "portee": [],
+      "derogable": true,
+      "controle": "externes.fin",
+      "origine": "modèle:FOU",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-FOU-07",
+      "texte": "Un prestataire est évalué au regard du cahier d'exigences de cybersécurité avant le démarrage de la prestation, puis au moins une fois par an.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "prestataires",
+      "preuve": "Rapport d'évaluation du prestataire",
+      "refs": [
+       "ISO27001:A.5.22",
+       "NIS2:21.2.d"
+      ],
+      "portee": [],
+      "derogable": true,
+      "controle": "",
+      "origine": "modèle:FOU",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-FOU-08",
+      "texte": "Les intervenants sont accompagnés par un référent du site en permanence sur les zones critiques.",
+      "nature": "obligatoire",
+      "niveau": "renforce",
+      "cibles": "prestataires",
+      "preuve": "Fiche d'accompagnement",
+      "refs": [
+       "ISO27001:A.7.2"
+      ],
+      "portee": [],
+      "derogable": true,
+      "controle": "",
+      "origine": "modèle:FOU",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-FOU-09",
+      "texte": "Les fichiers sont échangés uniquement par le canal convenu avec le client ; aucun mot de passe n'est transmis par messagerie.",
+      "nature": "information",
+      "niveau": "essentiel",
+      "cibles": "prestataires",
+      "preuve": "Note d'organisation de l'intervention",
+      "refs": [
+       "ISO27001:A.5.14"
+      ],
+      "portee": [],
+      "derogable": true,
+      "controle": "",
+      "origine": "modèle:FOU",
+      "statut": "active",
+      "versionRetrait": ""
+     }
+    ],
+    "figee": [
+     {
+      "id": "POL-FOU-01",
+      "texte": "Il est interdit d'utiliser le poste ou le matériel du prestataire pour configurer, programmer ou charger un automate ou un équipement de production ; seul un poste mis à disposition par le client peut être utilisé.",
+      "nature": "interdit",
+      "niveau": "essentiel",
+      "cibles": "prestataires",
+      "preuve": "Registre d'intervention, contrôle sur site",
+      "statut": "active"
+     },
+     {
+      "id": "POL-FOU-02",
+      "texte": "Le prestataire utilise le logiciel fourni par le client, dans la version imposée (à préciser) ; toute autre version est interdite sans accord écrit.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "prestataires",
+      "preuve": "Liste des versions autorisées",
+      "statut": "active"
+     },
+     {
+      "id": "POL-FOU-03",
+      "texte": "Chaque intervention est tracée dans le registre d'intervention du site : date, intervenant, système concerné, nature, résultat et retour arrière éventuel.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "prestataires",
+      "preuve": "Registre d'intervention",
+      "statut": "active"
+     },
+     {
+      "id": "POL-FOU-04",
+      "texte": "Toute intervention à distance est annoncée avant son début au contact exploitation (délai à préciser) et la session est fermée dès la fin de l'intervention.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "prestataires",
+      "preuve": "Registre d'intervention, journaux de connexion",
+      "statut": "active"
+     },
+     {
+      "id": "POL-FOU-05",
+      "texte": "Aucun accès permanent à distance (modem, VPN, outil de prise de main) n'est laissé ouvert en dehors d'une intervention.",
+      "nature": "interdit",
+      "niveau": "essentiel",
+      "cibles": "prestataires",
+      "preuve": "Revue des accès à distance",
+      "statut": "active"
+     },
+     {
+      "id": "POL-FOU-06",
+      "texte": "Les comptes des prestataires sont nominatifs, limités dans le temps et désactivés à la fin de la mission.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "prestataires",
+      "preuve": "Liste des comptes de prestataires",
+      "statut": "active"
+     },
+     {
+      "id": "POL-FOU-07",
+      "texte": "Un prestataire est évalué au regard du cahier d'exigences de cybersécurité avant le démarrage de la prestation, puis au moins une fois par an.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "prestataires",
+      "preuve": "Rapport d'évaluation du prestataire",
+      "statut": "active"
+     },
+     {
+      "id": "POL-FOU-08",
+      "texte": "Les intervenants sont accompagnés par un référent du site en permanence sur les zones critiques.",
+      "nature": "obligatoire",
+      "niveau": "renforce",
+      "cibles": "prestataires",
+      "preuve": "Fiche d'accompagnement",
+      "statut": "active"
+     },
+     {
+      "id": "POL-FOU-09",
+      "texte": "Les fichiers sont échangés uniquement par le canal convenu avec le client ; aucun mot de passe n'est transmis par messagerie.",
+      "nature": "information",
+      "niveau": "essentiel",
+      "cibles": "prestataires",
+      "preuve": "Note d'organisation de l'intervention",
+      "statut": "active"
+     }
+    ],
+    "versions": [
+     {
+      "version": "1.0",
+      "date": "2026-10-15",
+      "par": "Prénom NOM (fictif)",
+      "commentaire": "Première version approuvée",
+      "ajoutees": 9,
+      "modifiees": 0,
+      "retirees": 0,
+      "total": 9
+     }
+    ],
+    "doc": {
+     "lien": {
+      "type": "https",
+      "valeur": "https://intranet.exemple/smsi/politiques/POL-002_FOU_v1.0.pdf"
+     },
+     "empreinte": {
+      "sha256": "263f74408873b13e405bda39927f05de79de9ccded8f7715fe720539374a4a54",
+      "taille": 184320,
+      "le": "2026-10-15T09:00:00Z",
+      "version": "1.0",
+      "source": "poste"
+     },
+     "historique": [
+      {
+       "date": "2026-10-15T09:00:00Z",
+       "evenement": "Document de la politique lié",
+       "version": "1.0",
+       "precedente": "",
+       "par": "Prénom NOM (fictif)",
+       "approbateur": "",
+       "commentaire": "",
+       "fichier": "https://intranet.exemple/smsi/politiques/POL-002_FOU_v1.0.pdf"
+      },
+      {
+       "date": "2026-10-15T09:30:00Z",
+       "evenement": "Approbation",
+       "version": "1.0",
+       "precedente": "",
+       "par": "Prénom NOM (fictif)",
+       "approbateur": "Directeur général (fictif)",
+       "commentaire": "Empreinte relevée depuis un fichier du poste",
+       "fichier": "https://intranet.exemple/smsi/politiques/POL-002_FOU_v1.0.pdf",
+       "controles": [
+        "Identification et description : titre, code, version, date, propriétaire (§ 7.5.2 a)",
+        "Règles formulées une par une, vérifiables, avec leur nature (interdit, obligatoire, recommandé) et leur niveau",
+        "Preuve attendue indiquée pour chaque règle obligatoire ou interdite",
+        "Portée définie : sites concernés et cibles (prestataires, postes, automates, serveurs, réseau)",
+        "Revue et approbation du caractère approprié et adéquat (§ 7.5.2 c)",
+        "Diffusion, accès, conservation et maîtrise des modifications organisés (§ 7.5.3)"
+       ],
+       "empreinte": "263f74408873b13e405bda39927f05de79de9ccded8f7715fe720539374a4a54"
+      }
+     ]
+    }
+   },
+   {
+    "id": "POL-003",
+    "code": "SUP",
+    "theme": "SYS",
+    "titre": "Politique des supports amovibles et des transferts de fichiers",
+    "objet": "Éviter l'introduction de codes malveillants et la fuite de données par les supports amovibles et les transferts de fichiers.",
+    "proprietaire": "RSSI groupe",
+    "statut": "brouillon",
+    "version": "1.0",
+    "dateApprobation": "",
+    "approbateur": "Directeur général (fictif)",
+    "prochaineRevue": "",
+    "creeLe": "2026-09-20",
+    "noteVersion": "",
+    "commentaire": "",
+    "portee": {
+     "sites": "tous",
+     "description": "Tous les sites du groupe (fictif)."
+    },
+    "regles": [
+     {
+      "id": "POL-SUP-01",
+      "texte": "Aucun support amovible (clé USB, disque) n'est branché sur un système du site sans analyse préalable par le client.",
+      "nature": "interdit",
+      "niveau": "essentiel",
+      "cibles": "tous",
+      "preuve": "Registre de la station de contrôle",
+      "refs": [
+       "ISO27001:A.7.10",
+       "IEC62443-3-3:SR 3.2"
+      ],
+      "portee": [],
+      "derogable": false,
+      "controle": "",
+      "origine": "modèle:SUP",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-SUP-02",
+      "texte": "Les supports sont analysés à la station de contrôle avant chaque utilisation sur un système industriel.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "automates",
+      "preuve": "Journal de la station de contrôle",
+      "refs": [
+       "IEC62443-3-3:SR 3.2"
+      ],
+      "portee": [],
+      "derogable": true,
+      "controle": "",
+      "origine": "modèle:SUP",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-SUP-03",
+      "texte": "L'usage de supports personnels pour échanger des données professionnelles est interdit.",
+      "nature": "interdit",
+      "niveau": "essentiel",
+      "cibles": "tous",
+      "preuve": "Charte utilisateur signée",
+      "refs": [
+       "ISO27001:A.7.10"
+      ],
+      "portee": [],
+      "derogable": true,
+      "controle": "",
+      "origine": "modèle:SUP",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-SUP-04",
+      "texte": "Les transferts de fichiers vers les systèmes industriels passent par un point de passage contrôlé et sont tracés.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "reseau",
+      "preuve": "Journaux du point de passage",
+      "refs": [
+       "ISO27001:A.8.20",
+       "IEC62443-3-3:SR 5.1"
+      ],
+      "portee": [],
+      "derogable": true,
+      "controle": "",
+      "origine": "modèle:SUP",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-SUP-05",
+      "texte": "Les ports USB inutiles sont désactivés ou bloqués sur les postes et serveurs.",
+      "nature": "recommande",
+      "niveau": "essentiel",
+      "cibles": "postes",
+      "preuve": "Configuration de référence",
+      "refs": [
+       "ISO27001:A.8.9"
+      ],
+      "portee": [],
+      "derogable": true,
+      "controle": "",
+      "origine": "modèle:SUP",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-SUP-06",
+      "texte": "Les supports sont chiffrés lorsqu'ils quittent le site.",
+      "nature": "obligatoire",
+      "niveau": "renforce",
+      "cibles": "tous",
+      "preuve": "Liste des supports autorisés",
+      "refs": [
+       "ISO27001:A.8.24"
+      ],
+      "portee": [],
+      "derogable": true,
+      "controle": "",
+      "origine": "modèle:SUP",
+      "statut": "active",
+      "versionRetrait": ""
+     }
+    ],
+    "figee": [],
+    "versions": [],
+    "doc": {
+     "lien": {
+      "type": "",
+      "valeur": ""
+     },
+     "empreinte": null,
+     "historique": []
+    }
+   }
   ]
  }
 }

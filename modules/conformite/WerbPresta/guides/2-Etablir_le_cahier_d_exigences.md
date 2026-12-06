@@ -40,6 +40,10 @@ Dans la fiche du prestataire, la carte **Cahier d'exigences cyber** :
 
 Gardez la fiche à jour : si le prestataire obtient un accès à distance, les exigences correspondantes sont proposées d'elles-mêmes.
 
+**Consignes particulières.** Le cahier fixe des exigences communes ; certaines règles dépendent des systèmes auxquels le prestataire accède. Le chapitre **Consignes particulières liées aux SI accessibles** de la fiche (juste avant le suivi) les recueille : pour chaque consigne, le SI concerné (ou tous ceux du périmètre), la **nature** (interdit, obligatoire, recommandé, information), la catégorie, la règle, et le registre, la procédure ou le document de référence, en texte ou en lien vers un fichier. Exemples : interdit d'utiliser le poste du prestataire pour configurer un automate ; obligation d'utiliser le logiciel fourni par le client dans la version précisée ; obligation de remplir un registre pour tracer chaque intervention. Des **modèles** de consignes sont proposés. Les **modalités d'organisation** (rendez-vous, accompagnement, horaires) et **d'échange** (contact, canal, délais) se précisent au même endroit. Tout cela est repris dans une section du cahier remis au prestataire, et dans l'export Excel ; rien n'est publié vers les autres modules.
+
+**Consignes issues des politiques du groupe.** Quand la gouvernance du groupe publie ses politiques thématiques (WerbGouvernance, objet `groupe:politiques`), le panneau **Règles des politiques du groupe** les propose : reprenez une règle précise, ou toutes celles qui visent les prestataires. La consigne garde l'identifiant de la règle (`POL-FOU-01`) et sa version ; son texte et sa nature sont verrouillés, car ils appartiennent à la politique. Vous précisez le **SI concerné** et le **registre ou document de référence**. Si la politique évolue, la consigne passe à « règle modifiée » (bouton **Mettre à jour**) ou « règle retirée ou non publiée », et le tableau de bord le signale. **Détacher** rend la consigne libre quand vous devez la préciser davantage.
+
 ---
 
 :::plus Les documents

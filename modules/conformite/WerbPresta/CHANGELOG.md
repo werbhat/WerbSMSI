@@ -7,6 +7,21 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.16.0] — 2026-12
+
+### Ajouté
+- **Consignes issues des règles des politiques du groupe** (lot 2 des politiques thématiques) : la base reçoit `groupe:politiques` (règles actives des politiques approuvées de WerbGouvernance 1.27.0) ; le panneau « Règles des politiques du groupe » du chapitre « Consignes particulières » propose les règles applicables au site, à reprendre une à une ou **en bloc** (règles pour les prestataires).
+- Une consigne issue d'une règle garde son **identifiant** (`POL-FOU-01`) et sa **version** ; son texte et sa nature sont repris de la règle et verrouillés (le SI concerné, la catégorie et la référence restent libres). La catégorie est déduite du texte et la preuve attendue reprise en référence.
+- **Suivi des changements** : état « à jour », « règle modifiée » (bouton « ↻ Mettre à jour »), « règle retirée ou non publiée » ; points d'attention de la fiche et du tableau de bord ; « Détacher » rend la consigne libre.
+- Le cahier d'exigences Word (français et anglais) et l'export Excel indiquent la règle d'origine, sa version et son état.
+
+## [1.15.0] — 2026-12
+
+### Ajouté
+- **Consignes particulières liées aux SI accessibles** (chapitre de la fiche prestataire, avant le suivi) : règles propres aux systèmes auxquels le prestataire accède, avec le SI concerné (ou tous ceux du périmètre), la nature (interdit, obligatoire, recommandé, information), la catégorie (poste et matériel du prestataire, logiciels et versions imposés, traçabilité et registres, accès et comptes, données et supports, organisation, échanges, sécurité physique), le texte de la consigne et un registre, une procédure ou un document de référence saisi en texte ou en **lien vers un fichier** ; modèles de consignes (par exemple interdiction d'utiliser le poste du prestataire pour configurer un automate, logiciel du client en version imposée, registre d'intervention à remplir).
+- **Modalités d'organisation** et **modalités d'échange** du prestataire (texte libre).
+- Les consignes et les modalités figurent dans le **cahier d'exigences Word** remis au prestataire (français et anglais, section « Consignes particulières et modalités ») et dans l'export Excel ; elles ne sont **pas publiées** vers les autres modules.
+
 ## [1.14.0] — 2026-12
 
 ### Ajouté

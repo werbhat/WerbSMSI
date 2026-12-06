@@ -2,7 +2,7 @@
   "charte": "1.0",
   "id": "werbpresta",
   "produit": "WerbPresta",
-  "version": "1.14.0",
+  "version": "1.16.0",
   "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
@@ -15,7 +15,7 @@
   "entree": "application/WerbPresta.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "2e8cd20ec7a1b1dcb7c77dfa393aa0247ad6fa0641ba6a89c7714d9568ca48de"
+    "valeur": "be174bf2fc65aa2882e1c8898390e7c6f1102bad2970b0d1f678f703bcdb78ce"
   },
   "donnees": {
     "format": "WERBPRESTA",
@@ -36,7 +36,8 @@
       "site:actifs",
       "site:prestataires",
       "site:evaluationsPrestataires",
-      "groupe:modeleQuestionnaire"
+      "groupe:modeleQuestionnaire",
+      "groupe:politiques"
     ]
   },
   "compatPortail": ">=1.1.1",

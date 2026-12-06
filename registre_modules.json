@@ -145,7 +145,7 @@
       "chemin": "modules/gouvernance/WerbGouvernance",
       "depot": "../WerbGouvernance",
       "etat": "publie",
-      "version": "1.26.0",
+      "version": "1.29.0",
       "etape": "gouverner"
     },
     {
@@ -209,7 +209,7 @@
       "chemin": "modules/conformite/WerbPresta",
       "depot": "../WerbPresta",
       "etat": "publie",
-      "version": "1.14.0",
+      "version": "1.16.0",
       "etape": "exigences"
     },
     {
@@ -225,7 +225,7 @@
       "chemin": "modules/exploitation/WerbExploitation",
       "depot": "../WerbExploitation",
       "etat": "publie",
-      "version": "1.49.0",
+      "version": "1.53.0",
       "etape": "controler"
     },
     {

@@ -8,6 +8,27 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.29.0] — 2026-12
+
+### Ajouté
+- **Import des politiques existantes depuis Excel** (menu Cadre › Importer des politiques) : modèle de classeur préformaté (mode d'emploi, feuilles « Politiques » et « Règles », listes déroulantes, feuille « Listes »), **rapport d'analyse avant toute écriture** (codes invalides ou en double, règles sans politique, nature, niveau, cibles ou contrôle inconnus, identifiants incohérents ou en double, dates JJ/MM/AAAA ou Excel, liens invalides), sélection des politiques à reprendre ; une politique approuvée dans le classeur est reprise comme approuvée (date, approbateur, version, lien du document, règles figées, historique « approbation reprise de l'existant ») si ses éléments sont renseignés, sinon en brouillon ; une politique déjà approuvée dans la base n'est jamais modifiée, un brouillon est complété ; export des politiques au même format ; bouton sur la liste des politiques.
+
+## [1.28.0] — 2026-12
+
+### Ajouté
+- **Déploiement des politiques sur les sites** (lot 4) : lecture de `site:deploiementPolitiques` ; page « Déploiement des politiques » (menu Cadre) : indicateurs, application par site, matrice règles × sites avec état, écarts du contrôle automatique, échéance de dérogation, renforcement local et indicateur « à réévaluer » ; tableau des **dérogations** (motif, risque, mesure compensatoire, fonction, échéance, échues ou à moins de 30 jours) ; bouton « + Action » sur un écart ; carte « Déploiement sur les sites » dans la fiche d'une politique ; indicateur du tableau de bord ; points d'attention (dérogation échue ou proche, site sans publication) ; feuille Excel « Déploiement des politiques » ; origine « Déploiement des politiques » du plan d'actions.
+- **Contrôle automatique d'une règle** : colonne du tableau des règles, publiée avec la règle (`controle`) ; six contrôles proposés (tests de restauration des sauvegardes, MFA et date de fin des accès externes, revue des comptes à privilège, matériels et logiciels hors support, certificats expirés), rattachés aux règles concernées des modèles.
+
+## [1.27.0] — 2026-12
+
+### Ajouté
+- **Politiques thématiques** (menu Cadre) : une politique par thème (sauvegarde, accès, prestataires et télémaintenance, supports amovibles…), avec son cycle de vie (brouillon, validation, approbation, obsolète), son propriétaire (rôle), sa portée en sites, son document maîtrisé (approbation par six contrôles, empreinte SHA-256, historique) et ses **règles structurées** : identifiant stable `POL-<CODE>-NN` jamais réutilisé, nature (interdit, obligatoire, recommandé, information), niveau, cibles, preuve attendue, références normatives, dérogation possible.
+- Création **depuis 12 modèles de thème**, **depuis le catalogue PSSI** (domaine, niveau, option « suivre les choix de l'assistant PSSI ») ou vierge ; règles complétables depuis le modèle ou le catalogue.
+- **Texte approuvé figé** : toute modification passe par une nouvelle version ; le tableau des versions donne le différentiel (règles ajoutées, modifiées, retirées).
+- **Document de la politique** en Word et en PDF au modèle de l'entreprise (objet, portée, rôles, règles par nature, dérogations, revue, historique).
+- **Publication `groupe:politiques`** : règles actives des politiques approuvées, une ligne par règle (ni brouillon, ni règle retirée, ni commentaire, ni nom de personne) ; schéma, charte et manifeste mis à jour.
+- Alertes, indicateur du tableau de bord, feuilles Excel « Politiques thématiques » et « Règles de politiques », guide « Rédiger et déployer les politiques thématiques », trois politiques dans l'exemple et dans la démonstration.
+
 ## [1.26.0] — 2026-12
 
 ### Ajouts

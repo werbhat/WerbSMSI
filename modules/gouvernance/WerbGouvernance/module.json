@@ -2,7 +2,7 @@
   "charte": "1.0",
   "id": "werbgouvernance",
   "produit": "WerbGouvernance",
-  "version": "1.26.0",
+  "version": "1.29.0",
   "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
@@ -14,7 +14,7 @@
   "entree": "application/WerbGouvernance.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "1a6a576208fc16bcdbb0625fcdf9e423da3aedb707cf52065b4e4b9d51d55943"
+    "valeur": "0988433faef9f5f8eb5e5ab49a95d45071ff313e60f1876785d05584119a7b54"
   },
   "donnees": {
     "format": "WERBGOUVERNANCE",
@@ -26,13 +26,15 @@
     "publie": [
       "groupe:mesuresSocle",
       "groupe:roles",
-      "groupe:prestataires"
+      "groupe:prestataires",
+      "groupe:politiques"
     ],
     "consomme": [
       "groupe:sites",
       "site:syntheseConformite",
       "site:syntheseRisques",
-      "groupe:formations"
+      "groupe:formations",
+      "site:deploiementPolitiques"
     ]
   },
   "compatPortail": ">=1.0.0",
@@ -55,6 +57,7 @@
     "pssi-catalogue.js",
     "pssi-document.js",
     "lancement-catalogue.js",
+    "politiques-catalogue.js",
     "app.js"
   ]
 }
