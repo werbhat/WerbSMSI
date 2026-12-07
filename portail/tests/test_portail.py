@@ -340,7 +340,7 @@ def main() -> int:
         mod = nouvelle.value
         mod.wait_for_selector("#tb-status .pill:has-text('Groupe')")
         check(mod.locator("#login-name").count() == 0, "WerbIEC62443 : ni écran « Votre nom » ni clic, projet du groupe ouvert directement (socle 1.11.0)")
-        check("Exigences cadre du groupe" in mod.inner_text("#tb-project"), "WerbIEC62443 : projet du groupe ouvert depuis le portail (pastille « Groupe »)")
+        check("Exigences cadre du groupe" in mod.inner_text("#tb-base"), "WerbIEC62443 : projet du groupe ouvert depuis le portail (pastille « Groupe »)")
         mod.click("#sidebar [data-wnav=werbsmsi]")
         check(mod.is_visible("text=Rattaché au groupe") and mod.is_visible("h2:has-text('Niveau groupe')") and not mod.is_visible("text=Publier vers le site"),
               "WerbIEC62443 niveau groupe : socle affiché, pas de publication de site")

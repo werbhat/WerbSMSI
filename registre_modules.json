@@ -161,7 +161,7 @@
       "chemin": "modules/inventaires/WerbMap",
       "depot": "../WerbMap",
       "etat": "publie",
-      "version": "1.49.0",
+      "version": "1.50.1",
       "etape": "connaitre"
     },
     {
@@ -201,7 +201,7 @@
       "chemin": "modules/conformite/WerbIEC62443",
       "depot": "../WerbIEC62443",
       "etat": "publie",
-      "version": "1.21.1",
+      "version": "1.21.2",
       "etape": "exigences"
     },
     {
@@ -225,7 +225,7 @@
       "chemin": "modules/exploitation/WerbExploitation",
       "depot": "../WerbExploitation",
       "etat": "publie",
-      "version": "1.53.0",
+      "version": "1.54.0",
       "etape": "controler"
     },
     {

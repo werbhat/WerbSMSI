@@ -5,6 +5,22 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.50.1] — 2026-12
+
+### Amélioré
+- **Échanges avec l'extérieur — saisie plus conviviale** : « ➕ Nouvel échange » ouvre une **fiche** en six blocs (qui et avec qui, quelles données, comment, importance D / I / C et protections, risque et mesures, suivi) au lieu d'une ligne de tableau ; ✎ rouvre la fiche d'une ligne ; filtre par SI.
+- **Rapport Word complet par SI** (page des échanges, synthèse, fiche du SI) : SI et niveaux D / I / C, indicateurs, liste, fiche détaillée de chaque échange, points d'attention ; modèle Word de l'entreprise appliqué.
+- **Fiche du SI** : panneau « Échanges avec l'extérieur » (liste, risque résiduel, ➕ Nouvel échange avec le SI prérempli, rapport Word). Contrôles factorisés avec le rapport.
+
+## [1.50.0] — 2026-12
+
+### Ajouté
+- **Échanges avec l'extérieur** (Routage & filtrage) : inventaire des interactions des systèmes d'information avec Internet, l'intranet du groupe, les partenaires, les clients, les fournisseurs, les services dans le nuage, les organismes et les supports amovibles. Chaque ligne est rattachée à un SI de la Liste des SI et décrit les données échangées (type, classification, données personnelles), le protocole, le port, la méthode d'échange, la fréquence, les niveaux **D / I / C**, les protections (chiffrement, authentification, traçabilité, règle de la Matrice de flux) et le risque / les mesures.
+- **Risque brut et résiduel** calculés (gravité D / I / C la plus haute × exposition du correspondant, réduit de 15 % par mesure) et deux **synthèses** : par SI et par type de correspondant.
+- **Contrôles** au tableau de bord (échange sans SI, confidentiel non chiffré, Internet sans authentification forte, règle de flux absente, D / I / C non évalués), compteur, feuille Excel « Echanges_Exterieur » (export et import), archivage et sélection comme les autres tables.
+- **Publication `site:echanges`** (charte : objet, schéma) pour WerbEBIOS, WerbRGPD et WerbNIS2 : sans adresse IP, sans port, sans commentaire libre.
+- Guide « Les échanges avec l'extérieur », échanges d'exemple dans la base de démonstration, test `test_echanges.py`.
+
 ## [1.49.0] — 2026-12
 
 ### Ajouté

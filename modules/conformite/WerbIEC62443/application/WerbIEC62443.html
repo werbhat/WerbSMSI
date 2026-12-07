@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbIEC62443 v1.21.1 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbIEC62443 v1.21.2 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbIEC62443</title>
 <meta name="application-name" content="WerbIEC62443">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbIEC62443 v1.21.1 – Développé par @WerbHat">
+<meta name="generator" content="WerbIEC62443 v1.21.2 – Développé par @WerbHat">
 <meta name="description" content="Gestion des exigences de cybersécurité IEC 62443">
 <style>/*! WerbIEC62443 – Développé par @WerbHat */
 :root{
@@ -34,7 +34,7 @@ html,body{margin:0;height:100%}
 body{font:13.5px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 #app{display:grid;grid-template-columns:220px 1fr;grid-template-rows:56px 1fr;height:100vh}
 #topbar{grid-column:1/3;display:flex;align-items:center;gap:16px;padding:0 16px;background:var(--navy-fond);color:#fff}
-.brand{display:flex;align-items:center;gap:10px;min-width:260px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
 .brand small{display:block;opacity:.8;font-size:12px;max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb-status{flex:1;display:flex;gap:8px;align-items:center;font-size:12px;opacity:.95;flex-wrap:wrap}
 .tb-actions{display:flex;gap:6px}
@@ -135,7 +135,7 @@ label.chk-in input{width:auto}
 <body>
 <div id="app">
   <header id="topbar">
-    <div class="brand"><span class="werb-logo"></span><div><strong>WerbIEC62443</strong><small id="tb-project">Aucun projet ouvert</small></div></div>
+    <div class="brand"><span class="werb-logo"></span><div><strong>WerbIEC62443</strong><small id="tb-base">Aucun projet ouvert</small></div></div>
     <div class="tb-status" id="tb-status"></div>
     <span class="werb-verrou" id="werb-verrou"></span>
     <div class="tb-actions" id="tb-actions"></div>
@@ -36413,7 +36413,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbIEC62443";
-  const version = "1.21.1";
+  const version = "1.21.2";
   return {
     id: "werbiec62443",
     produit, version, auteur: "@WerbHat", signature,
@@ -39776,7 +39776,7 @@ WerbSocle.ia.activer({ contexte: () => ({ ecran: view, site: S && S.meta && S.me
 function renderAll() { renderTopbar(); renderNav(); render(); }
 function renderTopbar() {
   document.title = S ? `${S.projet.nom || "Projet"} – ${WERB.produit}` : WERB.produit;
-  $("#tb-project").textContent = S ? `${S.projet.nom || "Projet"}${fileName ? " — " + fileName : ""}` : "Aucun projet ouvert";
+  $("#tb-base").textContent = S ? `${S.projet.nom || "Projet"}${fileName ? " — " + fileName : ""}` : "Aucun projet ouvert";
   const st = [];
   if (user) st.push(`<span class="pill">👤 ${esc(user)}</span>`);
   if (S) {

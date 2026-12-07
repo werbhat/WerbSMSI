@@ -4,22 +4,22 @@
  "famille": "WERBSMSI",
  "meta": {
   "produit": "WerbMap",
-  "appVersion": "1.15.0",
+  "appVersion": "1.49.0",
   "auteur": "@WerbHat",
-  "generateur": "WerbMap v1.15.0 – Développé par @WerbHat",
+  "generateur": "WerbMap v1.49.0 – Développé par @WerbHat",
   "creeLe": "2026-10-22",
-  "modifieLe": "2026-10-30T13:47:48.629Z",
+  "modifieLe": "2026-12-07T16:58:30.448Z",
   "modifiePar": "admin.demo"
  },
  "verrou": null,
  "integrite": {
   "algo": "SHA-256",
-  "precedente": "4988ff61e4d93392b684118b1a535689a158ee8083f4bc53508471cbe7a2172d",
-  "valeur": "8d9b114d6378668fc3f4e3b8e515d9e90c9001993941556a37f2011acd93c8cd"
+  "precedente": "8d9b114d6378668fc3f4e3b8e515d9e90c9001993941556a37f2011acd93c8cd",
+  "valeur": "02326ddc94b99fd226e028802da35218acb8820ab2cc376538975651b5ecf3fb"
  },
  "data": {
-  "version": 5,
-  "savedAt": "2026-10-30T13:47:48.629Z",
+  "version": 6,
+  "savedAt": "2026-12-07T16:58:30.448Z",
   "savedBy": "admin.demo",
   "comptes": [
    {
@@ -2210,6 +2210,39 @@
      "Hypervisor",
      "Laptop"
     ],
+    "typesVM": [
+     "VM Hyper-V",
+     "VM VMware",
+     "VM VMware Workstation",
+     "VM Proxmox",
+     "Docker",
+     "VM KVM / libvirt",
+     "VM Xen / XCP-ng",
+     "VM VirtualBox",
+     "VM Nutanix AHV",
+     "VM Citrix Hypervisor",
+     "VM Oracle VM",
+     "VM Azure",
+     "VM AWS (EC2)",
+     "Conteneur LXC",
+     "Podman",
+     "Kubernetes (pod)"
+    ],
+    "niveauxRaid": [
+     "Aucun (disque seul)",
+     "JBOD",
+     "RAID 0",
+     "RAID 1",
+     "RAID 5",
+     "RAID 6",
+     "RAID 10",
+     "RAID 50",
+     "RAID 60",
+     "RAID 1E",
+     "RAIDZ1 (ZFS)",
+     "RAIDZ2 (ZFS)",
+     "SHR (Synology)"
+    ],
     "abrev": [
      [
       "SRV_",
@@ -3049,6 +3082,8 @@
     }
    ],
    "modeles": {},
+   "archives": {},
+   "largeurs": {},
    "coffrets": [
     {
      "id": "xmvjoh54k8lrnn",
@@ -3306,14 +3341,15 @@
      "mes": "2024-03-15",
      "contrat": "ProSupport 5 ans",
      "cpuInfo": "Xeon Silver 4314",
-     "cpu": "2x16/32",
+     "cpu": "2x16",
      "ram": "256 Go",
-     "disques": "4x 1,92 To SSD",
-     "raid": "RAID 10",
+     "raid": "RAID 10\nDisques : 4x 1,92 To SSD",
      "infoVm": "5 VM",
      "alim": "Double alimentation",
      "specs": "",
-     "comment": ""
+     "comment": "",
+     "threads": "32",
+     "raidCfg": "RAID 10"
     },
     {
      "id": "xmvjoh54lumgwa",
@@ -3334,14 +3370,15 @@
      "mes": "2024-03-15",
      "contrat": "ProSupport 5 ans",
      "cpuInfo": "Xeon Silver 4314",
-     "cpu": "2x16/32",
+     "cpu": "2x16",
      "ram": "256 Go",
-     "disques": "4x 1,92 To SSD",
-     "raid": "RAID 10",
+     "raid": "RAID 10\nDisques : 4x 1,92 To SSD",
      "infoVm": "Secours",
      "alim": "Double alimentation",
      "specs": "",
-     "comment": ""
+     "comment": "",
+     "threads": "32",
+     "raidCfg": "RAID 10"
     },
     {
      "id": "xmvjoh54mfer7p",
@@ -3362,14 +3399,14 @@
      "mes": "2023-09-01",
      "contrat": "",
      "cpuInfo": "i7-12700",
-     "cpu": "12/20",
+     "cpu": "12",
      "ram": "32 Go",
-     "disques": "1 To NVMe",
-     "raid": "",
+     "raid": "Disques : 1 To NVMe",
      "infoVm": "",
      "alim": "Simple",
      "specs": "",
-     "comment": ""
+     "comment": "",
+     "threads": "20"
     },
     {
      "id": "xmvjoh54mtns3a",
@@ -3390,14 +3427,14 @@
      "mes": "2025-01-10",
      "contrat": "",
      "cpuInfo": "i5-1345U",
-     "cpu": "10/12",
+     "cpu": "10",
      "ram": "16 Go",
-     "disques": "512 Go",
-     "raid": "",
+     "raid": "Disques : 512 Go",
      "infoVm": "",
      "alim": "Batterie",
      "specs": "",
-     "comment": "Connexion ponctuelle"
+     "comment": "Connexion ponctuelle",
+     "threads": "12"
     }
    ],
    "vms": [
@@ -3412,15 +3449,15 @@
      "os": "Windows Server 2022",
      "licences": "Datacenter",
      "vos": "21H2",
-     "cpu": "8",
+     "cpu": "",
      "ram": "32",
-     "dd1": "200",
-     "dd2": "500",
      "eth": "1 vNIC VLAN 240",
      "specs": "",
      "arret": "Arrêter la supervision avant",
      "lienDoc": "",
-     "comment": ""
+     "comment": "",
+     "threads": "8",
+     "volumes": "Volume 1 : 200\nVolume 2 : 500"
     },
     {
      "id": "xmvjoh54m0mijo",
@@ -3433,15 +3470,15 @@
      "os": "Windows Server 2022",
      "licences": "Datacenter",
      "vos": "21H2",
-     "cpu": "4",
+     "cpu": "",
      "ram": "16",
-     "dd1": "100",
-     "dd2": "1000",
      "eth": "1 vNIC VLAN 240",
      "specs": "",
      "arret": "",
      "lienDoc": "",
-     "comment": ""
+     "comment": "",
+     "threads": "4",
+     "volumes": "Volume 1 : 100\nVolume 2 : 1000"
     },
     {
      "id": "xmvjoh54mgkuai",
@@ -3454,15 +3491,15 @@
      "os": "Windows Server 2022",
      "licences": "Datacenter",
      "vos": "21H2",
-     "cpu": "2",
+     "cpu": "",
      "ram": "8",
-     "dd1": "100",
-     "dd2": "",
      "eth": "1 vNIC VLAN 260",
      "specs": "",
      "arret": "",
      "lienDoc": "",
-     "comment": ""
+     "comment": "",
+     "threads": "2",
+     "volumes": "Volume 1 : 100"
     },
     {
      "id": "xmvjoh54mcyc5h",
@@ -3475,15 +3512,15 @@
      "os": "Windows Server 2022",
      "licences": "Datacenter",
      "vos": "21H2",
-     "cpu": "2",
+     "cpu": "",
      "ram": "8",
-     "dd1": "100",
-     "dd2": "500",
      "eth": "1 vNIC VLAN 260",
      "specs": "",
      "arret": "",
      "lienDoc": "",
-     "comment": ""
+     "comment": "",
+     "threads": "2",
+     "volumes": "Volume 1 : 100\nVolume 2 : 500"
     },
     {
      "id": "xmvjoh54mbrfow",
@@ -3496,15 +3533,15 @@
      "os": "Debian",
      "licences": "",
      "vos": "12",
-     "cpu": "1",
+     "cpu": "",
      "ram": "2",
-     "dd1": "20",
-     "dd2": "",
      "eth": "1 vNIC VLAN 260",
      "specs": "",
      "arret": "",
      "lienDoc": "",
-     "comment": "Hyperviseur inexistant (exercice)"
+     "comment": "Hyperviseur inexistant (exercice)",
+     "threads": "1",
+     "volumes": "Volume 1 : 20"
     }
    ],
    "ips": [
@@ -4000,6 +4037,190 @@
      "comment2": ""
     }
    ],
+   "echanges": [
+    {
+     "id": "xmxdil7s3ocnd9",
+     "si": "SI Supervision ligne 1",
+     "typeCorr": "Fournisseur / prestataire",
+     "correspondant": "Intégrateur automatismes",
+     "sens": "Les deux",
+     "donnees": "Prise en main à distance des automates et des postes de supervision",
+     "typeDonnees": "Administration à distance",
+     "classif": "Confidentiel",
+     "perso": false,
+     "d": "3",
+     "i": "4",
+     "c": "3",
+     "protocole": "RDP",
+     "port": "443",
+     "methode": "Télémaintenance",
+     "frequence": "À la demande",
+     "chiffre": true,
+     "auth": "Mot de passe + second facteur",
+     "journal": true,
+     "fluxRef": "Admin switchs depuis IT",
+     "risque": "Rebond d'un poste du prestataire vers la production ; modification de programmes d'automates.",
+     "mesures": "Accès ouvert à la demande, session enregistrée, compte nominatif, rebond dédié.",
+     "resp": "Responsable informatique",
+     "contrat": "Contrat de maintenance n° M-2026-04"
+    },
+    {
+     "id": "xmxdil7s5s158w",
+     "si": "SI Supervision ligne 1",
+     "typeCorr": "Autre site du groupe",
+     "correspondant": "Site de NANTES",
+     "sens": "Sortant",
+     "donnees": "Indicateurs de production (cadences, arrêts, qualité)",
+     "typeDonnees": "Données de production / process",
+     "classif": "Interne",
+     "perso": false,
+     "d": "2",
+     "i": "3",
+     "c": "2",
+     "protocole": "OPC UA",
+     "port": "4840",
+     "methode": "VPN site à site",
+     "frequence": "Toutes les 5 minutes",
+     "chiffre": true,
+     "auth": "Certificat / clé",
+     "journal": true,
+     "fluxRef": "",
+     "risque": "Altération des indicateurs remontés au groupe.",
+     "mesures": "Signature des messages, filtrage par adresse.",
+     "resp": "Responsable de production",
+     "contrat": ""
+    },
+    {
+     "id": "xmxdil7s7td4n3",
+     "si": "SI Infrastructure et services IT",
+     "typeCorr": "Internet",
+     "correspondant": "Serveurs de mises à jour de l'éditeur",
+     "sens": "Entrant",
+     "donnees": "Correctifs système et signatures antivirus",
+     "typeDonnees": "Mises à jour, correctifs",
+     "classif": "Public",
+     "perso": false,
+     "d": "2",
+     "i": "4",
+     "c": "1",
+     "protocole": "HTTPS (TLS)",
+     "port": "443",
+     "methode": "Proxy / passerelle",
+     "frequence": "Quotidienne",
+     "chiffre": true,
+     "auth": "Aucune",
+     "journal": true,
+     "fluxRef": "WSUS vers serveurs process",
+     "risque": "Correctif malveillant ou altéré (chaîne d'approvisionnement).",
+     "mesures": "Vérification des signatures, relais interne unique.",
+     "resp": "Technicien IT",
+     "contrat": ""
+    },
+    {
+     "id": "xmxdil7s9km0kz",
+     "si": "SI Infrastructure et services IT",
+     "typeCorr": "Service dans le nuage (SaaS, IaaS)",
+     "correspondant": "Messagerie et collaboration (SaaS)",
+     "sens": "Les deux",
+     "donnees": "Courriels, agendas, documents partagés",
+     "typeDonnees": "Messagerie, documents",
+     "classif": "Confidentiel",
+     "perso": true,
+     "d": "3",
+     "i": "3",
+     "c": "3",
+     "protocole": "HTTPS (TLS)",
+     "port": "443",
+     "methode": "Accès Internet direct",
+     "frequence": "Continue",
+     "chiffre": true,
+     "auth": "Mot de passe",
+     "journal": false,
+     "fluxRef": "",
+     "risque": "Compte compromis : fuite de documents internes.",
+     "mesures": "À prévoir : second facteur obligatoire, journalisation centralisée.",
+     "resp": "Responsable informatique",
+     "contrat": "Contrat de service nuage 2026"
+    },
+    {
+     "id": "xmxdil7sa24rwi",
+     "si": "SI Bureautique du site",
+     "typeCorr": "Administration / organisme",
+     "correspondant": "Organismes sociaux et fiscaux",
+     "sens": "Sortant",
+     "donnees": "Déclarations sociales et paie",
+     "typeDonnees": "Données financières",
+     "classif": "Confidentiel",
+     "perso": true,
+     "d": "2",
+     "i": "3",
+     "c": "3",
+     "protocole": "HTTPS (TLS)",
+     "port": "443",
+     "methode": "Portail web",
+     "frequence": "Mensuelle",
+     "chiffre": true,
+     "auth": "Certificat / clé",
+     "journal": false,
+     "fluxRef": "",
+     "risque": "Divulgation de données de paie.",
+     "mesures": "Certificat sur carte, poste dédié.",
+     "resp": "Responsable informatique",
+     "contrat": ""
+    },
+    {
+     "id": "xmxdil7scdn1i7",
+     "si": "SI Bureautique du site",
+     "typeCorr": "Partenaire",
+     "correspondant": "Cabinet comptable",
+     "sens": "Sortant",
+     "donnees": "Pièces comptables et bilans",
+     "typeDonnees": "Données financières",
+     "classif": "Confidentiel",
+     "perso": false,
+     "d": "1",
+     "i": "3",
+     "c": "3",
+     "protocole": "FTP",
+     "port": "21",
+     "methode": "Transfert de fichiers (SFTP, MFT)",
+     "frequence": "Mensuelle",
+     "chiffre": false,
+     "auth": "Mot de passe",
+     "journal": false,
+     "fluxRef": "",
+     "risque": "Interception des pièces comptables en clair.",
+     "mesures": "À faire : passer en SFTP.",
+     "resp": "Responsable informatique",
+     "contrat": ""
+    },
+    {
+     "id": "xmxdil7sdmmukq",
+     "si": "SI Sûreté (vidéo et contrôle d'accès)",
+     "typeCorr": "Fournisseur / prestataire",
+     "correspondant": "Société de télésurveillance",
+     "sens": "Sortant",
+     "donnees": "Alarmes et flux vidéo sur déclenchement",
+     "typeDonnees": "Données personnelles",
+     "classif": "Confidentiel",
+     "perso": true,
+     "d": "3",
+     "i": "2",
+     "c": "3",
+     "protocole": "VPN IPsec",
+     "port": "500/4500",
+     "methode": "VPN site à site",
+     "frequence": "Sur événement",
+     "chiffre": true,
+     "auth": "Certificat / clé",
+     "journal": true,
+     "fluxRef": "",
+     "risque": "Visionnage des images par un tiers non autorisé.",
+     "mesures": "Tunnel dédié, flux filtrés sur le seul enregistreur.",
+     "resp": "Responsable informatique",
+     "contrat": "Contrat de télésurveillance"
+    }
+   ],
    "proc": [
     {
      "id": "xmvjoh54ue3p7c",
@@ -4224,7 +4445,8 @@
     }
    ],
    "routes": [],
-   "nat": []
+   "nat": [],
+   "etiquettes": {}
   },
   "versions": [
    {
@@ -4271,6 +4493,15 @@
     "comment": "Exemples de fiches SI (Liste des SI) pour la démonstration",
     "changes": 4,
     "hash": "8d9b114d6378668fc3f4e3b8e515d9e90c9001993941556a37f2011acd93c8cd"
+   },
+   {
+    "v": 6,
+    "date": "2026-12-07T16:58:30.448Z",
+    "user": "admin.demo",
+    "nom": "Administrateur DEMO",
+    "comment": "Exemples d'échanges avec l'extérieur pour la démonstration",
+    "changes": 7,
+    "hash": "02326ddc94b99fd226e028802da35218acb8820ab2cc376538975651b5ecf3fb"
    }
   ],
   "journal": [
@@ -4483,6 +4714,76 @@
     "champ": "Création",
     "avant": "",
     "apres": "fiche d'exemple (base de démonstration)"
+   },
+   {
+    "v": 6,
+    "ts": "2026-12-07T16:58:30.435Z",
+    "user": "admin.demo",
+    "obj": "Échange avec l'extérieur",
+    "id": "Intégrateur automatismes – Prise en main à distance des automates et des postes de supervision",
+    "champ": "Création",
+    "avant": "",
+    "apres": "Intégrateur automatismes"
+   },
+   {
+    "v": 6,
+    "ts": "2026-12-07T16:58:30.437Z",
+    "user": "admin.demo",
+    "obj": "Échange avec l'extérieur",
+    "id": "Site de NANTES – Indicateurs de production (cadences, arrêts, qualité)",
+    "champ": "Création",
+    "avant": "",
+    "apres": "Site de NANTES"
+   },
+   {
+    "v": 6,
+    "ts": "2026-12-07T16:58:30.439Z",
+    "user": "admin.demo",
+    "obj": "Échange avec l'extérieur",
+    "id": "Serveurs de mises à jour de l'éditeur – Correctifs système et signatures antivirus",
+    "champ": "Création",
+    "avant": "",
+    "apres": "Serveurs de mises à jour de l'éditeur"
+   },
+   {
+    "v": 6,
+    "ts": "2026-12-07T16:58:30.441Z",
+    "user": "admin.demo",
+    "obj": "Échange avec l'extérieur",
+    "id": "Messagerie et collaboration (SaaS) – Courriels, agendas, documents partagés",
+    "champ": "Création",
+    "avant": "",
+    "apres": "Messagerie et collaboration (SaaS)"
+   },
+   {
+    "v": 6,
+    "ts": "2026-12-07T16:58:30.442Z",
+    "user": "admin.demo",
+    "obj": "Échange avec l'extérieur",
+    "id": "Organismes sociaux et fiscaux – Déclarations sociales et paie",
+    "champ": "Création",
+    "avant": "",
+    "apres": "Organismes sociaux et fiscaux"
+   },
+   {
+    "v": 6,
+    "ts": "2026-12-07T16:58:30.444Z",
+    "user": "admin.demo",
+    "obj": "Échange avec l'extérieur",
+    "id": "Cabinet comptable – Pièces comptables et bilans",
+    "champ": "Création",
+    "avant": "",
+    "apres": "Cabinet comptable"
+   },
+   {
+    "v": 6,
+    "ts": "2026-12-07T16:58:30.445Z",
+    "user": "admin.demo",
+    "obj": "Échange avec l'extérieur",
+    "id": "Société de télésurveillance – Alarmes et flux vidéo sur déclenchement",
+    "champ": "Création",
+    "avant": "",
+    "apres": "Société de télésurveillance"
    }
   ]
  }
