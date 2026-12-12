@@ -4,6 +4,19 @@
 
 ## Non publié
 
+## 0.7.0 (2026-12-12)
+
+Résumé : certificats auto-signés à usage libre et autorité locale, durée de vie réglable du certificat de signature, garde-fou des tests actifs, rapport de conformité pour WerbSMSI. Détail ci-dessous.
+
+### Rapport de conformité (contrat v1 vers WerbSMSI)
+- Nouvel export **Rapport de conformité pour WerbSMSI (*.json)** (GUI : Enregistrer le rapport ; CLI : `-ContractPath <dossier|fichier.json>` avec `-Mode Audit|Apply`) conforme au schéma `werbotharden_rapport` v1 : version de l'outil et signature, bibliothèque (noms, version, empreinte du manifeste, état de signature), profil, mode, date UTC, machine, et par politique : statut normalisé, gravité, impact OT, redémarrage, références. **Sans** utilisateur, session, adresse IP ni valeur courante ; DNS/NTP/Windows Update non exportés ; simulation refusée ; aucun écrasement. Guide 17. 72 auto-tests
+
+### Autorité locale : émission de certificats
+- Onglet « Certificats auto-signés » : champ facultatif « signer avec votre autorité locale » ; `-SigTool issuecert -CaPfx <ac.pfx>`. Nouvelle paire de clés + certificat final (serveur/client TLS, code, courriel) signé par l'autorité (RSA ou ECDSA, indépendamment du type de la clé de l'autorité), SKI/AKI, série aléatoire 128 bits, validité bornée par celle de l'autorité, refus d'une autorité sans clé / expirée / non-CA / pour signer une autre autorité ; sortie `.pfx`, `.cer`, `.pem` et `-chaine.pem`. Guide 16. 71 auto-tests
+
+### Garde-fou des tests actifs
+- Les tests actifs (ping, port, traceroute, protocoles industriels et IT, liaisons) **refusent par défaut toute cible hors plages privées** (IPv4 privées, boucle locale, lien local, IPv6 ULA) ; les noms sont résolus avant le test. Autorisation explicite pour une cible publique : case dans ⚙ Paramètres (confirmation) ou `-AllowExternal` (saisie de `OUI`). SECURITE.md : menace T8 et exigence 6 bis ; guide 03. 70 auto-tests
+
 ### Certificats auto-signés (⚙ Paramètres)
 - Nouvel onglet **Certificats auto-signés** : usage (serveur TLS, client TLS, signature de code, courriel, autorité locale), algorithme (RSA 2048/3072/4096, ECDSA P-256/P-384/P-521), hachage (SHA-256/384/512), mode RSA (PKCS#1 ou PSS), validité, nom, organisation, pays, noms DNS/IP. Sortie : `.pfx` protégé + `.cer` + `.pem` publics ; aucun magasin Windows touché ; simulation par défaut ; refus d'écraser ; SHA-1/MD5 refusés ; PSS refusé pour la signature de code
 - CLI : `-Mode Sig -SigTool gencert` (+ `-CertPurpose -CertAlgo -CertHash -CertPadding -CertDays -CertOrg -CertCountry -CertSan`). Guide 16 ; guide 09 enrichi (fichier ou dossier ? que saisir ?) ; les boutons « ? Guide » s'ouvrent en popup. 69 auto-tests

@@ -296,7 +296,7 @@
       "optionnel": true,
       "autonome": true,
       "depot": "../WerbOTHarden",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "contratDonnees": "1",
       "livrable": "outils/WerbOTHarden",
       "referentiels": "charte/donnees/referentiels_normatifs.json",
