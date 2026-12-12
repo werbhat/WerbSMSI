@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "werbsmsi/werbotharden_plan.v1",
+  "title": "Plan de durcissement (contrat v1) : WerbSMSI vers WerbOTHarden",
+  "description": "Sélection de politiques à appliquer par type de machine, avec exclusions justifiées. Ne contient QUE des identifiants de politiques de la bibliothèque WerbOTHarden : jamais de clé de registre, de commande ni de valeur. WerbOTHarden le charge comme sélection (bibliothèque non signée : confirmation explicite) ; il n'exécute que ce qui figure déjà dans sa bibliothèque vérifiée.",
+  "type": "object",
+  "required": ["format", "schema_version", "emetteur", "date", "cibles"],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "WERBOTHARDEN-PLAN" },
+    "schema_version": { "const": 1 },
+    "emetteur": { "type": "string", "maxLength": 120, "description": "Organisation ou site émetteur (pas de nom de personne)" },
+    "portee": { "type": "string", "maxLength": 60, "description": "Code du site, ou « groupe »" },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "bibliotheque": {
+      "type": "object", "additionalProperties": false,
+      "properties": { "nom": { "type": "string", "maxLength": 80 }, "version_min": { "type": "string", "maxLength": 20 } },
+      "description": "Bibliothèque visée ; un identifiant absent de la bibliothèque chargée est signalé, jamais ignoré en silence"
+    },
+    "cibles": {
+      "type": "array", "minItems": 1, "maxItems": 20,
+      "items": {
+        "type": "object", "required": ["type", "politiques"], "additionalProperties": false,
+        "properties": {
+          "type": { "enum": ["poste", "serveur", "station-controle", "poste-ingenierie", "automate-pc"] },
+          "profil": { "enum": ["safe", "standard", "strict"] },
+          "politiques": { "type": "array", "maxItems": 500, "items": { "type": "string", "pattern": "^(WIN|LNX)-[A-Z]{2,8}-[0-9]{3}$" } },
+          "exclusions": {
+            "type": "array", "maxItems": 100,
+            "items": {
+              "type": "object", "required": ["id", "motif"], "additionalProperties": false,
+              "properties": {
+                "id": { "type": "string", "pattern": "^(WIN|LNX)-[A-Z]{2,8}-[0-9]{3}$" },
+                "motif": { "type": "string", "maxLength": 500 },
+                "echeance": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+                "derogation": { "type": "string", "maxLength": 60, "description": "Référence de la règle et de la dérogation dans WerbSMSI (ex. POL-SUP-05)" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

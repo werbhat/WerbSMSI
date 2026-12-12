@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- WerbMap v1.50.1 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbMap v1.50.3 – Développé par @WerbHat – build décembre 2026 -->
 <!--
   WerbMap – Cartographie VLAN / Adressage IP / Actifs / Flux
   Module « Inventaires ICS » de WerbSMSI (niveau site). Version : sources/src/signature.js.
@@ -21,7 +21,7 @@
 <title>WerbMap</title>
 <meta name="application-name" content="WerbMap">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbMap v1.50.1 – Développé par @WerbHat">
+<meta name="generator" content="WerbMap v1.50.3 – Développé par @WerbHat">
 <meta name="description" content="Cartographie VLAN, adressage IP, actifs et flux d'un site">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230d2238%22/%3E%3Cpath d=%22M6 9h20M6 16h20M6 23h20M11 6v20M21 6v20%22 stroke=%22%23ffd27a%22 stroke-width=%222%22/%3E%3Ccircle cx=%2221%22 cy=%2216%22 r=%223.5%22 fill=%22%238fd16a%22/%3E%3C/svg%3E">
 <style>
@@ -36721,7 +36721,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbMap";
-  const version = "1.50.1";
+  const version = "1.50.3";
   return {
     id: "werbmap",
     produit, version, auteur: "@WerbHat", signature,
@@ -36746,7 +36746,7 @@ console.info(`%c${WERB.produit}%c v${WERB.version} — ${WERB.signature}`, "font
    faire évoluer la version de la charte à la place.
    Prérequis : signature.js chargé avant (objet global WERB). */
 const WerbSocle = Object.freeze((() => {
-  const VERSION = "1.17.0";
+  const VERSION = "1.17.1";
   const FAMILLE = "WERBSMSI";
   const TAILLE_MAX = 20 * 1024 * 1024;
   const prefixe = () => `werb.${WERB.id}.`;
@@ -38186,8 +38186,8 @@ const WerbSocle = Object.freeze((() => {
 body.werb-sans-menu #sidebar{display:none!important}
 body.werb-sans-menu #app{grid-template-columns:1fr!important}
 .werb-bt-i{margin-right:5px}
-/* Nom du site ouvert : bien lisible dans le bandeau (puce claire, texte blanc gras 15 px) ; #tb-base pour la plupart des modules, .werb-site pour WerbMap */
-#tb-base,.werb-site{display:inline-block!important;opacity:1!important;margin-top:3px;padding:2px 12px;border-radius:12px;background:rgba(255,255,255,.2);color:#fff!important;font-size:15px!important;font-weight:700;line-height:1.35;letter-spacing:.2px;max-width:min(56vw,680px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
+/* Nom du site ouvert : bien lisible dans le bandeau, qui reste bleu nuit en thème clair comme en thème sombre (puce sombre cerclée, texte jaune vif gras 15 px, contraste > 8:1) ; #tb-base pour la plupart des modules, .werb-site pour WerbMap */
+#tb-base,.werb-site{display:inline-block!important;opacity:1!important;margin-top:3px;padding:2px 12px;border-radius:12px;background:rgba(0,0,0,.32);box-shadow:inset 0 0 0 1px rgba(255,213,74,.55);color:#ffd54a!important;font-size:15px!important;font-weight:700;line-height:1.35;letter-spacing:.2px;max-width:min(56vw,680px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
 #tb-base:empty,.werb-site:empty,.werb-site[hidden]{display:none!important}
 #tb-base.werb-vide{background:none!important;padding:0!important;font-size:12px!important;font-weight:400!important;opacity:.85!important}
 /* Bandeau standard (audit des bandeaux) : une seule ligne, même fond, titre 15 px, nom du site en puce sous le titre, boutons 13 px */
@@ -40395,6 +40395,9 @@ function renderSmsi(){const E=WerbSocle.espace,L=liaison(),g=E.groupe,ed=can('ed
   ${ec.length>1?`<p><button id="relAppAll"${ed}>Appliquer les ${ec.length} écarts</button></p>`:''}`:'<p class="hint">Aucun relevé importé.</p>'}</div>`;})()}
   <div class="panel"><h3>Publier vers le site</h3><p>${zs.length} zone(s), ${cs.length} conduit(s), ${as.length} actif(s) (TAG, type, famille, zone, libellé, criticité, emplacement, coffret, OS, hyperviseur, fonction, marque, modèle, version firmware, commentaire) et ${sis.length} système(s) d'information (nom, fonction, D / I / C, ID des VLAN, TAG des actifs : WerbEBIOS les reprend comme biens supports), ainsi que ${vls.length} VLAN (ID, nom, réseau, zone, statut, couche : WerbAssets les propose dans les fiches pare-feu et switch), ${cfs.length} coffret(s) (TAG, libellé, niveau, criticité : les baies du brassage de WerbAssets) et les ${fls.length} règle(s) active(s) de la matrice de flux (source et destination par TAG ou nom de réseau, zones, protocole, port, action, pare-feu, justification : WerbCartoSI en tire l'annexe des schémas de flux). Les adresses IP (y compris l'adressage des VLAN et une adresse saisie dans une règle), numéros de série, règles désactivées et le contenu des fiches SI (RACI, saisies) ne sont pas publiés.</p>
   ${pending.length?'<p class="warn">Des modifications ne sont pas enregistrées : enregistre une version avant de publier.</p>':''}
+  <p data-pub-auto><label><input type="checkbox" id="smAuto"${L.autoPub?' checked':''}${ok&&can('admin')?'':' disabled'}> <b>Publier automatiquement après chaque enregistrement</b></label>
+   <span class="hint">Option éteinte par défaut, réservée à l'administrateur (exception à « Publier est une action explicite ») : l'enregistrement d'une version republie sans confirmation, sauf si les contrôles comptent une erreur. Tracée « automatique » au journal ; une erreur de publication n'annule pas l'enregistrement.</span>
+   ${AUTOPUB.le?`<br><span class="${AUTOPUB.ok?'sev-info':'sev-warn'}">Dernière publication automatique (${esc(fmtD(AUTOPUB.le))}) : ${AUTOPUB.ok?'effectuée — ':''}${esc(AUTOPUB.msg)}</span>`:''}</p>
   <button class="pri" id="smPub"${ok&&can('edit')&&!pending.length?'':' disabled'}>Publier dans sites/${esc(L.site||'…')}/publications/werbmap.json</button>
   <h3 style="margin-top:14px">Sans espace WerbSMSI : fichier de publication</h3>
   <p class="hint">Poste isolé, Firefox, espace inaccessible : exporte le même contenu dans un fichier, puis importe-le dans <b>WerbExploitation › Parc & cycle de vie › Actifs du site (WerbMap) › Importer une publication WerbMap…</b>.${pending.length?' Les modifications non enregistrées sont incluses.':''}</p>
@@ -40427,6 +40430,9 @@ function renderSmsi(){const E=WerbSocle.espace,L=liaison(),g=E.groupe,ed=can('ed
     const avant=L.site;delete S.meta.werbsmsi;log('Base','werbsmsi','Intégration WerbSMSI','Site rattaché',avant,'');render();};
   document.querySelectorAll('#s-smsi [data-zs]').forEach(el=>el.onchange=()=>{const code=el.dataset.zs,f=el.dataset.zf,sec=S.meta.zonesSec=S.meta.zonesSec||{},z=sec[code]=sec[code]||{};
     const avant=z[f]||'';z[f]=el.value.trim();if(!z.nom&&!z.slt)delete sec[code];log('Zone de sécurité',code,code,f==='slt'?'SL-T':'Nom publié',avant,el.value.trim());render();});
+  if($('#smAuto'))$('#smAuto').onchange=e=>{if(!can('admin')||!S.meta.werbsmsi)return;const nv=e.target.checked;
+    if(nv&&!confirm("Activer la publication automatique ?\nÀ chaque enregistrement d'une version, la publication vers le site "+L.site+" sera refaite sans confirmation (sauf erreur dans les contrôles).")){e.target.checked=false;return;}
+    log('WerbSMSI','autopub','Publication automatique','Publier à l\'enregistrement',L.autoPub?'oui':'non',nv?'oui':'non');if(nv)S.meta.werbsmsi.autoPub=true;else delete S.meta.werbsmsi.autoPub;render();};
   $('#smPub').onclick=async()=>{if(!confirm(`Publier ${zs.length} zone(s), ${cs.length} conduit(s), ${as.length} actif(s), ${cfs.length} coffret(s) et ${sis.length} SI vers le site ${L.site} ?\nLes modules du site et le groupe pourront les lire.`))return;
     try{const objets={zones:zs.map(({_vlans,...z})=>z),conduits:cs,actifs:as,si:sis,vlans:vls,flux:fls,coffrets:cfs,echanges:ecs};
       const chemin=await E.publier({niveau:'site',site:L.site,objets,utilisateur:USER.login});
@@ -41530,6 +41536,21 @@ async function reloadBase(force){if(MODE!=='fsa'||!HANDLE){alert('Mode télécha
 async function watch(){if(MODE!=='fsa'||!HANDLE||!USER||!DB)return;try{const c=await readRemote();
   if(c.format===FMT&&(c.version||0)>BASEV){banner(`⚠ <b>${esc(c.savedBy)}</b> a enregistré la version ${c.version} le ${fmtD(c.savedAt)}. ${pending.length?'<b>Tes modifications en cours ne pourront pas être enregistrées par-dessus.</b> ':''}<button id="bnR">🔄 Recharger</button>`);$('#bnR').onclick=()=>reloadBase();}}catch(e){}}
 setInterval(watch,60000);window.addEventListener('focus',watch);
+/* Publication automatique (1.50.2) : option de la page Intégration WerbSMSI (éteinte par défaut, réservée à l'administrateur). Après chaque enregistrement réussi, si l'espace
+   est ouvert et la base rattachée à son site, la publication est refaite sans confirmation, sauf si les contrôles comptent une erreur. Tracée « automatique » au journal ;
+   une erreur de publication n'annule jamais l'enregistrement. */
+const AUTOPUB={le:'',ok:null,msg:''};
+async function publierAuto(){const L=liaison(),E=WerbSocle.espace;
+  if(!L.autoPub||!L.site||!E.ouvert||!E.groupe||L.groupeId!==E.groupe.groupeId||!can('edit')||pending.length)return;
+  try{const err=checks().filter(a=>a.s==='err').length;
+    if(err){AUTOPUB.le=new Date().toISOString();AUTOPUB.ok=false;AUTOPUB.msg=`suspendue : ${err} erreur(s) dans les contrôles (Tableau de bord)`;setStatus('Publication automatique suspendue : '+err+' erreur(s) à corriger avant de publier.');return;}
+    const zs=smsiZones(),cs=smsiConduits(),as=smsiActifs(),sis=smsiSI(),vls=smsiVlans(),fls=smsiFlux(),cfs=smsiCoffrets(),ecs=smsiEchanges();
+    const chemin=await E.publier({niveau:'site',site:L.site,objets:{zones:zs.map(({_vlans,...z})=>z),conduits:cs,actifs:as,si:sis,vlans:vls,flux:fls,coffrets:cfs,echanges:ecs},utilisateur:USER.login});
+    const detail=`${zs.length} zone(s), ${cs.length} conduit(s), ${as.length} actif(s), ${sis.length} SI, ${vls.length} VLAN, ${cfs.length} coffret(s), ${ecs.length} échange(s)`;
+    DB.journal.push({v:BASEV,ts:new Date().toISOString(),user:USER.login,obj:'WerbSMSI',id:chemin,champ:'Publication automatique',avant:'',apres:detail});   // rattachée à la version qui vient d'être enregistrée
+    AUTOPUB.le=new Date().toISOString();AUTOPUB.ok=true;AUTOPUB.msg=detail;
+    setStatus('Publication automatique effectuée : '+detail+'.');if(cur==='smsi')render();}
+  catch(e){AUTOPUB.le=new Date().toISOString();AUTOPUB.ok=false;AUTOPUB.msg=e.message;setStatus('Publication automatique impossible : '+e.message);if(cur==='smsi')render();}}
 async function veillePubs(){const L=liaison(),E=WerbSocle.espace;
   if(PUBS_VEILLE||!USER||!DB||!S||!E.ouvert||!L.site||!PUBS_LUES||PUBS_LUES.site!==L.site)return;
   PUBS_VEILLE=true;
@@ -41544,14 +41565,14 @@ window.addEventListener('beforeunload',e=>{if(pending.length){e.preventDefault()
 
 $('#bSave').onclick=async()=>{if(!can('edit'))return;if(!pending.length&&!confirm('Aucune modification en cours. Créer quand même une nouvelle version ?'))return;
   const c=prompt(`Commentaire de la version ${BASEV+1} (obligatoire) :`);if(c==null)return;if(!c.trim()){alert('Le commentaire de version est obligatoire.');return;}
-  try{if(await commit(c.trim())){render();setStatus(`Version ${BASEV} enregistrée`+(MODE==='dl'?' — dépose le fichier téléchargé dans SharePoint en remplaçant l\'ancien':' dans '+FNAME));}}
+  try{if(await commit(c.trim())){render();setStatus(`Version ${BASEV} enregistrée`+(MODE==='dl'?' — dépose le fichier téléchargé dans SharePoint en remplaçant l\'ancien':' dans '+FNAME));await publierAuto();}}
   catch(e){alert('Échec de l\'enregistrement : '+e.message);}};
 $('#bSaveAs').onclick=async()=>{if(!can('edit'))return;
   if(!FSA){alert('Ce navigateur ne permet pas de choisir l\'emplacement : chaque enregistrement télécharge le fichier, à ranger où tu veux.');return;}
   let h;try{h=await showSaveFilePicker({suggestedName:FNAME||('WerbMap_SITE'+WERB.extension),types:JT});}catch(e){return;}
   const c=prompt(`Commentaire de la version ${BASEV+1} (obligatoire) :`,`Enregistrement sous ${h.name}`);if(c==null)return;if(!c.trim()){alert('Le commentaire de version est obligatoire.');return;}
   const avant={HANDLE,FNAME,MODE};HANDLE=h;FNAME=h.name;MODE='fsa';
-  try{if(await commit(c.trim(),true)){render();setStatus(`Version ${BASEV} enregistrée dans ${FNAME} (la base ouverte est désormais ce fichier ; ${avant.FNAME} n'est pas modifié)`);}}
+  try{if(await commit(c.trim(),true)){render();setStatus(`Version ${BASEV} enregistrée dans ${FNAME} (la base ouverte est désormais ce fichier ; ${avant.FNAME} n'est pas modifié)`);await publierAuto();}}
   catch(e){HANDLE=avant.HANDLE;FNAME=avant.FNAME;MODE=avant.MODE;bar();alert('Échec de l\'enregistrement : '+e.message);}};
 $('#bReload').onclick=()=>reloadBase();
 $('#bLock').onclick=()=>lockS('Session verrouillée.');

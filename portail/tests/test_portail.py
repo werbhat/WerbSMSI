@@ -319,6 +319,16 @@ def main() -> int:
         page.wait_for_selector(".badge.b-ko:has-text('EMPREINTE DIFFÉRENTE')")
         check(page.locator(".badge.b-ko").count() == 1, "livrable modifié détecté, les autres restent conformes")
 
+        print("— Outils compagnons")
+        reg_outils = [x for x in json.loads((RACINE / "registre_modules.json").read_text(encoding="utf-8")).get("services", []) if x.get("type") == "outil"]
+        if reg_outils:
+            page.click("#sidebar [data-wnav=compagnons]")
+            carte = page.locator(f"[data-compagnon={reg_outils[0]['id']}]")
+            liv = json.loads((RACINE / reg_outils[0]["livrable"] / "LIVRABLE.json").read_text(encoding="utf-8"))
+            check(carte.count() == 1 and liv["sha256"] in carte.inner_text() and liv["version"] in carte.inner_text(), "outil compagnon : version et empreinte SHA-256 du livrable affichées")
+            check(liv["signe"] or ("NON SIGNÉ" in carte.inner_text() and page.locator(".warnbox:has-text('canal indépendant')").count() == 1), "livrable non signé : mention visible et conseil de vérification")
+            check(hashlib.sha256((RACINE / reg_outils[0]["livrable"] / liv["fichier"]).read_bytes()).hexdigest() == liv["sha256"], "livrable du dépôt conforme à l'empreinte publiée")
+
         print("— Lecture seule hors actions explicites, stockage, erreurs")
         check(page.evaluate(EMPREINTES) == avant, "aucun fichier de l'espace modifié par la consultation")
         check(page.evaluate("localStorage.getItem('werb.werbmap.preference')") == "1", "stockage des autres modules intact")

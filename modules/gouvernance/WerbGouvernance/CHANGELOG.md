@@ -8,6 +8,21 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.29.3] — 2026-12
+
+### Ajouté
+- **Contrôles automatiques « durcissement »** proposés dans l'éditeur de règles (supports amovibles, réseau, comptes, accès distant, journaux, services, système, mises à jour) : la règle est évaluée par WerbExploitation 1.56.0 sur les rapports de conformité de WerbOTHarden ; sans rapport récent, elle n'est jamais « appliquée ».
+
+## [1.29.2] — 2026-12
+
+### Corrigé
+- **Citations IEC 62443-3-3 du catalogue de politiques** : la règle « correctif validé par l'éditeur ou testé » citait SR 2.2 (usage du sans-fil), remplacée par ISO 27001 A.8.8, A.8.32 et NIS2 21.2.e ; les règles « sessions d'administration par bastion journalisées » et « événements de sécurité journalisés » citaient SR 6.1 (accès aux journaux d'audit), remplacée par SR 2.8 (événements journalisés). Les politiques déjà créées dans un espace à partir du catalogue en gardent une copie : à corriger à la main si besoin.
+
+## [1.29.1] — 2026-12
+
+### Modifié
+- **Nom du site ouvert dans le bandeau** : puce sombre cerclée de jaune, texte **jaune vif** gras (contraste supérieur à 8:1), lisible en thème clair comme en thème sombre (le bandeau reste bleu nuit dans les deux). Socle 1.17.1.
+
 ## [1.29.0] — 2026-12
 
 ### Ajouté

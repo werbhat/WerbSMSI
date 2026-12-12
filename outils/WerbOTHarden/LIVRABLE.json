@@ -1,0 +1,12 @@
+{
+  "id": "werbotharden",
+  "produit": "WerbOTHarden",
+  "version": "0.6.0",
+  "fichier": "WerbOTHarden-Win-0.6.0.zip",
+  "sha256": "72382f03927d3bf68c247786bdfc1c6f26777cba86a9536d1e382aff06029e44",
+  "taille": 189030,
+  "signe": true,
+  "mention": "",
+  "contratDonnees": "1",
+  "publieLe": "2026-12-12"
+}

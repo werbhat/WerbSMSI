@@ -5,6 +5,16 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.50.3] — 2026-12
+
+### Modifié
+- **Nom du site ouvert dans le bandeau** : puce sombre cerclée de jaune, texte **jaune vif** gras (contraste supérieur à 8:1), lisible en thème clair comme en thème sombre (le bandeau reste bleu nuit dans les deux). Socle 1.17.1.
+
+## [1.50.2] — 2026-12
+
+### Ajouté
+- **Publication automatique à l'enregistrement** (Intégration WerbSMSI) : option éteinte par défaut, réservée à l'administrateur, avec confirmation à l'activation. Après chaque enregistrement réussi, si l'espace est ouvert et la base rattachée à son site, la publication (zones, conduits, actifs, SI, VLAN, flux, coffrets, échanges) est refaite sans confirmation. Suspendue si les contrôles comptent une erreur ; tracée « Publication automatique » au journal, rattachée à la version enregistrée ; une erreur de publication n'annule jamais l'enregistrement. Le dernier résultat est affiché sur la page.
+
 ## [1.50.1] — 2026-12
 
 ### Amélioré

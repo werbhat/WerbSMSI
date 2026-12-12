@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "name": "dockprotosim",
+  "description": "Services du simulateur DockProtoSim avec ses ports par défaut (.env). À lancer vers l'hôte qui exécute les conteneurs démarrés.",
+  "links": [
+    { "id": "DPS-MODBUS", "title": "Modbus/TCP",              "check": "modbus", "port": 5020, "expect": "open" },
+    { "id": "DPS-S7",     "title": "Siemens S7 (ISO-TSAP)",   "check": "s7",     "port": 102,  "expect": "open" },
+    { "id": "DPS-OPCUA",  "title": "OPC UA",                  "check": "opcua",  "port": 4840, "expect": "open" },
+    { "id": "DPS-NTP",    "title": "NTP",                     "check": "ntp",    "port": 123,  "expect": "open" },
+    { "id": "DPS-HTTP",   "title": "Web HTTP",                "check": "http",   "port": 8080, "expect": "open" },
+    { "id": "DPS-HTTPS",  "title": "Web HTTPS (TLS)",         "check": "tls",    "port": 8443, "expect": "open" },
+    { "id": "DPS-SSH",    "title": "SSH",                     "check": "banner", "port": 2222, "expect": "open" },
+    { "id": "DPS-SFTP",   "title": "SFTP",                    "check": "banner", "port": 2223, "expect": "open" },
+    { "id": "DPS-FTP",    "title": "FTP",                     "check": "banner", "port": 1021, "expect": "open" },
+    { "id": "DPS-SMTP",   "title": "SMTP",                    "check": "banner", "port": 25,   "expect": "open" },
+    { "id": "DPS-LDAP",   "title": "LDAP",                    "check": "tcp",    "port": 389,  "expect": "open" },
+    { "id": "DPS-MQTT",   "title": "MQTT",                    "check": "tcp",    "port": 1883, "expect": "open" },
+    { "id": "DPS-ECHO",   "title": "Écho TCP (socat)",        "check": "tcp",    "port": 7000, "expect": "open" }
+  ]
+}

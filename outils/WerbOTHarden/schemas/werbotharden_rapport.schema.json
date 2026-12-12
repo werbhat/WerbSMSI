@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "werbsmsi/werbotharden_rapport.v1",
+  "title": "Rapport de durcissement WerbOTHarden (contrat v1) : WerbOTHarden vers WerbSMSI",
+  "description": "Fichier de DONNÉES produit par WerbOTHarden (jamais de commande). Lu par WerbExploitation (import, résumé par machine). Contrat de données entre deux produits autonomes : voir docs_build/conception/Audit_integration_WerbOTHarden.md. Aucun nom d'utilisateur, aucune session, aucune adresse IP ni valeur courante de DNS / NTP / Windows Update : ces champs ne font pas partie du contrat et sont ignorés à l'import.",
+  "type": "object",
+  "required": ["format", "schema_version", "outil", "bibliotheque", "profil", "mode", "date", "machine", "resultats"],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "WERBOTHARDEN-RAPPORT" },
+    "schema_version": { "const": 1 },
+    "outil": {
+      "type": "object", "required": ["nom", "version"], "additionalProperties": false,
+      "properties": { "nom": { "const": "WerbOTHarden" }, "version": { "type": "string", "maxLength": 20 }, "signe": { "type": "boolean", "description": "Script signé et de confiance au moment de l'audit" } }
+    },
+    "bibliotheque": {
+      "type": "object", "required": ["nom", "version"], "additionalProperties": false,
+      "properties": {
+        "nom": { "type": "string", "maxLength": 80 },
+        "version": { "type": "string", "maxLength": 20 },
+        "empreinte_manifeste": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "SHA-256 de manifest.json" },
+        "signature": { "enum": ["signee_de_confiance", "signee_emetteur_inconnu", "non_signee", "alteree"] }
+      }
+    },
+    "profil": { "enum": ["safe", "standard", "strict", "personnalise"] },
+    "mode": { "enum": ["Audit", "Apply"], "description": "Rollback et simulation ne sont pas exportés dans le contrat : un rapport de simulation n'est jamais lu comme un état" },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$", "description": "UTC" },
+    "machine": {
+      "type": "object", "required": ["nom"], "additionalProperties": false,
+      "properties": {
+        "nom": { "type": "string", "maxLength": 63, "description": "Nom de machine ; le TAG WerbMap est choisi à l'import" },
+        "systeme": { "type": "string", "maxLength": 120 },
+        "build": { "type": "integer", "minimum": 0, "maximum": 99999 },
+        "type_produit": { "enum": ["workstation", "server"] }
+      }
+    },
+    "resultats": {
+      "type": "array", "maxItems": 500,
+      "items": {
+        "type": "object", "required": ["id", "statut"], "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^(WIN|LNX)-[A-Z]{2,8}-[0-9]{3}$" },
+          "domaine": { "type": "string", "maxLength": 30 },
+          "titre": { "type": "string", "maxLength": 200 },
+          "statut": { "enum": ["conforme", "non_conforme", "applique", "ignore", "erreur"], "description": "ignore = hors périmètre (version de Windows, service absent) : sans objet, jamais « conforme »" },
+          "gravite": { "enum": ["low", "medium", "high", "critical"] },
+          "impact_ot": { "enum": ["none", "low", "medium", "high"] },
+          "redemarrage": { "type": "boolean" },
+          "references": { "type": "array", "maxItems": 20, "items": { "type": "string", "maxLength": 80 } },
+          "detail": { "type": "string", "maxLength": 300 }
+        }
+      }
+    }
+  }
+}

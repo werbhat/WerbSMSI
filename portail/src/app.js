@@ -798,6 +798,19 @@ ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIE
         || `<div class="infobox">Aucun inventaire de modèles dans ce portail (Modeles_docs/modeles.json absent à l'assemblage).</div>`}
       ${autres.length ? `<div class="card"><h2>Autres fichiers des dossiers de modèles</h2><p class="small muted">Présents dans l'espace, absents de l'inventaire : modèles propres au groupe, ou fichiers à ranger.</p><ul>${autres.map(f => `<li class="mono small">${esc(f)}</li>`).join("")}</ul></div>` : ""}`;
   };
+  /* Outils compagnons (charte §5.13) : produits autonomes livrés séparément (WerbOTHarden). Une seule version par outil ; le portail affiche l'empreinte,
+     l'état de signature (un livrable non signé est signalé) et le chemin du livrable dans le dépôt WerbSMSI, sans rien lancer ni télécharger tout seul. */
+  const outilsCompagnons = () => (REG.services || []).filter(x => x.type === "outil");
+  VUES.compagnons = () => `<h1>🧰 Outils compagnons</h1><p class="sub">Produits <b>autonomes</b>, livrés séparément et utilisables sans WerbSMSI. Leur seul lien avec WerbSMSI est un contrat de données (rapport et plan JSON validés par schéma) et les références normatives de WerbReferentiels.</p>
+    ${outilsCompagnons().map(o => { const l = o.livraison;
+      return `<div class="card" data-compagnon="${esc(o.id)}"><h2>${esc(o.produit)} ${l ? esc(l.version) : esc(o.version)} ${l ? badge(l.signe ? "signé" : "NON SIGNÉ", l.signe ? "b-ok" : "b-warn") : badge("non publié", "b-ko")}</h2>
+        <p>${esc(o.description)}</p>
+        ${l ? `${l.signe ? "" : `<div class="warnbox small">${esc(l.mention)}. Vérifiez l'empreinte SHA-256 ci-dessous par un canal indépendant et testez sur une machine de test avant toute application sur une machine de production.</div>`}
+        <table class="t"><tbody><tr><td class="muted" style="width:200px">Livrable</td><td class="mono">${esc(o.livrable)}/${esc(l.fichier)}</td></tr>
+          <tr><td class="muted">SHA-256</td><td class="mono" data-sha>${esc(l.sha256)}</td></tr>
+          <tr><td class="muted">Publié le</td><td>${esc(frDate(l.publieLe))}</td></tr>
+          <tr><td class="muted">Contrat de données</td><td>version ${esc(l.contratDonnees)} (schémas : <code>${esc(o.livrable)}/schemas/</code>)</td></tr></tbody></table>
+        <p class="small muted">Une seule version est conservée dans le dépôt : la plus récente. Procédure de vérification et historique : <code>${esc(o.livrable)}/LISEZMOI.md</code> et <code>CHANGELOG.md</code>. Le livrable est copié vers le poste d'ingénierie puis vers les machines OT (clé USB) ; il n'est jamais lancé depuis le portail.</p>` : `<p class="small muted">Aucun livrable publié.</p>`}</div>`; }).join("")}`;
   VUES.verif = () => {
     const v = P.verif;
     let h = `<h1>🔏 Vérification des modules</h1><p class="sub">Compare l'empreinte SHA-256 de chaque livrable publié à celle enregistrée dans le portail lors de son assemblage.</p>
@@ -857,7 +870,7 @@ ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIE
     MENU.splice(0, MENU.length, { g: "accueil", i: "🏠", l: "Accueil", c: "bleu", t: [["accueil", "Rubriques et modules"], ...(profilEspace() ? [["route", "Ma feuille de route"]] : [])] },
       ...(P.groupe && !attente ? [...(tGroupe.length ? [{ g: "groupe", i: "🏢", l: "Groupe", c: "violet", t: tGroupe }] : []),
         ...(sitesVus.length ? [{ g: "sites", i: "📍", l: "Sites", c: "vert", t: sitesVus.map(s => ["site:" + s.code, s.code]) }] : [])] : []),
-      ...(attente ? [] : [{ g: "outils", i: "🛠️", l: "Outils", c: "orange", t: [...(!E.ouvert || adminEspace() ? [["assistant", "Mise en place"]] : []), ["verif", "Vérifier les modules"], ["modeles", "Modèles de documents"]] },
+      ...(attente ? [] : [{ g: "outils", i: "🛠️", l: "Outils", c: "orange", t: [...(!E.ouvert || adminEspace() ? [["assistant", "Mise en place"]] : []), ["verif", "Vérifier les modules"], ...(outilsCompagnons().length ? [["compagnons", "Outils compagnons"]] : []), ["modeles", "Modèles de documents"]] },
         ...(tAdmin.length ? [{ g: "admin", i: "⚙️", l: "Administration", c: "ardoise", t: tAdmin }] : [])]),
       { g: "aide", i: "❓", l: "Aide", c: "olive", t: [...WerbGuides.entrees().filter(([id]) => guideEnRoute() && id === guideEnRoute().id), ["recueil", "📚 Recueil de tous les guides ↗"], ...WerbGuides.entrees().filter(([id]) => !guideEnRoute() || id !== guideEnRoute().id), ...((window.WERB_MEDIAS || {}).infographie_demarrer ? [["infographie", "Infographie : démarrer"]] : []), ["apropos", "À propos"]] });
     const cnt = Object.fromEntries(sites.filter(s => !(P.sites[s.code] || {}).accessible).map(s => ["site:" + s.code, "🔒"]));

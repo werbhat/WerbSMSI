@@ -1,0 +1,34 @@
+﻿{
+    "version":  "0.6.0",
+    "built_utc":  "2026-12-12T06:05:35.5305472Z",
+    "files":  [
+                  {
+                      "path":  "links/dockprotosim.json",
+                      "sha256":  "AD08FA20EDD1E78849C07EB09A9C59200E6E659AA61CE90BBD344BEE39F6E9AE"
+                  },
+                  {
+                      "path":  "links/segmentation-ot.json",
+                      "sha256":  "EA4817E25DDFDE8831E6A44FABB93C47BD60D85392ED791598BDD9FBAE405B6F"
+                  },
+                  {
+                      "path":  "schema/links.schema.json",
+                      "sha256":  "70A9FA5720307EB7CCE0D2003E68CE2B946B777E36F0F3BDDFA7917E90B97745"
+                  },
+                  {
+                      "path":  "schema/policy.schema.json",
+                      "sha256":  "F1B513CCFFD21D596956B9E98DEA04649FA69EA3615C6A9366B0EF53F83D07EC"
+                  },
+                  {
+                      "path":  "windows/baseline.json",
+                      "sha256":  "E6AF184128161710E3FA74D594E15D79A59E1BFD0C4C8E69B4A6D602A8E67EF5"
+                  },
+                  {
+                      "path":  "windows/hardening-system.json",
+                      "sha256":  "73611FAC66D7DB3E7701E97ACEBF1C43133EADA613CC4C2DD105F35AD59D7A6E"
+                  },
+                  {
+                      "path":  "windows/usb-storage.json",
+                      "sha256":  "289241E52EB109BF23BCBD4BDA8E02FDB06ABBC80260A65446BF43042DFC98AD"
+                  }
+              ]
+}

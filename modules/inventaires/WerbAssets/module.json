@@ -2,7 +2,7 @@
   "charte": "1.0",
   "id": "werbassets",
   "produit": "WerbAssets",
-  "version": "1.30.0",
+  "version": "1.30.1",
   "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
@@ -14,7 +14,7 @@
   "entree": "application/WerbAssets.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "690004e4205d5329f7d2e8806dedccff66ff192625eb5a4bf7d2032990d69810"
+    "valeur": "c402e2febc8982813ba45e26eb95029441018d44b2b684758b0bf2f1a6fc0a32"
   },
   "donnees": {
     "format": "WERBASSETS",

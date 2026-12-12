@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbReferentiels v1.13.0 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbReferentiels v1.13.1 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbReferentiels</title>
 <meta name="application-name" content="WerbReferentiels">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbReferentiels v1.13.0 – Développé par @WerbHat">
+<meta name="generator" content="WerbReferentiels v1.13.1 – Développé par @WerbHat">
 <meta name="description" content="Référentiels cyber par nature d'exigence : réglementation (NIS2, CRA, RGPD), normes (ISO 27001, IEC 62443), guides (ANSSI, NIST) — cartes, correspondances">
 <style>/*! WerbReferentiels – Développé par @WerbHat */
 :root { --navy: #1f3864; --navy-2: #2e5090; --ink: #1d2330; --muted: #5d6676; --line: #dfe3ea; --bg: #f3f5f9; --card: #fff; --rf-trait: #9fb3d6; }
@@ -274,7 +274,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbReferentiels";
-  const version = "1.13.0";
+  const version = "1.13.1";
   return {
     id: "werbreferentiels",
     produit, version, auteur: "@WerbHat", signature,
@@ -295,7 +295,7 @@ console.info(`%c${WERB.produit}%c v${WERB.version} — ${WERB.signature}`, "font
    faire évoluer la version de la charte à la place.
    Prérequis : signature.js chargé avant (objet global WERB). */
 const WerbSocle = Object.freeze((() => {
-  const VERSION = "1.17.0";
+  const VERSION = "1.17.1";
   const FAMILLE = "WERBSMSI";
   const TAILLE_MAX = 20 * 1024 * 1024;
   const prefixe = () => `werb.${WERB.id}.`;
@@ -1735,8 +1735,8 @@ const WerbSocle = Object.freeze((() => {
 body.werb-sans-menu #sidebar{display:none!important}
 body.werb-sans-menu #app{grid-template-columns:1fr!important}
 .werb-bt-i{margin-right:5px}
-/* Nom du site ouvert : bien lisible dans le bandeau (puce claire, texte blanc gras 15 px) ; #tb-base pour la plupart des modules, .werb-site pour WerbMap */
-#tb-base,.werb-site{display:inline-block!important;opacity:1!important;margin-top:3px;padding:2px 12px;border-radius:12px;background:rgba(255,255,255,.2);color:#fff!important;font-size:15px!important;font-weight:700;line-height:1.35;letter-spacing:.2px;max-width:min(56vw,680px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
+/* Nom du site ouvert : bien lisible dans le bandeau, qui reste bleu nuit en thème clair comme en thème sombre (puce sombre cerclée, texte jaune vif gras 15 px, contraste > 8:1) ; #tb-base pour la plupart des modules, .werb-site pour WerbMap */
+#tb-base,.werb-site{display:inline-block!important;opacity:1!important;margin-top:3px;padding:2px 12px;border-radius:12px;background:rgba(0,0,0,.32);box-shadow:inset 0 0 0 1px rgba(255,213,74,.55);color:#ffd54a!important;font-size:15px!important;font-weight:700;line-height:1.35;letter-spacing:.2px;max-width:min(56vw,680px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
 #tb-base:empty,.werb-site:empty,.werb-site[hidden]{display:none!important}
 #tb-base.werb-vide{background:none!important;padding:0!important;font-size:12px!important;font-weight:400!important;opacity:.85!important}
 /* Bandeau standard (audit des bandeaux) : une seule ligne, même fond, titre 15 px, nom du site en puce sous le titre, boutons 13 px */
