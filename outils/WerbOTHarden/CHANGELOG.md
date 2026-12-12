@@ -4,6 +4,24 @@
 
 ## Non publié
 
+## 0.8.0 (2026-12-12)
+
+Résumé : plan de durcissement chargé depuis WerbSMSI, choix politique par politique, repères machine, explorateur de fichiers. Détail ci-dessous.
+
+### Politiques de durcissement : choisir politique par politique (guide 10)
+- **Avant** : l'action appliquait toujours *tout* le profil choisi. **Maintenant** : bouton **☑ Choisir les politiques...** dans la fenêtre principale (actions *Politiques de durcissement* et *Audit complet*). Dialogue à cases à cocher avec, pour **cette machine**, gravité, **impact OT**, redémarrage, profils et **état actuel** (conforme / écart / non applicable) ; départ par profil (safe, standard, strict), « Cocher les écarts » ou « Tout cocher », puis ajustement. La sélection **remplace** le profil pour la session (rien n'est écrit). Une ligne « **Portée** » indique en clair ce qui sera traité.
+- CLI : `-PolicyList` (catalogue + état sur la machine, lecture seule) et `-PolicyIds WIN-USB-001,WIN-NET-010` (Audit / Apply, simulation comprise). Politique choisie hors périmètre de la machine : « non applicable » ; identifiant inconnu : erreur signalée ; plan et sélection : incompatibles ; rapport de conformité : profil « personnalisé ». 75 auto-tests (dont le dialogue réel).
+
+### Repères machine (famille CONFIGURER, guide 19)
+- Nouvelle section **« Repères machine »** : **déployer** (`-NetTool repadd -RepImage <fichier> -RepEvery <min>`) / **retirer** (`repdel`). Remplace le fond d'écran de **tous les utilisateurs** par l'image d'entreprise déposée dans le dossier **`reperes`** voisin du script, avec quatre repères et rien d'autre : **nom de la machine, utilisateur connecté, espace libre du disque système, date et heure du dernier démarrage** (ni IP, ni domaine, ni version).
+- Déploiement unique en administrateur : dossier `C:\ProgramData\WerbOTHarden\Reperes` (image, configuration, script de rendu ; **Utilisateurs en lecture seule**) et tâche planifiée `\WerbOTHarden\WerbOTHarden-Reperes` exécutée **dans la session de chaque utilisateur** (groupe Utilisateurs, droits limités, cachée) : **à l'ouverture de session puis toutes les 60 minutes** (15 à 1440). **Jamais à la demande.** Rendu écrit dans le profil de l'utilisateur ; aucune connexion réseau, aucun composant tiers (PowerShell et System.Drawing seulement, pas de BGInfo).
+- **Explorateur de fichiers** dans la grille : double-clic sur une cellule qui demande un fichier (PROGRAMME, LIAISONS, IMAGE_FOND) ou bouton **📂 Parcourir...**. **IMAGE_FOND vide = l'image déjà déployée est conservée** ; un chemin complet (disque local) est accepté en plus du nom d'un fichier du dossier `reperes`.
+- Moteur : nouveau type d'élément `reperes` (COM `Schedule.Service`, Windows 7 / Server 2008 R2 et suivants) avec audit (image, fréquence, **script altéré**), simulation, sauvegarde de l'installation précédente et **rollback** ; avertissement si une stratégie impose déjà un fond d'écran. Le paquet contient un dossier `reperes` vide avec sa notice. 74 auto-tests (dont XML de tâche validé par le planificateur, droits du dossier, rendu réel d'un aperçu).
+
+### Plan de durcissement (contrat `werbotharden_plan` v1, émis par WerbExploitation 1.57.0)
+- **Charger un plan** : ⚙ Paramètres › Bibliothèque de politiques › *Charger un plan…* (session seulement, rien d'écrit) ou `-PlanPath <fichier.json> -PlanTarget <type>` en ligne de commande. Le plan **sélectionne** des politiques de la bibliothèque pour un type de machine (poste, serveur, station-controle, poste-ingenierie, automate-pc) et un profil ; il ne contient que des identifiants et des exclusions justifiées, jamais de commande ni de valeur.
+- Validation stricte (champs inconnus, identifiants, types, profils, motif de 500 caractères, 256 Ko au plus, version du contrat). **Exclusions justifiées** : « exclu (justifié) » avec motif, échéance et référence de dérogation, ni évaluées ni appliquées ; exclusion échue : la politique s'applique. **Identifiant inconnu de la bibliothèque : signalé** (erreur), jamais ignoré en silence. Plan toujours affiché « NON SIGNÉ ». Sans plan, comportement inchangé. Guide 18 ; 73 auto-tests (nouveau fichier `Plan.ps1`).
+
 ## 0.7.0 (2026-12-12)
 
 Résumé : certificats auto-signés à usage libre et autorité locale, durée de vie réglable du certificat de signature, garde-fou des tests actifs, rapport de conformité pour WerbSMSI. Détail ci-dessous.

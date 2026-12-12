@@ -64,6 +64,8 @@ Une politique déjà approuvée dans la base n'est **jamais modifiée** par l'im
 
 Pour certaines règles, WerbExploitation sait **vérifier automatiquement** l'application sur les registres du site. Dans le tableau des règles, la colonne **Contrôle automatique** rattache la règle à l'un de ces contrôles : tests de restauration des sauvegardes à moins d'un an, MFA des accès depuis l'extérieur, date de fin des accès depuis l'extérieur, revue annuelle des comptes à privilège, matériels et logiciels hors support, certificats expirés. Une règle sans contrôle est évaluée par le site à la main (déclarative).
 
+Les contrôles **Durcissement** (supports amovibles, réseau, comptes, accès distant, journaux, services, système, mises à jour, ou **politiques listées**) s'appuient sur les **rapports de conformité de WerbOTHarden** importés par le site. Pour ces règles, deux champs apparaissent sous le contrôle : la **liste des politiques WerbOTHarden** qui vérifient la règle (identifiants `WIN-USB-001`…, séparés par des virgules ; vide = toute la famille du contrôle ; la liste prime sur la famille) et la **couverture** : *complète* si la configuration de la machine suffit à satisfaire la règle, *partielle* si une preuve organisationnelle reste attendue (analyse d'un support avant usage, par exemple). Sans rapport récent, la règle n'est jamais « appliquée ».
+
 ## 6. Publier pour les sites
 
 **Intégration WerbSMSI › Publier** : seules les règles **actives des politiques approuvées** sont publiées (`groupe:politiques`). Jamais de brouillon, de règle retirée, de commentaire ni de nom de personne. WerbPresta les reprend comme **consignes** des prestataires ; WerbExploitation les reçoit, permet au site d'indiquer où il en est et calcule les contrôles automatiques.

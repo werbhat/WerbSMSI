@@ -1036,13 +1036,13 @@
     "titre": "Politique des supports amovibles et des transferts de fichiers",
     "objet": "Éviter l'introduction de codes malveillants et la fuite de données par les supports amovibles et les transferts de fichiers.",
     "proprietaire": "RSSI groupe",
-    "statut": "brouillon",
+    "statut": "approuvee",
     "version": "1.0",
-    "dateApprobation": "",
+    "dateApprobation": "2026-12-12",
     "approbateur": "Directeur général (fictif)",
-    "prochaineRevue": "",
+    "prochaineRevue": "2027-12-12",
     "creeLe": "2026-09-20",
-    "noteVersion": "",
+    "noteVersion": "Première version approuvée",
     "commentaire": "",
     "portee": {
      "sites": "tous",
@@ -1062,7 +1062,9 @@
       ],
       "portee": [],
       "derogable": false,
-      "controle": "",
+      "controle": "durcissement.usb",
+      "techniques": "",
+      "couverture": "partiel",
       "origine": "modèle:SUP",
       "statut": "active",
       "versionRetrait": ""
@@ -1131,7 +1133,9 @@
       ],
       "portee": [],
       "derogable": true,
-      "controle": "",
+      "controle": "durcissement.liste",
+      "techniques": "WIN-USB-001, WIN-USB-002, WIN-AUT-001, WIN-AUT-002",
+      "couverture": "complet",
       "origine": "modèle:SUP",
       "statut": "active",
       "versionRetrait": ""
@@ -1154,15 +1158,98 @@
       "versionRetrait": ""
      }
     ],
-    "figee": [],
-    "versions": [],
+    "figee": [
+     {
+      "id": "POL-SUP-01",
+      "texte": "Aucun support amovible (clé USB, disque) n'est branché sur un système du site sans analyse préalable par le client.",
+      "nature": "interdit",
+      "niveau": "essentiel",
+      "cibles": "tous",
+      "preuve": "Registre de la station de contrôle",
+      "statut": "active"
+     },
+     {
+      "id": "POL-SUP-02",
+      "texte": "Les supports sont analysés à la station de contrôle avant chaque utilisation sur un système industriel.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "automates",
+      "preuve": "Journal de la station de contrôle",
+      "statut": "active"
+     },
+     {
+      "id": "POL-SUP-03",
+      "texte": "L'usage de supports personnels pour échanger des données professionnelles est interdit.",
+      "nature": "interdit",
+      "niveau": "essentiel",
+      "cibles": "tous",
+      "preuve": "Charte utilisateur signée",
+      "statut": "active"
+     },
+     {
+      "id": "POL-SUP-04",
+      "texte": "Les transferts de fichiers vers les systèmes industriels passent par un point de passage contrôlé et sont tracés.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "reseau",
+      "preuve": "Journaux du point de passage",
+      "statut": "active"
+     },
+     {
+      "id": "POL-SUP-05",
+      "texte": "Les ports USB inutiles sont désactivés ou bloqués sur les postes et serveurs.",
+      "nature": "recommande",
+      "niveau": "essentiel",
+      "cibles": "postes",
+      "preuve": "Configuration de référence",
+      "statut": "active"
+     },
+     {
+      "id": "POL-SUP-06",
+      "texte": "Les supports sont chiffrés lorsqu'ils quittent le site.",
+      "nature": "obligatoire",
+      "niveau": "renforce",
+      "cibles": "tous",
+      "preuve": "Liste des supports autorisés",
+      "statut": "active"
+     }
+    ],
+    "versions": [
+     {
+      "version": "1.0",
+      "date": "2026-12-12",
+      "par": "Prénom NOM (fictif)",
+      "commentaire": "Première version approuvée",
+      "ajoutees": 6,
+      "modifiees": 0,
+      "retirees": 0,
+      "total": 6
+     }
+    ],
     "doc": {
      "lien": {
-      "type": "",
-      "valeur": ""
+      "type": "https",
+      "valeur": "https://intranet.exemple/smsi/politiques/POL-003_SUP_v1.0.pdf"
      },
-     "empreinte": null,
-     "historique": []
+     "empreinte": {
+      "sha256": "3c1f5a8e0b7d94c2a6e1f0d8b5c3a79e24f6d1b08a5c7e93f2d4b6a8c0e1f357",
+      "taille": 161792,
+      "le": "2026-12-12T09:00:00Z",
+      "version": "1.0",
+      "source": "poste"
+     },
+     "historique": [
+      {
+       "date": "2026-12-12T09:00:00Z",
+       "evenement": "Document de la politique lié",
+       "version": "1.0",
+       "precedente": "",
+       "par": "Prénom NOM (fictif)",
+       "approbateur": "",
+       "commentaire": "",
+       "fichier": "https://intranet.exemple/smsi/politiques/POL-001_SAU_v1.0.pdf"
+      }
+     ]
     }
    }
   ]

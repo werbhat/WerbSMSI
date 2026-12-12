@@ -145,7 +145,7 @@
       "chemin": "modules/gouvernance/WerbGouvernance",
       "depot": "../WerbGouvernance",
       "etat": "publie",
-      "version": "1.29.3",
+      "version": "1.29.4",
       "etape": "gouverner"
     },
     {
@@ -225,7 +225,7 @@
       "chemin": "modules/exploitation/WerbExploitation",
       "depot": "../WerbExploitation",
       "etat": "publie",
-      "version": "1.56.0",
+      "version": "1.57.0",
       "etape": "controler"
     },
     {
@@ -296,7 +296,7 @@
       "optionnel": true,
       "autonome": true,
       "depot": "../WerbOTHarden",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "contratDonnees": "1",
       "livrable": "outils/WerbOTHarden",
       "referentiels": "charte/donnees/referentiels_normatifs.json",

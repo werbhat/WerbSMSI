@@ -459,6 +459,155 @@
     "controle": "",
     "source": "werbgouvernance",
     "majLe": "2026-12-06"
+   },
+   {
+    "id": "POL-SUP-01",
+    "politique": "POL-003",
+    "code": "SUP",
+    "titrePolitique": "Politique des supports amovibles et des transferts de fichiers",
+    "version": "1.0",
+    "approuveLe": "2026-12-12",
+    "proprietaire": "RSSI groupe",
+    "texte": "Aucun support amovible (clé USB, disque) n'est branché sur un système du site sans analyse préalable par le client.",
+    "nature": "interdit",
+    "niveau": "essentiel",
+    "cibles": "tous",
+    "tousSites": true,
+    "sites": [],
+    "preuve": "Registre de la station de contrôle",
+    "references": [
+     "ISO27001:A.7.10",
+     "IEC62443-3-3:SR 3.2"
+    ],
+    "derogable": false,
+    "controle": "durcissement.usb",
+    "source": "werbgouvernance",
+    "majLe": "2026-12-12",
+    "techniques": [],
+    "couverture": "partiel"
+   },
+   {
+    "id": "POL-SUP-02",
+    "politique": "POL-003",
+    "code": "SUP",
+    "titrePolitique": "Politique des supports amovibles et des transferts de fichiers",
+    "version": "1.0",
+    "approuveLe": "2026-12-12",
+    "proprietaire": "RSSI groupe",
+    "texte": "Les supports sont analysés à la station de contrôle avant chaque utilisation sur un système industriel.",
+    "nature": "obligatoire",
+    "niveau": "essentiel",
+    "cibles": "automates",
+    "tousSites": true,
+    "sites": [],
+    "preuve": "Journal de la station de contrôle",
+    "references": [
+     "IEC62443-3-3:SR 3.2"
+    ],
+    "derogable": true,
+    "controle": "",
+    "source": "werbgouvernance",
+    "majLe": "2026-12-12"
+   },
+   {
+    "id": "POL-SUP-03",
+    "politique": "POL-003",
+    "code": "SUP",
+    "titrePolitique": "Politique des supports amovibles et des transferts de fichiers",
+    "version": "1.0",
+    "approuveLe": "2026-12-12",
+    "proprietaire": "RSSI groupe",
+    "texte": "L'usage de supports personnels pour échanger des données professionnelles est interdit.",
+    "nature": "interdit",
+    "niveau": "essentiel",
+    "cibles": "tous",
+    "tousSites": true,
+    "sites": [],
+    "preuve": "Charte utilisateur signée",
+    "references": [
+     "ISO27001:A.7.10"
+    ],
+    "derogable": true,
+    "controle": "",
+    "source": "werbgouvernance",
+    "majLe": "2026-12-12"
+   },
+   {
+    "id": "POL-SUP-04",
+    "politique": "POL-003",
+    "code": "SUP",
+    "titrePolitique": "Politique des supports amovibles et des transferts de fichiers",
+    "version": "1.0",
+    "approuveLe": "2026-12-12",
+    "proprietaire": "RSSI groupe",
+    "texte": "Les transferts de fichiers vers les systèmes industriels passent par un point de passage contrôlé et sont tracés.",
+    "nature": "obligatoire",
+    "niveau": "essentiel",
+    "cibles": "reseau",
+    "tousSites": true,
+    "sites": [],
+    "preuve": "Journaux du point de passage",
+    "references": [
+     "ISO27001:A.8.20",
+     "IEC62443-3-3:SR 5.1"
+    ],
+    "derogable": true,
+    "controle": "",
+    "source": "werbgouvernance",
+    "majLe": "2026-12-12"
+   },
+   {
+    "id": "POL-SUP-05",
+    "politique": "POL-003",
+    "code": "SUP",
+    "titrePolitique": "Politique des supports amovibles et des transferts de fichiers",
+    "version": "1.0",
+    "approuveLe": "2026-12-12",
+    "proprietaire": "RSSI groupe",
+    "texte": "Les ports USB inutiles sont désactivés ou bloqués sur les postes et serveurs.",
+    "nature": "recommande",
+    "niveau": "essentiel",
+    "cibles": "postes",
+    "tousSites": true,
+    "sites": [],
+    "preuve": "Configuration de référence",
+    "references": [
+     "ISO27001:A.8.9"
+    ],
+    "derogable": true,
+    "controle": "durcissement.liste",
+    "source": "werbgouvernance",
+    "majLe": "2026-12-12",
+    "techniques": [
+     "WIN-USB-001",
+     "WIN-USB-002",
+     "WIN-AUT-001",
+     "WIN-AUT-002"
+    ],
+    "couverture": "complet"
+   },
+   {
+    "id": "POL-SUP-06",
+    "politique": "POL-003",
+    "code": "SUP",
+    "titrePolitique": "Politique des supports amovibles et des transferts de fichiers",
+    "version": "1.0",
+    "approuveLe": "2026-12-12",
+    "proprietaire": "RSSI groupe",
+    "texte": "Les supports sont chiffrés lorsqu'ils quittent le site.",
+    "nature": "obligatoire",
+    "niveau": "renforce",
+    "cibles": "tous",
+    "tousSites": true,
+    "sites": [],
+    "preuve": "Liste des supports autorisés",
+    "references": [
+     "ISO27001:A.8.24"
+    ],
+    "derogable": true,
+    "controle": "",
+    "source": "werbgouvernance",
+    "majLe": "2026-12-12"
    }
   ]
  }

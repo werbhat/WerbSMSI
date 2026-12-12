@@ -8,6 +8,11 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.29.4] — 2026-12
+
+### Ajouté
+- **Table de correspondance règle → politiques techniques** dans l'éditeur de règles (règle à contrôle « durcissement ») : liste facultative d'identifiants de politiques WerbOTHarden (vide = toute la famille du contrôle) et **couverture** (complète ou partielle : une preuve organisationnelle reste attendue). Publiées avec la règle (`groupe:politiques`, champs `techniques` et `couverture`), évaluées par WerbExploitation 1.57.0 ; nouveau contrôle « Durcissement : politiques listées pour cette règle ».
+
 ## [1.29.3] — 2026-12
 
 ### Ajouté
