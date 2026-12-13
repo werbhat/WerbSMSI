@@ -148,7 +148,7 @@ def main() -> int:
         check(visible("#caLogin"), "après la création : création du compte administrateur")
         base_json = json.loads(pg.evaluate(LIRE, "SMSI/SMSI_GID/werbsmsi.groupe.json"))
         par = base_json["data"].get("parametres", {})
-        check(par.get("profil") == "neophyte" and len(par.get("modulesMasques", [])) == 10 and "werbmap" not in par["modulesMasques"] and "werbpentest" in par["modulesMasques"],
+        check(par.get("profil") == "neophyte" and len(par.get("modulesMasques", [])) == 11 and "werbexploitad" in par["modulesMasques"] and "werbmap" not in par["modulesMasques"] and "werbpentest" in par["modulesMasques"],
               f"werbsmsi.groupe.json : profil {par.get('profil')}, {len(par.get('modulesMasques', []))} modules masqués")
         check(base_json["data"]["sites"][0]["code"] == "LYON", "premier site LYON créé")
         lan = par.get("lancement", {})
@@ -163,7 +163,7 @@ def main() -> int:
         pg.click("#sidebar [data-wnav=accueil]"); pg.wait_for_timeout(300)
         check(pg.locator("#main .tile").count() == 7 and pg.locator("[data-parcours-espace]").count() == 1, "accueil : 7 modules affichés et rappel du parcours")
         pg.click("#sidebar [data-wnav=parametres]"); pg.wait_for_timeout(300)
-        check(pg.locator("input.pmod:not(:checked)").count() == 10, "Paramètres : 10 modules décochés, réaffichables")
+        check(pg.locator("input.pmod:not(:checked)").count() == 11, "Paramètres : 11 modules décochés, réaffichables")
 
         print("Fermeture de l'espace et accès complet")
         pg.click("[data-act=fermer]"); pg.wait_for_timeout(500)

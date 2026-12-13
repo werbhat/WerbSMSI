@@ -2,7 +2,7 @@
   "charte": "1.0",
   "id": "werbreferentiels",
   "produit": "WerbReferentiels",
-  "version": "1.13.1",
+  "version": "1.13.2",
   "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
@@ -14,7 +14,7 @@
   "entree": "application/WerbReferentiels.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "f28cb7c53c69650384734314e6509dfa3a3d12843441fa3533499acf61d6d767"
+    "valeur": "cb9bcbd70a890c1a2fca9b1f507698d6bcd8e4e501fe93c85dd05570045d47f8"
   },
   "echanges": {
     "publie": [],

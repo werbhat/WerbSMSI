@@ -153,7 +153,7 @@
       "chemin": "modules/gouvernance/WerbReferentiels",
       "depot": "../WerbReferentiels",
       "etat": "publie",
-      "version": "1.13.1",
+      "version": "1.13.2",
       "etape": "gouverner"
     },
     {
@@ -275,6 +275,14 @@
       "etat": "publie",
       "version": "1.11.1",
       "etape": "competences"
+    },
+    {
+      "id": "werbexploitad",
+      "chemin": "modules/exploitation/WerbExploitAD",
+      "depot": "../WerbExploitAD",
+      "etat": "publie",
+      "version": "0.1.0",
+      "etape": "controler"
     }
   ],
   "services": [
@@ -296,13 +304,29 @@
       "optionnel": true,
       "autonome": true,
       "depot": "../WerbOTHarden",
-      "version": "0.8.0",
+      "version": "0.8.1",
       "contratDonnees": "1",
       "livrable": "outils/WerbOTHarden",
       "referentiels": "charte/donnees/referentiels_normatifs.json",
       "description": "Outil compagnon de durcissement des machines OT isolées (PowerShell, hors ligne, sans Active Directory). Autonome : aucun lien de code avec WerbSMSI. Seul lien : un contrat de données (rapport et plan, schémas dans charte/schemas) et les références normatives exportées de WerbReferentiels, vérifiées par charte/outils/referentiels_normatifs.py.",
       "etat": "publie",
       "signe": true
+    },
+    {
+      "id": "werbadharden",
+      "produit": "WerbADHarden",
+      "type": "outil",
+      "optionnel": true,
+      "autonome": true,
+      "depot": "../WerbADHarden",
+      "version": "0.1.0",
+      "contratDonnees": "1",
+      "livrable": "outils/WerbADHarden",
+      "description": "Outil compagnon des annuaires Active Directory (PowerShell 5.1, RSAT, hors ligne) : audit (31 indicateurs), administration encadrée des comptes, catalogue de GPO de durcissement et sauvegardes de GPO. Autonome : aucun lien de code avec WerbSMSI. Seul lien : deux contrats de données (rapport d'audit et index des sauvegardes de GPO, schémas dans charte/schemas) lus par le module WerbExploitAD. Validé sur données simulées : essai sur un domaine de test requis avant la production.",
+      "etat": "publie",
+      "signe": true,
+      "manifeste": "catalog/gpo/manifest.json",
+      "resume": "annuaire Active Directory : audit, administration encadrée, catalogue et sauvegardes de GPO ; PowerShell 5.1 et RSAT, hors ligne"
     }
   ]
 }

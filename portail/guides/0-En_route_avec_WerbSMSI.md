@@ -208,6 +208,7 @@ Le même trajet vaut pour tous les modules : seuls **le dossier** et **la fin du
 | WerbExploitation | `groupe/exploitation/` | `sites/<CODE>/exploitation/` | `.werbexploitation.json` |
 | WerbRecette | — | `sites/<CODE>/exploitation/` | `.werbrecette.json` |
 | WerbPentest | — | `sites/<CODE>/exploitation/` | `.werbpentest.json` |
+| WerbExploitAD | — | `sites/<CODE>/exploitation/` | `.werbexploitad.json` |
 | WerbPCR | — | `sites/<CODE>/continuite/` | `.werbpcr.json` |
 | WerbVeille | `groupe/continuite/` | `sites/<CODE>/continuite/` | `.werbveille.json` |
 | WerbAcademie | `groupe/continuite/` | — | `.werbacademie.json` |

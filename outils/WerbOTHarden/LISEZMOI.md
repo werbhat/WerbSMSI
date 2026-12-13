@@ -1,5 +1,5 @@
 <!-- WerbOTHarden – Développé par @WerbHat -->
-# WerbOTHarden 0.8.0 : livrable
+# WerbOTHarden 0.8.1 : livrable
 
 Outil compagnon **autonome** de WerbSMSI (durcissement de machines OT isolées, PowerShell, hors ligne). Il fonctionne sans WerbSMSI ; le seul lien est un contrat de données (`schemas/`).
 
@@ -7,14 +7,14 @@ Livrable signé : le script et le manifeste des politiques portent une signature
 
 | | |
 |---|---|
-| Fichier | `WerbOTHarden-Win-0.8.0.zip` |
-| SHA-256 | `aa3be074b7d577718677a8739af4fc454ee128f79fe779647f0b10b1d23af316` |
-| Publié le | 2026-12-12 |
+| Fichier | `WerbOTHarden-Win-0.8.1.zip` |
+| SHA-256 | `caa4635908f02fae5f163311a4c963b833ac517fa14ed98107492040dda5fb7c` |
+| Publié le | 2026-12-13 |
 
 ## Vérifier l'empreinte
 
 ```powershell
-(Get-FileHash .\WerbOTHarden-Win-0.8.0.zip -Algorithm SHA256).Hash.ToLower()
+(Get-FileHash .\WerbOTHarden-Win-0.8.1.zip -Algorithm SHA256).Hash.ToLower()
 # à comparer avec la ligne de SHA256SUMS et avec l'empreinte affichée dans le portail WerbSMSI (Outils › Outils compagnons)
 ```
 

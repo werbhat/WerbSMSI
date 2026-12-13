@@ -4,6 +4,17 @@
 
 ## Non publié
 
+## 0.8.1 (2026-12-13)
+
+Résumé : rapports avec preuves (nom horodaté, empreintes, boutons d'enregistrement), contrôle des traces, lanceur administrateur. Détail ci-dessous.
+
+### Rapports : preuves, nom horodaté, zéro trace (guide 20)
+- **`-ReportPath <dossier>`** écrit `<MACHINE>_<mode>_<aaaammjj-hhmmss>.html/.json/.csv` (ou `<base>_<horodatage>` si une base est donnée) ; un rapport n'en écrase **jamais** un autre (suffixe `-2`, `-3`). Interface : nom proposé daté à la seconde.
+- **Empreintes** : `<nom>.sha256` (SHA-256 des trois fichiers, format `sha256sum`) ; vérification par `-Mode Sig -SigTool verify -SignPath <fichier.sha256>` (identique / ALTÉRÉ / absent). Le JSON contient un bloc **`preuve`** : outil et version, signature du script et de la bibliothèque (empreinte du manifeste), date UTC, mode, simulation, administrateur.
+- **Traces** : *Maintenance › Vérifier les traces laissées* et `-Mode Traces` (lecture seule : dossier temporaire de la session, restes d'anciennes sessions `%TEMP%\oth_*`, journaux/états/rapports du dossier de données) ; *Effacer les traces locales* supprime aussi les anciens dossiers temporaires (de plus de 15 minutes, hors session). La console confirme « Zéro trace : dossier temporaire jamais créé ».
+- **Rapport HTML** : boutons **💾 Enregistrer une copie (HTML)** et **💾 Enregistrer les données (JSON)** (noms horodatés, SHA-256 de la copie affiché ; copie sans bandeau ; masqués à l'impression ; thème clair et sombre) ; données du rapport incorporées en JSON (`<` et `&` échappés), lues par `JSON.parse` seulement ; écrit dans le dossier de téléchargements du navigateur, donc hors zéro trace (à la demande de l'utilisateur).
+- **Lanceur** `Lancer-WerbOTHarden.cmd` / `.ps1` (dans le paquet, `.ps1` signé) : administrateur (UAC) et `ExecutionPolicy Bypass` **limité au processus**, refus d'un script modifié après sa signature, confirmation s'il n'est pas signé, `-SansAdmin`, jamais de `Set-ExecutionPolicy`. 78 auto-tests.
+
 ## 0.8.0 (2026-12-12)
 
 Résumé : plan de durcissement chargé depuis WerbSMSI, choix politique par politique, repères machine, explorateur de fichiers. Détail ci-dessous.

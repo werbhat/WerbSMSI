@@ -4,6 +4,11 @@ Toutes les évolutions notables de WerbReferentiels sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), numérotation [SemVer](https://semver.org/lang/fr/).
 
 
+## [1.13.2] — 2026-12
+
+### Modifié
+- **Référence croisée** régénérée (`werb_charte.py exigences`) après la publication du module **WerbExploitAD** (suivi Active Directory), qui ne cite aucun référentiel : liste des modules à jour, aucun changement de contenu des référentiels.
+
 ## [1.13.1] — 2026-12
 
 ### Modifié
