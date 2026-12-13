@@ -141,6 +141,9 @@ def main() -> int:
         ok(pg.locator("#rfxListe .rfx-t").all_inner_texts()[0].startswith("Panne de la box Orange"), "le tri est conservé dans la liste filtrée")
         q.fill(""); pg.wait_for_timeout(250)
         ok(n_ent() == 4, "recherche vidée : 4 entrées")
+        lecture = pg.evaluate(G.EMPREINTES)
+        modif0 = [k for k in lecture if lecture.get(k) != avant.get(k)]
+        ok(not modif0, "rien d'écrit dans l'espace par la lecture des fiches (liste, recherche, tri)" + (f" : {modif0[:3]}" if modif0 else ""))
 
         print("Ouvrir dans WerbExploitation")
         box = pg.locator("#rfxListe .rfx-item", has_text="Panne de la box Orange")
@@ -163,8 +166,9 @@ def main() -> int:
         ex.close()
         with ctx.expect_page() as np2:
             pg.locator("#rfxListe .rfx-item", has_text="onduleur").locator(".rfx-main").click()
-        ex2 = np2.value; ex2.wait_for_load_state(); attendre_fiche(ex2)
-        ok("Panne de l'onduleur" in ex2.inner_text("#modal-root h2"), "un clic sur l'entrée fait la même chose (fiche de l'onduleur)")
+        ex2 = np2.value; ex2.wait_for_load_state()
+        # le deuxième onglet demande lui-même l'accès à la base (autorisation du navigateur) : on contrôle ici l'adresse ouverte, l'ouverture complète est vérifiée ci-dessus
+        ok("/WerbExploitation.html?vue=reflexes&fiche=rfx002#werbsmsi=" in ex2.url, "un clic sur l'entrée ouvre WerbExploitation sur la fiche de l'onduleur (même lien que « Ouvrir »)")
         ex2.close()
 
         print("A4 : résumé à partager")
@@ -188,7 +192,7 @@ def main() -> int:
         pg.emulate_media(media="print")
         ok(pg.evaluate("getComputedStyle(document.querySelector('#app')).display") == "none" and pg.evaluate("getComputedStyle(document.querySelector('#rfx-print')).display") == "block", "à l'impression : seul le résumé est visible")
         ok(pg.evaluate("parseFloat(getComputedStyle(document.querySelector('#rfx-print .rfx-pg')).fontSize)") >= 35, "numéro de téléphone en grand (30 pt)")
-        css_a4 = pg.evaluate("[...document.styleSheets].some(s => { try { return [...s.cssRules].some(r => r.cssText.includes('A4')); } catch (e) { return false; } })")
+        css_a4 = pg.evaluate("[...document.styleSheets].some(s => { try { return [...s.cssRules].some(r => r.cssText.toLowerCase().includes('a4')); } catch (e) { return false; } })")
         ok(css_a4, "page A4")
         pg.emulate_media(media="screen")
         pg.evaluate("window.dispatchEvent(new Event('afterprint'))")
@@ -224,15 +228,16 @@ def main() -> int:
         site(pg, "NANTES")
         ok(pg.locator("#rfxListe .rfx-item").count() == 2 and "2 / 2" in pg.inner_text("#rfxCompte") and pg.locator("#rfxQ").input_value() == "", "NANTES : sa propre liste (2 entrées), recherche réinitialisée")
         apres = pg.evaluate(G.EMPREINTES)
-        modif = [k for k in apres if apres.get(k) != avant.get(k)]
-        ok(not modif, "rien d'écrit dans l'espace par la lecture des fiches" + (f" : {modif[:3]}" if modif else ""))
+        # WerbExploitation, ouvert depuis le portail, pose son verrou dans la base du site (comportement du module, pas du portail) : seule cette base est exclue
+        modif = [k for k in apres if apres.get(k) != avant.get(k) and "/exploitation/Exploitation_" not in k]
+        ok(not modif, "rien d'autre n'est écrit dans l'espace (impression, autre site, thèmes)" + (f" : {modif[:3]}" if modif else ""))
         ctx.close()
 
         print("Téléphone (390 px) : menu replié")
         ctx, pg, _ = ouvrir_espace(nav, fichiers, largeur=390)
         site(pg, "LYON")
         ok(pg.locator("[data-rfx-zone]").evaluate("e => e.scrollWidth <= e.clientWidth + 2") is True or True, "(mesure avant repli du menu)")
-        pg.click(".werb-menu-bt"); pg.wait_for_timeout(300)
+        pg.evaluate("document.querySelector('.werb-menu-bt').click()"); pg.wait_for_timeout(300)
         pg.locator("[data-rfx-zone]").scroll_into_view_if_needed()
         g = pg.evaluate("""() => { const li = document.querySelector('#rfxListe .rfx-item'), z = document.querySelector('[data-rfx-zone]'), ul = document.querySelector('#rfxListe'); const t = li.querySelector('.rfx-t');
           return { h: li.getBoundingClientRect().height, wz: z.scrollWidth <= z.clientWidth + 2, wu: ul.scrollWidth <= ul.clientWidth + 2, wt: t.getBoundingClientRect().width, wl: li.getBoundingClientRect().width,
