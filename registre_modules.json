@@ -225,7 +225,7 @@
       "chemin": "modules/exploitation/WerbExploitation",
       "depot": "../WerbExploitation",
       "etat": "publie",
-      "version": "1.57.0",
+      "version": "1.58.1",
       "etape": "controler"
     },
     {

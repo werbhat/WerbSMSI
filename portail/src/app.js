@@ -545,6 +545,73 @@
       }).join("")}</tbody></table></div>`;
   }
 
+  /* ===================================================== fiches réflexes du site (1.32.0) */
+  /* Cas d'urgence publiés par WerbExploitation (site:reflexes, à l'initiative du site) : une MINI-LISTE compacte (deux lignes par entrée, hauteur maximale, défilement dans son cadre),
+     filtrée par la recherche sur tous les champs publiés. Les détails se lisent dans WerbExploitation : « Ouvrir » (ou un clic sur l'entrée) ouvre la fiche sur la base du site ;
+     « A4 » imprime un RÉSUMÉ de l'essentiel, à partager aux équipes (jamais le contrat, le complémentaire ni la note interne). Lecture seule : rien n'est écrit. */
+  const RFX = { site: "", q: "" };
+  const RFX_VERIF_J = 180;   // seuil par défaut : le réglage du site (Référentiels de WerbExploitation) n'est pas publié
+  const rfxNeg = r => r.dernierTestRes === "Sans réponse" || r.dernierTestRes === "Numéro erroné";
+  const rfxJours = d => /^\d{4}-\d{2}-\d{2}$/.test(d || "") ? Math.floor((Date.parse(d) - Date.parse(new Date().toISOString().slice(0, 10))) / 86400000) : null;
+  const rfxBr = v => esc(v).replace(/\r?\n/g, "<br>");
+  const rfxPrio = r => { const m = String(r.priorite || "").match(/^P([1-3])/); return m ? Number(m[1]) : 0; };
+  // Signal « à revérifier » écrit en texte (la couleur n'est jamais le seul signal) : numéro jamais vérifié, vérification ancienne ou test d'appel négatif
+  function rfxFlag(r) {
+    if (rfxNeg(r)) return "test d'appel négatif";
+    const n = rfxJours(r.verifieLe);
+    return n === null || -n > RFX_VERIF_J ? "à revérifier" : "";
+  }
+  const rfxTri = (a, b) => (rfxPrio(a) || 9) - (rfxPrio(b) || 9) || String(a.categorie || "").localeCompare(String(b.categorie || ""), "fr") || String(a.titre || "").localeCompare(String(b.titre || ""), "fr");
+  const rfxTexte = r => [r.titre, r.priorite, r.categorie, r.telephone, r.astreinte, r.contactWeb, r.horaires, r.casPris, r.casNon, r.contournement, r.conduite, r.infosSupport, r.motsCles, r.fournisseur, r.contrat, r.delai, r.escalade,
+    r.piecesJointes, (r.siImpactes || []).join(" "), r.apresIncident, r.coutHors, (r.fichesLiees || []).join(" "), r.commentaire, r.tag].join(" ").toLowerCase();
+  const rfxFiltrees = code => { const m = RFX.q.trim().toLowerCase().split(/\s+/).filter(Boolean); return objetsSite(code, "reflexes").filter(r => String(r.titre || "").trim() && m.every(x => rfxTexte(r).includes(x))).sort(rfxTri); };
+  // Lien qui ouvre WerbExploitation sur la base du site, directement sur la page Fiches réflexes et sur la fiche choisie (paramètres vue et fiche, lus par le module) ; null si la base n'est pas accessible
+  function rfxLien(code, id) {
+    const m = moduleParId("werbexploitation"), b = m && ((P.sites[code] || {}).bases || []).find(x => x.module === m.id && x.present), h = m && b ? lienBase(m, b, code) : null;
+    if (!h) return null;
+    const i = h.indexOf("#"), av = i < 0 ? h : h.slice(0, i), q = `vue=reflexes&fiche=${encodeURIComponent(id)}`;
+    return av + (av.includes("?") ? "&" : "?") + q + (i < 0 ? "" : h.slice(i));
+  }
+  function rfxEntree(code, r) {
+    const p = rfxPrio(r), flag = rfxFlag(r), lien = rfxLien(code, r.id), ligne2 = [r.telephone ? `☎ ${r.telephone}` : "", r.astreinte ? `Astreinte ${r.astreinte}` : "", String(r.horaires || "").replace(/\s+/g, " ").trim()].filter(Boolean).join(" · ") || "Aucun numéro renseigné";
+    const info = [r.titre, [r.priorite, r.categorie].filter(Boolean).join(" · "), r.fournisseur ? `Support : ${r.fournisseur}` : "", r.telephone ? `Téléphone : ${r.telephone}` : "", r.astreinte ? `Astreinte : ${r.astreinte}` : "", r.contactWeb ? `E-mail ou portail : ${r.contactWeb}` : "",
+      r.horaires ? `Horaires : ${String(r.horaires).replace(/\s+/g, " ")}` : "", flag ? `Attention : ${flag}` : ""].filter(Boolean).join("\n");
+    const contenu = `<span class="rfx-l1"><span class="rfx-prio">${esc(p ? "P" + p : "—")}</span><span class="rfx-t">${esc(r.titre)}</span>${r.categorie ? `<span class="rfx-cat">· ${esc(r.categorie)}</span>` : ""}${flag ? `<span class="badge b-warn rfx-flag">${esc(flag)}</span>` : ""}</span><span class="rfx-l2">${esc(ligne2)}</span>`;
+    const ouvrir = lien ? `<a class="rfx-main" href="${esc(lien)}" target="_blank" rel="noopener" title="${esc("Ouvrir dans WerbExploitation\n" + info)}">${contenu}</a>`
+      : `<span class="rfx-main rfx-sans" title="${esc("Base WerbExploitation du site introuvable : impossible d'ouvrir la fiche\n" + info)}">${contenu}</span>`;
+    return `<li class="rfx-item rfx-p${p}" data-rfx-id="${esc(r.id)}">${ouvrir}<span class="rfx-acts">${lien ? `<a class="rfx-btn" href="${esc(lien)}" target="_blank" rel="noopener" title="Ouvrir la fiche dans WerbExploitation">Ouvrir</a>` : ""}<button type="button" class="rfx-btn" data-act="rfxA4" data-id="${esc(r.id)}" title="Imprimer le résumé A4 de la fiche (l'essentiel, à partager aux équipes)">A4</button></span></li>`;
+  }
+  const rfxListeHtml = code => { const l = rfxFiltrees(code); return l.length ? l.map(r => rfxEntree(code, r)).join("") : `<li class="rfx-aucune muted" data-rfx-aucune>Aucune fiche ne correspond à cette recherche.</li>`; };
+  function rfxZone(code) {
+    const tous = objetsSite(code, "reflexes");
+    if (RFX.site !== code) Object.assign(RFX, { site: code, q: "" });
+    if (!tous.length) return `<div class="card" data-rfx-vide>${titre("🚨", "Fiches réflexes", "rouge")}<p class="muted">Aucune fiche réflexe publiée pour ce site.</p>
+      <p class="small muted">Les fiches d'urgence (panne de la box, de l'onduleur, support éditeur…) se préparent dans <b>WerbExploitation › Maintien opérationnel › Fiches réflexes</b>. Pour les retrouver ici : cochez <b>Publier au portail</b> sur chaque fiche, autorisez la publication dans la page, puis <b>📤 Publier</b> (Intégration WerbSMSI). Les numéros de contrat et de téléphone seront alors visibles par ceux qui ont accès à l'espace ; une note interne n'est jamais publiée.</p></div>`;
+    return `<div class="card" data-rfx-zone>${titre("🚨", "Fiches réflexes", "rouge")}<p class="small muted">${tous.length} cas d'urgence de ce site, P1 en tête. <b>Ouvrir</b> (ou un clic sur l'entrée) affiche la fiche complète dans WerbExploitation ; <b>A4</b> imprime le résumé à partager.</p>
+      <div class="row rfx-barre"><label class="rfx-champ">Rechercher<input id="rfxQ" type="search" placeholder="orange, onduleur, internet, un numéro…" value="${esc(RFX.q)}" autocomplete="off"></label><span class="small muted" id="rfxCompte" role="status">${rfxFiltrees(code).length} / ${tous.length}</span></div>
+      <ul class="rfx-liste" id="rfxListe" tabindex="0" aria-label="Fiches réflexes du site, liste défilante">${rfxListeHtml(code)}</ul></div>`;
+  }
+  function rfxRafraichir() {
+    const code = RFX.site, ul = $("#rfxListe"); if (!ul) return;
+    ul.innerHTML = rfxListeHtml(code); ul.scrollTop = 0;
+    const c = $("#rfxCompte"); if (c) c.textContent = `${rfxFiltrees(code).length} / ${objetsSite(code, "reflexes").length}`;
+  }
+  // Résumé A4 à partager aux équipes : l'essentiel seulement (ni contrat, ni complémentaire, ni note interne), téléphone en grand, mention « à revérifier » si périmé
+  function rfxResumeHtml(code, r) {
+    const bloc = (t, v) => String(v || "").trim() ? `<h2>${esc(t)}</h2><div class="rfx-px">${rfxBr(v)}</div>` : "", flag = rfxFlag(r), site = (P.groupe.sites || []).find(x => x.code === code) || {}, auj = new Date().toLocaleDateString("fr-FR");
+    return `<header class="rfx-pe"><div><b>Fiche réflexe</b> · Site ${esc(code)}${site.nom ? " – " + esc(site.nom) : ""}</div><div>Édité le ${esc(auj)}</div></header>
+      <h1>${esc(r.titre)}${r.priorite ? ` <span class="rfx-pp">[${esc(r.priorite)}]</span>` : ""}</h1><p class="rfx-pc">${esc([r.categorie, r.verifieLe ? `dernière vérification le ${frDate(r.verifieLe)}` : "jamais vérifiée"].filter(Boolean).join(" · "))}${flag ? ` — <b class="rfx-pa">${esc(flag.toUpperCase())} : vérifiez le numéro avant de l'appeler</b>` : ""}</p>
+      <div class="rfx-pn"><div>Téléphone du support</div><div class="rfx-pg">${esc(r.telephone || "—")}</div>${r.astreinte ? `<div>Astreinte / hors horaires : <b class="rfx-pg2">${esc(r.astreinte)}</b></div>` : ""}${r.contactWeb ? `<div>E-mail ou portail : <b>${esc(r.contactWeb)}</b></div>` : ""}<div>Ouvert : ${rfxBr(r.horaires || "—")}</div></div>
+      ${bloc("Cas pris en charge par le support", r.casPris)}${bloc("Cas NON pris en charge", r.casNon)}${bloc("En attendant le support : solution de contournement", r.contournement)}${bloc("Conduite à tenir", r.conduite)}${bloc("À donner au support", r.infosSupport)}
+      <footer class="rfx-pf">Résumé pour les équipes du site, édité depuis le portail WerbSMSI. Le détail (contrat, escalade…) est dans WerbExploitation. Ne jamais noter de mot de passe sur cette fiche.</footer>`;
+  }
+  document.addEventListener("input", e => { if (e.target.id === "rfxQ") { RFX.q = e.target.value; rfxRafraichir(); } });
+  document.addEventListener("keydown", e => {
+    if (!e.target.closest || !e.target.closest("#rfxListe") || (e.key !== "ArrowDown" && e.key !== "ArrowUp")) return;
+    const l = [...document.querySelectorAll("#rfxListe .rfx-main")], i = l.indexOf(e.target.closest(".rfx-item") ? e.target.closest(".rfx-item").querySelector(".rfx-main") : e.target);
+    const n = l[i + (e.key === "ArrowDown" ? 1 : -1)]; if (n) { e.preventDefault(); n.focus(); }
+  });
+
   VUES.site = () => {
     const s = (P.groupe.sites || []).find(x => x.code === P.site);
     const d = P.sites[P.site] || {};
@@ -552,6 +619,7 @@
     if (!d.accessible) return `<h1>📍 ${esc(s.code)} – ${esc(s.nom)}</h1><div class="warnbox">Ce site n'est pas accessible : dossier absent ou droits du drive insuffisants.</div>`;
     const i = d.info;
     let h = `<h1>📍 ${esc(s.code)} – ${esc(i.nom)}</h1><p class="sub">${esc(i.entite || "")}${i.correspondant ? ` · Correspondant : ${esc(i.correspondant)}` : ""}${i.classification ? ` · ${esc(i.classification)}` : ""}</p>`;
+    h += rfxZone(s.code);
     const conf = objetsSite(s.code, "syntheseConformite"), rq = objetsSite(s.code, "syntheseRisques"), zs = objetsSite(s.code, "zones"), ac = objetsSite(s.code, "actifs"), ca = objetsSite(s.code, "cartographies");
     h += `<div class="card"><div class="row" style="gap:28px">
       <div><div class="small muted">Zones publiées</div><strong>${zs.length}</strong></div><div><div class="small muted">Actifs publiés</div><strong>${ac.length}</strong></div>
@@ -1354,6 +1422,15 @@ ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIE
   };
 
   const ACTIONS = {
+    rfxA4(el) {
+      const r = objetsSite(RFX.site, "reflexes").find(x => x.id === el.dataset.id); if (!r) return;
+      let z = document.getElementById("rfx-print"); if (!z) { z = document.createElement("div"); z.id = "rfx-print"; document.body.appendChild(z); }
+      z.innerHTML = rfxResumeHtml(RFX.site, r); document.body.classList.add("rfx-imprime");
+      const titre = document.title; document.title = `Fiche reflexe ${r.titre}`.slice(0, 80);
+      const fin = () => { window.removeEventListener("afterprint", fin); document.body.classList.remove("rfx-imprime"); z.innerHTML = ""; document.title = titre; };
+      window.addEventListener("afterprint", fin);
+      window.print();
+    },
     grcPerimetre(el) { GRC.perimetre = el.dataset.p; GRC.cellule = null; render(); },
     grcVue(el) { GRC.vue = el.dataset.v; GRC.cellule = null; render(); },
     grcCase(el, e) { if (e) e.preventDefault(); const k = el.dataset.g ? [+el.dataset.g, +el.dataset.v] : null; GRC.cellule = k && !(GRC.cellule && GRC.cellule[0] === k[0] && GRC.cellule[1] === k[1]) ? k : null; render(); },

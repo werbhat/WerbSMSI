@@ -95,7 +95,7 @@ WerbSMSI est un ensemble de petits outils (les **modules**) réunis par un **por
 |  | **WerbIEC62443** | Quelles exigences pour un projet industriel ? | groupe, site | Projets, intégrateurs |
 |  | **WerbPresta** | Quels prestataires interviennent, où, avec quels accès, et respectent-ils nos exigences ? | groupe, site | Achats, RSSI, responsables de site |
 |  | **WerbRGPD** | Quelles données personnelles traitons-nous, sur quelle base, combien de temps ? Que faire en cas de fuite ? | site | DPO, référent RGPD, RH, sûreté |
-| 5. Contrôler le terrain | **WerbExploitation** | Les sauvegardes, mises à jour, comptes, certificats sont-ils suivis ? | site | Informatique, maintenance |
+| 5. Contrôler le terrain | **WerbExploitation** | Les sauvegardes, mises à jour, comptes, certificats sont-ils suivis ? Qui appeler en cas de panne (fiches réflexes, à retrouver dans la page du site du portail) ? | site | Informatique, maintenance |
 |  | **WerbRecette** | Le réseau bloque-t-il vraiment ce qu'il doit bloquer ? | site | Réseau, recette |
 |  | **WerbPentest** | Que trouverait un attaquant ? (test d'intrusion **autorisé**) | site | Prestataire, RSSI |
 | 6. Assurer la résilience | **WerbPCR** | Comment continuer à fonctionner (PCI) et redémarrer (PRI) ? | site | RSSI, responsables de site |
