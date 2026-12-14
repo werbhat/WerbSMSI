@@ -1251,6 +1251,758 @@
       }
      ]
     }
+   },
+   {
+    "id": "POL-004",
+    "code": "CFG",
+    "theme": "NET",
+    "titre": "Politique de configuration des équipements réseau",
+    "objet": "Configurer, administrer et revoir les pare-feu et les commutateurs de façon homogène et vérifiable, d'après les recommandations de l'ANSSI.",
+    "proprietaire": "RSSI groupe",
+    "statut": "approuvee",
+    "version": "1.0",
+    "dateApprobation": "2026-12-14",
+    "approbateur": "Directeur général (fictif)",
+    "prochaineRevue": "2027-12-14",
+    "creeLe": "2026-12-14",
+    "noteVersion": "Première version approuvée",
+    "commentaire": "",
+    "portee": {
+     "sites": "tous",
+     "description": "Tous les sites du groupe (fictif)."
+    },
+    "regles": [
+     {
+      "id": "POL-CFG-01",
+      "texte": "L'administration passe par un port ou un réseau d'administration dédié, avec une adresse IP d'administration fixe ; les connexions à l'interface d'administration sont filtrées.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "equipements-reseau",
+      "preuve": "Configuration de l'interface d'administration",
+      "refs": [
+       "ANSSI-BP-033:R1",
+       "ANSSI-BP-033:R2",
+       "ANSSI-BP-033:R3",
+       "ANSSI-BP-033:R7",
+       "IEC62443-3-3:SR 5.1"
+      ],
+      "portee": [],
+      "derogable": true,
+      "origine": "modèle:CFG",
+      "controle": "",
+      "techniques": "",
+      "couverture": "",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-CFG-02",
+      "texte": "Les protocoles d'administration non chiffrés (Telnet, HTTP, SNMP v1/v2c), les services de découverte du constructeur et tout service inutile sont désactivés.",
+      "nature": "interdit",
+      "niveau": "essentiel",
+      "cibles": "equipements-reseau",
+      "preuve": "Liste des services actifs",
+      "refs": [
+       "ANSSI-BP-033:R4",
+       "ANSSI-BP-033:R5",
+       "ANSSI-BP-033:R6",
+       "ANSSI-BP-033:R21",
+       "IEC62443-3-3:SR 7.7"
+      ],
+      "portee": [],
+      "derogable": false,
+      "origine": "modèle:CFG",
+      "controle": "",
+      "techniques": "",
+      "couverture": "",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-CFG-03",
+      "texte": "Les clés SSH et le certificat HTTPS installés par défaut sont remplacés ; l'empreinte SSH de l'équipement est vérifiée à la première connexion.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "equipements-reseau",
+      "preuve": "Empreinte et certificat relevés",
+      "refs": [
+       "ANSSI-BP-033:R8",
+       "ANSSI-BP-033:R9",
+       "ANSSI-BP-033:R20"
+      ],
+      "portee": [],
+      "derogable": true,
+      "origine": "modèle:CFG",
+      "controle": "",
+      "techniques": "",
+      "couverture": "",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-CFG-04",
+      "texte": "Les comptes d'usine sont supprimés ; chaque administrateur utilise un compte nominatif aux droits ajustés, géré si possible par un annuaire central joint par une connexion chiffrée.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "equipements-reseau",
+      "preuve": "Liste des comptes de l'équipement",
+      "refs": [
+       "ANSSI-BP-033:R11",
+       "ANSSI-BP-033:R12",
+       "ANSSI-BP-033:R15",
+       "ANSSI-BP-033:R17",
+       "ANSSI-BP-033:R18",
+       "IEC62443-3-3:SR 1.1"
+      ],
+      "portee": [],
+      "derogable": true,
+      "origine": "modèle:CFG",
+      "controle": "",
+      "techniques": "",
+      "couverture": "",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-CFG-05",
+      "texte": "Les sessions d'administration se ferment après inactivité ; les comptes locaux restants ont des paramètres durcis (complexité, verrouillage après échecs).",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "equipements-reseau",
+      "preuve": "Paramètres de session et de comptes",
+      "refs": [
+       "ANSSI-BP-033:R10",
+       "ANSSI-BP-033:R13",
+       "IEC62443-3-3:SR 2.6"
+      ],
+      "portee": [],
+      "derogable": true,
+      "origine": "modèle:CFG",
+      "controle": "",
+      "techniques": "",
+      "couverture": "",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-CFG-06",
+      "texte": "L'équipement est synchronisé sur la source de temps du site ; ses journaux, dont les actions d'administration, sont centralisés.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "equipements-reseau",
+      "preuve": "Configuration NTP et journalisation",
+      "refs": [
+       "ANSSI-BP-033:R36",
+       "ANSSI-BP-033:R38",
+       "ANSSI-BP-033:R39",
+       "IEC62443-3-3:SR 2.8"
+      ],
+      "portee": [],
+      "derogable": true,
+      "origine": "modèle:CFG",
+      "controle": "",
+      "techniques": "",
+      "couverture": "",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-CFG-07",
+      "texte": "La supervision utilise SNMPv3 avec un compte dédié ; l'interface de supervision est filtrée et les alertes (traps) utiles sont activées.",
+      "nature": "obligatoire",
+      "niveau": "renforce",
+      "cibles": "equipements-reseau",
+      "preuve": "Configuration de la supervision",
+      "refs": [
+       "ANSSI-BP-033:R40",
+       "ANSSI-BP-033:R41",
+       "ANSSI-BP-033:R42",
+       "ANSSI-BP-033:R43"
+      ],
+      "portee": [],
+      "derogable": true,
+      "origine": "modèle:CFG",
+      "controle": "",
+      "techniques": "",
+      "couverture": "",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-CFG-08",
+      "texte": "La configuration est sauvegardée après chaque modification ; les sauvegardes sont chiffrées et conservées hors de l'équipement.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "equipements-reseau",
+      "preuve": "Sauvegardes de configuration",
+      "refs": [
+       "ANSSI-BP-033:R45",
+       "ISO27001:A.8.13"
+      ],
+      "portee": [],
+      "derogable": true,
+      "origine": "modèle:CFG",
+      "controle": "",
+      "techniques": "",
+      "couverture": "",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-CFG-09",
+      "texte": "Tout flux non explicitement autorisé est bloqué par une règle finale de refus ; chaque règle d'autorisation est aussi précise que possible (sources, destinations, services).",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "pare-feu",
+      "preuve": "Export de la politique de filtrage",
+      "refs": [
+       "ANSSI-NT-32:R22",
+       "IEC62443-3-3:SR 5.2",
+       "ISO27001:A.8.20"
+      ],
+      "portee": [],
+      "derogable": false,
+      "origine": "modèle:CFG",
+      "controle": "",
+      "techniques": "",
+      "couverture": "",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-CFG-10",
+      "texte": "Les adresses, réseaux et services sont désignés par des objets nommés selon une convention commune ; les objets existants sont réutilisés et les doublons fusionnés.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "pare-feu",
+      "preuve": "Convention de nommage, liste des objets",
+      "refs": [
+       "ANSSI-NT-32:R2",
+       "ANSSI-NT-32:R21"
+      ],
+      "portee": [],
+      "derogable": true,
+      "origine": "modèle:CFG",
+      "controle": "",
+      "techniques": "",
+      "couverture": "",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-CFG-11",
+      "texte": "Chaque règle porte un commentaire indiquant le besoin, le demandeur, la date et la référence de la demande de flux.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "pare-feu",
+      "preuve": "Export de la politique (commentaires)",
+      "refs": [
+       "ANSSI-NT-32:R5",
+       "ISO27001:A.8.20"
+      ],
+      "portee": [],
+      "derogable": true,
+      "origine": "modèle:CFG",
+      "controle": "",
+      "techniques": "",
+      "couverture": "",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-CFG-12",
+      "texte": "Une règle désactivée volontairement est marquée par un commentaire daté ; les autres règles désactivées sont supprimées.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "pare-feu",
+      "preuve": "Export de la politique",
+      "refs": [
+       "ANSSI-NT-32:R5",
+       "ANSSI-NT-32:R11"
+      ],
+      "portee": [],
+      "derogable": true,
+      "origine": "modèle:CFG",
+      "controle": "",
+      "techniques": "",
+      "couverture": "",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-CFG-13",
+      "texte": "La politique de filtrage est nettoyée au moins deux fois par an : règles inutilisées, redondantes ou masquées, objets inutilisés ou orphelins.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "pare-feu",
+      "preuve": "Compte rendu de nettoyage",
+      "refs": [
+       "ANSSI-NT-32:R10",
+       "ANSSI-NT-32:R11",
+       "ANSSI-NT-32:R18"
+      ],
+      "portee": [],
+      "derogable": true,
+      "origine": "modèle:CFG",
+      "controle": "",
+      "techniques": "",
+      "couverture": "",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-CFG-14",
+      "texte": "Une règle jugée inutile est d'abord désactivée, par petits lots et après accord des équipes concernées, puis supprimée après une période d'observation.",
+      "nature": "obligatoire",
+      "niveau": "renforce",
+      "cibles": "pare-feu",
+      "preuve": "Compte rendu de validation",
+      "refs": [
+       "ANSSI-NT-32:R12",
+       "ANSSI-NT-32:R13",
+       "ANSSI-NT-32:R14"
+      ],
+      "portee": [],
+      "derogable": true,
+      "origine": "modèle:CFG",
+      "controle": "",
+      "techniques": "",
+      "couverture": "",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-CFG-15",
+      "texte": "Les refus et les règles à analyser sont journalisés ; les journaux sont étudiés sur une période représentative avant toute suppression de règle.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "pare-feu",
+      "preuve": "Configuration de la journalisation",
+      "refs": [
+       "ANSSI-NT-32:R6",
+       "ANSSI-NT-32:R7",
+       "IEC62443-3-3:SR 2.8"
+      ],
+      "portee": [],
+      "derogable": true,
+      "origine": "modèle:CFG",
+      "controle": "",
+      "techniques": "",
+      "couverture": "",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-CFG-16",
+      "texte": "La politique de filtrage et ses objets sont sauvegardés avant et après chaque modification ; toute modification est testée dans une fenêtre validée, avec un retour arrière prévu.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "pare-feu",
+      "preuve": "Fiche de changement, sauvegardes",
+      "refs": [
+       "ANSSI-NT-32:R16",
+       "ANSSI-NT-32:R19",
+       "ISO27001:A.8.32"
+      ],
+      "portee": [],
+      "derogable": true,
+      "origine": "modèle:CFG",
+      "controle": "",
+      "techniques": "",
+      "couverture": "",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-CFG-17",
+      "texte": "Les ports trunk n'acceptent que des trames marquées et seulement les VLAN nécessaires (jamais « tous les VLAN ») ; le VLAN natif est changé et n'est pas utilisé.",
+      "nature": "interdit",
+      "niveau": "essentiel",
+      "cibles": "commutateurs",
+      "preuve": "Configuration des ports trunk",
+      "refs": [
+       "ANSSI-BP-033:R22",
+       "IEC62443-3-3:SR 5.1"
+      ],
+      "portee": [],
+      "derogable": false,
+      "origine": "modèle:CFG",
+      "controle": "",
+      "techniques": "",
+      "couverture": "",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-CFG-18",
+      "texte": "Chaque port d'accès est affecté à un seul VLAN autorisé, non marqué ; les VLAN par défaut, natif et de quarantaine y sont désactivés.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "commutateurs",
+      "preuve": "Configuration des ports d'accès",
+      "refs": [
+       "ANSSI-BP-033:R23"
+      ],
+      "portee": [],
+      "derogable": true,
+      "origine": "modèle:CFG",
+      "controle": "",
+      "techniques": "",
+      "couverture": "",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-CFG-19",
+      "texte": "Les ports non utilisés sont désactivés et placés dans un VLAN de quarantaine.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "commutateurs",
+      "preuve": "Liste des ports et de leur état",
+      "refs": [
+       "ANSSI-BP-033:R30",
+       "IEC62443-3-3:SR 7.7"
+      ],
+      "portee": [],
+      "derogable": true,
+      "origine": "modèle:CFG",
+      "controle": "",
+      "techniques": "",
+      "couverture": "",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-CFG-20",
+      "texte": "Le nombre d'adresses MAC autorisées sur chaque port d'accès est limité (port security).",
+      "nature": "obligatoire",
+      "niveau": "renforce",
+      "cibles": "commutateurs",
+      "preuve": "Configuration port security",
+      "refs": [
+       "ANSSI-BP-033:R23",
+       "ANSSI-BP-033:R31"
+      ],
+      "portee": [],
+      "derogable": true,
+      "origine": "modèle:CFG",
+      "controle": "",
+      "techniques": "",
+      "couverture": "",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-CFG-21",
+      "texte": "L'arbre couvrant (STP) est configuré explicitement et la protection BPDU Guard est active sur les ports d'accès ; une seule technologie de redondance de niveau 2 par port, limitée aux ports prévus.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "commutateurs",
+      "preuve": "Configuration de la redondance de niveau 2",
+      "refs": [
+       "ANSSI-BP-033:R24",
+       "ANSSI-BP-033:R25",
+       "ANSSI-BP-033:R26",
+       "ANSSI-BP-033:R28",
+       "ANSSI-BP-033:R29"
+      ],
+      "portee": [],
+      "derogable": true,
+      "origine": "modèle:CFG",
+      "controle": "",
+      "techniques": "",
+      "couverture": "",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-CFG-22",
+      "texte": "Le trafic de diffusion est limité ; le DHCP snooping et l'inspection ARP sont activés lorsque l'équipement le permet.",
+      "nature": "recommande",
+      "niveau": "renforce",
+      "cibles": "commutateurs",
+      "preuve": "Configuration de sécurité de niveau 2",
+      "refs": [
+       "ANSSI-BP-033:R34",
+       "ANSSI-BP-033:R35"
+      ],
+      "portee": [],
+      "derogable": true,
+      "origine": "modèle:CFG",
+      "controle": "",
+      "techniques": "",
+      "couverture": "",
+      "statut": "active",
+      "versionRetrait": ""
+     },
+     {
+      "id": "POL-CFG-23",
+      "texte": "Les équipements raccordés s'authentifient par 802.1X lorsque l'équipement et l'usage le permettent ; les modes 802.1X non sûrs sont désactivés.",
+      "nature": "recommande",
+      "niveau": "renforce",
+      "cibles": "commutateurs",
+      "preuve": "Configuration 802.1X",
+      "refs": [
+       "ANSSI-BP-033:R32",
+       "ANSSI-BP-033:R33",
+       "IEC62443-3-3:SR 1.2"
+      ],
+      "portee": [],
+      "derogable": true,
+      "origine": "modèle:CFG",
+      "controle": "",
+      "techniques": "",
+      "couverture": "",
+      "statut": "active",
+      "versionRetrait": ""
+     }
+    ],
+    "figee": [
+     {
+      "id": "POL-CFG-01",
+      "texte": "L'administration passe par un port ou un réseau d'administration dédié, avec une adresse IP d'administration fixe ; les connexions à l'interface d'administration sont filtrées.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "equipements-reseau",
+      "preuve": "Configuration de l'interface d'administration",
+      "statut": "active"
+     },
+     {
+      "id": "POL-CFG-02",
+      "texte": "Les protocoles d'administration non chiffrés (Telnet, HTTP, SNMP v1/v2c), les services de découverte du constructeur et tout service inutile sont désactivés.",
+      "nature": "interdit",
+      "niveau": "essentiel",
+      "cibles": "equipements-reseau",
+      "preuve": "Liste des services actifs",
+      "statut": "active"
+     },
+     {
+      "id": "POL-CFG-03",
+      "texte": "Les clés SSH et le certificat HTTPS installés par défaut sont remplacés ; l'empreinte SSH de l'équipement est vérifiée à la première connexion.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "equipements-reseau",
+      "preuve": "Empreinte et certificat relevés",
+      "statut": "active"
+     },
+     {
+      "id": "POL-CFG-04",
+      "texte": "Les comptes d'usine sont supprimés ; chaque administrateur utilise un compte nominatif aux droits ajustés, géré si possible par un annuaire central joint par une connexion chiffrée.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "equipements-reseau",
+      "preuve": "Liste des comptes de l'équipement",
+      "statut": "active"
+     },
+     {
+      "id": "POL-CFG-05",
+      "texte": "Les sessions d'administration se ferment après inactivité ; les comptes locaux restants ont des paramètres durcis (complexité, verrouillage après échecs).",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "equipements-reseau",
+      "preuve": "Paramètres de session et de comptes",
+      "statut": "active"
+     },
+     {
+      "id": "POL-CFG-06",
+      "texte": "L'équipement est synchronisé sur la source de temps du site ; ses journaux, dont les actions d'administration, sont centralisés.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "equipements-reseau",
+      "preuve": "Configuration NTP et journalisation",
+      "statut": "active"
+     },
+     {
+      "id": "POL-CFG-07",
+      "texte": "La supervision utilise SNMPv3 avec un compte dédié ; l'interface de supervision est filtrée et les alertes (traps) utiles sont activées.",
+      "nature": "obligatoire",
+      "niveau": "renforce",
+      "cibles": "equipements-reseau",
+      "preuve": "Configuration de la supervision",
+      "statut": "active"
+     },
+     {
+      "id": "POL-CFG-08",
+      "texte": "La configuration est sauvegardée après chaque modification ; les sauvegardes sont chiffrées et conservées hors de l'équipement.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "equipements-reseau",
+      "preuve": "Sauvegardes de configuration",
+      "statut": "active"
+     },
+     {
+      "id": "POL-CFG-09",
+      "texte": "Tout flux non explicitement autorisé est bloqué par une règle finale de refus ; chaque règle d'autorisation est aussi précise que possible (sources, destinations, services).",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "pare-feu",
+      "preuve": "Export de la politique de filtrage",
+      "statut": "active"
+     },
+     {
+      "id": "POL-CFG-10",
+      "texte": "Les adresses, réseaux et services sont désignés par des objets nommés selon une convention commune ; les objets existants sont réutilisés et les doublons fusionnés.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "pare-feu",
+      "preuve": "Convention de nommage, liste des objets",
+      "statut": "active"
+     },
+     {
+      "id": "POL-CFG-11",
+      "texte": "Chaque règle porte un commentaire indiquant le besoin, le demandeur, la date et la référence de la demande de flux.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "pare-feu",
+      "preuve": "Export de la politique (commentaires)",
+      "statut": "active"
+     },
+     {
+      "id": "POL-CFG-12",
+      "texte": "Une règle désactivée volontairement est marquée par un commentaire daté ; les autres règles désactivées sont supprimées.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "pare-feu",
+      "preuve": "Export de la politique",
+      "statut": "active"
+     },
+     {
+      "id": "POL-CFG-13",
+      "texte": "La politique de filtrage est nettoyée au moins deux fois par an : règles inutilisées, redondantes ou masquées, objets inutilisés ou orphelins.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "pare-feu",
+      "preuve": "Compte rendu de nettoyage",
+      "statut": "active"
+     },
+     {
+      "id": "POL-CFG-14",
+      "texte": "Une règle jugée inutile est d'abord désactivée, par petits lots et après accord des équipes concernées, puis supprimée après une période d'observation.",
+      "nature": "obligatoire",
+      "niveau": "renforce",
+      "cibles": "pare-feu",
+      "preuve": "Compte rendu de validation",
+      "statut": "active"
+     },
+     {
+      "id": "POL-CFG-15",
+      "texte": "Les refus et les règles à analyser sont journalisés ; les journaux sont étudiés sur une période représentative avant toute suppression de règle.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "pare-feu",
+      "preuve": "Configuration de la journalisation",
+      "statut": "active"
+     },
+     {
+      "id": "POL-CFG-16",
+      "texte": "La politique de filtrage et ses objets sont sauvegardés avant et après chaque modification ; toute modification est testée dans une fenêtre validée, avec un retour arrière prévu.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "pare-feu",
+      "preuve": "Fiche de changement, sauvegardes",
+      "statut": "active"
+     },
+     {
+      "id": "POL-CFG-17",
+      "texte": "Les ports trunk n'acceptent que des trames marquées et seulement les VLAN nécessaires (jamais « tous les VLAN ») ; le VLAN natif est changé et n'est pas utilisé.",
+      "nature": "interdit",
+      "niveau": "essentiel",
+      "cibles": "commutateurs",
+      "preuve": "Configuration des ports trunk",
+      "statut": "active"
+     },
+     {
+      "id": "POL-CFG-18",
+      "texte": "Chaque port d'accès est affecté à un seul VLAN autorisé, non marqué ; les VLAN par défaut, natif et de quarantaine y sont désactivés.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "commutateurs",
+      "preuve": "Configuration des ports d'accès",
+      "statut": "active"
+     },
+     {
+      "id": "POL-CFG-19",
+      "texte": "Les ports non utilisés sont désactivés et placés dans un VLAN de quarantaine.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "commutateurs",
+      "preuve": "Liste des ports et de leur état",
+      "statut": "active"
+     },
+     {
+      "id": "POL-CFG-20",
+      "texte": "Le nombre d'adresses MAC autorisées sur chaque port d'accès est limité (port security).",
+      "nature": "obligatoire",
+      "niveau": "renforce",
+      "cibles": "commutateurs",
+      "preuve": "Configuration port security",
+      "statut": "active"
+     },
+     {
+      "id": "POL-CFG-21",
+      "texte": "L'arbre couvrant (STP) est configuré explicitement et la protection BPDU Guard est active sur les ports d'accès ; une seule technologie de redondance de niveau 2 par port, limitée aux ports prévus.",
+      "nature": "obligatoire",
+      "niveau": "essentiel",
+      "cibles": "commutateurs",
+      "preuve": "Configuration de la redondance de niveau 2",
+      "statut": "active"
+     },
+     {
+      "id": "POL-CFG-22",
+      "texte": "Le trafic de diffusion est limité ; le DHCP snooping et l'inspection ARP sont activés lorsque l'équipement le permet.",
+      "nature": "recommande",
+      "niveau": "renforce",
+      "cibles": "commutateurs",
+      "preuve": "Configuration de sécurité de niveau 2",
+      "statut": "active"
+     },
+     {
+      "id": "POL-CFG-23",
+      "texte": "Les équipements raccordés s'authentifient par 802.1X lorsque l'équipement et l'usage le permettent ; les modes 802.1X non sûrs sont désactivés.",
+      "nature": "recommande",
+      "niveau": "renforce",
+      "cibles": "commutateurs",
+      "preuve": "Configuration 802.1X",
+      "statut": "active"
+     }
+    ],
+    "versions": [
+     {
+      "version": "1.0",
+      "date": "2026-12-14",
+      "par": "Prénom NOM (fictif)",
+      "commentaire": "Première version approuvée",
+      "ajoutees": 23,
+      "modifiees": 0,
+      "retirees": 0,
+      "total": 23
+     }
+    ],
+    "doc": {
+     "lien": {
+      "type": "https",
+      "valeur": "https://intranet.exemple/smsi/politiques/POL-004_CFG_v1.0.pdf"
+     },
+     "empreinte": {
+      "sha256": "5b2e9d41c07a8f63e1d4b9a2c6f0e83d7a15c94b2e6f8d03a7c1e5b9d2f4a608",
+      "taille": 172544,
+      "le": "2026-12-14T09:00:00Z",
+      "version": "1.0",
+      "source": "poste"
+     },
+     "historique": [
+      {
+       "date": "2026-12-14T09:00:00Z",
+       "evenement": "Document de la politique lié",
+       "version": "1.0",
+       "precedente": "",
+       "par": "Prénom NOM (fictif)",
+       "approbateur": "",
+       "commentaire": "",
+       "fichier": "https://intranet.exemple/smsi/politiques/POL-001_SAU_v1.0.pdf"
+      }
+     ]
+    }
    }
   ]
  }

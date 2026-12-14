@@ -6,6 +6,17 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.22.1] — 2026-12
+
+### Modifié
+- **Campagne d'audit affichée** : bandeau « Campagne d'audit : <année> <libellé> » en tête du tableau de bord, des exigences, de la matrice d'allocation et du plan de traitement, avec un lien « Changer de campagne » ; absent de la page Campagnes.
+
+## [1.22.0] — 2026-12
+
+### Ajouté
+- **Campagnes d'audit** (Exigences › Campagnes d'audit) : une campagne par année ; la reprise pour l'année suivante recopie les statuts de la matrice (marqués **à revoir**, confirmables d'un clic, la marque disparaît au changement de statut) et les actions ouvertes ; campagnes passées réouvrables ; vignettes au tableau de bord et comparaison par zone. Un projet existant devient la campagne de son année.
+- **Versions du projet** : chaque enregistrement (Ctrl+S compris) crée une version numérotée avec un commentaire obligatoire, affichée en tête du journal des modifications ; l'historique documentaire de « Informations et versions » reste inchangé.
+
 ## [1.21.3] — 2026-12
 
 ### Modifié

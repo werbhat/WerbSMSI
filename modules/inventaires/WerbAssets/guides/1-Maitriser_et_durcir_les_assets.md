@@ -201,6 +201,27 @@ Chaque mois, ou chaque trimestre sur un petit site, ouvrez le **tableau de bord*
 | Points de sécurisation à faire | Planifier, ou noter une mesure compensatoire et passer le point en Non applicable avec sa raison |
 | Fiche orpheline | L'équipement a disparu de WerbMap : retiré du site (effacer la fiche) ou oublié dans l'inventaire (le redéclarer) |
 | Écart de modèle ou de firmware avec WerbMap | Vérifier sur l'équipement, puis corriger la source fautive |
+| Revue de pare-feu ou de switch échue ou proche | Planifier la revue de configuration (voir ci-dessous) |
+
+### La page « Règles de configuration » : la procédure de suivi
+
+Menu **Assets › 📋 Règles de configuration** : toutes les règles applicables aux pare-feu et aux switch, rangées en trois groupes (commun aux équipements réseau, pare-feu, commutateurs), avec leur nature, la preuve attendue et les références ANSSI. C'est la **procédure à suivre**, même si les fiches des équipements ne sont pas encore détaillées.
+
+- **Filtre** par cible et **recherche** sur le texte, la preuve ou une référence (par exemple « vlan »).
+- **Suivi au site**, règle par règle : combien d'équipements sont conformes, en écart, non applicables ou **non revus**, d'après la dernière revue de chacun (un équipement sans revue compte « non revu »). Les équipements en écart sont nommés.
+- **🖨 Imprimer la procédure** : une feuille vierge à remplir sur place (équipement, date, relecteur, firmware, puis pour chaque règle ☐ Conforme ☐ Écart ☐ Non applicable et un commentaire), pour la cible choisie. Reportez ensuite le résultat dans la revue de l'équipement.
+
+### Les revues de configuration des pare-feu et des switch
+
+En bas de la fiche d'un **pare-feu** ou d'un **switch**, la section **Revues de configuration** liste les revues passées et ouvre une nouvelle revue (**➕ Nouvelle revue**) :
+
+1. **Date**, **relecteur** (une fonction : responsable réseau, intégrateur…) et **firmware constaté** sur l'équipement.
+2. **Check-list** : une ligne par règle de configuration applicable, avec un état — **conforme**, **écart**, **non applicable** — et un commentaire (obligatoire pour noter ce qui manque). « Tout conforme » coche d'un coup les règles vérifiées.
+3. **Actions** à mener et **prochaine échéance** : 12 mois par défaut, durée réglable dans **Référentiels**.
+
+Les règles viennent de la politique du groupe **« Configuration des équipements réseau »** (WerbGouvernance), reçue avec `groupe:politiques` : règles « équipements réseau » + « pare-feu » pour un pare-feu, « équipements réseau » + « commutateurs » pour un switch. Hors espace WerbSMSI, ou tant que le groupe n'a rien publié, le module propose les **règles par défaut** (même modèle, d'après l'ANSSI) ; l'origine des règles est notée sur la revue. Une revue **fige** l'intitulé des règles revues : une règle modifiée ensuite par le groupe ne change pas une revue passée.
+
+Chaque revue s'**imprime** (A4). Le tableau de bord signale les revues **échues**, celles qui arrivent à échéance **sous 30 jours** et les pare-feu ou switch **jamais revus**.
 
 ### Avec les autres modules
 

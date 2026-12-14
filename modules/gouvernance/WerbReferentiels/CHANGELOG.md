@@ -4,6 +4,16 @@ Toutes les évolutions notables de WerbReferentiels sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), numérotation [SemVer](https://semver.org/lang/fr/).
 
 
+## [1.13.4] — 2026-12
+
+### Corrigé
+- **Assistant IA optionnel** : le module n'activait pas l'assistant (`WerbSocle.ia.activer`), contrairement aux autres modules ; le bouton « Demander à l'assistant » apparaît désormais quand un assistant est déclaré dans l'espace. Contexte transmis limité à l'écran (ni site, ni niveau). La politique de sécurité de la page (CSP) autorise, comme dans les autres modules, la seule adresse de l'assistant (`https://127.0.0.1:8443`, `https://werbsmsi-ai.interne:8443`). Rien sans déclaration.
+
+## [1.13.3] — 2026-12
+
+### Modifié
+- **Référence croisée** régénérée (`werb_charte.py exigences`) : la politique modèle « Configuration des équipements réseau » de WerbGouvernance 1.30.0 cite des exigences IEC 62443-3-3 et des mesures de l'annexe A d'ISO/IEC 27001 ; aucun changement de contenu des référentiels.
+
 ## [1.13.2] — 2026-12
 
 ### Modifié

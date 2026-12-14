@@ -8,6 +8,12 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.30.0] — 2026-12
+
+### Ajouté
+- **Politique modèle « Configuration des équipements réseau » (CFG)** : 23 règles reformulées de deux publications de l'ANSSI (note technique DAT-NT-32 « nettoyage d'une politique de filtrage réseau d'un pare-feu », 2016 ; guide ANSSI-BP-033 « configuration des commutateurs et pare-feux Hirschmann », 2022), sous Licence ouverte : administration dédiée et filtrée, protocoles chiffrés, comptes nominatifs, journaux centralisés, sauvegardes chiffrées ; pare-feu : refus par défaut, objets nommés, règles commentées, nettoyage semestriel, désactivation progressive, journalisation des refus, sauvegarde et recette ; commutateurs : trunks limités aux VLAN utiles, VLAN natif inutilisé, ports inutilisés en quarantaine, port security, STP et BPDU Guard, DHCP snooping et inspection ARP, 802.1X. Références « ANSSI-NT-32:Rn » et « ANSSI-BP-033:Rn », et IEC 62443-3-3 / ISO 27001 quand la correspondance est solide. Règles modifiables comme toute règle.
+- **Cibles de règles** « Équipements réseau (pare-feu et commutateurs) », « Pare-feu », « Commutateurs » : la check-list des fiches de revue de WerbAssets 1.31.0 les reprend.
+
 ## [1.29.4] — 2026-12
 
 ### Ajouté

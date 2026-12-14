@@ -1307,6 +1307,8 @@ La liste ci-dessous est un inventaire de travail. Tous les documents ne sont pas
 - Preuves de clôture.
 - Vérification de l'efficacité des actions.
 
+**Dans WerbIEC62443** : le menu **Exigences › Campagnes d'audit** tient une campagne par année. La reprise pour l'année suivante recopie les statuts de la matrice de conformité, marqués **à revoir** (un clic confirme un statut inchangé, un nouveau statut efface la marque), ainsi que les actions ouvertes ; les campagnes passées se rouvrent, le tableau de bord montre une vignette par campagne et la page des campagnes compare les zones d'une année sur l'autre. Chaque enregistrement du projet crée une **version** numérotée avec un commentaire obligatoire, visible en tête du journal des modifications.
+
 ## 13.7 Exemple de matrice de conformité
 
 |Domaine|Attendu|Preuve possible|Responsable|

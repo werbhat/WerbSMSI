@@ -9,6 +9,21 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.18.1] — 2026-12
+
+### Modifié
+- **Campagne d'audit affichée** : bandeau « Campagne d'audit : <année> <libellé> » en tête du tableau de bord, de la couverture, des 20 objectifs, de la grille d'audit, du plan d'actions et du rapport (imprimé avec le rapport), avec un lien « Changer de campagne » ; absent de la page Campagnes.
+- **Menu Base** : « Reprise de la grille 2025 » n'est plus proposée que pour une base reprise de l'ancienne grille qui garde des cotations à reporter (l'alerte du tableau de bord suit la même règle).
+
+## [1.18.0] — 2026-12
+
+### Ajouté
+- **Campagnes d'audit** (Audit › Campagnes d'audit) : une campagne par année ; « Reprendre la campagne N pour N+1 » recopie cotations, commentaires, preuves et actions ouvertes, chaque mesure reprise étant **à revoir** (filtre dédié, « ✓ Confirmer la cotation », une nouvelle cotation efface la marque) ; campagnes passées consultables et réouvrables ; vignettes au tableau de bord (couverture, écarts, évolution) ; comparaison N-1 / N par rubrique. Une base existante devient la campagne de son année d'évaluation.
+- **Versions** : chaque enregistrement crée une version numérotée avec un commentaire obligatoire ; page Historique (versions puis journal).
+- **Niveau d'exigence** : statut juridique et niveau retenu séparés. Entité essentielle ou importante : niveau = statut ; non assujettie : démarche volontaire, **EI par défaut** (EE au choix) ; à déterminer : EE, provisoire. La base du groupe publie **`groupe:nis2`** (raison sociale, statut, annexe, secteur, date) ; une base de site en **hérite** ; elle ne garde son propre statut que pour une autre entité juridique (raison sociale différente) avec justification, l'écart étant signalé au tableau de bord.
+### Corrigé
+- Une entité non assujettie n'était plus évaluée sur les 152 mesures comme une entité essentielle.
+
 ## [1.17.1] — 2026-12
 
 ### Modifié

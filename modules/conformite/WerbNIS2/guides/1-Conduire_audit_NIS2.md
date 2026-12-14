@@ -16,6 +16,11 @@ Un audit NIS2 se fait en cinq temps : **préparer**, **coter** chaque moyen de c
   - Une **entité essentielle** est évaluée sur les **152** mesures.
   - Tant que le statut est « à déterminer », toutes les mesures restent proposées.
   - Le filtre **Applicabilité** de la grille montre les mesures applicables à l'entité, celles attendues d'une EI, celles réservées aux EE, ou celles hors périmètre.
+- **Statut juridique et niveau d'exigence** (page **Entité**) : le statut juridique dit ce qu'est l'entité ; le **niveau retenu** fixe les mesures évaluées.
+  - Entité **essentielle** ou **importante** : le niveau est le statut (EE ou EI).
+  - Entité **non assujettie** : démarche volontaire, au niveau **EI par défaut** (EE au choix).
+  - Statut **à déterminer** : niveau EE, **provisoire**, signalé au tableau de bord.
+  - Dans un espace WerbSMSI, la base du **groupe** publie son statut (`groupe:nis2` : raison sociale, statut, annexe, secteur, date) et une base de **site** en **hérite**. Un site ne garde son propre statut que s'il s'agit d'une **autre entité juridique** (raison sociale différente), avec une justification ; l'écart avec le groupe est signalé.
 - **Périmètre** : lister les activités et services de l'entité, leur responsable et les systèmes d'information qui les supportent. Les systèmes non exclus sont les **systèmes d'information réglementés (SIR)** ; une exclusion se justifie.
 - **Point de contact** : la personne qui conseille le dirigeant exécutif est le point de contact privilégié de l'ANSSI (mesure 2.A.2-EE).
 - **Documents à réunir** : PSSI et politiques associées, organisation et RACI, cartographies (SI, écosystème, flux), contrats des prestataires, procédures (MCO/MCS, incidents, crise, sauvegarde), analyses de risques, rapports d'audit antérieurs, preuves de tests et d'exercices.
@@ -59,6 +64,13 @@ Les 28 rubriques (2.A Rôles et responsabilités, 5.B Maintien en condition opé
 ## 5. Restituer
 
 Le **rapport d'audit** reprend le contexte, la synthèse, la couverture par rubrique, les constats et le plan d'actions, signé par le module. L'imprimer, ou l'enregistrer en PDF avec « Microsoft Print to PDF ».
+
+## 6. Reconduire l'audit l'année suivante
+
+- **Campagnes d'audit** (menu Audit) : une campagne par année. Une base existante devient la campagne de son année d'évaluation.
+- **Reprendre la campagne N pour N+1** recopie cotations, commentaires, preuves et actions ouvertes ; chaque mesure reprise est marquée **à revoir**. Le filtre « À revoir » les liste ; « ✓ Confirmer la cotation » valide une cotation inchangée, une nouvelle cotation efface la marque. La nouvelle campagne garde la mention de son origine.
+- Les campagnes passées restent consultables et peuvent être rouvertes. Le **tableau de bord** montre une vignette par campagne (couverture, écarts, évolution) et la page des campagnes compare N-1 et N par rubrique.
+- **Versions** : chaque enregistrement crée une version numérotée, avec un commentaire obligatoire ; la page **Historique** liste les versions, puis le journal des modifications.
 
 :::expert Repères
 

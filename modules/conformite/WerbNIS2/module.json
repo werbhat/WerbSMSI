@@ -2,7 +2,7 @@
   "charte": "1.0",
   "id": "werbnis2",
   "produit": "WerbNIS2",
-  "version": "1.17.1",
+  "version": "1.18.1",
   "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
@@ -15,7 +15,7 @@
   "entree": "application/WerbNIS2.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "60be2d97ba06c544a66e866d137936d49ab60a2ee9362bea25b59e10b9bc4835"
+    "valeur": "d54f66741f81bc0bff35a22d90d13b2c4a8c63f3c2b490bb5f8bc529ef4e93ac"
   },
   "donnees": {
     "format": "WERBNIS2",

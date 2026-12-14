@@ -6,6 +6,16 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.31.1] — 2026-12
+
+### Ajouté
+- **Page « Règles de configuration »** (menu Assets) : rappel des règles de configuration des pare-feu et des switch (règles du groupe reçues de `groupe:politiques`, sinon règles par défaut d'après l'ANSSI), en trois groupes (commun, pare-feu, commutateurs) avec nature, preuve attendue et références ; filtre par cible et recherche ; **suivi au site** par règle (conformes, écarts avec les équipements nommés, non applicables, non revus) d'après la dernière revue de chaque équipement ; **procédure vierge imprimable** (A4) pour la cible choisie, à remplir sur place puis reporter dans la revue. Guide complété ; test `test_regles_cfg.py`.
+
+## [1.31.0] — 2026-12
+
+### Ajouté
+- **Revues des équipements** : en bas de la fiche d'un pare-feu ou d'un switch, liste des revues et « ➕ Nouvelle revue » : date, relecteur (par rôle), firmware constaté, check-list des règles de configuration applicables (équipements réseau + pare-feu, ou + commutateurs), un état (conforme, écart, non applicable) et un commentaire par règle, actions, prochaine échéance (12 mois par défaut, réglable dans Référentiels). Règles lues dans `groupe:politiques` (politique « Configuration des équipements réseau » de WerbGouvernance 1.30.0), copiées dans la base ; hors espace ou sans règle publiée : règles par défaut (même modèle, d'après l'ANSSI). Une revue fige l'intitulé des règles revues. Impression A4, alertes du tableau de bord (revue échue, sous 30 jours, équipements jamais revus).
+
 ## [1.30.1] — 2026-12
 
 ### Modifié

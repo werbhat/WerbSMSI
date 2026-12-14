@@ -66,6 +66,16 @@ Pour certaines règles, WerbExploitation sait **vérifier automatiquement** l'ap
 
 Les contrôles **Durcissement** (supports amovibles, réseau, comptes, accès distant, journaux, services, système, mises à jour, ou **politiques listées**) s'appuient sur les **rapports de conformité de WerbOTHarden** importés par le site. Pour ces règles, deux champs apparaissent sous le contrôle : la **liste des politiques WerbOTHarden** qui vérifient la règle (identifiants `WIN-USB-001`…, séparés par des virgules ; vide = toute la famille du contrôle ; la liste prime sur la famille) et la **couverture** : *complète* si la configuration de la machine suffit à satisfaire la règle, *partielle* si une preuve organisationnelle reste attendue (analyse d'un support avant usage, par exemple). Sans rapport récent, la règle n'est jamais « appliquée ».
 
+### Règles de configuration des équipements réseau
+
+Le modèle **« Configuration des équipements réseau » (CFG)** reprend, reformulées, des recommandations de deux publications de l'ANSSI : la note technique sur le **nettoyage d'une politique de filtrage réseau d'un pare-feu** (DAT-NT-32, 2016) et le guide de **configuration des commutateurs et pare-feux Hirschmann** (ANSSI-BP-033, 2022). Ses règles portent une **cible** :
+
+- **Équipements réseau** : ce qui vaut pour tout pare-feu et tout commutateur (administration dédiée et filtrée, protocoles chiffrés, comptes nominatifs, journaux centralisés, sauvegardes chiffrées des configurations, firmware suivi) ;
+- **Pare-feu** : refus par défaut, objets nommés, règles commentées et datées, nettoyage périodique, désactivation avant suppression, journalisation des refus ;
+- **Commutateurs** : trunks limités aux VLAN utiles (**jamais tous les VLAN**), VLAN natif inutilisé, ports inutilisés désactivés, port security, protection STP, DHCP snooping et inspection ARP, 802.1X.
+
+Les références `ANSSI-NT-32:Rn` et `ANSSI-BP-033:Rn` renvoient au numéro de recommandation du document d'origine. Adaptez les règles comme toute règle (niveau, dérogeabilité, preuve), puis faites approuver la politique. Une fois publiée, **WerbAssets** en fait la check-list des **fiches de revue** des pare-feu (équipements réseau + pare-feu) et des switch (équipements réseau + commutateurs).
+
 ## 6. Publier pour les sites
 
 **Intégration WerbSMSI › Publier** : seules les règles **actives des politiques approuvées** sont publiées (`groupe:politiques`). Jamais de brouillon, de règle retirée, de commentaire ni de nom de personne. WerbPresta les reprend comme **consignes** des prestataires ; WerbExploitation les reçoit, permet au site d'indiquer où il en est et calcule les contrôles automatiques.

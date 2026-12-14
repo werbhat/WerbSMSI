@@ -1,0 +1,33 @@
+{
+ "format": "WERBSMSI-PUBLICATION",
+ "schema": 1,
+ "famille": "WERBSMSI",
+ "meta": {
+  "produit": "WerbNIS2",
+  "appVersion": "1.18.0",
+  "auteur": "@WerbHat",
+  "generateur": "WerbNIS2 v1.18.0 – Développé par @WerbHat",
+  "creeLe": "2026-12-14",
+  "modifieLe": "2026-12-14T09:00:00Z",
+  "modifiePar": "Prénom NOM (fictif)",
+  "groupeId": "e6a47cd7-77fe-463f-b6ea-b50ff390bfc7",
+  "module": "werbnis2",
+  "portee": "groupe",
+  "publiePar": "Prénom NOM (fictif)",
+  "publieLe": "2026-12-14T09:00:00Z"
+ },
+ "data": {
+  "nis2": [
+   {
+    "id": "nis2",
+    "raisonSociale": "GDI Production (fictive)",
+    "statut": "Entité importante",
+    "annexe": "Annexe II – autre secteur critique",
+    "secteur": "Fabrication",
+    "date": "2026-12-14",
+    "source": "werbnis2",
+    "majLe": "2026-12-14"
+   }
+  ]
+ }
+}

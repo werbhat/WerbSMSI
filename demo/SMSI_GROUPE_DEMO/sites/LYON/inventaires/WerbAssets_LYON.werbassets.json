@@ -1318,6 +1318,418 @@
      }
     ]
    }
-  ]
+  ],
+  "revues": [
+   {
+    "id": "rv-fw-2026",
+    "tag": "FW_OT01",
+    "date": "2026-11-18",
+    "relecteur": "Responsable réseau du site",
+    "firmware": "7.2.8",
+    "actions": "Remplacer le certificat HTTPS par défaut avant fin janvier ; ajouter les commentaires manquants sur 4 règles.",
+    "echeance": "2027-11-18",
+    "source": "Règles par défaut (modèle « Configuration des équipements réseau », d'après l'ANSSI)",
+    "par": "Prénom NOM (fictif)",
+    "le": "2026-11-18T10:00:00Z",
+    "points": [
+     {
+      "id": "CFG-01",
+      "texte": "L'administration passe par un port ou un réseau d'administration dédié, avec une adresse IP d'administration fixe ; les connexions à l'interface d'administration sont filtrées.",
+      "cibles": "equipements-reseau",
+      "refs": [
+       "ANSSI-BP-033:R1",
+       "ANSSI-BP-033:R2",
+       "ANSSI-BP-033:R3",
+       "ANSSI-BP-033:R7",
+       "IEC62443-3-3:SR 5.1"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-02",
+      "texte": "Les protocoles d'administration non chiffrés (Telnet, HTTP, SNMP v1/v2c), les services de découverte du constructeur et tout service inutile sont désactivés.",
+      "cibles": "equipements-reseau",
+      "refs": [
+       "ANSSI-BP-033:R4",
+       "ANSSI-BP-033:R5",
+       "ANSSI-BP-033:R6",
+       "ANSSI-BP-033:R21",
+       "IEC62443-3-3:SR 7.7"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-03",
+      "texte": "Les clés SSH et le certificat HTTPS installés par défaut sont remplacés ; l'empreinte SSH de l'équipement est vérifiée à la première connexion.",
+      "cibles": "equipements-reseau",
+      "refs": [
+       "ANSSI-BP-033:R8",
+       "ANSSI-BP-033:R9",
+       "ANSSI-BP-033:R20"
+      ],
+      "etat": "ecart",
+      "commentaire": "Certificat HTTPS d'usine encore en place (fictif)"
+     },
+     {
+      "id": "CFG-04",
+      "texte": "Les comptes d'usine sont supprimés ; chaque administrateur utilise un compte nominatif aux droits ajustés, géré si possible par un annuaire central joint par une connexion chiffrée.",
+      "cibles": "equipements-reseau",
+      "refs": [
+       "ANSSI-BP-033:R11",
+       "ANSSI-BP-033:R12",
+       "ANSSI-BP-033:R15",
+       "ANSSI-BP-033:R17",
+       "ANSSI-BP-033:R18",
+       "IEC62443-3-3:SR 1.1"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-05",
+      "texte": "Les sessions d'administration se ferment après inactivité ; les comptes locaux restants ont des paramètres durcis (complexité, verrouillage après échecs).",
+      "cibles": "equipements-reseau",
+      "refs": [
+       "ANSSI-BP-033:R10",
+       "ANSSI-BP-033:R13",
+       "IEC62443-3-3:SR 2.6"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-06",
+      "texte": "L'équipement est synchronisé sur la source de temps du site ; ses journaux, dont les actions d'administration, sont centralisés.",
+      "cibles": "equipements-reseau",
+      "refs": [
+       "ANSSI-BP-033:R36",
+       "ANSSI-BP-033:R38",
+       "ANSSI-BP-033:R39",
+       "IEC62443-3-3:SR 2.8"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-07",
+      "texte": "La supervision utilise SNMPv3 avec un compte dédié ; l'interface de supervision est filtrée et les alertes (traps) utiles sont activées.",
+      "cibles": "equipements-reseau",
+      "refs": [
+       "ANSSI-BP-033:R40",
+       "ANSSI-BP-033:R41",
+       "ANSSI-BP-033:R42",
+       "ANSSI-BP-033:R43"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-08",
+      "texte": "La configuration est sauvegardée après chaque modification ; les sauvegardes sont chiffrées et conservées hors de l'équipement.",
+      "cibles": "equipements-reseau",
+      "refs": [
+       "ANSSI-BP-033:R45",
+       "ISO27001:A.8.13"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-09",
+      "texte": "Tout flux non explicitement autorisé est bloqué par une règle finale de refus ; chaque règle d'autorisation est aussi précise que possible (sources, destinations, services).",
+      "cibles": "pare-feu",
+      "refs": [
+       "ANSSI-NT-32:R22",
+       "IEC62443-3-3:SR 5.2",
+       "ISO27001:A.8.20"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-10",
+      "texte": "Les adresses, réseaux et services sont désignés par des objets nommés selon une convention commune ; les objets existants sont réutilisés et les doublons fusionnés.",
+      "cibles": "pare-feu",
+      "refs": [
+       "ANSSI-NT-32:R2",
+       "ANSSI-NT-32:R21"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-11",
+      "texte": "Chaque règle porte un commentaire indiquant le besoin, le demandeur, la date et la référence de la demande de flux.",
+      "cibles": "pare-feu",
+      "refs": [
+       "ANSSI-NT-32:R5",
+       "ISO27001:A.8.20"
+      ],
+      "etat": "ecart",
+      "commentaire": "4 règles sans commentaire (fictif)"
+     },
+     {
+      "id": "CFG-12",
+      "texte": "Une règle désactivée volontairement est marquée par un commentaire daté ; les autres règles désactivées sont supprimées.",
+      "cibles": "pare-feu",
+      "refs": [
+       "ANSSI-NT-32:R5",
+       "ANSSI-NT-32:R11"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-13",
+      "texte": "La politique de filtrage est nettoyée au moins deux fois par an : règles inutilisées, redondantes ou masquées, objets inutilisés ou orphelins.",
+      "cibles": "pare-feu",
+      "refs": [
+       "ANSSI-NT-32:R10",
+       "ANSSI-NT-32:R11",
+       "ANSSI-NT-32:R18"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-14",
+      "texte": "Une règle jugée inutile est d'abord désactivée, par petits lots et après accord des équipes concernées, puis supprimée après une période d'observation.",
+      "cibles": "pare-feu",
+      "refs": [
+       "ANSSI-NT-32:R12",
+       "ANSSI-NT-32:R13",
+       "ANSSI-NT-32:R14"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-15",
+      "texte": "Les refus et les règles à analyser sont journalisés ; les journaux sont étudiés sur une période représentative avant toute suppression de règle.",
+      "cibles": "pare-feu",
+      "refs": [
+       "ANSSI-NT-32:R6",
+       "ANSSI-NT-32:R7",
+       "IEC62443-3-3:SR 2.8"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-16",
+      "texte": "La politique de filtrage et ses objets sont sauvegardés avant et après chaque modification ; toute modification est testée dans une fenêtre validée, avec un retour arrière prévu.",
+      "cibles": "pare-feu",
+      "refs": [
+       "ANSSI-NT-32:R16",
+       "ANSSI-NT-32:R19",
+       "ISO27001:A.8.32"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     }
+    ]
+   },
+   {
+    "id": "rv-sw-2025",
+    "tag": "SW_CORE01",
+    "date": "2025-10-02",
+    "relecteur": "Intégrateur réseau (prestataire)",
+    "firmware": "09.0.04",
+    "actions": "",
+    "echeance": "2026-10-02",
+    "source": "Règles par défaut (modèle « Configuration des équipements réseau », d'après l'ANSSI)",
+    "par": "Prénom NOM (fictif)",
+    "le": "2025-10-02T09:00:00Z",
+    "points": [
+     {
+      "id": "CFG-01",
+      "texte": "L'administration passe par un port ou un réseau d'administration dédié, avec une adresse IP d'administration fixe ; les connexions à l'interface d'administration sont filtrées.",
+      "cibles": "equipements-reseau",
+      "refs": [
+       "ANSSI-BP-033:R1",
+       "ANSSI-BP-033:R2",
+       "ANSSI-BP-033:R3",
+       "ANSSI-BP-033:R7",
+       "IEC62443-3-3:SR 5.1"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-02",
+      "texte": "Les protocoles d'administration non chiffrés (Telnet, HTTP, SNMP v1/v2c), les services de découverte du constructeur et tout service inutile sont désactivés.",
+      "cibles": "equipements-reseau",
+      "refs": [
+       "ANSSI-BP-033:R4",
+       "ANSSI-BP-033:R5",
+       "ANSSI-BP-033:R6",
+       "ANSSI-BP-033:R21",
+       "IEC62443-3-3:SR 7.7"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-03",
+      "texte": "Les clés SSH et le certificat HTTPS installés par défaut sont remplacés ; l'empreinte SSH de l'équipement est vérifiée à la première connexion.",
+      "cibles": "equipements-reseau",
+      "refs": [
+       "ANSSI-BP-033:R8",
+       "ANSSI-BP-033:R9",
+       "ANSSI-BP-033:R20"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-04",
+      "texte": "Les comptes d'usine sont supprimés ; chaque administrateur utilise un compte nominatif aux droits ajustés, géré si possible par un annuaire central joint par une connexion chiffrée.",
+      "cibles": "equipements-reseau",
+      "refs": [
+       "ANSSI-BP-033:R11",
+       "ANSSI-BP-033:R12",
+       "ANSSI-BP-033:R15",
+       "ANSSI-BP-033:R17",
+       "ANSSI-BP-033:R18",
+       "IEC62443-3-3:SR 1.1"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-05",
+      "texte": "Les sessions d'administration se ferment après inactivité ; les comptes locaux restants ont des paramètres durcis (complexité, verrouillage après échecs).",
+      "cibles": "equipements-reseau",
+      "refs": [
+       "ANSSI-BP-033:R10",
+       "ANSSI-BP-033:R13",
+       "IEC62443-3-3:SR 2.6"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-06",
+      "texte": "L'équipement est synchronisé sur la source de temps du site ; ses journaux, dont les actions d'administration, sont centralisés.",
+      "cibles": "equipements-reseau",
+      "refs": [
+       "ANSSI-BP-033:R36",
+       "ANSSI-BP-033:R38",
+       "ANSSI-BP-033:R39",
+       "IEC62443-3-3:SR 2.8"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-07",
+      "texte": "La supervision utilise SNMPv3 avec un compte dédié ; l'interface de supervision est filtrée et les alertes (traps) utiles sont activées.",
+      "cibles": "equipements-reseau",
+      "refs": [
+       "ANSSI-BP-033:R40",
+       "ANSSI-BP-033:R41",
+       "ANSSI-BP-033:R42",
+       "ANSSI-BP-033:R43"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-08",
+      "texte": "La configuration est sauvegardée après chaque modification ; les sauvegardes sont chiffrées et conservées hors de l'équipement.",
+      "cibles": "equipements-reseau",
+      "refs": [
+       "ANSSI-BP-033:R45",
+       "ISO27001:A.8.13"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-17",
+      "texte": "Les ports trunk n'acceptent que des trames marquées et seulement les VLAN nécessaires (jamais « tous les VLAN ») ; le VLAN natif est changé et n'est pas utilisé.",
+      "cibles": "commutateurs",
+      "refs": [
+       "ANSSI-BP-033:R22",
+       "IEC62443-3-3:SR 5.1"
+      ],
+      "etat": "ecart",
+      "commentaire": "Trunk vers la baie 2 en « tous les VLAN » (fictif)"
+     },
+     {
+      "id": "CFG-18",
+      "texte": "Chaque port d'accès est affecté à un seul VLAN autorisé, non marqué ; les VLAN par défaut, natif et de quarantaine y sont désactivés.",
+      "cibles": "commutateurs",
+      "refs": [
+       "ANSSI-BP-033:R23"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-19",
+      "texte": "Les ports non utilisés sont désactivés et placés dans un VLAN de quarantaine.",
+      "cibles": "commutateurs",
+      "refs": [
+       "ANSSI-BP-033:R30",
+       "IEC62443-3-3:SR 7.7"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-20",
+      "texte": "Le nombre d'adresses MAC autorisées sur chaque port d'accès est limité (port security).",
+      "cibles": "commutateurs",
+      "refs": [
+       "ANSSI-BP-033:R23",
+       "ANSSI-BP-033:R31"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-21",
+      "texte": "L'arbre couvrant (STP) est configuré explicitement et la protection BPDU Guard est active sur les ports d'accès ; une seule technologie de redondance de niveau 2 par port, limitée aux ports prévus.",
+      "cibles": "commutateurs",
+      "refs": [
+       "ANSSI-BP-033:R24",
+       "ANSSI-BP-033:R25",
+       "ANSSI-BP-033:R26",
+       "ANSSI-BP-033:R28",
+       "ANSSI-BP-033:R29"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-22",
+      "texte": "Le trafic de diffusion est limité ; le DHCP snooping et l'inspection ARP sont activés lorsque l'équipement le permet.",
+      "cibles": "commutateurs",
+      "refs": [
+       "ANSSI-BP-033:R34",
+       "ANSSI-BP-033:R35"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     },
+     {
+      "id": "CFG-23",
+      "texte": "Les équipements raccordés s'authentifient par 802.1X lorsque l'équipement et l'usage le permettent ; les modes 802.1X non sûrs sont désactivés.",
+      "cibles": "commutateurs",
+      "refs": [
+       "ANSSI-BP-033:R32",
+       "ANSSI-BP-033:R33",
+       "IEC62443-3-3:SR 1.2"
+      ],
+      "etat": "conforme",
+      "commentaire": ""
+     }
+    ]
+   }
+  ],
+  "revueMois": 12
  }
 }
