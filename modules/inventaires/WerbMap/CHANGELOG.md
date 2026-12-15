@@ -5,6 +5,11 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.50.4] — 2026-12
+
+### Modifié
+- socle 1.18.0 : style commun du bandeau aligné (puce du site sur la même ligne) ; aucun changement fonctionnel.
+
 ## [1.50.3] — 2026-12
 
 ### Modifié

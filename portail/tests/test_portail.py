@@ -348,9 +348,9 @@ def main() -> int:
         with ctx.expect_page() as nouvelle:
             ti.locator("a.chip:has-text('Groupe')").click()
         mod = nouvelle.value
-        mod.wait_for_selector("#tb-status .pill:has-text('Groupe')")
+        mod.wait_for_selector("#tb-base:has-text('Groupe')")
         check(mod.locator("#login-name").count() == 0, "WerbIEC62443 : ni écran « Votre nom » ni clic, projet du groupe ouvert directement (socle 1.11.0)")
-        check("Exigences cadre du groupe" in mod.inner_text("#tb-base"), "WerbIEC62443 : projet du groupe ouvert depuis le portail (pastille « Groupe »)")
+        check("Exigences cadre du groupe" in (mod.get_attribute("#tb-status .werb-info span[title]", "title") or ""), "WerbIEC62443 : projet du groupe ouvert depuis le portail (pastille « Groupe »)")
         mod.click("#sidebar [data-wnav=werbsmsi]")
         check(mod.is_visible("text=Rattaché au groupe") and mod.is_visible("h2:has-text('Niveau groupe')") and not mod.is_visible("text=Publier vers le site"),
               "WerbIEC62443 niveau groupe : socle affiché, pas de publication de site")
@@ -360,7 +360,7 @@ def main() -> int:
         with ctx.expect_page() as nouvelle:
             te.locator("a.chip:has-text('LYON')").click()
         mod = nouvelle.value
-        mod.wait_for_selector("#tb-status:has-text('Site LYON')")
+        mod.wait_for_selector("#tb-base:has-text('LYON')")
         check(mod.locator("#nomUtil").count() == 0 and mod.locator("[data-act=ouvrirLien]").count() == 0,
               "ouverture directe : ni écran « Votre nom », ni bouton « Ouvrir cette base » (espace chargé dans le portail, socle 1.11.0)")
         nm = mod.evaluate("[WerbSocle.nommage.prefixe(), WerbSocle.nommage.fichier('LYON_WerbExploitation_2026-11-21.xlsx'), WerbSocle.nommage.libelleSite('LYON'), WerbSocle.nommage.fichier('Exploitation_LYON.werbexploitation.json')]")
@@ -369,7 +369,7 @@ def main() -> int:
         sigle = (sg.get("data") or sg).get("sigle")
         check(nm[0] == f"{sigle}-LYON" and nm[1] == f"{sigle}-LYON_WerbExploitation_2026-11-21.xlsx" and nm[2] == nom_lyon and nm[3] == "Exploitation_LYON.werbexploitation.json",
               f"nommage des exports : préfixe {nm[0]}, nom du site « {nm[2]} » pour les titres, base inchangée (socle 1.12.0)")
-        check("Exploitation_LYON" in mod.inner_text("#tb-base") and "werbsmsi=" not in mod.url, "🔗 raccourci : base du site LYON ouverte sans sélecteur de dossier, lien retiré de l'adresse")
+        check("Exploitation_LYON" in mod.inner_text("#tb-status") and "werbsmsi=" not in mod.url, "🔗 raccourci : base du site LYON ouverte sans sélecteur de dossier, lien retiré de l'adresse")
         mod.click("#tb-actions [data-act=enregistrer]")
         mod.fill("#versionCom", "Version de test"); mod.click("#modal-root [data-version] [data-x=oui]")   # WerbExploitation 1.13 : commentaire de version
         mod.wait_for_timeout(400)
@@ -383,7 +383,7 @@ def main() -> int:
         mod = nouvelle.value
         mod.wait_for_selector("[data-act=ouvrirLien]")
         mod.wait_for_timeout(400)
-        check(mod.is_visible("text=Base demandée par le portail") and mod.locator("#tb-status:has-text('Groupe')").count() == 0,
+        check(mod.is_visible("text=Base demandée par le portail") and mod.locator("#tb-base:has-text('Groupe')").count() == 0,
               "🔗 Raccourcis décoché : pas d'ouverture directe, le bouton « Ouvrir cette base » reste proposé")
         mod.evaluate("() => { window.showDirectoryPicker = async () => { throw new Error('sélecteur appelé'); }; }")
         mod.click("[data-act=ouvrirLien]")
@@ -395,8 +395,8 @@ def main() -> int:
         with ctx.expect_page() as nouvelle:
             tuile("WerbGouvernance").locator("a.chip:has-text('Groupe')").click()
         mod = nouvelle.value
-        mod.wait_for_selector("#tb-status:has-text('Groupe')")
-        check("Gouvernance_GDI" in mod.inner_text("#tb-base"), "WerbGouvernance : base du groupe ouverte depuis l'espace")
+        mod.wait_for_selector("#tb-base:has-text('Groupe')")
+        check("Gouvernance_GDI" in mod.inner_text("#tb-status"), "WerbGouvernance : base du groupe ouverte depuis l'espace")
         mod.close()
 
         print("— Mise en place : nouveau module")

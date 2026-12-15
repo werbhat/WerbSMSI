@@ -74,6 +74,18 @@ Le **rapport d'audit** reprend le contexte, la synthèse, la couverture par rubr
 
 :::expert Repères
 
+## 7. Échanger un audit et comparer deux campagnes
+
+- **Exporter un audit** (menu Audit › Campagnes d'audit, sur la ligne de la campagne) :
+  - **⇩ Excel** : la grille de l'audit (ID de la mesure, rubrique, mesure, attendus EI / EE, cotation, commentaire, preuves) et un mode d'emploi. C'est le fichier à confier à un **auditeur externe** : il remplit les colonnes Cotation (OK, PL+, PL-, NC, NA), Commentaire et Preuves, sans toucher à la colonne ID.
+  - **⇩ JSON** : l'audit au format WerbNIS2, pour passer des éléments d'audit d'une base de groupe à une base de site (ou l'inverse).
+- **📥 Importer un audit (Excel ou JSON)** : une grille Excel remplie (toute feuille qui a une colonne « ID » ou « Mesure » et une colonne « Cotation »), un audit JSON ou une base WerbNIS2. Les lignes dont la mesure ou la cotation n'est pas reconnue sont **ignorées et listées**. Trois choix :
+  - **Nouvelle campagne** (par défaut) : par exemple « Audit externe 2026 », à côté de votre propre campagne ;
+  - **Compléter la campagne ouverte** : seulement les mesures que vous n'avez pas encore cotées ;
+  - **Remplacer** les cotations de la campagne ouverte par celles du fichier.
+  Chaque mesure importée garde son **origine** (fichier et date), visible dans la grille. Les actions du plan ne sont pas importées.
+- **Comparer deux campagnes** : en bas de la page Campagnes d'audit, choisissez « De » et « à » (par exemple votre auto-évaluation et l'audit externe, ou 2025 et 2026). Vous obtenez la couverture par rubrique, puis mesure par mesure les **progrès**, les **régressions**, les mesures **nouvellement cotées** ou **plus cotées**, avec un filtre et 🖨 Imprimer.
+
 ## Repères
 
 - La grille reprend le **référentiel NIS2 du 17/03/2026** (document de travail) : 20 objectifs de sécurité, 152 moyens acceptables de conformité avec leurs identifiants officiels (1.1-EI/EE, 5.B.1-EE…) et leurs colonnes « Attendu d'une EI / d'une EE ». Deux mesures du document ont un identifiant qui ne concorde pas avec ces colonnes (12.6-EI/EE, non attendue d'une EI ; 14.5-EE, attendue d'une EI) : la colonne fait foi, le module le signale (⚠). Les textes de référence sont la directive (UE) 2022/2555 et sa transposition nationale.

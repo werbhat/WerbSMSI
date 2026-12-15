@@ -9,6 +9,18 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.19.1] — 2026-12
+
+### Modifié
+- **Bandeau sur le modèle WerbMap** (socle 1.18.0) : tout sur une ligne — logo, ☰, icône et nom du module, puce jaune du site (« 🏭 LYON » ou « 🏢 Groupe »), puis ligne d'information grise « 📁 fichier · version · 👤 utilisateur · ● Non enregistré / ✓ Enregistré » (nom de la base en infobulle du fichier). Les pastilles « Site … », « Groupe » et l'état d'enregistrement de l'ancien bandeau sont remplacées.
+
+## [1.19.0] — 2026-12
+
+### Ajouté
+- **Export d'un audit** (Campagnes d'audit, sur chaque campagne) : **Excel** (grille ID / rubrique / mesure / attendus EI-EE / cotation / commentaire / preuves + mode d'emploi, à faire remplir par un auditeur externe) et **JSON** `WERBNIS2-AUDIT` (échange entre bases de groupe et de site).
+- **Import d'un audit** (Excel, JSON `WERBNIS2-AUDIT` ou base WerbNIS2) : mesures et cotations vérifiées (lignes inconnues ignorées et listées, « PL + », « N/A » reconnus) ; destination au choix : **nouvelle campagne** (par défaut), **compléter** la campagne ouverte (mesures non cotées seulement) ou **remplacer** ses cotations ; origine de chaque cotation importée (fichier, date) affichée dans la grille et dans la liste des campagnes.
+- **Comparaison de deux campagnes au choix** : couverture par rubrique, puis mesure par mesure (progrès, régressions, nouvellement cotées, plus cotées), filtre et impression ; remplace la comparaison fixe N-1 / N. Guide « Conduire un audit » complété ; test `test_import_comparaison.py`.
+
 ## [1.18.1] — 2026-12
 
 ### Modifié

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbEBIOS v1.27.1 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbEBIOS v1.27.2 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbEBIOS</title>
 <meta name="application-name" content="WerbEBIOS">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbEBIOS v1.27.1 – Développé par @WerbHat">
+<meta name="generator" content="WerbEBIOS v1.27.2 – Développé par @WerbHat">
 <meta name="description" content="Analyse de risques EBIOS Risk Manager (ANSSI) du groupe et des sites : 5 ateliers, MITRE ATT&CK, rapport Word">
 <style>/*! WerbEBIOS – Développé par @WerbHat */
 :root {
@@ -36612,7 +36612,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbEBIOS";
-  const version = "1.27.1";
+  const version = "1.27.2";
   return {
     id: "werbebios",
     produit, version, auteur: "@WerbHat", signature,
@@ -36631,13 +36631,13 @@ const WERB = Object.freeze((() => {
 window.WERB = WERB;
 console.info(`%c${WERB.produit}%c v${WERB.version} — ${WERB.signature}`, "font-weight:bold;color:#1f3864", "color:#595959");
 
-/*! WerbSMSI socle 1.17.0 – Développé par @WerbHat */
+/*! WerbSMSI socle 1.18.0 – Développé par @WerbHat */
 /* Fonctions communes à tous les modules WerbSMSI (charte 1.0).
    Copier ce fichier tel quel dans sources/src/ : ne pas le modifier dans un module,
    faire évoluer la version de la charte à la place.
    Prérequis : signature.js chargé avant (objet global WERB). */
 const WerbSocle = Object.freeze((() => {
-  const VERSION = "1.17.1";
+  const VERSION = "1.18.0";
   const FAMILLE = "WERBSMSI";
   const TAILLE_MAX = 20 * 1024 * 1024;
   const prefixe = () => `werb.${WERB.id}.`;
@@ -38078,19 +38078,24 @@ body.werb-sans-menu #sidebar{display:none!important}
 body.werb-sans-menu #app{grid-template-columns:1fr!important}
 .werb-bt-i{margin-right:5px}
 /* Nom du site ouvert : bien lisible dans le bandeau, qui reste bleu nuit en thème clair comme en thème sombre (puce sombre cerclée, texte jaune vif gras 15 px, contraste > 8:1) ; #tb-base pour la plupart des modules, .werb-site pour WerbMap */
-#tb-base,.werb-site{display:inline-block!important;opacity:1!important;margin-top:3px;padding:2px 12px;border-radius:12px;background:rgba(0,0,0,.32);box-shadow:inset 0 0 0 1px rgba(255,213,74,.55);color:#ffd54a!important;font-size:15px!important;font-weight:700;line-height:1.35;letter-spacing:.2px;max-width:min(56vw,680px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
+#tb-base,.werb-site{display:inline-block!important;opacity:1!important;margin-top:0;padding:2px 12px;border-radius:12px;background:rgba(0,0,0,.32);box-shadow:inset 0 0 0 1px rgba(255,213,74,.55);color:#ffd54a!important;font-size:15px!important;font-weight:700;line-height:1.35;letter-spacing:.2px;max-width:min(56vw,680px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
 #tb-base:empty,.werb-site:empty,.werb-site[hidden]{display:none!important}
 #tb-base.werb-vide{background:none!important;padding:0!important;font-size:12px!important;font-weight:400!important;opacity:.85!important}
-/* Bandeau standard (audit des bandeaux) : une seule ligne, même fond, titre 15 px, nom du site en puce sous le titre, boutons 13 px */
+/* Bandeau standard (socle 1.18.0, modèle WerbMap) : une seule ligne — logo, ☰, icône et nom du module, puce du site, ligne d'information grise
+   (📁 fichier · version · 👤 utilisateur · ● non enregistré), verrou, boutons 13 px */
 #topbar,body>header{flex-wrap:nowrap!important;align-items:center!important;gap:10px!important;min-height:62px;padding-top:6px!important;padding-bottom:6px!important;background:var(--navy-fond,#1f3864)!important;color:#fff}
 #topbar .brand{min-width:0;flex:0 1 auto}
-#topbar .brand>div{display:flex!important;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+#topbar .brand>div{display:flex!important;flex-direction:row;align-items:center;gap:10px;min-width:0}
 #topbar .brand strong,body>header h1{font-size:15px!important;font-weight:700!important;line-height:1.2!important;margin:0}
 #topbar .brand small:not(#tb-base),body>header h1 small{display:block!important;font-size:12px!important;font-weight:400!important;opacity:.85!important;margin:0}
+#topbar .brand strong{white-space:nowrap}
+.werb-info{font-size:12px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;color:#fff}
+.werb-info b{color:#ffd54a}
+.werb-info .werb-alerte{color:#ffb4a8;font-weight:700}
 #tb-base,.werb-site{max-width:min(28vw,420px)!important}
 .werb-site{flex:none}
-@media (max-width:1700px){body>header h1 small{display:none!important}}
-#topbar .tb-status{flex:0 1 auto;min-width:0}
+@media (max-width:1700px){body>header h1 small,#topbar .brand small:not(#tb-base){display:none!important}}
+#topbar .tb-status{flex:1 1 auto!important;min-width:0;justify-content:flex-start!important;flex-wrap:nowrap!important;overflow:hidden}
 #topbar .tb-actions{flex-wrap:nowrap!important;flex:none}
 #topbar button,body>header button{font-size:13px!important;padding:4px 8px!important;white-space:nowrap}
 body>header #binfo{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
@@ -38121,7 +38126,37 @@ body>header #binfo{min-width:0;overflow:hidden;text-overflow:ellipsis;white-spac
       if (logo) logo.after(b); else { const tb = document.getElementById("topbar"); if (tb) tb.prepend(b); }
     }
     if (typeof document !== "undefined") document.addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-werb=pdf]")) window.print(); });
-    return Object.freeze({ ACTIONS, boutons, menuBouton });
+    // Icône du module devant son nom (1.18.0), comme « 🗺️ WerbMap »
+    const ICONES = { WerbGouvernance: "🏛️", WerbReferentiels: "📚", WerbMap: "🗺️", WerbAssets: "📦", WerbCartoSI: "🧭", WerbEBIOS: "🎯", WerbNIS2: "🛡️",
+      WerbIEC62443: "⚙️", WerbRGPD: "🔐", WerbPresta: "🤝", WerbExploitation: "🛠️", WerbPCR: "🚨", WerbVeille: "📡", WerbAcademie: "🎓", WerbRecette: "✅",
+      WerbPentest: "🕵️", WerbExploitAD: "🗝️", WerbCyberArcade: "🎮" };
+    function icone() {
+      if (typeof document === "undefined") return;
+      const t = document.querySelector("#topbar .brand strong"); if (!t || t.dataset.icone) return;
+      const nom = t.textContent.trim(), i = ICONES[nom]; t.dataset.icone = "1";
+      if (i) t.textContent = `${i} ${nom}`;
+    }
+    /* État de la base dans le bandeau (1.18.0, modèle WerbMap) : puce jaune du site (#tb-base : « 🏭 LYON », « 🏢 Groupe ») et ligne
+       d'information grise (#tb-status : « 📁 fichier · v3 · 👤 utilisateur (rôle) · ● Non enregistré »). Sans base ouverte : rien.
+       etat({ ouvert, site, groupe, fichier, titre (nom de la base, en infobulle), version, alerteVersion, utilisateur, role, nonEnregistre, detailNonEnregistre, enregistre, extra }) ;
+       nonEnregistre : booléen ou nombre de modifications ; extra : HTML ajouté en fin de ligne (déjà échappé par le module). */
+    function etat(o = {}) {
+      if (typeof document === "undefined") return;
+      style(); icone();
+      const puce = document.getElementById("tb-base"), info = document.getElementById("tb-status");
+      const site = o.ouvert ? (o.site ? `🏭 ${o.site}` : o.groupe ? "🏢 Groupe" : "") : "";
+      if (puce) { puce.textContent = site; puce.title = site ? (o.site ? `Site ${o.site}` : "Base du groupe") : ""; puce.classList.remove("werb-vide"); }
+      if (!info) return;
+      if (!o.ouvert) { info.innerHTML = ""; return; }
+      const n = o.nonEnregistre, part = [];
+      if (o.fichier || o.titre) part.push(`<span${o.titre ? ` title="${esc(o.titre)}"` : ""}>📁 ${esc(o.fichier || o.titre)}</span>`);
+      if (o.version) part.push(o.alerteVersion ? `<span class="werb-alerte" title="${esc(o.alerteVersion)}">v${esc(o.version)} ⚠</span>` : `v${esc(o.version)}`);
+      if (o.utilisateur) part.push(`👤 ${esc(o.utilisateur)}${o.role ? ` (${esc(o.role)})` : ""}`);
+      if (n) part.push(`<b class="dirty"${o.detailNonEnregistre ? ` title="${esc(o.detailNonEnregistre)}"` : ""}>● Non enregistré${typeof n === "number" ? ` (${n})` : ""}</b>`);
+      else if (o.enregistre !== false) part.push(`<span class="ok">✓ Enregistré</span>`);
+      info.innerHTML = `<span class="werb-info">${part.join(" · ")}${o.extra || ""}</span>`;
+    }
+    return Object.freeze({ ACTIONS, boutons, menuBouton, icone, etat });
   })();
 
   /* ---------- Tables d'inventaire (charte §7.7, socle 1.9.0) ---------- */
@@ -38347,11 +38382,11 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
   if (typeof document !== "undefined" && document.head) {
     theme.choisir(lien.theme() || "auto");
     const poser = () => {
-      theme.afficher(); bandeau.menuBouton();
+      theme.afficher(); bandeau.menuBouton(); bandeau.icone();
       const puce = document.getElementById("tb-base");   // nom du site tronqué : texte complet en infobulle
       if (puce && typeof MutationObserver !== "undefined") { const maj = () => { puce.title = puce.textContent; puce.classList.toggle("werb-vide", /^aucun/i.test(puce.textContent.trim())); }; maj(); new MutationObserver(maj).observe(puce, { childList: true, characterData: true, subtree: true }); }
     };
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poser); else bandeau.menuBouton();
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poser); else { bandeau.menuBouton(); bandeau.icone(); }
   }
 
   return Object.freeze({ VERSION, FAMILLE, LOGO, afficherLogo, purger, preference, activerPurgeAutomatique, esc, enveloppe, lireEnveloppe, qualifier, decomposer, sha256, accesDirect, ouvrir, enregistrer, telecharger, espace, lien, nommage, menu, bandeau, tables, TEINTES, teinteCss, verrou, listes, theme, comptes, ia });
@@ -40978,8 +41013,8 @@ window.RapportWord = RapportWord;
       <div class="infobox small">Rien n'est conservé dans le navigateur : l'analyse est un fichier, redemandé à chaque session.</div></div>`;
   }
   function renderTopbar() {
-    $("#tb-base").textContent = S ? `${S.etude.nom || "Analyse EBIOS RM"}${fichier.nom ? " — " + fichier.nom : ""}` : "Aucune analyse ouverte";
-    $("#tb-status").innerHTML = S ? `${user ? `<span class="pill">👤 ${esc(user)}</span>` : ""}${LIAISON.portee === "groupe" ? `<span class="pill">Groupe</span>` : LIAISON.site ? `<span class="pill">Site ${esc(LIAISON.site)}</span>` : ""}${dirty ? `<span class="pill dirty">● Non enregistré</span>` : `<span class="pill">✓ Enregistré</span>`}` : "";
+    // Bandeau (socle 1.18.0, modèle WerbMap) : puce du site, ligne 📁 fichier · version · 👤 utilisateur · état
+    WerbSocle.bandeau.etat({ ouvert: !!S, site: S ? LIAISON.site || "" : "", groupe: !!S && LIAISON.portee === "groupe", fichier: fichier.nom, titre: S ? `${S.etude.nom || "Analyse EBIOS RM"}` : "", utilisateur: user, version: (S && S.versions && S.versions.length ? S.versions[S.versions.length - 1].v : ""), nonEnregistre: dirty });
     // Bandeau commun (charte §7.6, socle 1.8.0) : 📊 Export Excel = toute la base, 🖨 PDF = impression (socle)
     $("#tb-actions").innerHTML = S ? WerbSocle.bandeau.boutons(["ouvrir", "enregistrer", "enregistrerSous", "exportExcel", "pdf", "fermer"]) : "";
   }

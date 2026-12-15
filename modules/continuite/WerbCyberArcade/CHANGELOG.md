@@ -3,6 +3,11 @@
 Toutes les évolutions notables de WerbCyberArcade sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), numérotation [SemVer](https://semver.org/lang/fr/).
 
+## [1.11.2] — 2026-12
+
+### Modifié
+- **Bandeau sur le modèle WerbMap** (socle 1.18.0) : tout sur une ligne — logo, ☰, icône et nom du module, sous-titre à côté du nom (masqué sous 1700 px de large).
+
 ## [1.11.1] — 2026-12
 
 ### Modifié
