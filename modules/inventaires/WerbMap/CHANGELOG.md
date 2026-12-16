@@ -5,6 +5,15 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.51.0] — 2026-12
+
+### Modifié
+- **Menu** : la section « Inventaires » passe au-dessus de « Réseau & adressage ».
+- **Plan IP** : la colonne « Type actif » est remplacée par « Libellé », repris de l'inventaire de l'actif ; la colonne « Produit » est retirée (valeurs déjà saisies gardées dans la base, plus affichées ni exportées). Un raccourci ↗ à gauche de chaque ligne ouvre l'inventaire de l'actif sur sa ligne, mise en évidence.
+- **TAG actif du Plan IP** : seul un TAG déjà enregistré dans les inventaires (coffrets, actifs réseau, machines physiques et virtuelles) est accepté à la saisie ; l'import en masse accepte un TAG non inventorié, signalé au contrôle de cohérence (« TAG … absent des inventaires »).
+- **TAG d'inventaire unique** : un TAG déjà utilisé par un autre actif est refusé à la saisie ; pendant la frappe, une liste se met à jour (« ✓ TAG libre » ou « ⚠ TAG déjà utilisé », TAG existants proches). Les doublons existants (base ancienne, import) restent en erreur au contrôle de cohérence.
+- **Actifs réseau** : colonnes « Lien site MAJ FW » et « Lien fichier suivi gestion » retirées (valeurs gardées dans la base) ; la version firmware installée reste dans WerbMap, le lien de mise à jour se tient par modèle dans WerbExploitation (« Lien éditeur / mises à jour firmware »).
+
 ## [1.50.4] — 2026-12
 
 ### Modifié

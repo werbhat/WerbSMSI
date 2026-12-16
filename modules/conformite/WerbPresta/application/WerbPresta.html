@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbPresta v1.16.2 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbPresta v1.17.0 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbPresta</title>
 <meta name="application-name" content="WerbPresta">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbPresta v1.16.2 – Développé par @WerbHat">
+<meta name="generator" content="WerbPresta v1.17.0 – Développé par @WerbHat">
 <meta name="description" content="Prestataires du site et du groupe : périmètre et actifs, accès, criticité, cahier d'exigences cyber (IEC 62443-2-4, NIS2), évaluation, consolidation">
 <style>/*! WerbPresta – Développé par @WerbHat */
 :root {
@@ -36425,7 +36425,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbPresta";
-  const version = "1.16.2";
+  const version = "1.17.0";
   return {
     id: "werbpresta",
     produit, version, auteur: "@WerbHat", signature,
@@ -39263,7 +39263,7 @@ window.GuideWord = GuideWord;
 /* Prestataires d'un site (liste de référence des prestataires). 1.0.0 : fiche prestataire (identité, type,
    contrat, interlocuteur sécurité, certifications), périmètre d'intervention (SI, zones et actifs publiés par WerbMap), accès (sur
    site, à distance, moyen, privilèges, comptes sans mot de passe, supports amovibles), données confiées, criticité calculée,
-   couverture des actifs ; prestataires proposés depuis WerbGouvernance (groupe:prestataires) et WerbIEC62443 (site:prestataires).
+   couverture des actifs ; prestataires proposés depuis les contrats cadre du groupe (groupe:prestataires, base du groupe de WerbPresta depuis 1.17.0) et WerbIEC62443 (site:prestataires).
    1.1.0 : modèle de questionnaire (domaines et exigences reformulées, références IEC 62443-2-4, NIS2, ISO 27001, niveau essentiel ou
    renforcé, condition d'application), modifiable ; par prestataire, exigences retenues selon son niveau et sa situation ; cahier
    d'exigences et questionnaire à remettre en Word (modèle d'entreprise). 1.2.0 : évaluation (réponses du prestataire saisies par le
@@ -39408,7 +39408,7 @@ window.GuideWord = GuideWord;
     exigences: liste(dm.exigences).filter(e => str(e.code)).map(e => ({ code: str(e.code, 30), texte: str(e.texte, 2000), texte_en: str(e.texte_en, 2000), niveau: NIV_EXIG.some(n => n[0] === e.niveau) ? e.niveau : "essentiel",
       condition: CONDITIONS.some(c => c[0] === e.condition) ? e.condition : "", refs: str(e.refs, 300) })) })) });
   const modeleDefaut = () => normModele(JSON.parse(JSON.stringify(QUESTIONNAIRE_DEF)));
-  const vide = () => ({ prestataires: [], modele: modeleDefaut(), recus: {}, modeles: {}, largeurs: {} });
+  const vide = () => ({ prestataires: [], cadres: [], modele: modeleDefaut(), recus: {}, modeles: {}, largeurs: {} });   // cadres : prestataires sous contrat cadre (base du groupe, 1.17.0)
   // Copie des publications reçues : seuls les champs utiles, typés
   const NORM_RECUS = {
     si: x => ({ id: str(x.id), nom: str(x.nom), fonction: str(x.fonction), actifs: chaines(x.actifs).map(upT) }),
@@ -39425,10 +39425,17 @@ window.GuideWord = GuideWord;
       distant: str(x.distant), moyen: str(x.moyen), niveauExigence: str(x.niveauExigence), dateEvaluation: str(x.dateEvaluation), score: x.score === null || x.score === undefined || !Number.isFinite(+x.score) ? null : Math.round(+x.score),
       ecartsOuverts: Math.max(0, Math.round(+x.ecartsOuverts || 0)), ecartsEnRetard: Math.max(0, Math.round(+x.ecartsEnRetard || 0)), prochaineRevue: str(x.prochaineRevue), actifs: Math.max(0, Math.round(+x.actifs || 0)) }),
   };
+  /* Prestataires sous contrat cadre (1.17.0) : tenus dans la base du groupe de WerbPresta (avant : WerbGouvernance), publiés aux sites
+     dans groupe:prestataires sans le contact. */
+  const CADRE_CHAMPS = [["nom", "Raison sociale"], ["role", "Rôle"], ["contrat", "Contrat / référence"], ["echeance", "Échéance"], ["contact", "Contact (non publié)"]];
+  const normCadre = x => ({ id: str(x.id, 20), nom: str(x.nom, 200), role: str(x.role, 300), contrat: str(x.contrat, 200), echeance: str(x.echeance, 10), contact: str(x.contact, 300) });
+  const prochainCadre = () => `PC-${String(Math.max(0, ...S.cadres.map(p => +(p.id.match(/(\d+)$/) || [0, 0])[1])) + 1).padStart(2, "0")}`;
+  const objetsCadres = () => S.cadres.filter(p => p.nom.trim()).map(p => ({ id: p.id, nom: p.nom, role: p.role, contrat: p.contrat }));
   function normaliser(d) {
     const b = vide();
     if (!d || typeof d !== "object") return b;
     b.prestataires = liste(d.prestataires).map(normPres).filter(p => p.id);
+    b.cadres = liste(d.cadres).filter(x => x.id).map(normCadre);
     if (d.modele && typeof d.modele === "object" && Array.isArray(d.modele.domaines)) b.modele = normModele(d.modele);
     const mw = (d.modeles || {}).word;
     if (mw && typeof mw.base64 === "string" && mw.base64.length < 12e6 && /^[A-Za-z0-9+/=]+$/.test(mw.base64.slice(0, 200))) b.modeles.word = mw;
@@ -39560,7 +39567,7 @@ window.GuideWord = GuideWord;
   // Prestataires proposés : publiés par WerbGouvernance (contrat cadre) ou WerbIEC62443 (projet), absents de la liste (comparés par le nom)
   function proposes() {
     const connus = new Set(S.prestataires.map(p => norm(p.nom)));
-    return [...items("prestatairesGroupe").map(x => ({ x, src: "groupe:prestataires", lib: "Contrat cadre du groupe (WerbGouvernance)" })),
+    return [...items("prestatairesGroupe").map(x => ({ x, src: "groupe:prestataires", lib: "Contrat cadre du groupe" })),
             ...items("prestatairesSite").map(x => ({ x, src: "site:prestataires", lib: "Projet IEC 62443 (WerbIEC62443)" }))]
       .filter(({ x }) => x.nom && !connus.has(norm(x.nom))).filter((v, i, l) => l.findIndex(w => norm(w.x.nom) === norm(v.x.nom)) === i);
   }
@@ -39617,16 +39624,14 @@ window.GuideWord = GuideWord;
   /* ===================================================== réception (Intégration WerbSMSI) : copiée dans la base */
   const auGroupe = () => LIAISON.portee === "groupe";
   const espaceOk = () => E.ouvert && (LIAISON.site || auGroupe()) && LIAISON.groupeId === (E.groupe || {}).groupeId;
-  // Groupe : évaluations publiées par chaque site du groupe ; prestataires cadre (WerbGouvernance)
+  // Groupe : évaluations publiées par chaque site du groupe (les prestataires cadre sont tenus et publiés par cette base, 1.17.0)
   async function recevoirGroupe() {
     const maj = new Date().toISOString(), l = [];
     let ch = false, pg = {};
     for (const s of (E.groupe.sites || []).filter(x => x.code && x.actif !== false)) {
       try { ((await E.publications("site", s.code)).objets.evaluationsPrestataires || []).filter(x => x && x.id && x.nom).forEach(x => l.push(NORM_RECUS.consolidation(Object.assign({}, x, { site: s.code, actifs: (x.actifs || []).length })))); } catch (e) { /* site sans publication lisible */ }
     }
-    try { pg = (await E.publications("groupe")).objets || {}; } catch (e) { /* groupe : rien de lisible */ }
-    const pgr = (Array.isArray(pg.prestataires) ? pg.prestataires : []).filter(x => x && x.id).map(NORM_RECUS.prestatairesGroupe);
-    [["consolidation", l, "site:evaluationsPrestataires (tous les sites)", "évaluation(s)"], ["prestatairesGroupe", pgr, "groupe:prestataires", "prestataire(s) cadre"]].forEach(([k, v, src, quoi]) => {
+    [["consolidation", l, "site:evaluationsPrestataires (tous les sites)", "évaluation(s)"]].forEach(([k, v, src, quoi]) => {
       const avant = items(k); if (recus(k) && JSON.stringify(avant) === JSON.stringify(v)) return;
       S.recus[k] = { items: v, majLe: maj, source: src }; ch = true; journaliser("Réception", "WerbSMSI", src, "", `${avant.length} ${quoi}`, `${v.length} ${quoi}`);
     });
@@ -39663,7 +39668,7 @@ window.GuideWord = GuideWord;
   /* ===================================================== menu */
   const MENU = [
     { g: "pilot", i: "📊", l: "Pilotage", c: "bleu", t: [["tdb", "Tableau de bord"]] },
-    { g: "presta", i: "🤝", l: "Prestataires", c: "violet", t: [["prestataires", "Liste des prestataires"], ["ecarts", "Écarts"], ["couverture", "Couverture des actifs"]] },
+    { g: "presta", i: "🤝", l: "Prestataires", c: "violet", t: [["prestataires", "Liste des prestataires"], ["cadres", "Contrats cadre du groupe"], ["ecarts", "Écarts"], ["couverture", "Couverture des actifs"]] },
     { g: "exig", i: "📋", l: "Exigences", c: "orange", t: [["modele", "Modèle de questionnaire"], ["documents", "Modèle Word"]] },
     { g: "adm", i: "⚙️", l: "Base", c: "ardoise", t: [["werbsmsi", "Intégration WerbSMSI"], ["journal", "Journal"], ["apropos", "À propos"]] },
     { g: "aide", i: "❓", l: "Aide", c: "olive", t: [["aide", "Guide du module"], ...WerbGuides.entrees()] },
@@ -39712,6 +39717,21 @@ window.GuideWord = GuideWord;
   };
 
   /* ---------------- liste */
+  VUES.cadres = () => {
+    if (!auGroupe()) {
+      const l = items("prestatairesGroupe");
+      return `<h1>Contrats cadre du groupe</h1><p class="sub">Prestataires sous contrat cadre négociés par le groupe (<code>groupe:prestataires</code>, publiés par la base WerbPresta du groupe), utilisables par le site. Lecture seule.</p>
+        ${recus("prestatairesGroupe") ? "" : `<div class="warnbox">Non reçus : ouvrez l'espace WerbSMSI (<a href="#" data-nav="werbsmsi">Intégration WerbSMSI</a>).</div>`}
+        <div class="tablewrap"><table class="t" data-cadres-recus><thead><tr><th>ID</th><th>Raison sociale</th><th>Rôle</th><th>Contrat</th></tr></thead><tbody>
+        ${l.map(x => `<tr><td class="mono">${esc(x.id)}</td><td>${esc(x.nom)}</td><td>${esc(x.role)}</td><td>${esc(x.contrat)}</td></tr>`).join("") || `<tr><td colspan="4" class="empty">Aucun contrat cadre reçu.</td></tr>`}</tbody></table></div>`;
+    }
+    const ro = WerbSocle.verrou.lectureSeule ? " disabled" : "", auj = new Date().toISOString().slice(0, 10);
+    return `<h1>Prestataires sous contrat cadre</h1><p class="sub">Contrats négociés par le groupe, utilisables par les sites. Tenus ici depuis WerbPresta 1.17.0 (avant : WerbGouvernance) ; publiés aux sites sans le contact (<a href="#" data-nav="werbsmsi">Intégration WerbSMSI</a>).</p>
+      <div class="row noprint" style="margin-bottom:8px"><button class="primary" data-act="cadreAjout"${ro}>+ Ajouter</button><button data-act="cadresReprendre"${ro || !E.ouvert ? " disabled" : ""} title="${E.ouvert ? "Reprendre les prestataires cadre tenus dans la base WerbGouvernance du groupe (ou dans sa publication)" : "Ouvrez l'espace WerbSMSI"}">⇩ Reprendre ceux de WerbGouvernance</button><span class="spacer"></span><span class="small muted">${S.cadres.length} prestataire(s)</span></div>
+      <div class="tablewrap"><table class="t" data-cadres><thead><tr><th>ID</th>${CADRE_CHAMPS.map(([, l]) => `<th>${esc(l)}</th>`).join("")}<th></th></tr></thead><tbody>
+      ${S.cadres.map((p, i) => `<tr><td class="mono">${esc(p.id)}</td>${CADRE_CHAMPS.map(([f]) => `<td><input data-cadre="${i}|${f}" value="${esc(p[f])}"${f === "echeance" ? ' type="date"' : ""}${ro}>${f === "echeance" && p.echeance && p.echeance < auj ? ` <span class="badge b-ko">échu</span>` : ""}</td>`).join("")}
+        <td><button class="small danger" data-act="cadreSuppr" data-i="${i}"${ro}>✕</button></td></tr>`).join("") || `<tr><td colspan="${CADRE_CHAMPS.length + 2}" class="empty">Aucun prestataire cadre : « + Ajouter » ou « Reprendre ceux de WerbGouvernance ».</td></tr>`}</tbody></table></div>`;
+  };
   VUES.prestataires = () => {
     if (auGroupe()) return `<h1>Prestataires du groupe</h1><p class="sub">Évaluations publiées par les sites, regroupées par prestataire (comparés par leur nom). Les fiches se tiennent dans la base WerbPresta de chaque site.</p>
       <div class="card"><div class="tablewrap"><table class="t" data-table="consolidation"><thead><tr><th>Prestataire</th><th>Sites</th><th>Type</th><th>Criticité la plus forte</th><th>Accès à distance</th><th>Score par site</th><th>Écarts ouverts</th><th>Prochaine revue</th></tr></thead><tbody>
@@ -39730,7 +39750,7 @@ window.GuideWord = GuideWord;
         <td>${critBadge(p)}</td><td>${scoreBadge(scoreDe(p).global)}</td><td>${esc(frDate(p.echeance))}</td><td>${pts.length ? badge(pts.length + " point(s)", "b-warn") : ""}</td>
         <td style="white-space:nowrap"><button class="small" data-act="ouvrirFiche" data-id="${esc(p.id)}">📝 Ouvrir</button><button class="small danger" data-act="suppr" data-id="${esc(p.id)}" title="Supprimer">✕</button></td></tr>`; }).join("")
         || `<tr><td colspan="13" class="empty">Aucun prestataire.</td></tr>`}</tbody></table></div></div>
-      ${pr.length ? `<div class="card"><h2>Prestataires publiés par les autres modules</h2><p class="small muted">Contrats cadre du groupe (WerbGouvernance) et prestataires des projets IEC 62443 du site (WerbIEC62443), absents de la liste (comparés par leur nom).</p>
+      ${pr.length ? `<div class="card"><h2>Prestataires publiés par les autres modules</h2><p class="small muted">Contrats cadre du groupe et prestataires des projets IEC 62443 du site (WerbIEC62443), absents de la liste (comparés par leur nom).</p>
         <table class="t" data-table="proposes"><tbody>${pr.map(({ x, src, lib: l }) => `<tr><td class="b">${esc(x.nom)}</td><td>${esc(x.role || "")}</td><td class="small muted">${esc(l)}</td><td><button class="small" data-act="ajoutPropose" data-src="${esc(src)}" data-id="${esc(x.id)}">➕ Ajouter</button></td></tr>`).join("")}</tbody></table></div>` : ""}`;
   };
 
@@ -39939,7 +39959,7 @@ window.GuideWord = GuideWord;
     const g = E.groupe, ok = E.ouvert && LIAISON.portee && LIAISON.groupeId === (g || {}).groupeId;
     if (auGroupe()) return vueIntegrationGroupe(g, ok);
     const ligne = (obj, k, quoi) => `<tr><td style="width:240px"><code>${obj}</code></td><td>${recus(k) ? `${items(k).length} ${quoi}, reçu(s) le ${esc(frDate(recus(k).majLe))}` : "non reçu"}</td></tr>`;
-    return `<h1>Intégration WerbSMSI</h1><p class="sub">Rattacher la base à un site et recevoir les SI, zones et actifs (WerbMap), et les prestataires déjà connus (WerbGouvernance, WerbIEC62443). Ranger le fichier dans <code>sites/&lt;CODE&gt;/conformite/</code>.</p>
+    return `<h1>Intégration WerbSMSI</h1><p class="sub">Rattacher la base à un site et recevoir les SI, zones et actifs (WerbMap), et les prestataires déjà connus (contrats cadre du groupe, WerbIEC62443). Ranger le fichier dans <code>sites/&lt;CODE&gt;/conformite/</code>.</p>
       <div class="card"><h2>Espace et rattachement</h2>${E.disponible ? "" : `<div class="warnbox">Ce navigateur ne permet pas d'ouvrir un dossier : utilisez Microsoft Edge.</div>`}
       <p>Base : ${LIAISON.portee === "site" ? `<b>site ${esc(LIAISON.site)}</b>` : auGroupe() ? "<b>groupe</b> (à ranger dans <code>groupe/conformite/</code>)" : "non rattachée"} · Espace ouvert : ${E.ouvert ? `<b>${esc(g.organisation)}</b> (dossier ${esc(E.nom)})` : "aucun"}</p>
       ${E.ouvert && LIAISON.portee && !ok ? `<div class="warnbox">Cette base est rattachée à un autre espace de groupe que celui ouvert.</div>` : ""}${SMSI.err ? `<div class="warnbox">${esc(SMSI.err)}</div>` : ""}
@@ -39948,20 +39968,23 @@ window.GuideWord = GuideWord;
       ${LIAISON.portee ? `<button data-act="smsiUnlink">Détacher</button>` : ""}${ok ? `<button data-act="recevoir">⟳ Actualiser</button>` : ""}</div></div>
       <div class="card"><h2>Données reçues</h2><p class="small muted">Copiées dans la base : elle reste complète hors espace. Relues à l'ouverture de l'espace et sur ⟳ Actualiser.</p><table class="t"><tbody>
       ${ligne("site:si", "si", "SI — WerbMap")}${ligne("site:zones", "zones", "zone(s) — WerbMap")}${ligne("site:actifs", "actifs", "actif(s) — WerbMap")}
-      ${ligne("groupe:prestataires", "prestatairesGroupe", "prestataire(s) sous contrat cadre — WerbGouvernance")}${ligne("groupe:politiques", "politiques", "règle(s) de politique thématique — WerbGouvernance")}${ligne("site:prestataires", "prestatairesSite", "prestataire(s) de projet — WerbIEC62443")}</tbody></table></div>
+      ${ligne("groupe:prestataires", "prestatairesGroupe", "prestataire(s) sous contrat cadre — WerbPresta du groupe")}${ligne("groupe:politiques", "politiques", "règle(s) de politique thématique — WerbGouvernance")}${ligne("site:prestataires", "prestatairesSite", "prestataire(s) de projet — WerbIEC62443")}</tbody></table></div>
       <div class="card"><h2>Publication</h2><p><code>site:evaluationsPrestataires</code> : ${objetsPublies().length} prestataire(s) actif(s) ou en consultation — périmètre (SI, zones, actifs), criticité, accès à distance, niveau d'exigence, score par domaine, écarts ouverts et en retard, prochaine revue.
         <b>Ni interlocuteur, ni comptes, ni commentaires, ni consignes particulières, ni réponses détaillées.</b> Lus par WerbEBIOS (parties prenantes : maturité et confiance proposées), WerbMap (fiche SI) et WerbPCR (dépendances externes du PRI).</p>
         ${dirty ? `<div class="warnbox">Des modifications ne sont pas enregistrées : enregistrez la base avant de publier.</div>` : ""}
         <button class="primary" data-act="publier"${ok && !dirty ? "" : " disabled"}>📤 Publier</button>${ok ? "" : ` <span class="small muted">Ouvrez l'espace et rattachez la base à un site.</span>`}</div>`;
   };
   function vueIntegrationGroupe(g, ok) {
-    return `<h1>Intégration WerbSMSI</h1><p class="sub">Base du groupe : elle reçoit les évaluations publiées par chaque site et publie le modèle de questionnaire commun. Ranger le fichier dans <code>groupe/conformite/</code>.</p>
+    return `<h1>Intégration WerbSMSI</h1><p class="sub">Base du groupe : elle reçoit les évaluations publiées par chaque site, publie le modèle de questionnaire commun et les prestataires sous contrat cadre. Ranger le fichier dans <code>groupe/conformite/</code>.</p>
       <div class="card"><h2>Espace et rattachement</h2><p>Base : <b>groupe</b> · Espace ouvert : ${E.ouvert ? `<b>${esc(g.organisation)}</b> (dossier ${esc(E.nom)}, ${(g.sites || []).length} site(s))` : "aucun"}</p>
       ${E.ouvert && !ok ? `<div class="warnbox">Cette base est rattachée à un autre espace de groupe que celui ouvert.</div>` : ""}${SMSI.err ? `<div class="warnbox">${esc(SMSI.err)}</div>` : ""}
       <div class="row"><button data-act="smsiOpen"${E.disponible ? "" : " disabled"}>${E.ouvert ? "Changer d'espace…" : "Choisir l'espace…"}</button><button data-act="smsiUnlink">Détacher</button>${ok ? `<button data-act="recevoir">⟳ Actualiser</button>` : ""}</div></div>
       <div class="card"><h2>Données reçues</h2><table class="t"><tbody>
         <tr><td style="width:280px"><code>site:evaluationsPrestataires</code></td><td>${recus("consolidation") ? `${items("consolidation").length} évaluation(s) de ${new Set(items("consolidation").map(x => x.site)).size} site(s), reçues le ${esc(frDate(recus("consolidation").majLe))}` : "non reçu"}</td></tr>
-        <tr><td><code>groupe:prestataires</code></td><td>${recus("prestatairesGroupe") ? `${items("prestatairesGroupe").length} prestataire(s) cadre — WerbGouvernance` : "non reçu"}</td></tr></tbody></table></div>
+        </tbody></table></div>
+      <div class="card" data-pub-cadres><h2>Publier les prestataires sous contrat cadre</h2><p><code>groupe:prestataires</code> : ${objetsCadres().length} prestataire(s) cadre (raison sociale, rôle, contrat ; <b>jamais le contact</b>). Chaque site les reçoit dans sa liste « Prestataires publiés par les autres modules ».</p>
+        ${dirty ? `<div class="warnbox">Des modifications ne sont pas enregistrées : enregistrez la base avant de publier.</div>` : ""}
+        <button class="primary" data-act="publierCadres"${ok && !dirty ? "" : " disabled"}>📤 Publier les prestataires cadre</button> <a href="#" data-nav="cadres">Gérer la liste →</a></div>
       <div class="card"><h2>Publier le modèle de questionnaire</h2><p><code>groupe:modeleQuestionnaire</code> : modèle v${esc(S.modele.version)} (${S.modele.domaines.length} domaine(s), ${nbExig()} exigence(s)). Chaque site le reçoit et choisit de le reprendre dans sa base.</p>
         ${dirty ? `<div class="warnbox">Des modifications ne sont pas enregistrées : enregistrez la base avant de publier.</div>` : ""}
         <button class="primary" data-act="publierModele"${ok && !dirty ? "" : " disabled"}>📤 Publier le modèle de questionnaire</button></div>`;
@@ -40227,6 +40250,32 @@ window.GuideWord = GuideWord;
       inp.click();
     },
     async modeleRetirer() { if (!(await confirmer(`Retirer le modèle <b>${esc(S.modeles.word.nom)}</b> ?`, "Retirer"))) return; journaliser("Suppression", "Modèle Word", S.modeles.word.nom); delete S.modeles.word; marquer(); render(); },
+    cadreAjout() { if (WerbSocle.verrou.lectureSeule) return; const p = normCadre({ id: prochainCadre(), nom: "" }); S.cadres.push(p); journaliser("Ajout", "Prestataire cadre", p.id); marquer(); render(); },
+    async cadreSuppr(el) {
+      const p = S.cadres[+el.dataset.i]; if (!p || WerbSocle.verrou.lectureSeule) return;
+      if (!(await confirmer(`Supprimer le prestataire cadre <b>${esc(p.nom || p.id)}</b> ?`, "Supprimer"))) return;
+      S.cadres.splice(+el.dataset.i, 1); journaliser("Suppression", "Prestataire cadre", p.id, "", p.nom, ""); marquer(); render();
+    },
+    // Reprise (1.17.0) : base WerbGouvernance du groupe déclarée dans l'espace (avec le contact), sinon sa publication (sans contact)
+    async cadresReprendre() {
+      if (WerbSocle.verrou.lectureSeule || !E.ouvert) return;
+      let l = [], src = "";
+      const b = ((E.groupe || {}).bases || []).find(x => x.module === "werbgouvernance");
+      if (b) { try { const j = await E.lire(b.fichier); const d = j && (j.data || j); if (d && Array.isArray(d.prestataires)) { l = d.prestataires; src = b.fichier; } } catch (e) { /* base illisible : publication */ } }
+      if (!l.length) { try { const j = await E.lire("publications/werbgouvernance.json"); if (j && j.data && Array.isArray(j.data.prestataires)) { l = j.data.prestataires; src = "publications/werbgouvernance.json"; } } catch (e) { /* rien */ } }
+      if (!l.length) { toast("Aucun prestataire cadre trouvé dans WerbGouvernance (base du groupe ou publication).", "err"); return; }
+      let n = 0;
+      l.map(normCadre).filter(x => x.nom).forEach(x => { if (S.cadres.some(y => norm(y.nom) === norm(x.nom))) return; if (!x.id || S.cadres.some(y => y.id === x.id)) x.id = prochainCadre(); S.cadres.push(x); n++; });
+      journaliser("Reprise", "Prestataires cadre", src, "", "", `${n} prestataire(s)`); marquer(); render();
+      toast(n ? `${n} prestataire(s) cadre repris de ${src}. Enregistrez puis publiez (Intégration WerbSMSI).` : "Tous les prestataires cadre de WerbGouvernance sont déjà dans la liste.", n ? "ok" : "");
+    },
+    async publierCadres() {
+      const o = objetsCadres();
+      if (!(await confirmer(`Publier <b>${o.length}</b> prestataire(s) sous contrat cadre pour tous les sites (sans contact) ?`, "Publier"))) return;
+      try { const ch = await E.publier({ niveau: "groupe", objets: { prestataires: o }, utilisateur: user });
+        journaliser("Publication", "WerbSMSI", ch, "groupe:prestataires", "", `${o.length} prestataire(s) cadre`); marquer(); render(); toast("Prestataires cadre publiés ; enregistrez la base.", "ok"); }
+      catch (e) { SMSI.err = "Publication impossible : " + e.message; render(); }
+    },
     async publierModele() {
       if (!(await confirmer(`Publier le modèle de questionnaire <b>v${esc(S.modele.version)}</b> (${nbExig()} exigence(s)) pour tous les sites du groupe ?`, "Publier"))) return;
       try { const ch = await E.publier({ niveau: "groupe", objets: { modeleQuestionnaire: { id: "modele", version: S.modele.version, domaines: S.modele.domaines } }, utilisateur: user });
@@ -40267,6 +40316,11 @@ window.GuideWord = GuideWord;
   const LISTES = { pcert: ["certifications", null], pint: ["interventions", "perimetre"], psi: ["sis", "perimetre"], pzone: ["zones", "perimetre"], pactif: ["actifs", "perimetre"], pdon: ["donnees", null] };
   function appliquer(el) {
     const d = el.dataset;
+    if (d.cadre) {   // prestataire sous contrat cadre (base du groupe, 1.17.0)
+      if (WerbSocle.verrou.lectureSeule) return;
+      const [i, f] = d.cadre.split("|"), p = S.cadres[+i]; if (!p) return;
+      const av = p[f], v = el.value.trim(); if (av === v) return; p[f] = v; journaliser("Modification", "Prestataire cadre", p.id, f, av, v); marquer(); if (f === "echeance") render(); return;
+    }
     if (el.id === "chkModele") { ui.modele = el.checked; return; }
     if (d.mver !== undefined) { const av = S.modele.version, v = el.value.trim() || "1.0"; if (av !== v) { S.modele.version = v; journaliser("Modification", "Modèle de questionnaire", "", "version", av, v); marquer(); } return; }
     if (d.dom) { const dm = S.modele.domaines[+d.d], av = dm[d.dom]; dm[d.dom] = el.value.trim(); if (av !== dm[d.dom]) { journaliser("Modification", "Domaine", dm.code, d.dom, av, dm[d.dom]); marquer(); } return; }

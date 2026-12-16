@@ -541,6 +541,7 @@
         return `<tr><td>${esc(libelleModule(b.module))}</td><td>${esc(b.libelle || "")}<div class="mono">${esc(b.fichier)}</div></td><td>${etat}</td>
           <td class="small">${esc(frDate(b.modifie))}${m.modifiePar ? `<br>${esc(m.modifiePar)}` : ""}${m.appVersion ? ` · v${esc(m.appVersion)}` : ""}</td><td>${v}</td>
           <td style="white-space:nowrap">${href ? `<a class="btn small" href="${esc(href)}" target="_blank" rel="noopener">Ouvrir</a>` : ""}
+          ${!b.present && b.declaree ? `<button class="small danger" data-act="retirerBase" data-chemin="${esc(b.chemin)}" data-code="${esc(site)}" title="Le fichier n'existe plus (base supprimée ou déplacée) : retirer sa déclaration de ${site ? "werbsmsi.site.json" : "werbsmsi.groupe.json"}">Retirer</button>` : ""}
           ${b.present && !b.declaree ? `<button class="small" data-act="declarer" data-chemin="${esc(b.chemin)}" data-module="${esc(b.module)}" data-code="${esc(site)}" title="Ajouter cette base à ${site ? "werbsmsi.site.json" : "werbsmsi.groupe.json"}">Déclarer</button>` : ""}</td></tr>`;
       }).join("")}</tbody></table></div>`;
   }
@@ -627,7 +628,7 @@
       <div><div class="small muted">Exigences couvertes par des schémas</div><strong>${ca.length ? `${ca.filter(x => x.etat === "couverte").length} / ${ca.length}` : "—"}</strong></div>
       <div><div class="small muted">Conformité</div>${conf.length ? conf.map(c => `<div class="small">${esc(c.referentiel)} – ${esc(c.perimetre || "")} : <strong>${esc(c.taux)} %</strong></div>`).join("") : "<strong>—</strong>"}</div></div></div>`;
     h += `<div class="card">${titre("🗂️", "Bases du site", "ardoise")}${basesHtml(d.bases, s.code)}
-      <p class="small muted">Une base « non déclarée » est présente dans le dossier du site mais absente de <code>werbsmsi.site.json</code> : le bouton <b>Déclarer</b> l'y ajoute. <b>Ouvrir</b> lance le module sur la base.</p></div>`;
+      <p class="small muted">Une base « non déclarée » est présente dans le dossier du site mais absente de <code>werbsmsi.site.json</code> : le bouton <b>Déclarer</b> l'y ajoute ; une base « absente » (fichier supprimé ou déplacé) se retire de la déclaration par <b>Retirer</b>. <b>Ouvrir</b> lance le module sur la base.</p></div>`;
     const fo = formationsGroupe(), fs = fo ? (fo.parSite || []).find(x => x.site === s.code) : null;
     if (fs) h += `<div class="card" data-formations-site>${titre("🎓", "Formation et sensibilisation", "olive")}<div class="tablewrap"><table class="t">${enteteFormation}<tbody>
       ${lignesFormation([Object.assign({ libelle: s.code }, fs), ...(fo.indicateurs || []).filter(x => x.site === s.code).map(x => Object.assign({}, x, { libelle: `· ${({ collaborateurs: "Collaborateurs", administrateurs: "Administrateurs", dirigeants: "Dirigeants", prestataires: "Prestataires", operateurs: "Opérateurs OT" })[x.population] || x.population}` }))])}</tbody></table></div>
@@ -842,6 +843,23 @@ ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIE
     const libelle = prompt(`Libellé de la base ${rel} :`, propose);
     if (libelle === null) return false;
     (j.data.bases = j.data.bases || []).push({ module, fichier: rel, libelle: libelle.trim() || propose });
+    Object.assign(j.meta || (j.meta = {}), { modifieLe: maintenant(), modifiePar: "Portail WerbSMSI" });
+    await E.ecrire(fichierDesc, j);
+    return true;
+  }
+
+  /* Retrait d'une base absente (1.33.0) : le fichier déclaré n'existe plus (base JSON supprimée ou déplacée) ; seule sa ligne est retirée du
+     fichier de description du site ou du groupe — rien n'est supprimé sur le disque. */
+  async function retirerBase(chemin, code) {
+    const fichierDesc = code ? `sites/${code}/werbsmsi.site.json` : "werbsmsi.groupe.json";
+    const j = await E.lire(fichierDesc);
+    if (!j || !j.data) throw new Error(`${fichierDesc} illisible.`);
+    const rel = code ? chemin.slice(`sites/${code}/`.length) : chemin, l = j.data.bases || [], i = l.findIndex(b => b.fichier === rel);
+    if (i < 0) throw new Error("Base non déclarée.");
+    if (!confirm(`Retirer la base « ${l[i].libelle || rel} » (${rel}) de ${fichierDesc} ?
+
+Le fichier est absent de l'espace : seule sa déclaration est retirée, rien n'est supprimé sur le disque.`)) return false;
+    l.splice(i, 1);
     Object.assign(j.meta || (j.meta = {}), { modifieLe: maintenant(), modifiePar: "Portail WerbSMSI" });
     await E.ecrire(fichierDesc, j);
     return true;
@@ -1453,6 +1471,11 @@ ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIE
       if (Object.keys(erreursSite()).length) return;
       try { const code = F.site.code; await creerSite(); await chargerEspace(); F.site = { code: "", nom: "", entite: "", correspondant: "" }; P.vue = "site"; P.site = code; toast(`Site ${code} créé.`, "ok"); }
       catch (e) { P.chargement = false; toast("Création impossible : " + e.message, "err"); }
+      render();
+    },
+    async retirerBase(el) {
+      try { if (await retirerBase(el.dataset.chemin, el.dataset.code)) { await E.relire(); await chargerEspace(); toast("Base absente retirée de la déclaration.", "ok"); } }
+      catch (e) { P.chargement = false; toast("Retrait impossible : " + e.message, "err"); }
       render();
     },
     async declarer(el) {

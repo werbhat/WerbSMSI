@@ -463,6 +463,18 @@ def main() -> int:
         page.wait_for_selector("td .badge:has-text('présente')")
         s = json.loads(page.evaluate(LIRE, "SMSI/SMSI_TST/sites/USINE2/werbsmsi.site.json"))
         check(s["data"]["bases"] == [{"module": "werbexploitation", "fichier": "exploitation/Exploitation_USINE2.werbexploitation.json", "libelle": "Exploitation USINE2"}], "base non déclarée déclarée depuis le portail")
+        # 1.33.0 : une base déclarée dont le fichier a été supprimé (« absente ») se retire de la déclaration
+        copie = "SMSI/SMSI_TST/sites/USINE2/exploitation/Copie_USINE2.werbexploitation.json"
+        page.evaluate(ECRIRE, [copie, (DEMO / "sites/LYON/exploitation/Exploitation_LYON.werbexploitation.json").read_text(encoding="utf-8")])
+        page.click("#tb-actions [data-act=actualiser]"); page.wait_for_timeout(300)
+        page.click("[data-act=declarer][data-chemin$='Copie_USINE2.werbexploitation.json']"); page.wait_for_timeout(400)
+        page.evaluate("""async chemin => { let d = await navigator.storage.getDirectory(); const p = chemin.split("/"), n = p.pop(); for (const x of p) d = await d.getDirectoryHandle(x); await d.removeEntry(n); }""", copie)
+        page.click("#tb-actions [data-act=actualiser]"); page.wait_for_timeout(400)
+        btn = page.locator("[data-act=retirerBase][data-chemin$='Copie_USINE2.werbexploitation.json']")
+        check(btn.count() == 1 and page.locator("td .badge:has-text('absente')").count() >= 1, "base supprimée du disque : « absente », bouton Retirer")
+        btn.click(); page.wait_for_timeout(500)
+        s = json.loads(page.evaluate(LIRE, "SMSI/SMSI_TST/sites/USINE2/werbsmsi.site.json"))
+        check([b["fichier"] for b in s["data"]["bases"]] == ["exploitation/Exploitation_USINE2.werbexploitation.json"] and page.locator("[data-act=retirerBase]").count() == 0, "Retirer : déclaration de la base absente retirée, l'autre base gardée")
 
         print("— Verrou des bases (charte §5.7)")
         chemin = "SMSI/SMSI_TST/sites/USINE2/exploitation/Exploitation_USINE2.werbexploitation.json"

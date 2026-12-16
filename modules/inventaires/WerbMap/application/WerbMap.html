@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- WerbMap v1.50.4 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbMap v1.51.0 – Développé par @WerbHat – build décembre 2026 -->
 <!--
   WerbMap – Cartographie VLAN / Adressage IP / Actifs / Flux
   Module « Inventaires ICS » de WerbSMSI (niveau site). Version : sources/src/signature.js.
@@ -21,7 +21,7 @@
 <title>WerbMap</title>
 <meta name="application-name" content="WerbMap">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbMap v1.50.4 – Développé par @WerbHat">
+<meta name="generator" content="WerbMap v1.51.0 – Développé par @WerbHat">
 <meta name="description" content="Cartographie VLAN, adressage IP, actifs et flux d'un site">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230d2238%22/%3E%3Cpath d=%22M6 9h20M6 16h20M6 23h20M11 6v20M21 6v20%22 stroke=%22%23ffd27a%22 stroke-width=%222%22/%3E%3Ccircle cx=%2221%22 cy=%2216%22 r=%223.5%22 fill=%22%238fd16a%22/%3E%3C/svg%3E">
 <style>
@@ -72,6 +72,10 @@ table.grid{border-collapse:collapse;width:100%;min-width:max-content}
 .grid td{padding:2px 4px;border-bottom:1px solid var(--filet);vertical-align:middle;white-space:nowrap}
 .grid td.wrapt{white-space:normal;max-width:380px}
 .grid td.ctr{text-align:center}
+.grid td.selc .go-actif{margin-left:3px;padding:0 4px;font-size:12px}.grid td.selc .go-actif.vide{color:var(--muted,#888)}
+.grid tr.flash td{background-color:#ffe9a8!important;transition:background-color .4s}
+.tag-aide{position:absolute;z-index:80;min-width:240px;max-width:420px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card,#fff);color:var(--ink,#1d2330);box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:12px}
+.tag-aide .ta-l{padding:1px 0}.tag-aide .sev-ok{color:var(--ok,#2e7d32);font-weight:600}.tag-aide .sev-err{color:var(--err,#b3261e);font-weight:600}
 .grid tr:hover td{background-color:var(--survol)}
 .grid input:not([type=checkbox]),.grid select,.grid textarea{width:100%;min-width:90px;border:1px solid transparent;background:transparent;padding:4px 5px;font:inherit;border-radius:4px;color:inherit}
 .grid textarea{min-width:260px;resize:vertical;font-size:12px}
@@ -36721,7 +36725,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbMap";
-  const version = "1.50.4";
+  const version = "1.51.0";
   return {
     id: "werbmap",
     produit, version, auteur: "@WerbHat", signature,
@@ -39675,6 +39679,23 @@ const tagVerrouille=(key,r)=>TAG_TABLES.includes(key)&&!!upT(r.tag)&&!NEUFS.has(
 const REFS_TAG=[['ips','tag',TAG_TABLES],['ips','about',TAG_TABLES],['rsx','coffret',['coffrets']],['machines','coffret',['coffrets']],
   ['vms','hyperv',['machines']],['routes','actif',['machines','vms']],['nat','actif',['machines','vms']],['flux','src',TAG_TABLES],['flux','dst',TAG_TABLES]];
 const refsTag=(key,tag)=>REFS_TAG.filter(([, ,src])=>src.includes(key)).flatMap(([k,f])=>S[k].filter(x=>upT(x[f])===upT(tag)).map(x=>({k,f,x})));
+const TAG_INV=['coffrets','rsx','machines','vms'],TAG_SRC={'Coffret':'coffrets','Actif réseau':'rsx','Machine physique':'machines','Machine virtuelle':'vms'};
+/* Raccourci du Plan IP (1.51.0) : ouvre l'inventaire de l'actif et met sa ligne en évidence */
+function allerActif(tag){const g=allTags().get(upT(tag));if(!g){setStatus(`TAG « ${tag} » absent des inventaires.`,true);return;}
+  const k=TAG_SRC[g.src];if(!k)return;const q=$('#q-'+k);if(q)q.value='';const fid=$('#fid-'+k);if(fid)fid.value='';cur=k;render();
+  setTimeout(()=>{const tr=document.querySelector(`#w-${k} tr[data-rid="${g.r.id}"]`);if(!tr)return;tr.scrollIntoView({block:'center'});tr.classList.add('flash');setTimeout(()=>tr.classList.remove('flash'),2600);},30);}
+/* Aide à la saisie d'un TAG d'inventaire (1.51.0) : liste des TAG existants qui se met à jour à chaque frappe ; « déjà utilisé » si identique */
+function tagAide(el){let w=$('#tagAide');if(!el){if(w)w.hidden=true;return;}
+  if(!w){w=document.createElement('div');w.id='tagAide';w.className='tag-aide';document.body.appendChild(w);}
+  const key=el.dataset.tb,r=S[key]&&S[key].find(x=>x.id===el.dataset.id),v=el.value.trim(),u=v.toUpperCase(),tous=[...allTags().values()].filter(g=>g.r!==r);
+  const exact=u&&tous.find(g=>upT(g.tag)===u),proches=u?tous.filter(g=>upT(g.tag).includes(u)).slice(0,8):[];
+  w.innerHTML=!u?'<div class="hint">Saisissez le TAG : les TAG existants proches s\'affichent ici.</div>'
+    :(exact?`<div class="sev-err">⚠ TAG déjà utilisé : ${esc(exact.tag)} (${esc(exact.src.toLowerCase())}${exact.lib?' – '+esc(exact.lib):''})</div>`:'<div class="sev-ok">✓ TAG libre</div>')
+    +(proches.length?`<div class="hint">TAG existants proches :</div>${proches.map(g=>`<div class="ta-l"><b>${esc(g.tag)}</b> <span class="hint">${esc(g.src)}${g.lib?' – '+esc(g.lib):''}</span></div>`).join('')}`:'');
+  const b=el.getBoundingClientRect();w.style.left=Math.round(b.left+window.scrollX)+'px';w.style.top=Math.round(b.bottom+window.scrollY+2)+'px';w.hidden=false;}
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset&&el.dataset.t==='row'&&el.dataset.f==='tag'&&TAG_INV.includes(el.dataset.tb))tagAide(el);});
+document.addEventListener('focusin',e=>{const el=e.target;if(el.dataset&&el.dataset.t==='row'&&el.dataset.f==='tag'&&TAG_INV.includes(el.dataset.tb)&&!el.readOnly)tagAide(el);});
+document.addEventListener('focusout',e=>{const el=e.target;if(el.dataset&&el.dataset.f==='tag')setTimeout(()=>{const a=document.activeElement;if(!(a&&a.dataset&&a.dataset.f==='tag'))tagAide(null);},120);});
 function renommerTag(key,id){
   const T=TBL[key],r=S[key].find(x=>x.id===id);if(!r||!can('admin'))return;
   const old=r.tag,nv=(prompt(`Nouveau TAG pour « ${old} » (${T.obj.toLowerCase()}) :`,old)||'').trim();
@@ -39766,11 +39787,11 @@ const totalVol=r=>{const n=volTotal(r.volumes);return n?volFmt(n):'';};
 const TBL={
  ips:{title:"Plan d'adressage IP",sheet:'TableIP',hk:'Adresse IP',obj:'Adresse IP',label:r=>[r.tag,r.ip].filter(Boolean).join(' ')||'(nouvelle)',
   cols:[{f:'vlan',l:'Réseau (VLAN)',x:'Réseau',t:SEL,opts:netOpts,disp:r=>{const v=CTX.vm&&CTX.vm[r.vlan];return v?v.nom:r.vlan||'';}},
-   {f:'_id',l:'ID VLAN',x:'ID VLAN',t:C,fn:r=>vidOf(r.vlan)},{f:'type',l:'Type actif',x:'Type Actif',t:SEL,opts:()=>S.refs.typesActif},
-   {f:'tag',l:'TAG actif',x:'TAG Actif',t:L,dl:'dlTags'},{f:'ip',l:'Adresse IP',x:'Adresse IP',cls:'mono',bad:ipBad,next:1},{f:'statut',l:'Statut',x:'Statut',t:SEL,opts:()=>STATS_ACTIF,cls:'sm'},
+   {f:'_id',l:'ID VLAN',x:'ID VLAN',t:C,fn:r=>vidOf(r.vlan)},{f:'tag',l:'TAG actif',x:'TAG Actif',t:L,dl:'dlTags',tip:"TAG d'un actif déjà enregistré dans les inventaires (coffrets, actifs réseau, machines). Un TAG inconnu est refusé à la saisie ; l'import en masse l'accepte et le contrôle de cohérence le signale."},
+   {f:'_lib',l:'Libellé',x:'Libellé',t:C,fn:r=>{const g=upT(r.tag)&&allTags().get(upT(r.tag));return g?g.lib:'';}},{f:'ip',l:'Adresse IP',x:'Adresse IP',cls:'mono',bad:ipBad,next:1},{f:'statut',l:'Statut',x:'Statut',t:SEL,opts:()=>STATS_ACTIF,cls:'sm'},
    {f:'_mask',l:'Masque',x:'Masque',t:C,fn:r=>{const v=CTX.vm&&CTX.vm[r.vlan];return v&&v.sn?i2ip(v.sn.m):'';}},
    {f:'_gw',l:'Passerelle',x:'Passerelle',t:C,fn:r=>{const v=CTX.vm&&CTX.vm[r.vlan];return v?v.gw:'';}},
-   {f:'mac',l:'Adresse MAC',x:'Adresse MAC',cls:'mono'},{f:'produit',l:'Produit',x:'Produit'},{f:'port',l:'Port interface',x:'Port Interface',cls:'sm'},
+   {f:'mac',l:'Adresse MAC',x:'Adresse MAC',cls:'mono'},{f:'port',l:'Port interface',x:'Port Interface',cls:'sm'},
    {f:'about',l:'Actif aboutissant',x:'Actif Aboutissant',t:L,dl:'dlTags'},{f:'portAb',l:'Port aboutissant',x:'Port Aboutissant',cls:'sm'},
    {f:'comment',l:'Commentaires',x:'commentaires',cls:'lg'},{f:'migre',l:'Migré',x:'Migré',t:B},{f:'nat',l:'NAT',x:'NAT',cls:'mono'},{f:'passerelle',l:'Actif passerelle',x:'Actif passerelle',t:B,tip:"Cochez si cet actif est la passerelle du réseau (routeur, pare-feu) : son adresse n'est plus signalée comme conflit avec la passerelle du VLAN."}]},
  coffrets:{title:'Coffrets et baies informatiques',sheet:'Lst_Coffret',hk:'TAG',obj:'Coffret',label:r=>r.tag||r.libelle||'(nouveau)',
@@ -39780,7 +39801,7 @@ const TBL={
    {f:'zone',l:'Zone',x:'Zone',t:SEL,opts:()=>S.refs.zones},{f:'_zv',l:'Zone (VLAN)',t:C,fn:r=>{const zs=zonesVlanTag(r.tag);return zs.join(', ')+(zoneConflit(r)?' ⚠ conflit':'');}},
    {f:'emplacement',l:'Emplacement',x:'Emplacement'},
    {f:'coffret',l:'Coffret',x:'Coffret',t:L,dl:'dlCof'},{f:'type',l:'Type actif',x:'Type Actif',t:SEL,opts:()=>S.refs.typesActif},{f:'marque',l:'Marque',x:'Marque'},{f:'reference',l:'Modèle',x:'Modèle',xa:['Référence']},
-   {f:'serie',l:'N° série',x:'N°Série',cls:'mono'},{f:'fw',l:'Version firmware',x:'Version firmware'},{f:'lienFw',l:'Lien site MAJ FW',x:'Lien Site MAJ FW',t:U},{f:'lienSuivi',l:'Lien fichier suivi gestion',x:'Lien Fichier Suivi gestion',t:U},{f:'pcr',l:'Note PCR',x:'Note PCR',t:TA},{f:'comment',l:'Commentaire',x:'commentaire',cls:'lg'}]},
+   {f:'serie',l:'N° série',x:'N°Série',cls:'mono'},{f:'fw',l:'Version firmware',x:'Version firmware',tip:"Version installée sur cet actif (reprise par les relevés), publiée vers WerbExploitation qui la compare au firmware recommandé du modèle. Le lien de mise à jour se tient par modèle dans le référentiel matériel de WerbExploitation."},{f:'pcr',l:'Note PCR',x:'Note PCR',t:TA},{f:'comment',l:'Commentaire',x:'commentaire',cls:'lg'}]},
  machines:{title:'Machines physiques',sheet:'Lst_MachinePhysique',hk:'TAG equipement',obj:'Machine physique',label:r=>r.tag||r.libelle||'(nouvelle)',
   cols:[{f:'crit',l:'Critique',x:'Machine\nCritique',t:B},{f:'tag',l:'TAG équipement',x:'TAG equipement',cls:'b'},{f:'libelle',l:'Libellé',x:'Libellé',cls:'lg'},{f:'statut',l:'Statut',x:'Statut',t:SEL,opts:()=>STATS_ACTIF,cls:'sm'},{f:'_ips',l:'IP (ID VLAN)',t:C,fn:r=>ipsOfTag(r.tag)},{f:'_rn',l:'Routes / NAT',t:C,fn:r=>linksOf(r.tag)},{f:'_inv',l:'Inventaire',t:C,fn:r=>invCol(r.tag)},{f:'_dif',l:'Difficulté MAJ',t:C,fn:r=>difCol(r.tag)},{f:'redGrp',l:'Groupe de redondance',x:'Groupe redondance',t:L,dl:'dlRed',tip:"Nom explicite et identique pour lier les actifs qui se redondent (ex. FW-SITE-PRINCIPAL pour les deux pare-feux d'une paire). Tous les actifs portant le même nom forment un groupe : la colonne « Redondé avec » et les notes PCR s'en déduisent. Laisser vide si l'actif n'est pas redondé."},{f:'redMode',l:'Mode de redondance',x:'Mode redondance',t:SEL,opts:()=>RED_MODES,tip:"Type de redondance : actif/passif (le secours ne prend la main qu'en cas de panne), actif/actif (les deux travaillent, la charge est répartie), cluster… Sert à décider s'il faut vérifier le redondant avant d'intervenir."},{f:'redRole',l:'Rôle (redondance)',x:'Rôle redondance',t:SEL,opts:()=>RED_ROLES,tip:"Rôle de cet actif dans le groupe de redondance (principal, secours, membre…). Avant une intervention sur un actif principal, vérifier l'état du secours."},{f:'_red',l:'Redondé avec',t:C,fn:r=>redCol(r),tip:"Calculé : les autres actifs du même groupe de redondance. Vide si l'actif est seul dans son groupe (redondance à compléter ?)."},{f:'zone',l:'Zone',x:'Zone',t:SEL,opts:()=>S.refs.zones},{f:'_zv',l:'Zone (VLAN)',t:C,fn:r=>{const zs=zonesVlanTag(r.tag);return zs.join(', ')+(zoneConflit(r)?' ⚠ conflit':'');}},{f:'emplacement',l:'Emplacement',x:'Emplacement'},
    {f:'coffret',l:'Coffret',x:'Coffret',t:L,dl:'dlCof'},{f:'fonction',l:'Fonction du poste',x:'Fonction du Poste'},{f:'type',l:'Type machine',x:'Type Machine',t:SEL,opts:()=>S.refs.typesMachine},
@@ -39928,8 +39949,8 @@ const DATA={
    Pour un nouvel onglet, l'ajouter ici puis dans TBL (table générique) ou R (rendu dédié).
    Licences, certificats, MCO et mises à jour : module WerbExploitation (rubrique Exploitation), qui reprend les actifs publiés. */
 const MENU=[{g:'pilot',i:'📊',l:'Pilotage',c:'bleu',t:[['dash','Tableau de bord']]},
- {g:'net',i:'🌐',l:'Réseau & adressage',c:'cyan',t:[['matrix','Matrice VLAN'],['vlans','Table IP VLAN'],['ips','Plan IP']]},
  {g:'inv',i:'🗄️',l:'Inventaires',c:'vert',t:[['coffrets','Coffrets'],['rsx','Actifs réseau'],['machines','Machines physiques'],['vms','Machines virtuelles'],['etiq','Étiquettes'],['si','Liste des SI'],['mdp','Mots de passe']]},
+ {g:'net',i:'🌐',l:'Réseau & adressage',c:'cyan',t:[['matrix','Matrice VLAN'],['vlans','Table IP VLAN'],['ips','Plan IP']]},
  {g:'rt',i:'🔀',l:'Routage & filtrage',c:'orange',t:[['routes','Routes'],['nat','NAT'],['flux','Matrice de flux'],['echanges',"Échanges avec l'extérieur"]]},
  {g:'doc',i:'📘',l:'Procédures SMSI',c:'violet',t:[['procs','Catalogue des procédures'],['proc','Fiches de procédure']]},
  {g:'adm',i:'⚙️',l:'Administration',c:'ardoise',t:[['refs','Référentiels'],['hist','Historique'],['smsi','Intégration WerbSMSI']]},
@@ -40160,7 +40181,7 @@ function renderTable(key){const T=TBL[key],q=($('#q-'+key).value||'').toLowerCas
   const toutes=rows.length&&rows.every(r=>sel.has(r.id));
   let h=`<table class="grid" data-table="${key}"><thead><tr><th class="selc"><input type="checkbox" data-selall2="${key}"${toutes?' checked':''} title="Tout sélectionner (lignes affichées)" aria-label="Tout sélectionner"></th>${T.cols.map(c=>thS(key,c.f,c.l,'',c.tip).replace('<th class=',`<th data-col="${c.f}" class=`)).join('')}<th></th></tr></thead><tbody>`,prev=null;
   rows.forEach(r=>{if(grp&&r.pid+'|'+r.phase!==prev){prev=r.pid+'|'+r.phase;h+=`<tr class="grp-h"><td colspan="${T.cols.length+2}">${esc(r.phase||'(sans phase)')}</td></tr>`;}
-    h+=`<tr data-rid="${r.id}"><td class="selc"><input type="checkbox" data-selrow="${key}|${r.id}"${sel.has(r.id)?' checked':''} aria-label="Sélectionner"></td>`+T.cols.map(c=>cellHtml(key,r,c)).join('')+`<td>${key==='proc'?`<button class="icon" data-mv="${r.id}|-1" title="Monter dans la phase">▲</button><button class="icon" data-mv="${r.id}|1" title="Descendre dans la phase">▼</button>`:''}${key==='echanges'?`<button class="icon" data-echopen="${r.id}" title="Ouvrir la fiche de cet échange">✎</button>`:''}${key==='procs'?`<button class="icon" data-popen="${r.id}" title="Ouvrir la fiche rédigée">📄</button>`:''}<button class="icon" data-del="${key}" data-id="${r.id}" title="Supprimer">🗑</button></td></tr>`;});
+    h+=`<tr data-rid="${r.id}"><td class="selc"><input type="checkbox" data-selrow="${key}|${r.id}"${sel.has(r.id)?' checked':''} aria-label="Sélectionner">${key==='ips'?(upT(r.tag)&&allTags().has(upT(r.tag))?`<button class="icon go-actif" data-goactif="${esc(r.tag)}" title="Voir l'actif ${esc(r.tag)} dans son inventaire">↗</button>`:'<span class="go-actif vide" title="Aucun actif inventorié">·</span>'):''}</td>`+T.cols.map(c=>cellHtml(key,r,c)).join('')+`<td>${key==='proc'?`<button class="icon" data-mv="${r.id}|-1" title="Monter dans la phase">▲</button><button class="icon" data-mv="${r.id}|1" title="Descendre dans la phase">▼</button>`:''}${key==='echanges'?`<button class="icon" data-echopen="${r.id}" title="Ouvrir la fiche de cet échange">✎</button>`:''}${key==='procs'?`<button class="icon" data-popen="${r.id}" title="Ouvrir la fiche rédigée">📄</button>`:''}<button class="icon" data-del="${key}" data-id="${r.id}" title="Supprimer">🗑</button></td></tr>`;});
   if(!rows.length)h+=`<tr><td colspan="${T.cols.length+2}" class="hint" style="padding:12px">Aucune ligne.</td></tr>`;
   archVues.forEach(r=>{h+=`<tr class="archivee" title="${esc('Archivée le '+fmtD((r.archive||{}).le)+((r.archive||{}).par?' par '+r.archive.par:''))}"><td class="selc"><input type="checkbox" data-selrow="${key}|${r.id}"${sel.has(r.id)?' checked':''} aria-label="Sélectionner">🗄</td>`+T.cols.map(c=>`<td>${esc(dispCell(c,r))}</td>`).join('')+'<td></td></tr>';});
   outilsTable(key,arch.length);
@@ -41463,15 +41484,19 @@ document.addEventListener('change',e=>{const el=e.target,t=el.dataset.t;if(!t||!
     else{S.vlans[id]=S.vlans[id]||{};log('VLAN','v'+id,lbv,{vname:'Nom du VLAN',sw:'COUCHE_SW',ip:'Bloc adresse IP',mask:'Masque',gw:'Passerelle',nogw:'Sans passerelle',comment:'Commentaires'}[f],S.vlans[id][f],val);S.vlans[id][f]=val;}}
   else if(t==='row'){const key=el.dataset.tb,T=TBL[key],r=S[key].find(x=>x.id===el.dataset.id);if(!r)return;const c=T.cols.find(x=>x.f===f);
     if(f==='tag'&&tagVerrouille(key,r)){el.value=r.tag;return;}   // MAP-5 : renommage par l'administrateur seulement (✎)
+    /* 1.51.0 : un TAG du Plan IP doit exister dans les inventaires (l'import en masse l'accepte, signalé au contrôle de cohérence) ;
+       un TAG d'inventaire ne peut pas reprendre celui d'un autre actif (coffret, actif réseau, machine physique ou virtuelle) */
+    if(key==='ips'&&f==='tag'&&val&&!allTags().has(upT(val))){el.value=r.tag||'';setStatus(`TAG « ${val} » absent des inventaires : enregistrez d'abord l'actif (Inventaires), puis choisissez son TAG.`,true);return;}
+    if(TAG_INV.includes(key)&&f==='tag'&&val){const g=allTags().get(upT(val));if(g&&g.r!==r){el.value=r.tag||'';tagAide(null);setStatus(`TAG « ${g.tag} » déjà utilisé (${g.src.toLowerCase()}${g.lib?' : '+g.lib:''}) : choisissez un autre TAG.`,true);return;}}
     if(c&&c.f==='crit'&&r.crit&&!val&&!confirm('Retirer le caractère « critique » de '+T.label(r)+' ?\nLes contrôles, la criticité publiée (site:actifs) et les fiches SI n\'en tiendront plus compte.')){el.checked=true;return;}
     const old=r[f];log(T.obj,r.id,T.label(r),c?c.l:f,old,val);r[f]=val;
     if(RED_TABLES.includes(key)&&['redGrp','redMode','redRole','tag'].includes(f)){const n=redSyncPcr();if(n)setTimeout(()=>setStatus(`Redondance : ${n} note(s) PCR mise(s) à jour (procédure « vérifier le redondant avant d'intervenir »).`),0);}
     /* Renommage d'une machine : les routes et règles NAT rattachées suivent */
     if((key==='machines'||key==='vms')&&f==='tag'&&old&&val)['routes','nat'].forEach(k=>S[k].forEach(x=>{if(upT(x.actif)===upT(old)){log(TBL[k].obj,x.id,TBL[k].label(x),'Actif (machine)',x.actif,val);x.actif=val;}}));
-    if(key==='ips'&&f==='tag'&&val){const g=allTags().get(val.toUpperCase());if(g){const ty=S.refs.typesActif.includes(g.type)?g.type:(MT2A[g.type]||(g.src==='Machine virtuelle'?'Serveur':''));
-      if(!r.type&&ty){log(T.obj,r.id,T.label(r),'Type actif','',ty);r.type=ty;}const pr=[g.r.marque,g.r.reference||g.r.modele].filter(Boolean).join(' ');if(!r.produit&&pr){log(T.obj,r.id,T.label(r),'Produit','',pr);r.produit=pr;}}}}
+  }
   rerender();});
 document.addEventListener('click',async e=>{if(!USER)return;
+  const ga=e.target.closest('[data-goactif]');if(ga){allerActif(ga.dataset.goactif);return;}
   const vb=e.target.closest('[data-vol]');if(vb){const [k,id]=vb.dataset.vol.split('|');ouvrirVolumes(k,id);return;}
   const gn=e.target.closest('[data-gnav]');if(gn){e.preventDefault();cur=gn.dataset.gnav;render();window.scrollTo(0,0);return;}
   if(e.target.closest('[data-mdp]')){WerbSocle.telecharger(new Blob([mdpTexte()+'\n'],{type:'text/plain;charset=utf-8'}),`Arborescence_coffre_${new Date().toISOString().slice(0,10)}.txt`,'text/plain');return;}

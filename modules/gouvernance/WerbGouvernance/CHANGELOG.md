@@ -8,6 +8,19 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.31.0] — 2026-12
+
+### Modifié
+- **Principes et règles : lien règle ↔ mesure du socle robuste.** La mesure garde l'identifiant de sa règle et la règle celui de sa mesure ; le lien est vérifié à chaque affichage : une mesure supprimée ou archivée rend sa règle « à envoyer au socle », une même mesure citée par deux règles n'est gardée que par une seule (celle d'origine, sinon celle dont le texte correspond), l'identifiant d'une mesure supprimée n'est jamais réutilisé. Correction tracée au journal.
+- **Sections et règles ajoutées** : « + Ajouter une section » (nom, domaine du socle) et « + Ajouter une règle » dans chaque section ; une règle ajoutée (intitulé, références, preuve, section) se traite comme un principe du catalogue (décision, niveau, règle, envoi au socle, synthèses, PSSI). Sections déplaçables (▲ ▼) pour modifier l'ordre, repris dans les synthèses et la PSSI.
+
+- **Charte utilisateur** : une règle ajoutée par le groupe porte une case « Concerne tous les utilisateurs (charte) », un thème parmi les cinq de la charte et un « Engagement de l'utilisateur » ; retenue, elle apparaît dans la charte (écran, PDF, Word). Chaque thème de la page Charte utilisateur a un bouton « + Ajouter un engagement » pour un engagement rattaché à aucune règle (modifiable, supprimable).
+
+- **Politiques thématiques : plus de doublon entre modèle et catalogue PSSI.** Un seul choix « Politique du thème » : les modèles de thème, puis les domaines PSSI qui n'ont pas de modèle (le domaine CON n'est plus proposé à côté du modèle SAU, ni ACC à côté d'ACC…). Si une politique existe déjà sur le thème, elle est proposée (« Annuler » l'ouvre, « Créer quand même » en crée une deuxième). « 📜 Compléter depuis le catalogue PSSI » n'ajoute que les principes non repris dont les références ne sont pas déjà couvertes par une règle active, en suivant les choix de l'assistant PSSI ; le nombre de principes déjà couverts est indiqué.
+
+### Retiré
+- **Prestataires sous contrat cadre** : la page et la publication `groupe:prestataires` sont retirées (elles passent dans WerbPresta, base du groupe, qui reprend la liste) ; les lignes déjà saisies restent dans la base. La publication du module ne contient plus la liste.
+
 ## [1.30.1] — 2026-12
 
 ### Modifié

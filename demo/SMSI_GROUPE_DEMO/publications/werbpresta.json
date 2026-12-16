@@ -1,0 +1,47 @@
+{
+ "format": "WERBSMSI-PUBLICATION",
+ "schema": 1,
+ "famille": "WERBSMSI",
+ "meta": {
+  "produit": "WerbPresta",
+  "appVersion": "1.17.0",
+  "auteur": "@WerbHat",
+  "generateur": "WerbPresta v1.17.0 – Développé par @WerbHat",
+  "creeLe": "2026-12-16",
+  "modifieLe": "2026-12-16T09:00:00Z",
+  "modifiePar": "Exemple",
+  "groupeId": "e6a47cd7-77fe-463f-b6ea-b50ff390bfc7",
+  "module": "werbpresta",
+  "portee": "groupe",
+  "publiePar": "Exemple",
+  "publieLe": "2026-12-16T09:00:00Z"
+ },
+ "data": {
+  "prestataires": [
+   {
+    "id": "PC-01",
+    "nom": "Intégrateur Alpha (fictif)",
+    "role": "Intégration contrôle-commande",
+    "contrat": "CC-2025-014",
+    "source": "werbpresta",
+    "majLe": "2026-12-16"
+   },
+   {
+    "id": "PC-02",
+    "nom": "Mainteneur Beta (fictif)",
+    "role": "Maintenance automates et réseaux",
+    "contrat": "CC-2024-031",
+    "source": "werbpresta",
+    "majLe": "2026-12-16"
+   },
+   {
+    "id": "PC-03",
+    "nom": "Éditeur Gamma (fictif)",
+    "role": "Support de la supervision",
+    "contrat": "CC-2026-002",
+    "source": "werbpresta",
+    "majLe": "2026-12-16"
+   }
+  ]
+ }
+}

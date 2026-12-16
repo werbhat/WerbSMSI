@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbGouvernance v1.30.1 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbGouvernance v1.31.0 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbGouvernance</title>
 <meta name="application-name" content="WerbGouvernance">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbGouvernance v1.30.1 – Développé par @WerbHat">
+<meta name="generator" content="WerbGouvernance v1.31.0 – Développé par @WerbHat">
 <meta name="description" content="Gouvernance du SMSI du groupe : politique, rôles, socle de mesures, procédures, revues et plan d'actions">
 <style>/*! WerbGouvernance – Développé par @WerbHat */
 :root {
@@ -211,7 +211,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbGouvernance";
-  const version = "1.30.1";
+  const version = "1.31.0";
   return {
     id: "werbgouvernance",
     produit, version, auteur: "@WerbHat", signature,
@@ -39996,7 +39996,7 @@ window.WERB_POLITIQUES = (() => {
       roles: [], mesures: [], prestataires: [], procedures: [], etapes: [], revues: [], actions: [], politiques: [], pssi: null, lancement: lancementVide(),   // lancement : questionnaire de lancement (1.25.0)
         // pssi : assistant PSSI (1.9.0)
       modeles: {},                           // modèle de l'entreprise (charte §7.2) : { word: { nom, taille, sha256, base64, info, ajouteLe, ajoutePar } } (1.10.0)
-      archives: {}, largeurs: {} };   // archives : lignes archivées par table, avec { le, par } (TRV-4) ; largeurs : colonnes (TRV-6)
+      archives: {}, largeurs: {}, compteurs: {} };   // compteurs : dernier numéro attribué par préfixe (MS-, 1.31.0), jamais réutilisé   // archives : lignes archivées par table, avec { le, par } (TRV-4) ; largeurs : colonnes (TRV-6)
   }
   const str = v => (v === null || v === undefined) ? "" : String(v).slice(0, 4000);
   function normaliser(d) {
@@ -40012,11 +40012,13 @@ window.WERB_POLITIQUES = (() => {
       champs(T.cols).forEach(f => { const c = T.cols.find(c => c.f === f); r[f] = c.t === "bool" ? x[f] === true : c.t === "liste" ? (Array.isArray(x[f]) ? x[f].map(str).filter(Boolean) : []) : str(x[f]); });
       if (k === "procedures") { r.id = str(x.id) || uid(); PROC_TEXTES.forEach(([f]) => r[f] = str(x[f])); r.doc = docDepuisLien(normDoc({}, x.doc), r.lien); }
       if (k === "revues") normRevue(r, x);   // compte rendu lié, approbation, empreinte, historique (1.17.0)
+      if (k === "mesures" && x.pssi) r.pssi = str(x.pssi);   // 1.31.0 : règle PSSI d'origine (lien dans les deux sens)
       if (x.archive && typeof x.archive === "object") r.archive = { le: str(x.archive.le), par: str(x.archive.par) };
       return r;
     };
     const lignes = (k, l) => (Array.isArray(l) ? l : []).filter(x => x && typeof x === "object").map(x => ligne(k, TABLES[k], x));
     for (const k of Object.keys(TABLES)) b[k] = lignes(k, d[k]);
+    if (d.compteurs && typeof d.compteurs === "object") Object.entries(d.compteurs).forEach(([k, v]) => { if (/^[A-Z]{1,4}$/.test(k) && Number.isFinite(+v)) b.compteurs[k] = Math.max(0, Math.floor(+v)); });
     const ar = d.archives && typeof d.archives === "object" ? d.archives : {};
     Object.keys(TABLES).forEach(k => { const l = lignes(k, ar[k]); if (l.length) b.archives[k] = l; });
     const lg = d.largeurs && typeof d.largeurs === "object" ? d.largeurs : {};
@@ -40141,7 +40143,6 @@ window.WERB_POLITIQUES = (() => {
     return {
       mesuresSocle: S.mesures.map(m => ({ id: m.id, titre: m.titre, domaine: m.domaine, obligatoire: m.obligatoire, references: m.references })),
       roles: S.roles.map(r => ({ id: r.id, nom: r.nom, niveau: NIVEAUX.includes(r.niveau) ? r.niveau : "groupe", missions: r.missions })),
-      prestataires: S.prestataires.map(p => ({ id: p.id, nom: p.nom, role: p.role, contrat: p.contrat })),
       politiques: objetsPolitiques(),   // règles actives des politiques thématiques approuvées (1.27.0)
     };
   }
@@ -40152,7 +40153,7 @@ window.WERB_POLITIQUES = (() => {
   const MENU = [
     { g: "pilot", i: "📊", l: "Tableau de bord", c: "bleu", t: [["tdb", "Tableau de bord"]] },
     { g: "lancer", i: "🚀", l: "Lancer", c: "vert", t: [["lancement", "Lancer la gouvernance"]] },
-    { g: "cadre", i: "🏛️", l: "Cadre", c: "violet", t: [["politique", "Politique et périmètre"], ["politiquesTheme", "Politiques thématiques"], ["deploiementPolitiques", "Déploiement des politiques"], ["importPolitiques", "Importer des politiques"], ["roles", "Rôles"], ["mesures", "Socle de mesures"], ["prestataires", "Prestataires cadre"]] },
+    { g: "cadre", i: "🏛️", l: "Cadre", c: "violet", t: [["politique", "Politique et périmètre"], ["politiquesTheme", "Politiques thématiques"], ["deploiementPolitiques", "Déploiement des politiques"], ["importPolitiques", "Importer des politiques"], ["roles", "Rôles"], ["mesures", "Socle de mesures"]] },
     { g: "pssi", i: "📜", l: "PSSI", c: "rose", t: [["pssi", "Assistant PSSI"], ["pssiSyntheses", "Synthèses des règles"], ["pssiCharte", "Charte utilisateur"]] },
     { g: "doc", i: "📘", l: "Documentation", c: "cyan", t: [["procedures", "Procédures"], ["etapes", "Fiches de procédure"]] },
     { g: "suivi", i: "🎯", l: "Pilotage", c: "ambre", t: [["revues", "Revues de direction"], ["actions", "Plan d'actions"]] },
@@ -40749,7 +40750,7 @@ window.WERB_POLITIQUES = (() => {
   VUES.werbsmsi = () => {
     const g = E.groupe, ok = espaceOk(), o = objetsPublies();
     const derniere = ((SMSI.pubGroupe || {}).fichiers || []).find(f => f.module === WERB.id);
-    let h = `<h1>Intégration WerbSMSI</h1><p class="sub">WerbGouvernance s'utilise au niveau du groupe : il publie le socle de mesures, les rôles et les prestataires cadre pour tous les sites, et lit ce que les sites remontent.</p>
+    let h = `<h1>Intégration WerbSMSI</h1><p class="sub">WerbGouvernance s'utilise au niveau du groupe : il publie le socle de mesures, les rôles et les politiques pour tous les sites (les prestataires cadre se tiennent dans WerbPresta, base du groupe, depuis 1.31.0), et lit ce que les sites remontent.</p>
       <div class="card"><h2>Espace et rattachement</h2>${E.disponible ? "" : `<div class="warnbox">Ce navigateur ne permet pas d'ouvrir un dossier : utilisez Microsoft Edge.</div>`}
       <p>Base : ${LIAISON.portee ? "<b>rattachée au groupe</b>" : "non rattachée"} · Espace ouvert : ${E.ouvert ? `<b>${esc(g.organisation)}</b> (dossier ${esc(E.nom)}, ${(g.sites || []).length} site(s))` : "aucun"}</p>
       ${E.ouvert && LIAISON.portee && !ok ? `<div class="warnbox">Cette base est rattachée à un autre espace de groupe que celui ouvert.</div>` : ""}${SMSI.err ? `<div class="warnbox">${esc(SMSI.err)}</div>` : ""}
@@ -40757,7 +40758,7 @@ window.WERB_POLITIQUES = (() => {
       ${E.ouvert ? `<button class="primary" data-act="smsiLink">Rattacher au groupe ${esc(g.organisation)}</button><button data-act="smsiRelire">Relire les publications</button>` : ""}${LIAISON.portee ? `<button data-act="smsiUnlink">Détacher</button>` : ""}</div>
       <p class="small muted">Le dossier SMSI_&lt;GROUPE&gt; est redemandé à chaque session. Le rattachement est enregistré dans la base.</p></div>`;
     if (!ok) return h;
-    h += `<div class="card"><h2>Publier pour tous les sites</h2><p>${o.mesuresSocle.length} mesure(s) du socle, ${o.roles.length} rôle(s), ${o.prestataires.length} prestataire(s) cadre (sans contact), ${o.politiques.length} règle(s) de politique thématique approuvée (${S.politiques.filter(p => p.statut === "approuvee").length} politique(s) ; ni brouillon, ni règle retirée). Écrit <code>publications/${esc(WERB.id)}.json</code>, lisible par tous les sites.</p>
+    h += `<div class="card"><h2>Publier pour tous les sites</h2><p>${o.mesuresSocle.length} mesure(s) du socle, ${o.roles.length} rôle(s), ${o.politiques.length} règle(s) de politique thématique approuvée (${S.politiques.filter(p => p.statut === "approuvee").length} politique(s) ; ni brouillon, ni règle retirée). Écrit <code>publications/${esc(WERB.id)}.json</code>, lisible par tous les sites.</p>
       ${dirty ? `<div class="warnbox">Des modifications ne sont pas enregistrées : enregistrez la base avant de publier.</div>` : ""}
       <div class="row"><button class="primary" data-act="smsiPublier"${dirty ? " disabled" : ""}>Publier</button><span class="small muted">${derniere ? `Dernière publication : ${esc(frDate(derniere.publieLe))} par ${esc(derniere.publiePar)}` : "Jamais publié"}</span></div></div>
       <div class="card"><h2>Sites</h2><table class="t"><thead><tr><th>Site</th><th>Accès</th><th>Publications lues</th></tr></thead><tbody>
@@ -40830,6 +40831,7 @@ window.WERB_POLITIQUES = (() => {
     menu.rendre({ vide: false, actif: vue === "revue" ? "revues" : vue === "politiqueTheme" ? "politiquesTheme" : vue, compteurs: cnt, pied: sig });
   }
   function render() {
+    if (S && reparerLiensSocle()) dirty = true;
     renderTopbar(); renderNav();
     const m = $("#main"), haut = m.scrollTop;
     m.innerHTML = S ? (VUES[vue] || VUES.tdb)()
@@ -40919,8 +40921,6 @@ window.WERB_POLITIQUES = (() => {
     "pssi.strategie.obligations": { zone: "Assistant PSSI › Obligations applicables", page: "pssi", src: ["exigences"], ajoute: true,
       lire: () => (S.pssi ? S.pssi.strategie.obligations.filter(o => o.applicable).map(o => `${o.source} → ${o.applicable}`).join("\n") : ""), propose: () => obligationsProposees().join("\n"),
       ecrire: v => { pssiAssurer(); v.split(/\r?\n/).forEach(l => { const m = /^\s*(.+?)\s*(?:→|->|:)\s*(Oui|Non|À vérifier)\s*$/i.exec(l); const o = m && S.pssi.strategie.obligations.find(x => x.source.toLowerCase() === m[1].toLowerCase()); if (o) o.applicable = m[2].charAt(0).toUpperCase() + m[2].slice(1).toLowerCase().replace("a vérifier", "À vérifier"); }); } },
-    "prestataires": { zone: "Prestataires cadre", page: "prestataires", src: ["prestataires"], ajoute: true, lire: () => S.prestataires.map(p => p.nom).join("\n"), propose: () => lignesDe("prestataires").join("\n"),
-      ecrire: v => { v.split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(l => { const [nom, ...reste] = l.split(/\s*[,;–—]\s*/); if (!nom || S.prestataires.some(p => (p.nom || "").toLowerCase() === nom.toLowerCase())) return; const r = nouvelleLigne("prestataires"); r.nom = nom; r.role = reste.join(", "); }); } },
     "actions": { zone: "Plan d'actions", page: "actions", src: ["inquietudes"], ajoute: true, lire: () => S.actions.filter(a => a.origine === "Questionnaire de lancement").map(a => a.titre).join("\n"), propose: () => lignesDe("inquietudes").join("\n"),
       ecrire: v => { v.split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(l => { if (S.actions.some(a => (a.titre || "").toLowerCase() === l.toLowerCase())) return; const r = nouvelleLigne("actions"); r.titre = l; r.origine = "Questionnaire de lancement"; r.statut = "À lancer"; }); } },
     "proc.revue": { zone: "Procédures › Revue de direction (fréquence)", page: "procedures", src: ["rythme"], lire: () => { const p = S.procedures.find(x => /revue de direction/i.test(x.titre || "")); return p ? p.frequence : ""; }, propose: () => LR("rythme"),
@@ -41130,14 +41130,14 @@ window.WERB_POLITIQUES = (() => {
     cadrage: { objectifs: "", declencheurs: "", perimetre: "", commanditaire: "", chefProjet: "", comite: "", experts: "", calendrier: "", moyens: "",
       livrables: "Note de cadrage ; note de stratégie (partie I de la PSSI) ; synthèses des règles et des impacts ; PSSI approuvée ; plan d'action", referentiel: [], validation: null },
     strategie: { domaines: [], ot: "", interfaces: "", enjeux: "", obligations: [], echelle: [], impacts: "", menaces: [], validation: null },
-    regles: { mode: "essentiel", items: {}, validation: null },
+    regles: { mode: "essentiel", items: {}, validation: null, sections: [], perso: [], ordre: [] },   // 1.31.0 : sections et règles ajoutées, ordre des sections
     finalisation: { reference: "", version: "1.0", classification: "Diffusion interne",
       organisation: "La direction générale approuve la PSSI et arbitre les moyens. Le RSSI du groupe anime la démarche, tient la PSSI à jour et suit son application. Chaque directeur de site est responsable de l'application des règles sur son site, avec l'appui de son correspondant sécurité. Le comité de sécurité (issu du comité de pilotage) se réunit au moins deux fois par an.",
       derogations: "Une règle qui ne peut pas être appliquée fait l'objet d'une demande de dérogation écrite : règle concernée, raison, risque accepté, mesure compensatoire et durée (un an au plus). La dérogation est accordée par le RSSI du groupe, ou par la direction générale lorsque le risque est élevé ; elle est inscrite au registre des dérogations et revue à son échéance.",
       diffusion: "La PSSI complète est diffusée aux directeurs, aux managers et aux équipes informatiques et industrielles. Les règles qui concernent tous les collaborateurs sont reprises dans la charte utilisateur, remise à chacun et signée à l'arrivée, prestataires et intérimaires compris. Des sensibilisations régulières accompagnent la diffusion.",
       revision: "La PSSI est revue au moins une fois par an en revue de direction, et après tout incident majeur ou changement important : périmètre, organisation, obligation nouvelle, résultat d'audit. Chaque nouvelle version est approuvée par la direction générale.",
       documents: "La PSSI est déclinée en documents d'application, tenus à jour par leurs responsables :", relecture: [], validation: null },
-    charte: Object.assign({ contact: "", textes: {} }, CAT.CHARTE_SECTIONS),
+    charte: Object.assign({ contact: "", textes: {}, libres: [] }, CAT.CHARTE_SECTIONS),   // libres : engagements ajoutés hors règle (1.31.0)
   });
   const LIGNES = { domaines: ["nom", "inclus", "systemes", "D", "I", "C", "pourquoi"], obligations: ["source", "applicable", "detail", "responsable", "approfondir"],
     echelle: ["niveau", "libelle", "D", "I", "C"], menaces: ["origine", "exemple", "retenue", "justification"] };
@@ -41157,6 +41157,10 @@ window.WERB_POLITIQUES = (() => {
     b.regles.mode = rg.mode === "complet" ? "complet" : "essentiel";
     Object.entries(rg.items && typeof rg.items === "object" ? rg.items : {}).forEach(([id, it]) => { if (it && typeof it === "object") b.regles.items[sx(id, 20)] = Object.fromEntries(ITEM.map(f => [f, sx(it[f], 4000)])); });
     b.regles.validation = val(rg.validation);
+    b.regles.sections = (Array.isArray(rg.sections) ? rg.sections : []).filter(x => x && x.id).map(x => ({ id: sx(x.id, 20), libelle: sx(x.libelle, 200) || "Nouvelle section", socle: sx(x.socle, 60) }));
+    b.regles.perso = (Array.isArray(rg.perso) ? rg.perso : []).filter(x => x && x.id).map(x => ({ id: sx(x.id, 20), section: sx(x.section, 20), principe: sx(x.principe, 400), refs: sx(x.refs, 400), preuve: sx(x.preuve, 400),
+      charte: x.charte === "oui" ? "oui" : "", charteTheme: /^[0-4]$/.test(String(x.charteTheme)) ? String(x.charteTheme) : "0", engagement: sx(x.engagement, 1000) }));
+    b.regles.ordre = (Array.isArray(rg.ordre) ? rg.ordre : []).map(v => sx(v, 20)).filter(Boolean);
     const fi = x.finalisation || {};   // 1.10.0 : absente des bases 1.9.0 → textes proposés
     Object.keys(b.finalisation).filter(k => !["relecture", "validation"].includes(k)).forEach(k => { if (fi[k] !== undefined) b.finalisation[k] = sx(fi[k]); });
     b.finalisation.relecture = Array.isArray(fi.relecture) ? fi.relecture.map(v => sx(v, 10)) : [];
@@ -41164,10 +41168,48 @@ window.WERB_POLITIQUES = (() => {
     const ch = x.charte || {};
     ["objet", "messagerie", "controle", "sanctions", "contact"].forEach(k => { if (ch[k] !== undefined) b.charte[k] = sx(ch[k]); });
     Object.entries(ch.textes && typeof ch.textes === "object" ? ch.textes : {}).forEach(([id, v]) => { if (CAT.CHARTE[id]) b.charte.textes[id] = sx(v, 4000); });
+    b.charte.libres = (Array.isArray(ch.libres) ? ch.libres : []).filter(x => x && x.id).map(x => ({ id: sx(x.id, 20), theme: /^[0-4]$/.test(String(x.theme)) ? String(x.theme) : "0", texte: sx(x.texte, 1000) }));
     return b;
   }
-  const principe = id => CAT.PRINCIPES.find(p => p.id === id);
-  const domaineCat = id => CAT.DOMAINES.find(d => d.id === id);
+  /* Sections et règles ajoutées par le groupe (1.31.0) : les sections du catalogue et les sections ajoutées, dans l'ordre choisi ;
+     une règle ajoutée se traite comme un principe du catalogue (décision, niveau, règle, envoi au socle). */
+  const pssiRg = () => (S && S.pssi ? S.pssi.regles : { sections: [], perso: [], ordre: [] });
+  const listeRefs = t => String(t || "").split(/[,;]+/).map(x => x.trim()).filter(Boolean);
+  const PRINCIPES = () => [...CAT.PRINCIPES, ...pssiRg().perso.map(x => ({ id: x.id, domaine: x.section, principe: x.principe || "(règle à nommer)", refs: listeRefs(x.refs), preuve: x.preuve || "à préciser",
+    anssi: [], essentiel: true, perso: true, regles: { essentiel: "", renforce: "" } }))];
+  const DOMS_PSSI = () => {
+    const l = [...CAT.DOMAINES, ...pssiRg().sections.map(x => ({ id: x.id, libelle: x.libelle, socle: x.socle || "Gouvernance", perso: true }))], o = pssiRg().ordre;
+    const rang = d => { const i = o.indexOf(d.id); return i < 0 ? 1000 + l.indexOf(d) : i; };
+    return l.slice().sort((a, b) => rang(a) - rang(b));
+  };
+  const principe = id => PRINCIPES().find(p => p.id === id);
+  const domaineCat = id => DOMS_PSSI().find(d => d.id === id);
+  /* Lien règle ↔ mesure du socle (1.31.0) : la mesure garde l'identifiant de sa règle (m.pssi) et la règle celui de sa mesure (mesureId).
+     Réparé à chaque affichage : mesure supprimée ou archivée → la règle redevient « à envoyer » ; une même mesure citée par deux règles →
+     une seule la garde (celle d'origine, sinon celle dont le texte correspond) ; un identifiant de mesure n'est jamais réutilisé. */
+  function prochainMesureId() {
+    const ids = [...S.mesures, ...((S.archives || {}).mesures || [])].map(m => m.id).concat(S.pssi ? Object.values(S.pssi.regles.items).map(x => x.mesureId) : []);
+    const id = prochainId(ids.filter(Boolean).map(id => ({ id })).concat(S.compteurs.MS ? [{ id: "MS-" + S.compteurs.MS }] : []), "MS-");
+    S.compteurs.MS = +id.slice(3); return id;
+  }
+  function reparerLiensSocle() {
+    if (!S || !S.pssi) return 0;
+    const items = S.pssi.regles.items, par = new Map(); let n = 0;
+    Object.entries(items).forEach(([id, x]) => {
+      if (!x.mesureId) return;
+      const m = S.mesures.find(y => y.id === x.mesureId);
+      if (!m || (m.pssi && m.pssi !== id)) { x.mesureId = ""; x.regleEnvoyee = ""; n++; return; }
+      if (!par.has(m.id)) par.set(m.id, []); par.get(m.id).push(id);
+    });
+    par.forEach((ids, mid) => {
+      const m = S.mesures.find(y => y.id === mid), garde = m.pssi && ids.includes(m.pssi) ? m.pssi : (ids.find(id => items[id].regleEnvoyee === m.titre) || ids[0]);
+      ids.filter(id => id !== garde).forEach(id => { items[id].mesureId = ""; items[id].regleEnvoyee = ""; n++; });
+      if (m.pssi !== garde) { m.pssi = garde; n++; }
+    });
+    S.mesures.forEach(m => { if (m.pssi && (!items[m.pssi] || items[m.pssi].mesureId !== m.id)) { m.pssi = ""; n++; } });
+    if (n) journaliser("Correction", "Principes et règles", "Liens règle ↔ mesure du socle", "", "", `${n} lien(s) réparé(s)`);
+    return n;
+  }
   function itemPssi(id) {
     const it = S.pssi.regles.items;
     if (!it[id]) it[id] = Object.fromEntries(ITEM.map(f => [f, f === "niveau" ? "essentiel" : ""]));
@@ -41209,13 +41251,13 @@ window.WERB_POLITIQUES = (() => {
   }
   // Principes ajoutés au catalogue en 1.12.0 d'après le référentiel de l'ANSSI : badge « nouveau » (repérage en mode complet)
   const AJOUTS_ANSSI = new Set(["GOV-5", "RSK-4", "INV-4", "RH-4", "ACC-5", "SYS-6", "SYS-7", "LOG-3", "PHY-3", "NET-4"]);
-  const principesAffiches = () => CAT.PRINCIPES.filter(p => S.pssi.regles.mode === "complet" || p.essentiel || (S.pssi.regles.items[p.id] && S.pssi.regles.items[p.id].decision));
+  const principesAffiches = () => PRINCIPES().filter(p => S.pssi.regles.mode === "complet" || p.essentiel || (S.pssi.regles.items[p.id] && S.pssi.regles.items[p.id].decision));
   function comptesRegles() {
     const l = principesAffiches(), it = id => S.pssi.regles.items[id] || {};
     return { total: l.length, retenus: l.filter(p => it(p.id).decision === "retenu").length, ecartes: l.filter(p => it(p.id).decision === "ecarte").length,
       couverts: l.filter(p => it(p.id).decision === "couvert").length, aDecider: l.filter(p => !it(p.id).decision).length,
       sansJustif: l.filter(p => it(p.id).decision === "ecarte" && !(it(p.id).justification || "").trim()).length,
-      horsSocle: CAT.PRINCIPES.filter(p => it(p.id).decision === "retenu" && (!it(p.id).mesureId || !S.mesures.some(m => m.id === it(p.id).mesureId) || it(p.id).regleEnvoyee !== it(p.id).regle)).length };
+      horsSocle: PRINCIPES().filter(p => it(p.id).decision === "retenu" && (!it(p.id).mesureId || !S.mesures.some(m => m.id === it(p.id).mesureId) || it(p.id).regleEnvoyee !== it(p.id).regle)).length };
   }
   function avancement(cle) {
     const P = S.pssi;
@@ -41313,7 +41355,7 @@ window.WERB_POLITIQUES = (() => {
   };
   VUES.pssi_regles = () => {
     const P = S.pssi, rg = P.regles, c = comptesRegles(), bm = besoinMax(), ro = lectureSeule() ? " disabled" : "";
-    const parDom = CAT.DOMAINES.map(d => [d, principesAffiches().filter(p => p.domaine === d.id)]).filter(([, l]) => l.length);
+    const parDom = DOMS_PSSI().map(d => [d, principesAffiches().filter(p => p.domaine === d.id)]).filter(([d, l]) => l.length || d.perso);
     return `<div class="card"><h2>Phase 2 — Principes et règles</h2>${pourquoi("Pour chaque principe du catalogue : retenez-le, écartez-le (avec une justification écrite) ou indiquez qu'il est déjà couvert. En cas de doute, gardez-le. Une règle dit qui fait quoi, quand, et se vérifie ; le niveau renforcé s'applique aux domaines de besoin 3 ou 4.")}
       <div class="pssi-modes" role="radiogroup" aria-label="Principes affichés" data-pssimodes>
         <div class="pssi-modes-titre"><b>Quels principes afficher ?</b> <span class="small muted">Choisissez le mode avant de décider des principes ; vous pouvez en changer à tout moment, les décisions sont conservées.</span></div>
@@ -41328,24 +41370,43 @@ window.WERB_POLITIQUES = (() => {
         <div class="kpi${c.sansJustif ? " alerte" : ""}"><div class="v">${c.sansJustif}</div><div class="l">écartés sans justification</div></div></div>
       ${bm >= 3 ? `<div class="infobox small">Besoins de niveau ${bm} dans le périmètre (phase 1) : le niveau <b>renforcé</b> est conseillé pour les règles qui portent sur ces domaines.</div>` : ""}
       <div class="row"><button class="primary" data-act="pssiSocle" data-id=""${c.horsSocle ? "" : " disabled"}${ro}>→ Envoyer au socle les règles retenues (${c.horsSocle})</button><span class="small muted">Chaque règle retenue devient une mesure du socle de mesures, publié aux sites ; vous pouvez aussi l'envoyer règle par règle.</span></div></div>
-      ${parDom.map(([d, l]) => `<div class="card pssi-dom" data-pssidom="${d.id}"><h2>${esc(d.libelle)} <span class="small muted">· socle : ${esc(d.socle)}</span></h2>${l.map(p => lignePrincipe(p)).join("")}</div>`).join("")}
+      ${parDom.map(([d, l], k) => `<div class="card pssi-dom" data-pssidom="${d.id}"><div class="row"><h2 style="margin:0">${d.perso ? `<input data-pssisec="${d.id}|libelle" value="${esc(d.libelle)}" aria-label="Nom de la section" style="font:inherit;min-width:320px"${ro}>` : esc(d.libelle)}</h2>
+          <span class="small muted">· socle : ${d.perso ? `<select data-pssisec="${d.id}|socle"${ro}>${DOMAINES.map(v => `<option${v === d.socle ? " selected" : ""}>${esc(v)}</option>`).join("")}</select>` : esc(d.socle)}</span><span class="spacer"></span>
+          <span class="noprint"><button class="small" data-act="pssiSecDeplacer" data-id="${d.id}" data-dir="-1" title="Monter la section"${k === 0 || ro ? " disabled" : ""}>▲</button><button class="small" data-act="pssiSecDeplacer" data-id="${d.id}" data-dir="1" title="Descendre la section"${k === parDom.length - 1 || ro ? " disabled" : ""}>▼</button>
+          <button class="small" data-act="pssiRegleAjout" data-id="${d.id}"${ro}>+ Ajouter une règle</button>${d.perso ? `<button class="small danger" data-act="pssiSecSuppr" data-id="${d.id}"${ro} title="${l.length ? "Supprimez ou déplacez d'abord ses règles" : "Supprimer la section"}"${l.length ? " disabled" : ""}>✕</button>` : ""}</span></div>
+          ${l.map(p => lignePrincipe(p)).join("") || `<p class="small muted">Aucune règle : « + Ajouter une règle ».</p>`}</div>`).join("")}
+      <div class="row noprint" data-pssi-ajout-section style="margin:10px 0"><input id="pssiNouvSec" placeholder="Nom de la nouvelle section (ex. Sécurité des automates de la ligne 3)" style="min-width:380px"${ro}><button data-act="pssiSecAjout"${ro}>+ Ajouter une section</button>
+        <span class="small muted">Les sections ajoutées et leurs règles se traitent comme celles du catalogue (décision, niveau, règle, envoi au socle).</span></div>
       ${blocValidation("regles")}`;
   };
   function lignePrincipe(p) {
     const it = S.pssi.regles.items[p.id] || { decision: "", niveau: "essentiel", regle: "", justification: "" }, a = f => `data-pssii="${p.id}|${f}"`;
     const m = it.mesureId && S.mesures.find(x => x.id === it.mesureId), diff = m && it.regleEnvoyee !== it.regle;
+    const ro = lectureSeule() ? " disabled" : "", px = p.perso ? pssiRg().perso.find(x => x.id === p.id) : null;
+    if (px) return `<div class="pssi-p perso${it.decision ? " " + it.decision : ""}" data-pssip="${p.id}"><div class="row"><span class="mono small">${esc(p.id)}</span><input class="pssi-pt" data-pssiperso="${p.id}|principe" value="${esc(px.principe)}" placeholder="Intitulé de la règle (principe)" style="flex:1;min-width:280px"${ro}>${badge("ajoutée", "b-info")}
+        <select data-pssiperso="${p.id}|section" title="Section"${ro}>${DOMS_PSSI().map(d => `<option value="${esc(d.id)}"${d.id === px.section ? " selected" : ""}>${esc(d.libelle)}</option>`).join("")}</select>
+        <select ${a("decision")}${ro}>${DECISIONS.map(([v, l]) => `<option value="${v}"${it.decision === v ? " selected" : ""}>${esc(l)}</option>`).join("")}</select><button class="small danger" data-act="pssiRegleSuppr" data-id="${p.id}" title="Supprimer cette règle ajoutée"${ro}>✕</button></div>
+      <div class="row small" data-pssi-charte="${p.id}"><label class="chk-in"><input type="checkbox" data-pssiperso="${p.id}|charte"${px.charte === "oui" ? " checked" : ""}${ro}> Concerne tous les utilisateurs (charte)</label>
+        ${px.charte === "oui" ? `<select data-pssiperso="${p.id}|charteTheme" title="Thème de la charte"${ro}>${CAT.CHARTE_THEMES.map((t, k) => `<option value="${k}"${String(k) === px.charteTheme ? " selected" : ""}>${esc(t)}</option>`).join("")}</select>
+        <input data-pssiperso="${p.id}|engagement" value="${esc(px.engagement)}" placeholder="Engagement de l'utilisateur, à la première personne : « Je … »" style="flex:1;min-width:260px"${ro}>
+        ${it.decision === "retenu" ? "" : `<span class="small" style="color:var(--warn)">repris dans la charte une fois la règle retenue</span>`}` : ""}</div>
+      <div class="row small"><label class="f" style="margin:0">Références</label><input data-pssiperso="${p.id}|refs" value="${esc(px.refs)}" placeholder="ISO27001:A.5.15, NIS2 21.2 i…" style="flex:1"${ro}><label class="f" style="margin:0">Preuve</label><input data-pssiperso="${p.id}|preuve" value="${esc(px.preuve)}" style="flex:1"${ro}></div>
+      ${lignePrincipeDecision(p, it, a, m, diff)}</div>`;
     return `<div class="pssi-p${it.decision ? " " + it.decision : ""}" data-pssip="${p.id}"><div class="row"><span class="mono small">${esc(p.id)}</span><b class="pssi-pt">${esc(p.principe)}</b>${p.essentiel ? badge("essentiel", "b-ok") : ""}${AJOUTS_ANSSI.has(p.id) ? badge("nouveau · ANSSI", "b-info") : ""}
         <span class="spacer"></span><select ${a("decision")}>${DECISIONS.map(([v, l]) => `<option value="${v}"${it.decision === v ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></div>
       <div class="small muted">${esc(p.refs.join(" · "))}${p.anssi && p.anssi.length ? ` · ANSSI : ${esc(p.anssi.join(", "))}` : ""} · preuve : ${esc(p.preuve)}</div>
-      ${it.decision === "ecarte" ? `<label class="f">Justification (obligatoire)</label><input ${a("justification")} value="${esc(it.justification)}" placeholder="Rien de concerné, hors périmètre, aucune menace retenue ne le justifie…">${(it.justification || "").trim() ? "" : `<div class="small" style="color:var(--warn)">Un principe écarté doit être justifié par écrit.</div>`}` : ""}
+      ${lignePrincipeDecision(p, it, a, m, diff)}</div>`;
+  }
+  function lignePrincipeDecision(p, it, a, m, diff) {
+    return `${it.decision === "ecarte" ? `<label class="f">Justification (obligatoire)</label><input ${a("justification")} value="${esc(it.justification)}" placeholder="Rien de concerné, hors périmètre, aucune menace retenue ne le justifie…">${(it.justification || "").trim() ? "" : `<div class="small" style="color:var(--warn)">Un principe écarté doit être justifié par écrit.</div>`}` : ""}
       ${it.decision === "couvert" ? `<label class="f">Par quoi (document, mesure existante)</label><input ${a("justification")} value="${esc(it.justification)}">` : ""}
       ${it.decision === "retenu" ? `<div class="row" style="margin-top:6px"><label class="f" style="margin:0">Niveau</label><select ${a("niveau")}>${[["essentiel", "Essentiel"], ["renforce", "Renforcé"]].map(([v, l]) => `<option value="${v}"${it.niveau === v ? " selected" : ""}>${l}</option>`).join("")}</select>
-          <span class="small muted">${it.regle === regleProposee(p.id, it.niveau) ? "texte proposé" : `texte adapté · <a href="#" data-act="pssiRegleProposee" data-id="${p.id}">reprendre le texte proposé</a>`}</span><span class="spacer"></span>
+          <span class="small muted">${p.perso ? "règle ajoutée par le groupe" : it.regle === regleProposee(p.id, it.niveau) ? "texte proposé" : `texte adapté · <a href="#" data-act="pssiRegleProposee" data-id="${p.id}">reprendre le texte proposé</a>`}</span><span class="spacer"></span>
           ${m ? `${badge(`socle : ${m.id}`, diff ? "b-warn" : "b-ok")}${diff ? ` <button class="small" data-act="pssiSocle" data-id="${p.id}">↻ Mettre à jour la mesure</button>` : ""}` : `<button class="small" data-act="pssiSocle" data-id="${p.id}">→ socle</button>`}</div>
         <label class="f">Règle</label><textarea ${a("regle")} rows="3">${esc(it.regle)}</textarea>
         <details class="pssi-imp"><summary class="small">Impacts (synthèse pour la direction)</summary><div class="grid g2">
           <div><label class="f">Coût estimé</label><input ${a("cout")} value="${esc(it.cout)}"></div><div><label class="f">Effort interne</label><input ${a("effort")} value="${esc(it.effort)}"></div>
-          <div><label class="f">Impact sur l'organisation</label><input ${a("impact")} value="${esc(it.impact)}"></div><div><label class="f">Échéance proposée</label><input ${a("echeance")} value="${esc(it.echeance)}"></div></div></details>` : ""}</div>`;
+          <div><label class="f">Impact sur l'organisation</label><input ${a("impact")} value="${esc(it.impact)}"></div><div><label class="f">Échéance proposée</label><input ${a("echeance")} value="${esc(it.echeance)}"></div></div></details>` : ""}`;
   }
   VUES.pssiSyntheses = () => {
     if (!S.pssi) return `<h1>Synthèses des règles</h1><div class="infobox">Démarrez d'abord l'<a href="#" data-nav="pssi">assistant PSSI</a>.</div>`;
@@ -41369,9 +41430,9 @@ window.WERB_POLITIQUES = (() => {
       <h2>5. Besoins de sécurité</h2><table class="t"><thead><tr><th>Domaine</th><th>D</th><th>I</th><th>C</th><th>Pourquoi</th></tr></thead><tbody>${s.domaines.filter(x => x.inclus).map(x => `<tr><td>${esc(x.nom)}</td><td>${esc(x.D)}</td><td>${esc(x.I)}</td><td>${esc(x.C)}</td><td>${esc(x.pourquoi)}</td></tr>`).join("")}</tbody></table>
       <h2>6. Origines des menaces</h2><table class="t"><thead><tr><th>Origine</th><th>Exemple</th><th>Retenue</th><th>Justification</th></tr></thead><tbody>${s.menaces.map(x => `<tr><td>${esc(x.origine)}</td><td>${esc(x.exemple)}</td><td>${esc(x.retenue)}</td><td>${esc(x.justification)}</td></tr>`).join("")}</tbody></table>`;
     if (d === "regles") {
-      const it = id => P.regles.items[id] || {}, l = CAT.PRINCIPES.filter(x => it(x.id).decision);
+      const it = id => P.regles.items[id] || {}, l = PRINCIPES().filter(x => it(x.id).decision);
       h += `<h2>1. Synthèse des règles (pour le comité de pilotage)</h2><p class="small muted">Mode ${esc(P.regles.mode)} · ${l.filter(x => it(x.id).decision === "retenu").length} principe(s) retenu(s), ${l.filter(x => it(x.id).decision === "ecarte").length} écarté(s), ${l.filter(x => it(x.id).decision === "couvert").length} déjà couvert(s).</p>
-        ${CAT.DOMAINES.map(dm => { const ld = l.filter(x => x.domaine === dm.id); return ld.length ? `<h3>${esc(dm.libelle)}</h3><table class="t"><thead><tr><th>Principe</th><th>Décision</th><th>Niveau</th><th>Règle ou justification</th><th>Socle</th></tr></thead><tbody>
+        ${DOMS_PSSI().map(dm => { const ld = l.filter(x => x.domaine === dm.id); return ld.length ? `<h3>${esc(dm.libelle)}</h3><table class="t"><thead><tr><th>Principe</th><th>Décision</th><th>Niveau</th><th>Règle ou justification</th><th>Socle</th></tr></thead><tbody>
           ${ld.map(x => { const i = it(x.id); return `<tr><td><span class="mono small">${esc(x.id)}</span> ${esc(x.principe)}</td><td>${esc((DECISIONS.find(z => z[0] === i.decision) || [, ""])[1])}</td><td>${i.decision === "retenu" ? esc(i.niveau === "renforce" ? "renforcé" : "essentiel") : ""}</td>
             <td class="pre">${esc(i.decision === "retenu" ? i.regle : i.justification)}</td><td>${esc(i.mesureId || "")}</td></tr>`; }).join("")}</tbody></table>` : ""; }).join("") || `<p class="muted">Aucun principe décidé.</p>`}
         <h2>2. Synthèse des impacts (pour la direction)</h2><table class="t"><thead><tr><th>Règle</th><th>Coût estimé</th><th>Effort interne</th><th>Impact sur l'organisation</th><th>Échéance</th></tr></thead><tbody>
@@ -41402,7 +41463,7 @@ window.WERB_POLITIQUES = (() => {
   }
   const plusUnAn = j => { const d = new Date(j + "T00:00:00"); d.setFullYear(d.getFullYear() + 1); return isoJour(d); };
   const rolePssi = re => S.roles.find(r => re.test(r.nom || "") && r.titulaire) || null;
-  const retenus = () => CAT.PRINCIPES.filter(p => (S.pssi.regles.items[p.id] || {}).decision === "retenu");
+  const retenus = () => PRINCIPES().filter(p => (S.pssi.regles.items[p.id] || {}).decision === "retenu");
   // Règles retenues à mettre en œuvre : ni « déjà en place », ni action existante
   const aPlanifier = () => retenus().filter(p => { const x = S.pssi.regles.items[p.id]; return x.applique !== "oui" && !(x.actionId && S.actions.some(a => a.id === x.actionId)); });
   function prerequisApprobation() {
@@ -41413,10 +41474,14 @@ window.WERB_POLITIQUES = (() => {
     return m;
   }
   // Articles de la charte : règles retenues qui concernent les utilisateurs, par thème ; texte adapté conservé dans charte.textes
-  function articlesCharte() {
+  /* 1.31.0 : une règle ajoutée par le groupe entre dans la charte si elle est retenue et marquée « Concerne tous les utilisateurs » (thème et
+     engagement saisis sur la règle) ; des engagements libres, rattachés à aucune règle, s'ajoutent par thème dans la page Charte utilisateur. */
+  function articlesCharte(tous = false) {
     const ch = S.pssi.charte, it = id => S.pssi.regles.items[id] || {};
-    return CAT.CHARTE_THEMES.map((th, i) => [th, Object.entries(CAT.CHARTE).filter(([id, [t]]) => t === i && it(id).decision === "retenu")
-      .map(([id, [, txt]]) => ({ id, texte: ch.textes[id] !== undefined ? ch.textes[id] : txt, propose: txt }))]).filter(([, l]) => l.length);
+    return CAT.CHARTE_THEMES.map((th, i) => [th, [
+      ...Object.entries(CAT.CHARTE).filter(([id, [t]]) => t === i && it(id).decision === "retenu").map(([id, [, txt]]) => ({ id, texte: ch.textes[id] !== undefined ? ch.textes[id] : txt, propose: txt })),
+      ...S.pssi.regles.perso.filter(x => x.charte === "oui" && +x.charteTheme === i && it(x.id).decision === "retenu").map(x => ({ id: x.id, texte: x.engagement || x.principe, perso: true })),
+      ...ch.libres.filter(x => +x.theme === i).map(x => ({ id: x.id, texte: x.texte, libre: true }))].filter(a => tous || String(a.texte || "").trim()), i]).filter(([, l]) => tous || l.length);
   }
   const contactCharte = () => { const ch = S.pssi.charte; if (ch.contact.trim()) return ch.contact; const r = rolePssi(/rssi|sécurité/i); return r ? `${r.titulaire} (${r.nom})` : "le responsable de la sécurité des systèmes d'information"; };
 
@@ -41450,8 +41515,8 @@ window.WERB_POLITIQUES = (() => {
       ["h1", "Partie II — Règles de sécurité"],
       ["p", "Les règles ci-dessous s'imposent dans tout le périmètre. Le niveau essentiel s'applique partout ; le niveau renforcé s'applique aux domaines dont un besoin de sécurité atteint 3 ou 4. Chaque règle est reprise dans le socle de mesures publié aux sites, qui en suit l'application."]];
     let n = 0;
-    CAT.DOMAINES.forEach(dm => {
-      const l = CAT.PRINCIPES.filter(p => p.domaine === dm.id && ["retenu", "couvert"].includes(it(p.id).decision)); if (!l.length) return;
+    DOMS_PSSI().forEach(dm => {
+      const l = PRINCIPES().filter(p => p.domaine === dm.id && ["retenu", "couvert"].includes(it(p.id).decision)); if (!l.length) return;
       B.push(["h2", `${++n}. ${dm.libelle}`]);
       l.forEach(p => { const x = it(p.id);
         B.push(["h3", `${p.id} — ${p.principe}`]);
@@ -41471,7 +41536,7 @@ window.WERB_POLITIQUES = (() => {
       ["ul", [...procs.map(p => `${p.code} — ${p.titre} (${p.statut.toLowerCase()})`), "Charte d'utilisation des moyens informatiques et industriels (version courte pour tous les collaborateurs)", `Socle de mesures du groupe (${S.mesures.length} mesure(s)), publié aux sites`]],
       ["h1", "Annexes"],
       ["h2", "A. Principes écartés et justification"],
-      ["table", ["Principe", "Justification"], CAT.PRINCIPES.filter(p => it(p.id).decision === "ecarte").map(p => [`${p.id} — ${p.principe}`, it(p.id).justification]), [4, 6]],
+      ["table", ["Principe", "Justification"], PRINCIPES().filter(p => it(p.id).decision === "ecarte").map(p => [`${p.id} — ${p.principe}`, it(p.id).justification]), [4, 6]],
       ["h2", "B. Correspondance des règles avec le socle de mesures"],
       ["table", ["Règle", "Niveau", "Mesure du socle", "Références", "Principes ANSSI"], retenus().map(p => [`${p.id} — ${p.principe}`, it(p.id).niveau === "renforce" ? "renforcé" : "essentiel", it(p.id).mesureId || "à créer", p.refs.join(", "), (p.anssi || []).join(", ")]), [3.6, 1.1, 1.3, 2.4, 2]],
       ["h2", "Approbation"],
@@ -41486,7 +41551,7 @@ window.WERB_POLITIQUES = (() => {
       ["p", [o.nom, F.reference ? `établie en application de la PSSI ${F.reference}${F.version ? " version " + F.version : ""}` : "établie en application de la PSSI du groupe", v ? `approuvée le ${frDate(v.le)}` : ""].filter(Boolean).join(" — "), { muet: true }],
       ["h2", "1. Objet et champ d'application"], ["p", ch.objet]];
     let n = 1;
-    articlesCharte().forEach(([th, l]) => B.push(["h2", `${++n}. ${th}`], ["ul", l.map(a => a.texte)]));
+    articlesCharte().forEach(([th, l]) => B.push(["h2", `${++n}. ${th}`], ["ul", l.map(a => a.texte)]));   // catalogue, règles ajoutées, engagements libres
     B.push(["h2", `${++n}. Messagerie et Internet`], ["p", ch.messagerie], ["h2", `${++n}. Contrôle et traçabilité`], ["p", ch.controle],
       ["h2", `${++n}. Sanctions`], ["p", ch.sanctions], ["h2", `${++n}. Contact`], ["p", `Pour toute question ou pour signaler un incident : ${contactCharte()}.`],
       ["h2", "Engagement"], ["p", "Je soussigné(e) déclare avoir pris connaissance de la présente charte et m'engage à la respecter."], ["signature", ["L'utilisateur"]]);
@@ -41584,12 +41649,16 @@ window.WERB_POLITIQUES = (() => {
       <div class="row noprint" style="margin:10px 0"><button data-act="pssiCharteApercu">${ui.charteApercu ? "🗂 Retour à la saisie" : "📄 Aperçu"}</button>${boutonsDoc("charte")}<span class="spacer"></span>${boutonAide("charte")}</div>`;
     if (ui.charteApercu) return h + apercuDoc("charte");
     return h + `<div class="card">${pourquoi("Chaque règle retenue qui concerne les utilisateurs devient un engagement simple. Les textes proposés sont modifiables ; les sections communes (objet, messagerie, contrôle, sanctions) aussi.", "« Je verrouille mon poste dès que je m'absente. »")}
-        <p class="small muted">${art.reduce((a, [, l]) => a + l.length, 0)} engagement(s) en ${art.length} thème(s), tirés des règles retenues${hors.length ? ` · ${hors.length} règle(s) utilisateur non reprise(s) car le principe n'est pas retenu : ${esc(hors.join(", "))}` : ""}.</p></div>
+        <p class="small muted">${art.reduce((a, [, l]) => a + l.length, 0)} engagement(s) en ${art.length} thème(s), tirés des règles retenues (catalogue et règles ajoutées marquées « Concerne tous les utilisateurs ») et des engagements ajoutés${hors.length ? ` · ${hors.length} règle(s) utilisateur non reprise(s) car le principe n'est pas retenu : ${esc(hors.join(", "))}` : ""}.</p></div>
       <div class="card"><h2>Objet et champ d'application</h2>${pChamp("charte.objet", "Texte", "", 3)}</div>
-      ${art.map(([th, l]) => `<div class="card" data-charte-theme><h2>${esc(th)}</h2>${l.map(a => { const p = principe(a.id);
+      ${articlesCharte(true).map(([th, l, i]) => `<div class="card" data-charte-theme="${i}"><div class="row"><h2 style="margin:0">${esc(th)}</h2><span class="spacer"></span><button class="small noprint" data-act="pssiEngAjout" data-t="${i}"${lectureSeule() ? " disabled" : ""}>+ Ajouter un engagement</button></div>${l.map(a => { const p = principe(a.id);
+        if (a.libre) return `<div class="pssi-p retenu" data-chartel="${a.id}"><div class="row"><span class="mono small">${esc(a.id)}</span><span class="small muted pssi-pt">engagement ajouté (rattaché à aucune règle)</span><span class="spacer"></span><button class="small danger" data-act="pssiEngSuppr" data-id="${a.id}"${lectureSeule() ? " disabled" : ""}>✕</button></div>
+          <textarea data-pssichl="${a.id}" rows="2" placeholder="Je …">${esc(a.texte)}</textarea></div>`;
+        if (a.perso) return `<div class="pssi-p retenu" data-chartep="${a.id}"><div class="row"><span class="mono small">${esc(a.id)}</span><span class="small muted pssi-pt">${esc(p ? p.principe : "")}</span><span class="small muted">règle ajoutée par le groupe · engagement modifiable ici ou dans Principes et règles</span></div>
+          <textarea data-pssiperso="${a.id}|engagement" rows="2">${esc(a.texte)}</textarea></div>`;
         return `<div class="pssi-p retenu" data-chartep="${a.id}"><div class="row"><span class="mono small">${esc(a.id)}</span><span class="small muted pssi-pt">${esc(p.principe)}</span>
           <span class="small muted">${a.texte === a.propose ? "texte proposé" : `texte adapté · <a href="#" data-act="pssiChartePropose" data-id="${a.id}">reprendre le texte proposé</a>`}</span></div>
-          <textarea data-pssich="${a.id}" rows="2">${esc(a.texte)}</textarea></div>`; }).join("")}</div>`).join("") || `<div class="infobox">Aucune règle retenue ne concerne les utilisateurs : retenez des principes en phase 2 (comptes, postes, supports, incidents…).</div>`}
+          <textarea data-pssich="${a.id}" rows="2">${esc(a.texte)}</textarea></div>`; }).join("") || `<p class="small muted">Aucun engagement dans ce thème : retenez une règle qui concerne les utilisateurs, ou « + Ajouter un engagement ».</p>`}</div>`).join("")}
       <div class="card"><h2>Sections communes</h2>${pChamp("charte.messagerie", "Messagerie et Internet", "", 3)}${pChamp("charte.controle", "Contrôle et traçabilité", "", 3)}${pChamp("charte.sanctions", "Sanctions", "", 2)}
         <div><label class="f">Contact sécurité</label><input data-pssi="charte.contact" value="${esc(ch.contact)}" placeholder="${esc(contactCharte())}"></div></div>
       <div class="card"><h2>Diffusion</h2><p>Remettez la charte à chaque collaborateur (prestataires et intérimaires compris) et faites-la signer à l'arrivée. Pour la sensibilisation, créez dans <b>WerbAcademie</b> une formation « Charte utilisateur » avec ce document en support : le suivi des présences et ses indicateurs remontent au groupe.</p></div>
@@ -41707,17 +41776,65 @@ window.WERB_POLITIQUES = (() => {
       S.pssi[cle].validation = null; journaliser("Réouverture", "PSSI", nom); marquer(); render();
     },
     pssiRegleProposee(el, e) { if (e) e.preventDefault(); const id = el.dataset.id, it = itemPssi(id), av = it.regle; it.regle = regleProposee(id, it.niveau); journaliser("Modification", "PSSI", "Principes et règles", `${id} · regle`, av, it.regle); marquer(); render(); },
+    pssiEngAjout(el) {
+      if (lectureSeule()) return;
+      const l = S.pssi.charte.libres, id = prochainId(l, "EU-"); l.push({ id, theme: String(el.dataset.t), texte: "" });
+      journaliser("Ajout", "PSSI", "Charte utilisateur", `Engagement ${id}`, "", CAT.CHARTE_THEMES[+el.dataset.t] || ""); marquer(); render();
+      const f = document.querySelector(`[data-pssichl="${id}"]`); if (f) { f.scrollIntoView({ block: "center" }); f.focus(); }
+    },
+    async pssiEngSuppr(el) {
+      if (lectureSeule()) return;
+      const l = S.pssi.charte.libres, x = l.find(y => y.id === el.dataset.id); if (!x) return;
+      if (x.texte && !(await confirmer(`Supprimer l'engagement <b>${esc(x.texte.slice(0, 80))}</b> ?`, "Supprimer"))) return;
+      S.pssi.charte.libres = l.filter(y => y !== x); journaliser("Suppression", "PSSI", "Charte utilisateur", `Engagement ${x.id}`, x.texte, ""); marquer(); render();
+    },
+    pssiSecAjout() {
+      if (lectureSeule()) return;
+      const i = $("#pssiNouvSec"), lib = (i && i.value.trim()) || ""; if (!lib) { toast("Indiquez le nom de la section.", "err"); if (i) i.focus(); return; }
+      const rg = S.pssi.regles, id = prochainId(rg.sections, "SEC-"); rg.sections.push({ id, libelle: lib, socle: "Gouvernance" });
+      if (!rg.ordre.length) rg.ordre = DOMS_PSSI().map(d => d.id); else if (!rg.ordre.includes(id)) rg.ordre.push(id);
+      journaliser("Ajout", "Principes et règles", "Section " + id, "", "", lib); marquer(); render(); toast(`Section « ${lib} » ajoutée : ajoutez-y des règles.`, "ok");
+    },
+    async pssiSecSuppr(el) {
+      if (lectureSeule()) return;
+      const rg = S.pssi.regles, x = rg.sections.find(y => y.id === el.dataset.id); if (!x) return;
+      if (rg.perso.some(r => r.section === x.id)) { toast("Supprimez ou déplacez d'abord les règles de la section.", "err"); return; }
+      if (!(await confirmer(`Supprimer la section <b>${esc(x.libelle)}</b> ?`, "Supprimer"))) return;
+      rg.sections = rg.sections.filter(y => y !== x); rg.ordre = rg.ordre.filter(v => v !== x.id);
+      journaliser("Suppression", "Principes et règles", "Section " + x.id, "", x.libelle, ""); marquer(); render();
+    },
+    pssiSecDeplacer(el) {
+      if (lectureSeule()) return;
+      const rg = S.pssi.regles, l = DOMS_PSSI().map(d => d.id), i = l.indexOf(el.dataset.id), j = i + (+el.dataset.dir); if (i < 0 || j < 0 || j >= l.length) return;
+      [l[i], l[j]] = [l[j], l[i]]; rg.ordre = l;
+      journaliser("Modification", "Principes et règles", "Ordre des sections", "", "", (domaineCat(el.dataset.id) || {}).libelle || el.dataset.id); marquer(); render();
+    },
+    pssiRegleAjout(el) {
+      if (lectureSeule()) return;
+      const rg = S.pssi.regles, id = prochainId(rg.perso, "PG-"); rg.perso.push({ id, section: el.dataset.id, principe: "", refs: "", preuve: "" });
+      const it = itemPssi(id); it.decision = "retenu";
+      journaliser("Ajout", "Principes et règles", "Règle " + id, "", "", (domaineCat(el.dataset.id) || {}).libelle || ""); marquer(); render();
+      const f = document.querySelector(`[data-pssiperso="${id}|principe"]`); if (f) { f.scrollIntoView({ block: "center" }); f.focus(); }
+    },
+    async pssiRegleSuppr(el) {
+      if (lectureSeule()) return;
+      const rg = S.pssi.regles, x = rg.perso.find(y => y.id === el.dataset.id); if (!x) return;
+      const it = rg.items[x.id] || {}, m = it.mesureId && S.mesures.find(y => y.id === it.mesureId);
+      if (!(await confirmer(`Supprimer la règle <b>${esc(x.principe || x.id)}</b> ?${m ? ` La mesure du socle <b>${esc(m.id)}</b> reste dans le socle de mesures (à supprimer à part si besoin).` : ""}`, "Supprimer"))) return;
+      rg.perso = rg.perso.filter(y => y !== x); delete rg.items[x.id]; if (m) m.pssi = "";
+      journaliser("Suppression", "Principes et règles", "Règle " + x.id, "", x.principe, ""); marquer(); render();
+    },
     // Règle retenue → mesure du socle (règle par règle, ou toutes celles qui ne sont pas à jour)
     pssiSocle(el) {
       if (lectureSeule()) return;
       const it = id => S.pssi.regles.items[id] || {};
-      const ids = el.dataset.id ? [el.dataset.id] : CAT.PRINCIPES.filter(p => it(p.id).decision === "retenu" && (!it(p.id).mesureId || !S.mesures.some(m => m.id === it(p.id).mesureId) || it(p.id).regleEnvoyee !== it(p.id).regle)).map(p => p.id);
+      const ids = el.dataset.id ? [el.dataset.id] : PRINCIPES().filter(p => it(p.id).decision === "retenu" && (!it(p.id).mesureId || !S.mesures.some(m => m.id === it(p.id).mesureId) || it(p.id).regleEnvoyee !== it(p.id).regle)).map(p => p.id);
       let n = 0, maj = 0;
       ids.forEach(id => {
         const p = principe(id), x = itemPssi(id); if (x.decision !== "retenu" || !x.regle.trim()) return;
-        let m = x.mesureId && S.mesures.find(y => y.id === x.mesureId);
-        if (m) { const av = m.titre; m.titre = x.regle; m.references = [...new Set([...m.references, ...p.refs])]; journaliser("Modification", "Mesure du socle", m.id, "Mesure", av, m.titre + ` (PSSI ${id})`); maj++; }
-        else { m = { id: prochainId(S.mesures, "MS-"), titre: x.regle, domaine: domaineCat(p.domaine).socle, obligatoire: true, references: p.refs.slice(), preuve: p.preuve }; S.mesures.push(m); x.mesureId = m.id; journaliser("Ajout", "Mesure du socle", m.id, "", "", `${m.titre} (PSSI ${id})`); n++; }
+        let m = S.mesures.find(y => y.pssi === id) || (x.mesureId && S.mesures.find(y => y.id === x.mesureId && !y.pssi));
+        if (m) { x.mesureId = m.id; m.pssi = id; const av = m.titre; m.titre = x.regle; m.references = [...new Set([...m.references, ...p.refs])]; journaliser("Modification", "Mesure du socle", m.id, "Mesure", av, m.titre + ` (PSSI ${id})`); maj++; }
+        else { m = { id: prochainMesureId(), titre: x.regle, domaine: domaineCat(p.domaine).socle, obligatoire: true, references: p.refs.slice(), preuve: p.preuve, pssi: id }; S.mesures.push(m); x.mesureId = m.id; journaliser("Ajout", "Mesure du socle", m.id, "", "", `${m.titre} (PSSI ${id})`); n++; }
         x.regleEnvoyee = x.regle;
       });
       marquer(); render(); toast(`${n} mesure(s) ajoutée(s) au socle${maj ? `, ${maj} mise(s) à jour` : ""} : publiez le socle pour les sites (Intégration WerbSMSI).`, "ok");
@@ -41893,6 +42010,13 @@ window.WERB_POLITIQUES = (() => {
   }
   const DOSSIER_POLITIQUES = "groupe/gouvernance/politiques";
   const natureDe = t => /\b(interdit|interdite|interdits|interdites|jamais|aucun|aucune|ne doit|ne doivent|ne sont pas|n'est pas)\b/i.test(t) ? "interdit" : /\b(recommand|conseill|de préférence|devrait|devraient)\w*/i.test(t) ? "recommande" : "obligatoire";
+  /* Thèmes de création (1.31.0) : les modèles, puis les domaines PSSI qui n'ont pas de modèle (évite deux politiques sur le même thème) */
+  const choixThemes = () => [...POLCAT.THEMES.map((t, i) => [`M:${i}`, `${t.code} — ${t.titre} (modèle, ${t.regles.length} règles)`, "modèle"]),
+    ...CAT.DOMAINES.filter(d => !POLCAT.THEMES.some(t => t.domaine === d.id)).map(d => [`D:${d.id}`, `${d.id} — ${d.libelle} (catalogue PSSI)`, "pssi"])];
+  const polActives = () => S.politiques.filter(x => x.statut !== "obsolete");
+  const existantePourModele = t => polActives().find(x => x.code.replace(/\d+$/, "") === t.code || modeleDe(x) === t);
+  const existantePourDomaine = id => polActives().find(x => x.theme === id && !modeleDe(x));
+  const refsCle = r => (r.refs || []).map(x => String(x).replace(/\s+/g, "").toUpperCase());
   function creerPolitique({ code, titre, theme, objet, regles }) {
     const base = String(code || "THM").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4) || "THM";
     let c = base, n = 2; while (S.politiques.some(x => x.code === c)) c = base.slice(0, 3) + n++;
@@ -41943,11 +42067,10 @@ window.WERB_POLITIQUES = (() => {
     return `<h1>Politiques thématiques</h1><p class="sub">Sauvegarde, accès, prestataires, supports amovibles… : une politique par thème, avec ses règles précises, son cycle de vie et son document maîtrisé. Les règles des politiques approuvées sont publiées pour les sites (<code>groupe:politiques</code>).</p>
       <div class="card" data-pt-creation><h2>Nouvelle politique</h2>
         <div class="row" style="flex-wrap:wrap;gap:8px"><button class="primary" data-act="ptNouvelle"${ro}>➕ Politique vierge</button><button data-nav="importPolitiques" title="Reprendre les politiques existantes depuis un classeur Excel préformaté">⬆ Importer depuis Excel</button></div>
-        <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px"><label class="chk-in">À partir d'un modèle de thème <select id="ptModele" style="max-width:420px">${POLCAT.THEMES.map((t, i) => `<option value="${i}">${esc(t.code)} — ${esc(t.titre)} (${t.regles.length} règles)</option>`).join("")}</select></label>
-          <button data-act="ptDepuisModele"${ro}>Créer</button></div>
-        <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px"><label class="chk-in">À partir du catalogue PSSI : domaine <select id="ptDomaine" style="max-width:340px">${CAT.DOMAINES.map(d => `<option value="${esc(d.id)}">${esc(d.id)} — ${esc(d.libelle)}</option>`).join("")}</select></label>
-          <label class="chk-in">niveau <select id="ptNiveau"><option value="essentiel">Essentiel</option><option value="renforce">Essentiel et renforcé</option></select></label>
-          ${S.pssi ? `<label class="chk-in"><input type="checkbox" id="ptSuivre" checked> suivre les choix de l'assistant PSSI</label>` : ""}<button data-act="ptDepuisPssi"${ro}>Créer</button></div>
+        <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px" data-pt-theme><label class="chk-in">Politique du thème <select id="ptTheme" style="max-width:520px">${choixThemes().map(([v, l, g]) => `<option value="${esc(v)}" data-groupe="${esc(g)}">${esc(l)}</option>`).join("")}</select></label>
+          <label class="chk-in" title="Domaines sans modèle : règles reprises du catalogue PSSI">niveau <select id="ptNiveau"><option value="essentiel">Essentiel</option><option value="renforce">Essentiel et renforcé</option></select></label>
+          ${S.pssi ? `<label class="chk-in"><input type="checkbox" id="ptSuivre" checked> suivre les choix de l'assistant PSSI</label>` : ""}<button class="primary" data-act="ptCreerTheme"${ro}>Créer la politique du thème</button></div>
+        <p class="small muted">Un thème qui a un <b>modèle</b> part de ses règles opérationnelles (nature, cibles, preuve, dérogation) ; un domaine sans modèle part des règles du <b>catalogue PSSI</b> (en suivant les choix de l'assistant). Dans la politique, « 📜 Compléter depuis le catalogue PSSI » ajoute ensuite les seuls principes dont les références ne sont pas déjà couvertes. Si une politique existe déjà sur le thème, elle vous est proposée.</p>
         <p class="small muted">Les règles créées sont des propositions : elles se modifient, se complètent et se retirent ensuite. La création depuis le catalogue PSSI copie les règles (pas de lien vivant) et garde leur origine.</p></div>
       <div class="card"><div class="tablewrap"><table class="t" data-table="politiquesTheme"><thead><tr><th>Code</th><th>Titre</th><th>Thème</th><th>Version</th><th>Statut</th><th>Règles actives</th><th>Prochaine revue</th><th>Points</th><th></th></tr></thead><tbody>
         ${l.map(p => { const st = polStatut(p), pts = pointsDoc(dPolTheme(p)); return `<tr data-pt="${esc(p.id)}"><td class="mono"><b>${esc(p.code)}</b></td><td>${esc(p.titre)}</td><td>${esc(p.theme)}</td><td>${esc(p.version)}</td><td>${badge(st[1], st[2])}</td><td>${actives(p).length}</td>
@@ -42002,7 +42125,7 @@ window.WERB_POLITIQUES = (() => {
           ${p.regles.map((r, i) => ligneRegle(p, r, i, ro)).join("") || `<tr><td colspan="11" class="empty">Aucune règle.</td></tr>`}</tbody></table></div>
         ${ro ? "" : `<div class="row noprint" style="margin-top:8px;flex-wrap:wrap"><button class="small" data-act="ptAjoutRegle" data-id="${esc(p.id)}">➕ Règle</button>
           <button class="small" data-act="ptRegleModele" data-id="${esc(p.id)}" title="Ajoute les règles du modèle de thème qui ne sont pas encore reprises">📚 Compléter depuis le modèle du thème</button>
-          <button class="small" data-act="ptReglePssi" data-id="${esc(p.id)}" title="Ajoute les règles du domaine PSSI du thème qui ne sont pas encore reprises">📜 Compléter depuis le catalogue PSSI</button></div>`}</div>
+          <button class="small" data-act="ptReglePssi" data-id="${esc(p.id)}" title="Ajoute les principes du domaine PSSI du thème dont les références ne sont pas déjà couvertes par une règle de la politique (choix de l'assistant PSSI suivis)">📜 Compléter depuis le catalogue PSSI</button></div>`}</div>
       <div class="card noprint" data-pt-document><h2>Document de la politique</h2><div class="row" style="flex-wrap:wrap;gap:8px"><button data-act="ptWord" data-id="${esc(p.id)}"${act.length ? "" : " disabled"}>📄 Générer le document (Word)</button>
         <button data-act="ptPdf" data-id="${esc(p.id)}"${act.length ? "" : " disabled"}>🖨 PDF au modèle de l'entreprise</button>
         <span class="small muted">Plan : objet, portée, rôles, règles par nature, dérogations, revue, historique. Déposez le fichier produit dans l'espace puis liez-le ci-dessous pour l'approuver.</span></div></div>
@@ -42057,6 +42180,24 @@ window.WERB_POLITIQUES = (() => {
       if (lectureSeule()) return;
       const p = creerPolitique({ code: "THM", titre: "Nouvelle politique thématique", theme: "AUT", objet: "", regles: [] }); ACTIONS_POL.ptOuvrir({ dataset: { id: p.id } });
       toast("Politique créée : donnez-lui un titre et un code (3 à 4 caractères) avant d'ajouter des règles.", "ok");
+    },
+    async ptCreerTheme() {
+      if (lectureSeule()) return;
+      const v = String(($("#ptTheme") || {}).value || ""), [k, x] = [v.slice(0, 1), v.slice(2)];
+      if (k === "M") {
+        const t = POLCAT.THEMES[+x]; if (!t) return;
+        const ex = existantePourModele(t);
+        if (ex && !(await confirmer(`Une politique existe déjà sur ce thème : <b>${esc(ex.code)} — ${esc(ex.titre)}</b> (${esc((POL_STATUTS.find(s => s[0] === ex.statut) || [, ex.statut])[1])}).<br>« Annuler » l'ouvre ; « Créer quand même » crée une deuxième politique.`, "Créer quand même"))) { ACTIONS_POL.ptOuvrir({ dataset: { id: ex.id } }); return; }
+        const p = creerPolitique({ code: t.code, titre: t.titre, theme: t.domaine, objet: t.objet, regles: t.regles.map(r => Object.assign({}, r, { origine: "modèle:" + t.code })) });
+        ACTIONS_POL.ptOuvrir({ dataset: { id: p.id } }); toast(`Politique ${p.code} créée avec ${p.regles.length} règle(s) du modèle : relisez-les ; « Compléter depuis le catalogue PSSI » ajoute les principes non couverts.`, "ok"); return;
+      }
+      const dom = CAT.DOMAINES.find(d => d.id === x); if (!dom) return;
+      const ex = existantePourDomaine(dom.id);
+      if (ex && !(await confirmer(`Une politique existe déjà sur ce thème : <b>${esc(ex.code)} — ${esc(ex.titre)}</b>.<br>« Annuler » l'ouvre ; « Créer quand même » crée une deuxième politique.`, "Créer quand même"))) { ACTIONS_POL.ptOuvrir({ dataset: { id: ex.id } }); return; }
+      const regles = reglesPssi(dom.id, ($("#ptNiveau") || {}).value, !!($("#ptSuivre") || {}).checked);
+      if (!regles.length) { toast("Aucune règle à reprendre pour ce domaine (principes écartés par la PSSI).", "err"); return; }
+      const p = creerPolitique({ code: POLCAT.CODE_DOMAINE[dom.id] || dom.id, titre: `Politique : ${dom.libelle}`, theme: dom.id, objet: `Règles du domaine « ${dom.libelle} » reprises du catalogue PSSI.`, regles });
+      ACTIONS_POL.ptOuvrir({ dataset: { id: p.id } }); toast(`Politique ${p.code} créée avec ${p.regles.length} règle(s) du catalogue PSSI : relisez la nature et la preuve de chacune.`, "ok");
     },
     ptDepuisModele() {
       if (lectureSeule()) return;
@@ -42115,10 +42256,16 @@ window.WERB_POLITIQUES = (() => {
     ptReglePssi(el) {
       const p = S.politiques.find(x => x.id === el.dataset.id); if (!p || lectureSeule() || p.statut === "approuvee") return;
       if (!CAT.DOMAINES.some(d => d.id === p.theme)) { toast("Choisissez d'abord le thème (domaine PSSI) de la politique.", "err"); return; }
-      const deja = new Set(p.regles.map(r => r.texte.trim())), nouvelles = reglesPssi(p.theme, "renforce", false).filter(r => !deja.has(r.texte.trim()));
-      if (!nouvelles.length) { toast("Toutes les règles du catalogue PSSI pour ce thème sont déjà reprises.", ""); return; }
+      /* 1.31.0 : sans doublon — principe déjà repris (même origine et même niveau), même texte, ou références toutes déjà couvertes par une règle active
+         (cas d'une politique créée depuis un modèle) ; les choix de l'assistant PSSI sont suivis (principes écartés exclus, textes adaptés repris) */
+      const actives = p.regles.filter(r => r.statut !== "retiree"), deja = new Set(actives.map(r => r.texte.trim())), origines = new Set(actives.map(r => `${r.origine}|${r.niveau}`)), couvertes = new Set(actives.flatMap(refsCle));
+      const toutes = reglesPssi(p.theme, "renforce", !!S.pssi);
+      const nouvelles = toutes.filter(r => !deja.has(r.texte.trim()) && !origines.has(`${r.origine}|${r.niveau}`) && !(refsCle(r).length && refsCle(r).every(x => couvertes.has(x))));
+      const couv = toutes.length - nouvelles.length;
+      if (!nouvelles.length) { toast(`Rien à ajouter : les ${toutes.length} règle(s) du catalogue PSSI pour ce thème sont déjà reprises ou couvertes par les références des règles existantes.`, ""); return; }
       nouvelles.forEach(r => { const rr = normRegle(r); rr.id = idRegle(p); p.regles.push(rr); });
-      journaliser("Ajout", "Règle de politique", p.code, "", "", `${nouvelles.length} règle(s) du catalogue PSSI (${p.theme})`); marquer(); render(); toast(`${nouvelles.length} règle(s) ajoutée(s) depuis le catalogue PSSI.`, "ok");
+      journaliser("Ajout", "Règle de politique", p.code, "", "", `${nouvelles.length} règle(s) du catalogue PSSI (${p.theme}), ${couv} déjà couverte(s)`); marquer(); render();
+      toast(`${nouvelles.length} règle(s) ajoutée(s) depuis le catalogue PSSI (origine indiquée sur chaque règle)${couv ? ` ; ${couv} déjà reprise(s) ou couverte(s) par les références des règles existantes` : ""}.`, "ok");
     },
     async ptPdf(el) {
       const p = S.politiques.find(x => x.id === el.dataset.id); if (!p) return;
@@ -42508,7 +42655,7 @@ window.WERB_POLITIQUES = (() => {
     ajout(el) {
       const key = el.dataset.t, T = TABLES[key], r = {};
       T.cols.forEach(c => r[c.f] = c.t === "bool" ? false : c.t === "liste" ? [] : "");
-      if (T.prefixe) r.id = prochainId(S[key], T.prefixe);
+      if (T.prefixe) r.id = key === "mesures" ? prochainMesureId() : prochainId(S[key], T.prefixe);   // mesures : numéro jamais réutilisé (1.31.0)
       if (key === "revues") { normRevue(r, {}); r.date = auj(); historiser(r, { evenement: "Création" }); }
       if (key === "procedures") { r.id = uid(); r.code = "PRO-XXX-" + String(S.procedures.length + 1).padStart(3, "0"); r.titre = "Nouvelle procédure"; r.version = "1.0"; r.statut = "Brouillon"; r.frequence = "Annuelle"; PROC_TEXTES.forEach(([f]) => r[f] = ""); }
       if (key === "actions") { r.statut = "À lancer"; }
@@ -42570,9 +42717,11 @@ window.WERB_POLITIQUES = (() => {
     },
     async smsiPublier() {
       const o = objetsPublies();
-      if (!(await confirmer(`Publier ${o.mesuresSocle.length} mesure(s) du socle, ${o.roles.length} rôle(s), ${o.prestataires.length} prestataire(s) cadre et ${o.politiques.length} règle(s) de politique thématique pour tous les sites ?`, "Publier"))) return;
+      if (!(await confirmer(`Publier ${o.mesuresSocle.length} mesure(s) du socle, ${o.roles.length} rôle(s) et ${o.politiques.length} règle(s) de politique thématique pour tous les sites ?`, "Publier"))) return;
       try {
         const chemin = await E.publier({ niveau: "groupe", objets: o, utilisateur: user });
+        // 1.31.0 : les prestataires cadre sont publiés par WerbPresta (base du groupe) ; l'ancienne liste est retirée de la publication de ce module
+        try { const j = await E.lire(chemin); if (j && j.data && "prestataires" in j.data) { delete j.data.prestataires; await E.ecrire(chemin, j); } } catch (e) { /* publication relue au prochain envoi */ }
         journaliser("Publication", "WerbSMSI", chemin); marquer(); await smsiCharger(); render();
         toast("Publication effectuée ; elle est tracée au journal : enregistrez la base.", "ok");
       } catch (e) { SMSI.err = "Publication impossible : " + e.message; render(); }
@@ -42595,6 +42744,19 @@ window.WERB_POLITIQUES = (() => {
   function appliquer(el) {
     if (el.dataset.ptf || el.dataset.ptr || el.dataset.ptp) { ptAppliquer(el); return; }
     if (el.dataset.pssi || el.dataset.pssil || el.dataset.pssii || el.dataset.pssiref || el.dataset.pssirel || el.dataset.pssich) { pssiAppliquer(el); return; }
+    if (el.dataset.pssichl) {   // engagement libre de la charte (1.31.0)
+      if (lectureSeule()) return;
+      const x = S.pssi.charte.libres.find(y => y.id === el.dataset.pssichl); if (!x) return;
+      const avant = x.texte, v = el.value.trim(); if (avant === v) return; x.texte = v;
+      journaliser("Modification", "PSSI", "Charte utilisateur", `Engagement ${x.id}`, avant, v); marquer(); return;
+    }
+    if (el.dataset.pssiperso || el.dataset.pssisec) {   // 1.31.0 : sections et règles ajoutées
+      if (lectureSeule()) return;
+      const [id, f] = (el.dataset.pssiperso || el.dataset.pssisec).split("|"), rg = S.pssi.regles, x = (el.dataset.pssiperso ? rg.perso : rg.sections).find(y => y.id === id); if (!x) return;
+      const avant = x[f], v = el.type === "checkbox" ? (el.checked ? "oui" : "") : el.value.trim(); if (avant === v) return; x[f] = v;
+      journaliser("Modification", "Principes et règles", (el.dataset.pssiperso ? "Règle " : "Section ") + id, f, avant, v); marquer(); if (rg.validation) rg.validation.modifie = true;
+      if (["section", "socle", "charte", "charteTheme"].includes(f)) render(); return;
+    }
     if (el.dataset.o || el.dataset.org) {
       const cible = el.dataset.o ? S.organisation.politique : S.organisation, f = el.dataset.o || el.dataset.org;
       const avant = cible[f]; cible[f] = el.value.trim();
@@ -42637,7 +42799,7 @@ window.WERB_POLITIQUES = (() => {
     if (el.dataset.sel) { const k = el.dataset.sel, o = el.dataset.pos, r = (o[0] === "a" ? S[k] : S.archives[k] || [])[+o.slice(1)], s = ui.sel[k] = ui.sel[k] || new Set(); if (r) { if (el.checked) s.add(r); else s.delete(r); } render(); return; }
     if (el.dataset.selall) { const k = el.dataset.selall, s = ui.sel[k] = new Set(); if (el.checked) S[k].forEach(r => s.add(r)); render(); return; }
     if (el.dataset.voirarch) { ui.arch[el.dataset.voirarch] = el.checked; render(); return; }
-    if (el.dataset.t || el.dataset.o || el.dataset.org || el.dataset.pssi || el.dataset.pssil || el.dataset.pssii || el.dataset.pssiref || el.dataset.pssirel || el.dataset.pssich || el.dataset.ptf || el.dataset.ptr || el.dataset.ptp) appliquer(el);
+    if (el.dataset.t || el.dataset.o || el.dataset.org || el.dataset.pssi || el.dataset.pssil || el.dataset.pssii || el.dataset.pssiref || el.dataset.pssirel || el.dataset.pssich || el.dataset.pssichl || el.dataset.pssiperso || el.dataset.pssisec || el.dataset.ptf || el.dataset.ptr || el.dataset.ptp) appliquer(el);
   });
   document.addEventListener("input", e => { if (e.target.id === "filtreJournal") { ui.jq = e.target.value; const pos = e.target.selectionStart; render(); const f = $("#filtreJournal"); f.focus(); f.setSelectionRange(pos, pos); } });
   document.addEventListener("keydown", e => {

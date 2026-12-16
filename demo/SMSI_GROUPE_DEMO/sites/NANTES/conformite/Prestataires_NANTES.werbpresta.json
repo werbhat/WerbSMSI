@@ -315,6 +315,30 @@
     ],
     "majLe": "2026-12-03T08:00:00.000Z",
     "source": "site:prestataires"
+   },
+   "prestatairesGroupe": {
+    "items": [
+     {
+      "id": "PC-01",
+      "nom": "Intégrateur Alpha (fictif)",
+      "role": "Intégration contrôle-commande",
+      "contrat": "CC-2025-014"
+     },
+     {
+      "id": "PC-02",
+      "nom": "Mainteneur Beta (fictif)",
+      "role": "Maintenance automates et réseaux",
+      "contrat": "CC-2024-031"
+     },
+     {
+      "id": "PC-03",
+      "nom": "Éditeur Gamma (fictif)",
+      "role": "Support de la supervision",
+      "contrat": "CC-2026-002"
+     }
+    ],
+    "majLe": "2026-12-16T09:05:00.000Z",
+    "source": "groupe:prestataires"
    }
   },
   "largeurs": {}

@@ -7,6 +7,11 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.17.0] — 2026-12
+
+### Ajouté
+- **Prestataires sous contrat cadre** (base du groupe) : page « Contrats cadre du groupe » (raison sociale, rôle, contrat, échéance, contact non publié), reprise depuis WerbGouvernance (base du groupe déclarée dans l'espace, sinon sa publication), publication `groupe:prestataires` sans contact (Intégration WerbSMSI › « Publier les prestataires cadre »). Sur un site, la même page affiche les contrats cadre reçus, en lecture seule.
+
 ## [1.16.2] — 2026-12
 
 ### Modifié

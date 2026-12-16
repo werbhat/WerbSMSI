@@ -2,7 +2,7 @@
   "charte": "1.0",
   "id": "werbmap",
   "produit": "WerbMap",
-  "version": "1.50.4",
+  "version": "1.51.0",
   "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
@@ -14,7 +14,7 @@
   "entree": "application/WerbMap.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "c1b155efc83199984e1caadcf5d7ee5d620e334c151a7bba41632a16f487540c"
+    "valeur": "101e1a2a6fcd3bc10f28451085f75d0a48be7addb49495e3d42ffc48d6654aa0"
   },
   "donnees": {
     "format": "WERBMAP",

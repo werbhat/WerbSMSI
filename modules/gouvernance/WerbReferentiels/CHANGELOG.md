@@ -7,6 +7,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 ## [1.13.5] — 2026-12
 
 ### Modifié
+- **Référence croisée régénérée** (`werb_charte.py exigences`) : citations des modules publiés le 2026-12-16 (WerbGouvernance 1.31.0, WerbExploitation 1.59.0, WerbPresta 1.17.0).
 - **Bandeau sur le modèle WerbMap** (socle 1.18.0) : tout sur une ligne — logo, ☰, icône et nom du module, sous-titre à côté du nom (masqué sous 1700 px de large).
 
 ## [1.13.4] — 2026-12
