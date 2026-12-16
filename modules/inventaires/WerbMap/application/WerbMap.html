@@ -75,6 +75,7 @@ table.grid{border-collapse:collapse;width:100%;min-width:max-content}
 .grid td.selc .go-actif{margin-left:3px;padding:0 4px;font-size:12px}.grid td.selc .go-actif.vide{color:var(--muted,#888)}
 .grid tr.flash td{background-color:#ffe9a8!important;transition:background-color .4s}
 .tag-aide{position:absolute;z-index:80;min-width:240px;max-width:420px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card,#fff);color:var(--ink,#1d2330);box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:12px}
+.combo-liste{position:absolute;z-index:90;max-height:260px;overflow:auto;background:var(--card,#fff);color:var(--ink,#1d2330);border:1px solid var(--line,#ccd);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:13px;padding:2px 0}.combo-it{padding:3px 10px;cursor:pointer;white-space:nowrap;font-family:ui-monospace,Consolas,monospace}.combo-it:hover,.combo-it.act{background:var(--survol,#e8eef9)}.combo-vide{padding:4px 10px;color:var(--muted,#888)}
 .tag-aide .ta-l{padding:1px 0}.tag-aide .sev-ok{color:var(--ok,#2e7d32);font-weight:600}.tag-aide .sev-err{color:var(--err,#b3261e);font-weight:600}
 .grid tr:hover td{background-color:var(--survol)}
 .grid input:not([type=checkbox]),.grid select,.grid textarea{width:100%;min-width:90px;border:1px solid transparent;background:transparent;padding:4px 5px;font:inherit;border-radius:4px;color:inherit}
@@ -40067,13 +40068,54 @@ function renderVlans(){const q=($('#vq').value||'').toLowerCase(),fs=$('#vSt').v
 function largeurVlans(col,w){if(!can('edit'))return;const L=S.largeurs=S.largeurs||{},l=L.vlans=L.vlans||{},th=document.querySelector('#vlans th[data-col="'+col+'"]'),av=l[col]?l[col]+' px':'auto';
   if(w)l[col]=w;else delete l[col];if(!Object.keys(l).length)delete L.vlans;log('Présentation','vlans','Table IP VLAN','Largeur '+(th?th.textContent.replace(/[⇅▲▼]/g,'').trim():col),av,w?w+' px':'auto');render();}
 
+/* Listes de choix des actifs (1.51.0) : TAG, coffret et hyperviseur se choisissent dans les inventaires (TAG seul) au lieu
+   d'une saisie avec suggestions ; une valeur hors inventaire déjà présente (import en masse) reste affichée « (hors inventaire) ». */
+const LISTES_ACTIFS={
+  dlTags:()=>EQUIP.flatMap(([k,t])=>S[k].filter(x=>(x.tag||'').trim()&&!rebut(x)).map(x=>({v:x.tag.trim(),t:x.tag.trim(),o:EQUIP.findIndex(e=>e[0]===k)}))).sort((a,b)=>a.o-b.o||a.v.localeCompare(b.v,'fr')),
+  dlCof:()=>S.coffrets.filter(x=>(x.tag||'').trim()).map(x=>({v:x.tag.trim(),t:x.tag.trim()})).sort((a,b)=>a.v.localeCompare(b.v,'fr')),
+  dlHyp:()=>S.machines.filter(x=>(x.tag||'').trim()).sort((a,b)=>(b.type==='Hypervisor')-(a.type==='Hypervisor')||a.tag.localeCompare(b.tag,'fr')).map(x=>({v:x.tag.trim(),t:x.tag.trim()}))};
+const LISTES_ACTIFS_AIDE={dlTags:"Actif des inventaires (coffrets, actifs réseau, machines physiques et virtuelles)",dlCof:"Coffret de la liste des coffrets",dlHyp:"Hyperviseur (machine physique)"};
+/* Saisie avec liste d'autocomplétion (TAG d'actif) : input[data-combo="<id d'un datalist>"]. Au clic ou à la prise de focus, toute la liste
+   s'affiche ; elle se filtre à la frappe (début du TAG d'abord, puis contenu) ; ↑ ↓ pour parcourir, Entrée ou clic pour choisir, Échap pour
+   fermer. Le choix écrit la valeur et déclenche « change » (enregistrement habituel du champ). Seul le TAG est affiché. */
+const COMBO = (() => {
+  let boite = null, champ = null, idx = -1, vals = [], filtrer = false;   // filtrer : seulement après une frappe (au clic : toute la liste)
+  const fermer = () => { if (boite) boite.hidden = true; champ = null; idx = -1; filtrer = false; };
+  const valeurs = el => { const d = document.getElementById(el.dataset.combo); return d ? [...new Set([...d.options].map(o => o.value).filter(Boolean))] : []; };
+  function afficher(el) {
+    if (!boite) { boite = document.createElement("div"); boite.className = "combo-liste"; boite.setAttribute("role", "listbox"); document.body.appendChild(boite);
+      boite.addEventListener("mousedown", e => { const it = e.target.closest("[data-cv]"); if (!it) return; e.preventDefault(); choisir(it.dataset.cv); }); }
+    champ = el; const q = filtrer ? el.value.trim().toUpperCase() : "", toutes = valeurs(el);
+    vals = q ? [...toutes.filter(v => v.toUpperCase().startsWith(q)), ...toutes.filter(v => !v.toUpperCase().startsWith(q) && v.toUpperCase().includes(q))] : toutes.slice().sort((a, b) => a.localeCompare(b, "fr"));
+    if (idx >= vals.length) idx = vals.length - 1;
+    boite.innerHTML = vals.length ? vals.map((v, i) => `<div class="combo-it${i === idx ? " act" : ""}" data-cv="${v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")}" role="option">${v.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</div>`).join("")
+      : `<div class="combo-vide">${toutes.length ? "Aucun TAG ne correspond" : "Liste vide (inventaire non chargé)"}</div>`;
+    const r = el.getBoundingClientRect(); boite.style.left = Math.round(r.left + window.scrollX) + "px"; boite.style.top = Math.round(r.bottom + window.scrollY + 1) + "px"; boite.style.minWidth = Math.max(160, Math.round(r.width)) + "px";
+    boite.hidden = false; const a = boite.querySelector(".act"); if (a) a.scrollIntoView({ block: "nearest" });
+  }
+  function choisir(v) { const el = champ; if (!el) return; el.value = v; fermer(); el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); }
+  document.addEventListener("focusin", e => { const el = e.target; if (el.matches && el.matches("input[data-combo]") && !el.readOnly && !el.disabled) { idx = -1; filtrer = false; afficher(el); } });
+  document.addEventListener("click", e => { const el = e.target; if (el.matches && el.matches("input[data-combo]") && !el.readOnly && !el.disabled && (!boite || boite.hidden)) { idx = -1; filtrer = false; afficher(el); } });
+  document.addEventListener("input", e => { if (e.target === champ) { idx = -1; filtrer = true; afficher(champ); } });
+  document.addEventListener("focusout", e => { if (e.target === champ) setTimeout(() => { if (document.activeElement !== champ) fermer(); }, 120); });
+  document.addEventListener("keydown", e => {
+    if (!champ || e.target !== champ || !boite || boite.hidden) { if (e.target.matches && e.target.matches("input[data-combo]") && e.key === "ArrowDown") { idx = 0; afficher(e.target); e.preventDefault(); } return; }
+    if (e.key === "ArrowDown") { idx = Math.min(vals.length - 1, idx + 1); afficher(champ); e.preventDefault(); }
+    else if (e.key === "ArrowUp") { idx = Math.max(0, idx - 1); afficher(champ); e.preventDefault(); }
+    else if (e.key === "Enter" && idx >= 0 && vals[idx]) { e.preventDefault(); choisir(vals[idx]); }
+    else if (e.key === "Escape") fermer();
+  }, true);
+  window.addEventListener("scroll", () => { if (champ && boite && !boite.hidden) afficher(champ); }, true);
+  return { fermer };
+})();
 function selOpts(o,v){let h='<option value=""></option>',found=!v;o.forEach(x=>{const val=typeof x==='object'?x.v:x,t=typeof x==='object'?x.t:x;if(String(val)===String(v))found=true;h+=`<option value="${esc(val)}"${String(val)===String(v)?' selected':''}>${esc(t)}</option>`;});
   if(!found)h+=`<option value="${esc(v)}" selected>${esc(v)} (hors liste)</option>`;return h;}
 function cellHtml(key,r,c){const k=`data-t="row" data-tb="${key}" data-id="${r.id}" data-f="${c.f}" data-k="${key}${r.id}${c.f}"`,v=r[c.f];
   if(c.f==='tag'&&tagVerrouille(key,r))return `<td><div style="display:flex;align-items:center"><input ${k} class="${c.cls||''} verrou" value="${esc(v)}" readonly title="TAG verrouillé : identifiant stable repris par WerbAssets, WerbRecette, WerbPentest et WerbExploitation${can('admin')?' — ✎ pour le renommer':' — seul un administrateur peut le renommer'}">${can('admin')?`<button class="icon" data-rentag="${key}|${r.id}" title="Renommer le TAG (met à jour les références de la base)">✎</button>`:''}</div></td>`;
   switch(c.t){case B:return `<td class="ctr"><input type="checkbox" ${k}${v?' checked':''}></td>`;
    case SEL:return `<td${c.f==='statut'&&STAT_CLS[v]?` class="${STAT_CLS[v]}"`:''}><select ${k} class="${c.cls||''}${v&&!c.opts().some(x=>String(typeof x==='object'?x.v:x)===String(v))?' bad':''}">${selOpts(c.opts(),v)}</select></td>`;
-   case L:return `<td><input list="${c.dl}" ${k} class="${c.cls||''}" value="${esc(v)}"></td>`;
+   case L:if(LISTES_ACTIFS[c.dl])return `<td><input data-combo="${c.dl}" ${k} class="${c.cls||''}${v&&!LISTES_ACTIFS[c.dl]().some(o=>upT(o.v)===upT(v))?' bad':''}" value="${esc(v)}" autocomplete="off" placeholder="TAG…" title="${esc(LISTES_ACTIFS_AIDE[c.dl])} : saisissez ou choisissez dans la liste"></td>`;   // 1.51.0 : saisie avec liste d'autocomplétion des actifs inventoriés
+    return `<td><input list="${c.dl}" ${k} class="${c.cls||''}" value="${esc(v)}"></td>`;
    case D:return `<td><input type="date" ${k} value="${esc(v)}" style="min-width:130px"></td>`;
    case U:return `<td class="url"><div><input ${k} class="lg" value="${esc(v)}"${v?` title="${esc(v)}"`:''}>${v?`<a href="${esc(safeUrl(v))}" target="_blank" rel="noopener" title="Ouvrir le lien">🔗</a>`:''}</div></td>`;
    case VOL:return `<td><button class="vol${v?'':' vide'}" data-vol="${key}|${r.id}" title="${esc(v?volResume(v):'Ajouter des volumes')}">${v?esc(volResume(v)):'＋ volumes'}</button></td>`;
