@@ -18,7 +18,7 @@
  "integrite": {
   "algo": "SHA-256",
   "precedente": "cac7a49dfa9921dd157b946f5216ca8f33482d1c662670b4dbeb401303a87f9c",
-  "valeur": "4f8aeb404b1cb5340c1d46b19662a2776e3845fddda56c57a76f430c3cd466fc"
+  "valeur": "13d1158f92a68c3fb58e86b410ead0cb1ba50c265fe14004013e01ff186e2767"
  },
  "data": {
   "version": 3,
@@ -2321,7 +2321,8 @@
      "fw": "7.2.1",
      "lienFw": "",
      "lienSuivi": "",
-     "comment": ""
+     "comment": "",
+     "pcr": "Panne : aucun contournement du pare-feu (bypass interdit). Configuration de secours sur NAS_BCK01 ; support éditeur sous contrat cadre."
     },
     {
      "id": "x4d5e00000004",
@@ -2337,7 +2338,8 @@
      "fw": "V2.9.4",
      "lienFw": "",
      "lienSuivi": "",
-     "comment": ""
+     "comment": "",
+     "pcr": "Arrêt de l'automate = arrêt de la ligne 2 : intervention seulement dans la fenêtre d'arrêt planifiée."
     },
     {
      "id": "x4d5e00000005",
@@ -2383,7 +2385,11 @@
      "infoVm": "",
      "alim": "Double alimentation",
      "specs": "",
-     "comment": ""
+     "comment": "",
+     "redGrp": "GRP-SUPERVISION",
+     "redMode": "Actif-passif",
+     "redRole": "Principal",
+     "pcr": "⇄ Redondance (GRP-SUPERVISION, actif-passif) avec HYP_OT01.\nAvant toute intervention : vérifier que HYP_OT01 fonctionne et assure le service (état de la redondance, synchronisation, bascule possible).\nIntervenir sur un seul membre à la fois ; après intervention, contrôler le retour à la redondance complète.\n\nRedémarrage : prévenir le chef de quart de la ligne 2 (supervision indisponible 5 min). Sauvegarde de configuration sur NAS_BCK01 avant toute mise à jour."
     },
     {
      "id": "x4d5e00000007",
@@ -2411,7 +2417,11 @@
      "infoVm": "2 VM (historien, annuaire)",
      "alim": "Double alimentation",
      "specs": "",
-     "comment": ""
+     "comment": "",
+     "redGrp": "GRP-SUPERVISION",
+     "redMode": "Actif-passif",
+     "redRole": "Secondaire",
+     "pcr": "⇄ Redondance (GRP-SUPERVISION, actif-passif) avec SRV_SCADA01.\nAvant toute intervention : vérifier que SRV_SCADA01 fonctionne et assure le service (état de la redondance, synchronisation, bascule possible).\nIntervenir sur un seul membre à la fois ; après intervention, contrôler le retour à la redondance complète."
     },
     {
      "id": "x4d5e00000008",
@@ -3187,7 +3197,60 @@
    ],
    "isoNets": [],
    "routes": [],
-   "nat": []
+   "nat": [],
+   "liaisons": [
+    {
+     "id": "lia-lyon-1",
+     "point": "Internet usine (SD-WAN)",
+     "tag": "FW_OT01",
+     "type": "Fibre FTTO",
+     "role": "SD-WAN (agrégée)",
+     "operateur": "Opérateur A (fictif)",
+     "contrat": "CT-FTTO-2025-01",
+     "debitDesc": "500",
+     "debitMont": "500",
+     "garanti": true,
+     "gtr": "4 h ouvrées",
+     "ipPub": "",
+     "support": "Support entreprise : ligne LYON-FTTO-01",
+     "finContrat": "2028-06-30",
+     "comment": ""
+    },
+    {
+     "id": "lia-lyon-2",
+     "point": "Internet usine (SD-WAN)",
+     "tag": "FW_OT01",
+     "type": "4G",
+     "role": "SD-WAN (agrégée)",
+     "operateur": "Opérateur B (fictif)",
+     "contrat": "CT-4G-2026-07",
+     "debitDesc": "150",
+     "debitMont": "50",
+     "garanti": false,
+     "gtr": "",
+     "ipPub": "",
+     "support": "Espace client opérateur B",
+     "finContrat": "2027-07-31",
+     "comment": "Lien de secours agrégé par le SD-WAN"
+    },
+    {
+     "id": "lia-lyon-3",
+     "point": "Télémaintenance prestataires",
+     "tag": "FW_OT01",
+     "type": "Fibre FTTH",
+     "role": "Dédiée (VPN groupe, télémaintenance…)",
+     "operateur": "Opérateur C (fictif)",
+     "contrat": "CT-FTTH-2024-12",
+     "debitDesc": "1000",
+     "debitMont": "500",
+     "garanti": false,
+     "gtr": "J+1",
+     "ipPub": "",
+     "support": "",
+     "finContrat": "2026-12-31",
+     "comment": "Accès des prestataires via bastion"
+    }
+   ]
   },
   "versions": [
    {
@@ -3215,7 +3278,7 @@
     "nom": "Administrateur DEMO",
     "comment": "Flux de sauvegarde et VLAN d'administration OT",
     "changes": 2,
-    "hash": "4f8aeb404b1cb5340c1d46b19662a2776e3845fddda56c57a76f430c3cd466fc"
+    "hash": "13d1158f92a68c3fb58e86b410ead0cb1ba50c265fe14004013e01ff186e2767"
    }
   ],
   "journal": [

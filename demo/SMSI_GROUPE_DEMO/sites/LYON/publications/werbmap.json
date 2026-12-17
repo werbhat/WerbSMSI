@@ -60,7 +60,8 @@
     "source": "werbmap",
     "majLe": "2026-11-26",
     "modele": "AUTO-1500",
-    "firmware": "V2.9.4"
+    "firmware": "V2.9.4",
+    "pcr": "Arrêt de l'automate = arrêt de la ligne 2 : intervention seulement dans la fenêtre d'arrêt planifiée."
    },
    {
     "id": "SW_CORE01",
@@ -89,7 +90,8 @@
     "majLe": "2026-11-26",
     "marque": "Constructeur D",
     "modele": "FW-IND-200",
-    "firmware": "7.2.1"
+    "firmware": "7.2.1",
+    "pcr": "Panne : aucun contournement du pare-feu (bypass interdit). Configuration de secours sur NAS_BCK01 ; support éditeur sous contrat cadre."
    },
    {
     "id": "SRV_SCADA01",
@@ -106,7 +108,14 @@
     "source": "werbmap",
     "majLe": "2026-11-26",
     "modele": "SRV-R740",
-    "firmware": "2.19.1"
+    "firmware": "2.19.1",
+    "pcr": "Redémarrage : prévenir le chef de quart de la ligne 2 (supervision indisponible 5 min). Sauvegarde de configuration sur NAS_BCK01 avant toute mise à jour.",
+    "pcrRedondance": "⇄ Redondance (GRP-SUPERVISION, actif-passif) avec HYP_OT01.\nAvant toute intervention : vérifier que HYP_OT01 fonctionne et assure le service (état de la redondance, synchronisation, bascule possible).\nIntervenir sur un seul membre à la fois ; après intervention, contrôler le retour à la redondance complète.",
+    "redondance": {
+     "groupe": "GRP-SUPERVISION",
+     "mode": "Actif-passif",
+     "role": "Principal"
+    }
    },
    {
     "id": "HYP_OT01",
@@ -122,7 +131,13 @@
     "majLe": "2026-11-26",
     "marque": "Constructeur B",
     "modele": "SRV-R740",
-    "firmware": "2.17.0"
+    "firmware": "2.17.0",
+    "pcrRedondance": "⇄ Redondance (GRP-SUPERVISION, actif-passif) avec SRV_SCADA01.\nAvant toute intervention : vérifier que SRV_SCADA01 fonctionne et assure le service (état de la redondance, synchronisation, bascule possible).\nIntervenir sur un seul membre à la fois ; après intervention, contrôler le retour à la redondance complète.",
+    "redondance": {
+     "groupe": "GRP-SUPERVISION",
+     "mode": "Actif-passif",
+     "role": "Secondaire"
+    }
    },
    {
     "id": "NAS_BCK01",

@@ -72,7 +72,7 @@ table.grid{border-collapse:collapse;width:100%;min-width:max-content}
 .grid td{padding:2px 4px;border-bottom:1px solid var(--filet);vertical-align:middle;white-space:nowrap}
 .grid td.wrapt{white-space:normal;max-width:380px}
 .grid td.ctr{text-align:center}
-.grid td.selc .go-actif{margin-left:3px;padding:0 4px;font-size:12px}.grid td.selc .go-actif.vide{color:var(--muted,#888)}
+.grid td.selc .go-actif{margin-left:3px;padding:0 4px;font-size:12px}.grid td.selc .pca-ico{margin-left:2px;padding:0 3px;font-size:13px}.grid td.selc .go-actif.vide{color:var(--muted,#888)}
 .grid tr.flash td{background-color:#ffe9a8!important;transition:background-color .4s}
 .tag-aide{position:absolute;z-index:80;min-width:240px;max-width:420px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card,#fff);color:var(--ink,#1d2330);box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:12px}
 .combo-liste{position:absolute;z-index:90;max-height:260px;overflow:auto;background:var(--card,#fff);color:var(--ink,#1d2330);border:1px solid var(--line,#ccd);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:13px;padding:2px 0}.combo-it{padding:3px 10px;cursor:pointer;white-space:nowrap;font-family:ui-monospace,Consolas,monospace}.combo-it:hover,.combo-it.act{background:var(--survol,#e8eef9)}.combo-vide{padding:4px 10px;color:var(--muted,#888)}
@@ -39550,7 +39550,7 @@ function fixProcs(d){const ids=new Set(d.procs.map(p=>p.id)),orph=d.proc.filter(
   let p=d.procs.find(x=>x.model==='plm');if(!p){p=mkProc('plm').p;d.procs.unshift(p);}orph.forEach(s=>s.pid=p.id);return d;}
 
 /* ---------- Modèle de données ---------- */
-const TKEYS=['coffrets','rsx','machines','vms','ips','flux','echanges','proc','procs','isoNets','routes','nat'];
+const TKEYS=['coffrets','rsx','machines','vms','ips','flux','liaisons','echanges','proc','procs','isoNets','routes','nat'];   // liaisons : points d'entrée et liaisons WAN (1.51.0)
 function blank(){const z={};ZONES.forEach(b=>z[b]={zone:b<300?'ZCE':'ZCM',isole:false,perim:DEF_PERIM[b]||(b>=300&&b<400?'Zone metier':''),libelle:'',crit:b<200?'Rouge':b<300?'Orange':b<400?'Jaune':'Vert',cells:Array.from({length:10},()=>({n:'',st:''}))});
   const d={meta:{org:'',site:'',ref:'',auteur:'',lienDoc:''},zones:z,vlans:{},refs:JSON.parse(JSON.stringify(DEF_REFS)),listesGroupe:{},si:[],modeles:{},archives:{},largeurs:{}};TKEYS.forEach(k=>d[k]=[]);const m=mkProc('plm');d.procs=[m.p];d.proc=m.steps;return d;}
 function blankDB(){return {format:FMT,schema:3,version:0,savedAt:'',savedBy:'',users:[],data:blank(),versions:[],journal:[]};}
@@ -39682,6 +39682,24 @@ const REFS_TAG=[['ips','tag',TAG_TABLES],['ips','about',TAG_TABLES],['rsx','coff
 const refsTag=(key,tag)=>REFS_TAG.filter(([, ,src])=>src.includes(key)).flatMap(([k,f])=>S[k].filter(x=>upT(x[f])===upT(tag)).map(x=>({k,f,x})));
 const TAG_INV=['coffrets','rsx','machines','vms'],TAG_SRC={'Coffret':'coffrets','Actif réseau':'rsx','Machine physique':'machines','Machine virtuelle':'vms'};
 /* Raccourci du Plan IP (1.51.0) : ouvre l'inventaire de l'actif et met sa ligne en évidence */
+/* Icône 🛟 PCA / PRA (1.51.0) : actif cité par une fiche de dépannage de WerbExploitation (site:fichesDepannage). Le clic demande d'abord à un
+   onglet WerbExploitation déjà ouvert sur la base du site d'afficher la fiche (canal du navigateur) ; sans réponse, la fiche s'ouvre dans un
+   nouvel onglet, comme depuis le portail. Le verrou des bases empêche de toute façon deux écritures sur la même base. */
+const fichesPca=t=>{const g=upT(t);return g?(((recus('depannage')||{}).items)||[]).filter(f=>f.actifs.some(a=>upT(a)===g)):[];};
+const iconePca=t=>{const l=fichesPca(t);return l.length?`<button class="icon pca-ico" data-pca="${esc(t)}" title="${esc('PCA / PRA : '+l.length+' fiche(s) de dépannage — '+l.map(f=>f.titre+(f.etat?' ('+f.etat+')':'')).join(' ; ')+' — ouvrir dans WerbExploitation')}">🛟</button>`:'';};
+const URL_EXPLOITATION='../../../exploitation/WerbExploitation/application/WerbExploitation.html';   // modules publiés : modules/<rubrique>/<Module>/application/
+async function lienExploitation(tag,id){const L=liaison(),E=WerbSocle.espace;if(!E.ouvert||!L.site)return null;
+  let base=null;try{const j=await E.lire(`sites/${L.site}/werbsmsi.site.json`);base=((j&&j.data&&j.data.bases)||[]).find(b=>b.module==='werbexploitation');}catch(e){}
+  if(!base)return null;const q=`?vue=fichesTech${id?'&fiche='+encodeURIComponent(id):''}${tag?'&tag='+encodeURIComponent(tag):''}`;
+  return WerbSocle.lien.creer(URL_EXPLOITATION+q,{groupeId:L.groupeId||(E.groupe||{}).groupeId,fichier:`sites/${L.site}/${base.fichier}`,site:L.site,libelle:base.libelle||'',espace:E.nom,theme:WerbSocle.theme.mode,utilisateur:USER?USER.nom:''});}
+async function ouvrirPca(tag){const l=fichesPca(tag),L=liaison();if(!l.length)return;const id=l.length===1?l[0].id:'';
+  const nonce=uid(),ack=await new Promise(res=>{let c=null;try{c=new BroadcastChannel('werbsmsi-werbexploitation');}catch(e){res(false);return;}
+    const t=setTimeout(()=>{c.close();res(false);},600);c.onmessage=ev=>{if(ev.data&&ev.data.type==='ack'&&ev.data.nonce===nonce){clearTimeout(t);c.close();res(true);}};
+    c.postMessage({type:'ouvrirFiche',site:L.site||'',groupeId:L.groupeId||(WerbSocle.espace.groupe||{}).groupeId||'',tag,id,nonce});});
+  if(ack){setStatus(`Fiche de dépannage de ${tag} affichée dans l'onglet WerbExploitation déjà ouvert (titre « 🛟 … ») : basculez sur cet onglet.`);return;}
+  const url=await lienExploitation(tag,id);
+  if(!url){setStatus("Ouvrez l'espace WerbSMSI et rattachez la base au site pour ouvrir la fiche dans WerbExploitation.",true);return;}
+  const w=window.open(url,'_blank');setStatus(w?`Fiche de dépannage de ${tag} ouverte dans WerbExploitation (nouvel onglet).`:'Ouverture bloquée par le navigateur : autorisez les fenêtres pour ce module.',!w);}
 function allerActif(tag){const g=allTags().get(upT(tag));if(!g){setStatus(`TAG « ${tag} » absent des inventaires.`,true);return;}
   const k=TAG_SRC[g.src];if(!k)return;const q=$('#q-'+k);if(q)q.value='';const fid=$('#fid-'+k);if(fid)fid.value='';cur=k;render();
   setTimeout(()=>{const tr=document.querySelector(`#w-${k} tr[data-rid="${g.r.id}"]`);if(!tr)return;tr.scrollIntoView({block:'center'});tr.classList.add('flash');setTimeout(()=>tr.classList.remove('flash'),2600);},30);}
@@ -39753,6 +39771,15 @@ const B='bool',L='list',SEL='select',D='date',U='url',C='calc',TA='area',VOL='vo
 /* Échanges avec l'extérieur (1.50.0) : correspondants, nature des données, mesures ; risque = gravité D/I/C la plus haute × exposition du correspondant, réduit par les mesures en place */
 const ECH_CORR=['Internet','Intranet du groupe','Autre site du groupe','Partenaire','Client','Fournisseur / prestataire','Service dans le nuage (SaaS, IaaS)','Administration / organisme','Support amovible'];
 const ECH_SENS=['Entrant','Sortant','Les deux'];
+/* Points d'entrée et liaisons WAN (1.51.0) : passerelles et routeurs d'accès (TAG des actifs réseau), type de liaison, opérateur, contrat, débits ;
+   un point d'entrée peut avoir plusieurs liaisons (secours, SD-WAN agrégeant deux liens WAN). Les échanges avec l'extérieur citent leur point de passage. */
+const LIA_TYPES=['Fibre FTTH','Fibre FTTO','Fibre FTTE','ADSL','VDSL','SDSL','Câble (coaxial)','4G','5G','Satellite','Liaison louée / MPLS','Faisceau hertzien / radio','Autre'];
+const LIA_ROLES=['Principale','Secours','SD-WAN (agrégée)','Dédiée (VPN groupe, télémaintenance…)'];
+const liaisonsDe=pe=>S.liaisons.filter(x=>!x.archive&&upT(x.point)===upT(pe));
+function liaisonEtat(r){if(!String(r.point||'').trim())return '';const l=liaisonsDe(r.point),sd=l.filter(x=>x.role==='SD-WAN (agrégée)').length;
+  if(sd>=2)return `SD-WAN : ${sd} liaisons agrégées${l.length>sd?` + ${l.length-sd} autre(s)`:''}`;if(l.length>1)return `${l.length} liaisons (dont ${l.filter(x=>x.role==='Secours').length} de secours)`;
+  return r.role==='SD-WAN (agrégée)'?'⚠ SD-WAN avec une seule liaison':'⚠ liaison unique (sans secours)';}
+const debitTotal=pe=>{const l=liaisonsDe(pe);return [l.reduce((a,x)=>a+(+String(x.debitDesc||'').replace(',','.')||0),0),l.reduce((a,x)=>a+(+String(x.debitMont||'').replace(',','.')||0),0)];};
 const ECH_TYPES=['Données personnelles','Données de santé / sensibles','Données financières','Propriété intellectuelle','Données de production / process','Commandes, consignes, programmes','Journaux, supervision','Mises à jour, correctifs','Administration à distance','Messagerie, documents','Autre'];
 const ECH_CLASSIF=['Public','Interne','Confidentiel','Secret'];
 const ECH_METH=['VPN site à site','VPN nomade','Accès Internet direct','Proxy / passerelle','Transfert de fichiers (SFTP, MFT)','API','Messagerie','Portail web','Télémaintenance','Diode / flux unidirectionnel','Support amovible','Autre'];
@@ -39822,6 +39849,16 @@ const TBL={
    {f:'port',l:'#to_port',x:'#to_port'},{f:'proto',l:'#ip_proto',x:'#ip_proto',t:L,dl:'dlProto',cls:'sm'},{f:'insp',l:'#inspection',x:'#inspection',t:L,dl:'dlInsp',cls:'sm'},
    {f:'ntp',l:'SRC_NTP',x:'SRC_NTP',t:B},{f:'wsus',l:'SRC_WSUS',x:'SRC_WSUS',t:B},{f:'interco',l:'Liaison interco',x:'LIAISON INTERCO',px:1,t:B},
    {f:'fw',l:'Pare-feu concerné',x:'PAREFEU Concerné',t:SEL,opts:()=>S.refs.parefeux},{f:'comment2',l:'Commentaires',x:'COMMENTAIRES',cls:'lg'}]},
+ liaisons:{title:"Points d'entrée et liaisons WAN (passerelles, routeurs)",sheet:'Liaisons_WAN',hk:"Point d'entrée",obj:'Liaison WAN',label:r=>[r.point,r.tag,r.type].filter(Boolean).join(' – ')||'(nouvelle)',
+  cols:[{f:'point',l:"Point d'entrée",x:"Point d'entrée",cls:'b',tip:"Nom du point d'entrée vers l'extérieur (ex. « Internet usine », « Accès télémaintenance ») ; plusieurs liaisons d'un même point d'entrée = secours ou SD-WAN."},
+   {f:'tag',l:'Passerelle / routeur (TAG)',x:'TAG passerelle',t:L,dl:'dlRsx',tip:"TAG de la passerelle ou du routeur d'accès, pris dans les actifs réseau."},
+   {f:'type',l:'Type de liaison',x:'Type de liaison',t:SEL,opts:()=>LIA_TYPES},{f:'role',l:'Rôle',x:'Rôle',t:SEL,opts:()=>LIA_ROLES,tip:"Principale, secours, ou SD-WAN : deux liaisons (ou plus) agrégées pour un même point d'entrée."},
+   {f:'operateur',l:'Opérateur / fournisseur',x:'Opérateur'},{f:'contrat',l:'Contrat / référence',x:'Contrat'},
+   {f:'debitDesc',l:'Débit descendant (Mbit/s)',x:'Débit descendant (Mbit/s)',cls:'sm'},{f:'debitMont',l:'Débit montant (Mbit/s)',x:'Débit montant (Mbit/s)',cls:'sm'},
+   {f:'garanti',l:'Débit garanti',x:'Débit garanti',t:B},{f:'gtr',l:'GTR (rétablissement)',x:'GTR',cls:'sm',tip:"Garantie de temps de rétablissement du contrat (ex. 4 h ouvrées, J+1)."},
+   {f:'ipPub',l:'IP publique',x:'IP publique',cls:'mono sm',tip:"Adresse IP publique fixe éventuelle (jamais publiée vers les autres modules)."},{f:'support',l:'Support opérateur',x:'Support opérateur',tip:"N° de support, portail ou référence de ligne à donner en cas d'incident."},
+   {f:'finContrat',l:'Fin de contrat',x:'Fin de contrat',t:D},{f:'_etat',l:'Redondance',t:C,fn:liaisonEtat},
+   {f:'comment',l:'Commentaire',x:'Commentaire',cls:'lg'}]},
  echanges:{title:"Échanges avec l'extérieur",sheet:'Echanges_Exterieur',hk:'Correspondant',obj:"Échange avec l'extérieur",label:r=>(r.correspondant||'?')+' – '+(r.donnees||'?'),
   cols:[{f:'si',l:'SI concerné',x:'SI concerné',t:SEL,opts:()=>S.si.map(x=>x.nom).filter(Boolean),tip:"Système d'information de la « Liste des SI » qui échange. Ses niveaux D / I / C servent de repère pour évaluer les données échangées."},
    {f:'typeCorr',l:'Type de correspondant',x:'Type de correspondant',t:SEL,opts:()=>ECH_CORR},{f:'correspondant',l:'Correspondant',x:'Correspondant',cls:'b',tip:"Nom de l'interlocuteur : Internet, un site du groupe, un partenaire, un fournisseur, un service dans le nuage…"},
@@ -39831,6 +39868,7 @@ const TBL={
    {f:'c',l:'C',x:'Confidentialité',t:SEL,opts:()=>dicOpts(),cls:'sm',tip:"Confidentialité : conséquence si les données sont lues par un tiers."},
    {f:'protocole',l:'Protocole',x:'Protocole',t:L,dl:'dlEchProto'},{f:'port',l:'Port',x:'Port',cls:'sm'},{f:'methode',l:"Méthode d'échange",x:"Méthode d'échange",t:SEL,opts:()=>ECH_METH},{f:'frequence',l:'Fréquence',x:'Fréquence',cls:'sm'},
    {f:'chiffre',l:'Chiffré en transit',x:'Chiffré en transit',t:B},{f:'auth',l:'Authentification',x:'Authentification',t:SEL,opts:()=>ECH_AUTH},{f:'journal',l:'Tracé (journaux)',x:'Tracé',t:B},
+   {f:'passage',l:'Point de passage',x:'Point de passage',t:L,dl:'dlPoints',tip:"Point d'entrée (liaison WAN) par lequel passe l'échange : voir « Points d'entrée et liaisons WAN » en haut de la page."},
    {f:'fluxRef',l:'Règle de flux liée',x:'Règle de flux',t:L,dl:'dlFluxRef',tip:'Règle de la Matrice de flux qui autorise cet échange (commentaire de la règle).'},
    {f:'_brut',l:'Risque brut',t:C,fn:r=>echRisque(r).brut},{f:'_res',l:'Risque résiduel',t:C,fn:r=>echRisque(r).res},
    {f:'risque',l:'Risque / menace',x:'Risque ou menace',t:TA},{f:'mesures',l:'Mesures complémentaires',x:'Mesures complémentaires',t:TA},
@@ -39909,7 +39947,14 @@ function checksBrut(){const A=[];const add=(s,o,m)=>A.push({s,o,m});const vl=vla
     if(autres.length>1)add('err','IP '+i2ip(i),'Doublon : '+autres.map(x=>x.o).join(', '));
     if(l.some(x=>x.un))add('info','IP '+i2ip(i),'Doublon toléré en ID VLAN 1 (réseaux isolés) : '+l.map(x=>x.o).join(', '));});
   S.flux.forEach(f=>{const o='Flux '+(f.comment||((f.src||'?')+' → '+(f.dst||'?')));if(!f.fw)add('info',o,'Pare-feu concerné non renseigné');if(!f.src||!f.dst)add('warn',o,'Source ou destination manquante');});
-  S.echanges.forEach(x=>{if(x.archive)return;const o="Échange avec l'extérieur "+(x.correspondant||'?')+' – '+(x.donnees||'?');echAlertes(x).forEach(([sv,m])=>add(sv,o,m));});
+  S.echanges.forEach(x=>{if(x.archive)return;const o="Échange avec l'extérieur "+(x.correspondant||'?')+' – '+(x.donnees||'?');echAlertes(x).forEach(([sv,m])=>add(sv,o,m));
+    if(String(x.passage||'').trim()&&!liaisonsDe(x.passage).length)add('warn',o,'Point de passage « '+x.passage+' » absent des points d\'entrée (liaisons WAN)');});
+  const rsxT=new Set(S.rsx.filter(r=>!rebut(r)).map(r=>upT(r.tag)).filter(Boolean)),pts=new Set();   // 1.51.0 : liaisons WAN
+  S.liaisons.forEach(x=>{if(x.archive)return;const o='Liaison WAN '+TBL.liaisons.label(x);if(!String(x.point||'').trim())add('warn',o,'Point d\'entrée non renseigné');
+    if(!x.tag)add('info',o,'Passerelle ou routeur (TAG) non renseigné');else if(!rsxT.has(upT(x.tag)))add('warn',o,'TAG '+x.tag+' absent des actifs réseau');
+    if(x.finContrat&&x.finContrat<stamp())add('warn',o,'Contrat échu depuis le '+fmtDay(x.finContrat));pts.add(upT(x.point));});
+  [...pts].filter(Boolean).forEach(pu=>{const l=S.liaisons.filter(x=>!x.archive&&upT(x.point)===pu),n=l[0].point;if(l.length===1)add('info',"Point d'entrée "+n,'Une seule liaison : pas de secours');
+    if(l.filter(x=>x.role==='SD-WAN (agrégée)').length===1)add('warn',"Point d'entrée "+n,'SD-WAN déclaré avec une seule liaison');});
   const hosts=new Set([...S.machines,...S.vms].map(m=>upT(m.tag)).filter(Boolean));
   const hostChk=(o,r)=>{const g=upT(r.actif);if(!g)add('err',o,'Aucun actif (machine physique ou virtuelle) rattaché');else if(!hosts.has(g))add('warn',o,'Actif '+r.actif+' absent des machines physiques et virtuelles');return g;};
   const nets=g=>S.ips.filter(a=>upT(a.tag)===g&&vm[a.vlan]&&vm[a.vlan].sn).map(a=>vm[a.vlan].sn),rk=new Set();
@@ -39952,7 +39997,7 @@ const DATA={
 const MENU=[{g:'pilot',i:'📊',l:'Pilotage',c:'bleu',t:[['dash','Tableau de bord']]},
  {g:'inv',i:'🗄️',l:'Inventaires',c:'vert',t:[['coffrets','Coffrets'],['rsx','Actifs réseau'],['machines','Machines physiques'],['vms','Machines virtuelles'],['etiq','Étiquettes'],['si','Liste des SI'],['mdp','Mots de passe']]},
  {g:'net',i:'🌐',l:'Réseau & adressage',c:'cyan',t:[['matrix','Matrice VLAN'],['vlans','Table IP VLAN'],['ips','Plan IP']]},
- {g:'rt',i:'🔀',l:'Routage & filtrage',c:'orange',t:[['routes','Routes'],['nat','NAT'],['flux','Matrice de flux'],['echanges',"Échanges avec l'extérieur"]]},
+ {g:'rt',i:'🔀',l:'Routage & filtrage',c:'orange',t:[['routes','Routes'],['nat','NAT'],['flux','Matrice de flux'],['echanges',"Liaisons et échanges extérieurs"]]},
  {g:'doc',i:'📘',l:'Procédures SMSI',c:'violet',t:[['procs','Catalogue des procédures'],['proc','Fiches de procédure']]},
  {g:'adm',i:'⚙️',l:'Administration',c:'ardoise',t:[['refs','Référentiels'],['hist','Historique'],['smsi','Intégration WerbSMSI']]},
  {g:'aide',i:'❓',l:'Aide',c:'olive',t:[['aide','Guide du module'],...WerbGuides.entrees()]}];
@@ -40074,12 +40119,14 @@ const LISTES_ACTIFS={
   dlTags:()=>EQUIP.flatMap(([k,t])=>S[k].filter(x=>(x.tag||'').trim()&&!rebut(x)).map(x=>({v:x.tag.trim(),t:x.tag.trim(),o:EQUIP.findIndex(e=>e[0]===k)}))).sort((a,b)=>a.o-b.o||a.v.localeCompare(b.v,'fr')),
   dlCof:()=>S.coffrets.filter(x=>(x.tag||'').trim()).map(x=>({v:x.tag.trim(),t:x.tag.trim()})).sort((a,b)=>a.v.localeCompare(b.v,'fr')),
   dlHyp:()=>S.machines.filter(x=>(x.tag||'').trim()).sort((a,b)=>(b.type==='Hypervisor')-(a.type==='Hypervisor')||a.tag.localeCompare(b.tag,'fr')).map(x=>({v:x.tag.trim(),t:x.tag.trim()}))};
-const LISTES_ACTIFS_AIDE={dlTags:"Actif des inventaires (coffrets, actifs réseau, machines physiques et virtuelles)",dlCof:"Coffret de la liste des coffrets",dlHyp:"Hyperviseur (machine physique)"};
+LISTES_ACTIFS.dlRsx=()=>S.rsx.filter(x=>(x.tag||'').trim()&&!rebut(x)).map(x=>({v:x.tag.trim(),t:x.tag.trim()})).sort((a,b)=>a.v.localeCompare(b.v,'fr'));
+const COMBO_LIBRE=new Set(['dlNet','dlPoints']);   // listes proposées sans contrôle (adresses, « any », nouveau point d'entrée)
+const LISTES_ACTIFS_AIDE={dlRsx:"Passerelle ou routeur des actifs réseau",dlTags:"Actif des inventaires (coffrets, actifs réseau, machines physiques et virtuelles)",dlCof:"Coffret de la liste des coffrets",dlHyp:"Hyperviseur (machine physique)"};
 /* Saisie avec liste d'autocomplétion (TAG d'actif) : input[data-combo="<id d'un datalist>"]. Au clic ou à la prise de focus, toute la liste
    s'affiche ; elle se filtre à la frappe (début du TAG d'abord, puis contenu) ; ↑ ↓ pour parcourir, Entrée ou clic pour choisir, Échap pour
    fermer. Le choix écrit la valeur et déclenche « change » (enregistrement habituel du champ). Seul le TAG est affiché. */
 const COMBO = (() => {
-  let boite = null, champ = null, idx = -1, vals = [], filtrer = false;   // filtrer : seulement après une frappe (au clic : toute la liste)
+  let boite = null, champ = null, idx = -1, vals = [], filtrer = false, calme = 0;   // calme : pas de réouverture juste après un choix (la page se redessine)   // filtrer : seulement après une frappe (au clic : toute la liste)
   const fermer = () => { if (boite) boite.hidden = true; champ = null; idx = -1; filtrer = false; };
   const valeurs = el => { const d = document.getElementById(el.dataset.combo); return d ? [...new Set([...d.options].map(o => o.value).filter(Boolean))] : []; };
   function afficher(el) {
@@ -40093,8 +40140,8 @@ const COMBO = (() => {
     const r = el.getBoundingClientRect(); boite.style.left = Math.round(r.left + window.scrollX) + "px"; boite.style.top = Math.round(r.bottom + window.scrollY + 1) + "px"; boite.style.minWidth = Math.max(160, Math.round(r.width)) + "px";
     boite.hidden = false; const a = boite.querySelector(".act"); if (a) a.scrollIntoView({ block: "nearest" });
   }
-  function choisir(v) { const el = champ; if (!el) return; el.value = v; fermer(); el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); }
-  document.addEventListener("focusin", e => { const el = e.target; if (el.matches && el.matches("input[data-combo]") && !el.readOnly && !el.disabled) { idx = -1; filtrer = false; afficher(el); } });
+  function choisir(v) { const el = champ; if (!el) return; el.value = v; fermer(); calme = Date.now(); el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); }
+  document.addEventListener("focusin", e => { const el = e.target; if (el.matches && el.matches("input[data-combo]") && !el.readOnly && !el.disabled && Date.now() - calme > 600) { idx = -1; filtrer = false; afficher(el); } });
   document.addEventListener("click", e => { const el = e.target; if (el.matches && el.matches("input[data-combo]") && !el.readOnly && !el.disabled && (!boite || boite.hidden)) { idx = -1; filtrer = false; afficher(el); } });
   document.addEventListener("input", e => { if (e.target === champ) { idx = -1; filtrer = true; afficher(champ); } });
   document.addEventListener("focusout", e => { if (e.target === champ) setTimeout(() => { if (document.activeElement !== champ) fermer(); }, 120); });
@@ -40113,8 +40160,13 @@ function selOpts(o,v){let h='<option value=""></option>',found=!v;o.forEach(x=>{
 function cellHtml(key,r,c){const k=`data-t="row" data-tb="${key}" data-id="${r.id}" data-f="${c.f}" data-k="${key}${r.id}${c.f}"`,v=r[c.f];
   if(c.f==='tag'&&tagVerrouille(key,r))return `<td><div style="display:flex;align-items:center"><input ${k} class="${c.cls||''} verrou" value="${esc(v)}" readonly title="TAG verrouillé : identifiant stable repris par WerbAssets, WerbRecette, WerbPentest et WerbExploitation${can('admin')?' — ✎ pour le renommer':' — seul un administrateur peut le renommer'}">${can('admin')?`<button class="icon" data-rentag="${key}|${r.id}" title="Renommer le TAG (met à jour les références de la base)">✎</button>`:''}</div></td>`;
   switch(c.t){case B:return `<td class="ctr"><input type="checkbox" ${k}${v?' checked':''}></td>`;
-   case SEL:return `<td${c.f==='statut'&&STAT_CLS[v]?` class="${STAT_CLS[v]}"`:''}><select ${k} class="${c.cls||''}${v&&!c.opts().some(x=>String(typeof x==='object'?x.v:x)===String(v))?' bad':''}">${selOpts(c.opts(),v)}</select></td>`;
+   case SEL:if((key==='routes'||key==='nat')&&c.f==='actif'){const ok=!v||hostOpts().some(o=>upT(o.v)===upT(v));   // 1.51.0 : machine saisie avec autocomplétion
+     return `<td><input data-combo="dlHosts" ${k} class="${c.cls||''}${ok?'':' bad'}" value="${esc(v)}" autocomplete="off" placeholder="TAG…" title="Machine physique ou virtuelle : saisissez ou choisissez dans la liste"></td>`;}
+    if(key==='ips'&&c.f==='vlan'){const o=netOpts().find(x=>String(x.v)===String(v)),lib=o?o.t:(v||'');   // 1.51.0 : réseau saisi avec autocomplétion
+     return `<td><input data-combo="dlReseaux" ${k} class="${c.cls||''}${v&&!o?' bad':''}" value="${esc(lib)}" autocomplete="off" placeholder="Réseau…" title="Réseau (VLAN) de la matrice : saisissez l'ID ou le nom, ou choisissez dans la liste" style="min-width:200px"></td>`;}
+    return `<td${c.f==='statut'&&STAT_CLS[v]?` class="${STAT_CLS[v]}"`:''}><select ${k} class="${c.cls||''}${v&&!c.opts().some(x=>String(typeof x==='object'?x.v:x)===String(v))?' bad':''}">${selOpts(c.opts(),v)}</select></td>`;
    case L:if(LISTES_ACTIFS[c.dl])return `<td><input data-combo="${c.dl}" ${k} class="${c.cls||''}${v&&!LISTES_ACTIFS[c.dl]().some(o=>upT(o.v)===upT(v))?' bad':''}" value="${esc(v)}" autocomplete="off" placeholder="TAG…" title="${esc(LISTES_ACTIFS_AIDE[c.dl])} : saisissez ou choisissez dans la liste"></td>`;   // 1.51.0 : saisie avec liste d'autocomplétion des actifs inventoriés
+    if(COMBO_LIBRE.has(c.dl))return `<td><input data-combo="${c.dl}" ${k} class="${c.cls||''}" value="${esc(v)}" autocomplete="off"></td>`;   // 1.51.0 : liste d'autocomplétion, saisie libre
     return `<td><input list="${c.dl}" ${k} class="${c.cls||''}" value="${esc(v)}"></td>`;
    case D:return `<td><input type="date" ${k} value="${esc(v)}" style="min-width:130px"></td>`;
    case U:return `<td class="url"><div><input ${k} class="lg" value="${esc(v)}"${v?` title="${esc(v)}"`:''}>${v?`<a href="${esc(safeUrl(v))}" target="_blank" rel="noopener" title="Ouvrir le lien">🔗</a>`:''}</div></td>`;
@@ -40137,7 +40189,7 @@ function echFiche(r){const T=TBL.echanges,col=f=>T.cols.find(c=>c.f===f),k=echRi
    <p class="hint">Remplissez les blocs de haut en bas ; tout est enregistré dans la base au fil de la saisie (n'oubliez pas « Enregistrer » pour créer une version). Seuls le SI et le correspondant sont indispensables.</p>
    ${bloc(1,'Qui échange, et avec qui ?','Le système d\'information de votre site et son interlocuteur extérieur.',ch('si')+ch('typeCorr')+ch('correspondant')+ch('sens'))}
    ${bloc(2,'Quelles données ?','Ce qui circule : nature, sensibilité, présence de données personnelles.',ch('donnees',1)+ch('typeDonnees')+ch('classif')+ch('perso'))}
-   ${bloc(3,'Comment ?','Le tuyau utilisé et la règle de pare-feu qui l\'autorise.',ch('methode')+ch('protocole')+ch('port')+ch('frequence')+ch('fluxRef'))}
+   ${bloc(3,'Comment ?','Le tuyau utilisé et la règle de pare-feu qui l\'autorise.',ch('methode')+ch('protocole')+ch('port')+ch('frequence')+ch('passage')+ch('fluxRef'))}
    ${bloc(4,'Quelle importance et quelles protections ?','Niveaux de l\'échelle du groupe : que se passe-t-il si l\'échange s\'arrête (D), est altéré (I) ou lu par un tiers (C) ?',ch('d')+ch('i')+ch('c')+ch('chiffre')+ch('auth')+ch('journal'))}
    <div class="panel si-cadre"><h3><span class="ec-n">5</span>Risque et mesures</h3><p class="hint">Risque calculé à partir des niveaux D / I / C, du type de correspondant et des protections ; à confirmer dans WerbEBIOS.</p>
     <p>Risque brut : <b>${esc(k.brut||'non évalué')}</b> · Risque résiduel : <b>${esc(k.res||'non évalué')}</b></p>
@@ -40223,7 +40275,7 @@ function renderTable(key){const T=TBL[key],q=($('#q-'+key).value||'').toLowerCas
   const toutes=rows.length&&rows.every(r=>sel.has(r.id));
   let h=`<table class="grid" data-table="${key}"><thead><tr><th class="selc"><input type="checkbox" data-selall2="${key}"${toutes?' checked':''} title="Tout sélectionner (lignes affichées)" aria-label="Tout sélectionner"></th>${T.cols.map(c=>thS(key,c.f,c.l,'',c.tip).replace('<th class=',`<th data-col="${c.f}" class=`)).join('')}<th></th></tr></thead><tbody>`,prev=null;
   rows.forEach(r=>{if(grp&&r.pid+'|'+r.phase!==prev){prev=r.pid+'|'+r.phase;h+=`<tr class="grp-h"><td colspan="${T.cols.length+2}">${esc(r.phase||'(sans phase)')}</td></tr>`;}
-    h+=`<tr data-rid="${r.id}"><td class="selc"><input type="checkbox" data-selrow="${key}|${r.id}"${sel.has(r.id)?' checked':''} aria-label="Sélectionner">${key==='ips'?(upT(r.tag)&&allTags().has(upT(r.tag))?`<button class="icon go-actif" data-goactif="${esc(r.tag)}" title="Voir l'actif ${esc(r.tag)} dans son inventaire">↗</button>`:'<span class="go-actif vide" title="Aucun actif inventorié">·</span>'):''}</td>`+T.cols.map(c=>cellHtml(key,r,c)).join('')+`<td>${key==='proc'?`<button class="icon" data-mv="${r.id}|-1" title="Monter dans la phase">▲</button><button class="icon" data-mv="${r.id}|1" title="Descendre dans la phase">▼</button>`:''}${key==='echanges'?`<button class="icon" data-echopen="${r.id}" title="Ouvrir la fiche de cet échange">✎</button>`:''}${key==='procs'?`<button class="icon" data-popen="${r.id}" title="Ouvrir la fiche rédigée">📄</button>`:''}<button class="icon" data-del="${key}" data-id="${r.id}" title="Supprimer">🗑</button></td></tr>`;});
+    h+=`<tr data-rid="${r.id}"><td class="selc"><input type="checkbox" data-selrow="${key}|${r.id}"${sel.has(r.id)?' checked':''} aria-label="Sélectionner">${['rsx','machines','vms'].includes(key)?iconePca(r.tag):''}${key==='ips'?(upT(r.tag)&&allTags().has(upT(r.tag))?`<button class="icon go-actif" data-goactif="${esc(r.tag)}" title="Voir l'actif ${esc(r.tag)} dans son inventaire">↗</button>`:'<span class="go-actif vide" title="Aucun actif inventorié">·</span>'):''}</td>`+T.cols.map(c=>cellHtml(key,r,c)).join('')+`<td>${key==='proc'?`<button class="icon" data-mv="${r.id}|-1" title="Monter dans la phase">▲</button><button class="icon" data-mv="${r.id}|1" title="Descendre dans la phase">▼</button>`:''}${key==='echanges'?`<button class="icon" data-echopen="${r.id}" title="Ouvrir la fiche de cet échange">✎</button>`:''}${key==='procs'?`<button class="icon" data-popen="${r.id}" title="Ouvrir la fiche rédigée">📄</button>`:''}<button class="icon" data-del="${key}" data-id="${r.id}" title="Supprimer">🗑</button></td></tr>`;});
   if(!rows.length)h+=`<tr><td colspan="${T.cols.length+2}" class="hint" style="padding:12px">Aucune ligne.</td></tr>`;
   archVues.forEach(r=>{h+=`<tr class="archivee" title="${esc('Archivée le '+fmtD((r.archive||{}).le)+((r.archive||{}).par?' par '+r.archive.par:''))}"><td class="selc"><input type="checkbox" data-selrow="${key}|${r.id}"${sel.has(r.id)?' checked':''} aria-label="Sélectionner">🗄</td>`+T.cols.map(c=>`<td>${esc(dispCell(c,r))}</td>`).join('')+'<td></td></tr>';});
   outilsTable(key,arch.length);
@@ -40234,7 +40286,7 @@ function renderTable(key){const T=TBL[key],q=($('#q-'+key).value||'').toLowerCas
 /* Outils des tables (charte §7.7, socle 1.9.0) : sélection multiple et archivage (TRV-4), chercher / remplacer (TRV-5),
    largeur des colonnes (TRV-6). Une ligne archivée est déplacée dans S.archives[table] avec { le, par } : elle sort ainsi de
    tous les calculs (publication site:actifs, contrôles, Plan IP, fiches SI, listes, exports) et se désarchive à l'identique. */
-const ARCH_TABLES=['ips','coffrets','rsx','machines','vms','flux','echanges','routes','nat'];
+const ARCH_TABLES=['ips','coffrets','rsx','machines','vms','flux','liaisons','echanges','routes','nat'];
 const SELT={},VOIR_ARCH={};
 function outilsTable(key,nArch){const T=TBL[key],ed=can('edit'),sel=[...(SELT[key]||[])],archIds=new Set(((S.archives||{})[key]||[]).map(r=>r.id)),larg=Object.keys((S.largeurs||{})[key]||{}).length;
   const to=$('#to-'+key);if(to)to.innerHTML=`<button data-tact="remplacer" data-tk="${key}"${ed?'':' disabled'} title="Remplacer un texte dans une colonne, avec aperçu avant d'appliquer">🔁 Chercher / remplacer</button>`
@@ -40389,6 +40441,8 @@ function datalists(){const tags=[...allTags().values()],o=(id,arr)=>`<datalist i
   $('#dls').innerHTML=o('dlTags',tags.map(t=>({v:t.tag,t:t.lib+' – '+t.src})))+o('dlCof',S.coffrets.filter(c=>c.tag).map(c=>({v:c.tag,t:c.libelle||''})))
    +o('dlRed',[...redGroupes().values()].map(g=>({v:g.nom,t:g.membres.map(m=>m.tag).join(', ')})))
    +o('dlHyp',S.machines.filter(m=>m.tag).sort((a,b)=>(b.type==='Hypervisor')-(a.type==='Hypervisor')).map(m=>({v:m.tag,t:(m.libelle||'')+(m.type?' – '+m.type:'')})))
+   +o('dlReseaux',netOpts().map(o=>({v:o.t,t:''})))+o('dlHosts',hostOpts().map(o=>({v:o.v,t:''})))+o('dlRsx',LISTES_ACTIFS.dlRsx())
+   +o('dlPoints',[...new Set(S.liaisons.filter(x=>!x.archive).map(x=>String(x.point||'').trim()).filter(Boolean))].map(v=>({v,t:''})))
    +o('dlNet',[...vl.map(v=>({v:v.nom,t:'VLAN '+v.id+(v.sn?' – '+v.sn.cidr:'')})),...vl.map(v=>({v:v.vname,t:'VLAN '+v.id})),...tags.map(t=>({v:t.tag,t:t.lib})),{v:'any',t:'tous'}])
    +o('dlFluxRef',S.flux.filter(f=>f.comment).map(f=>({v:f.comment,t:(f.src||'?')+' → '+(f.dst||'?')+' '+(f.proto||'')+'/'+(f.port||'')})))+o('dlSw',S.refs.couches)+o('dlZone',S.refs.zones)+o('dlRole',S.refs.roles)
    +o('dlPhase',[...new Set(S.proc.map(s=>s.phase).filter(Boolean))])+o('dlSec',[...new Set(S.proc.map(s=>s.section).filter(Boolean))]);}
@@ -40416,6 +40470,8 @@ function smsiActifs(){const zd=smsiZoneDe(),vus=new Set(),out=[];
     [['emplacement','emplacement'],['coffret','coffret'],['hyperv','hote'],['fonction','fonction'],['marque','marque'],['comment','commentaire']].forEach(([c,o])=>{const v=String(r[c]||'').trim();if(v)a[o]=v;});
     const rg=String(r.redGrp||'').trim();if(rg){a.redondance={groupe:rg};if(r.redMode)a.redondance.mode=r.redMode;if(r.redRole)a.redondance.role=r.redRole;}   // 1.43.0
     const mo=String((k==='rsx'?r.reference:r.modele)||'').trim(),fw=String(k==='rsx'?r.fw||'':'').trim();if(mo)a.modele=mo;if(fw)a.firmware=fw;   // modèle et firmware pour WerbAssets (MAP-6)
+    const pcr=String(r.pcr||''),reste=redPcrSans(pcr).trim(),red=pcr.startsWith(RED_MARQUE)?pcr.slice(0,pcr.length-redPcrSans(pcr).length).trim():'';   // 1.51.0 : note PCR pour WerbExploitation
+    if(reste)a.pcr=reste;if(red)a.pcrRedondance=red;
     out.push(a);}));return out;}
 // VLAN du plan (matrice et réseaux isolés) pour WerbAssets (fiches pare-feu et switch) : ID, nom, réseau, zone, statut, couche ;
 // jamais d'adressage (bloc IP, masque, passerelle) ni de commentaire : les publications restent des synthèses
@@ -40473,6 +40529,11 @@ function renderSmsi(){const E=WerbSocle.espace,L=liaison(),g=E.groupe,ed=can('ed
   <p><b>Après une relecture</b>, la copie reçue est une modification en cours : <b>enregistrez une version</b> pour la conserver. En lecture seule, la nouvelle publication est signalée mais pas copiée.</p></div>
   <p><button id="smRecv"${ed2}>⟳ Actualiser les données reçues</button> <span class="hint">${pl?`Dernière lecture : ${esc(fmtD(pl.le))}`:'Aucune lecture depuis l\'ouverture de la page.'}</span></p>
   ${pl&&pl.fichiers.length?`<table class="grid"><thead><tr><th>Publication</th><th>Publiée le</th><th>Par</th></tr></thead><tbody>${pl.fichiers.slice().sort((a,b)=>a.module.localeCompare(b.module)).map(f=>`<tr><td class="mono">${esc(f.module)}.json</td><td>${esc(fmtD(f.publieLe))}</td><td>${esc(f.publiePar||'')}</td></tr>`).join('')}</tbody></table>`:''}</div>`;})()}
+  ${(()=>{const vs=((recus('versionsMaj')||{}).items)||[],ec=can('edit')?majEcarts():[];
+    return `<div class="panel" data-vmaj-panel><h3>Versions après mise à jour ${recu('versionsMaj','WerbExploitation')}</h3>
+  <p class="hint">Interventions <b>réalisées</b> dans WerbExploitation (<i>Mises à jour des actifs</i>) de nature système d'exploitation, firmware / BIOS ou équipement réseau, publiées dans <code>site:versionsMaj</code> : ${vs.length} version(s) reçue(s). Quand la version installée diffère de la fiche (Version firmware des actifs réseau, Version OS des machines physiques et virtuelles ; les fiches des machines n'ont pas de champ firmware), elle est proposée ci-dessous : rien n'est modifié sans <b>Appliquer</b>, et chaque reprise est tracée au journal avec la référence de l'intervention.</p>
+  ${vs.length?`<table class="grid" data-vmaj-table><thead><tr><th>Actif</th><th>Champ</th><th>Valeur actuelle</th><th>Version après mise à jour</th><th>Intervention</th><th></th></tr></thead><tbody>${ec.map((e,i)=>`<tr><td class="b">${esc(e.r.tag)}</td><td>${esc(e.l)}</td><td>${esc(e.avant)||'<span class="hint">vide</span>'}</td><td>${esc(e.apres)}</td><td class="hint">${esc([e.v.element,e.v.date&&fmtDay(e.v.date),e.v.par].filter(Boolean).join(' · '))}</td><td><button data-vmajapp="${i}"${ed}>Appliquer</button></td></tr>`).join('')||`<tr><td colspan="6" class="hint">${can('edit')?'Aucun écart : les fiches reprennent déjà les versions installées.':'Lecture seule : les écarts s\'appliquent avec un compte éditeur.'}</td></tr>`}</tbody></table>
+  ${ec.length>1?`<p><button id="vmajAppAll"${ed}>Appliquer les ${ec.length} versions</button></p>`:''}`:''}</div>`;})()}
   ${(()=>{const invs=((recus('inventaires')||{}).items)||[],ec=can('edit')?invEcarts():[],liees=invs.filter(i=>S.machines.some(r=>upT(r.tag)===upT(i.tag))||S.vms.some(r=>upT(r.tag)===upT(i.tag))).length;
     return `<div class="panel" data-inv-panel><h3>Inventaires de machines ${recu('inventaires','WerbExploitation')}</h3>
   <p class="hint">Relevés faits avec les scripts d'inventaire de WerbExploitation (<i>Parc & cycle de vie › Inventaires de machines</i>) et publiés dans <code>site:inventaires</code> : ${invs.length} machine(s) relevée(s), ${liees} reconnue(s) par leur TAG (colonne <b>Inventaire</b> des listes Machines physiques et Machines virtuelles). Les écarts entre le relevé et la fiche sont proposés ci-dessous — Système OS et Version OS toujours, marque, modèle et n° de série seulement quand le champ est vide : rien n'est modifié sans <b>Appliquer</b>.</p>
@@ -40509,6 +40570,8 @@ function renderSmsi(){const E=WerbSocle.espace,L=liaison(),g=E.groupe,ed=can('ed
     const i=rels().findIndex(x=>x.tag===t);if(i>=0){const r=rels().splice(i,1)[0];log('Relevé de machine',t,t,'Retrait','relevé du '+fmtDay(r.collecteLe),'');}render();});
   if($('#smRecv'))$('#smRecv').onclick=async()=>{if(!can('edit'))return;try{const ch=await recevoir();render();setStatus(ch?'Données reçues mises à jour : enregistrez une version.':'Données reçues déjà à jour.');}catch(e){alert('Lecture des publications impossible : '+e.message);}};
   document.querySelectorAll('#s-smsi [data-invapp]').forEach(b=>b.onclick=()=>{const e=invEcarts()[+b.dataset.invapp];if(!e||!can('edit'))return;invAppliquer(e);render();setStatus(`${e.r.tag} · ${e.l} : « ${e.avant||'vide'} » → « ${e.apres} » (enregistre une version).`);});
+  document.querySelectorAll('#s-smsi [data-vmajapp]').forEach(b=>b.onclick=()=>{const e=majEcarts()[+b.dataset.vmajapp];if(!e||!can('edit'))return;majAppliquer(e);render();setStatus(`${e.r.tag} · ${e.l} : « ${e.avant||'vide'} » → « ${e.apres} » (mise à jour WerbExploitation ; enregistre une version).`);});
+  if($('#vmajAppAll'))$('#vmajAppAll').onclick=()=>{const l=majEcarts();if(!l.length||!can('edit')||!confirm(`Appliquer les ${l.length} version(s) installée(s) par les mises à jour de WerbExploitation ?`))return;l.forEach(majAppliquer);render();setStatus(`${l.length} version(s) reprise(s) des mises à jour : enregistre une version.`);};
   if($('#invAppAll'))$('#invAppAll').onclick=()=>{const l=invEcarts();if(!l.length||!can('edit')||!confirm(`Appliquer les ${l.length} écart(s) relevés aux fiches des machines ?`))return;l.forEach(invAppliquer);render();setStatus(`${l.length} champ(s) repris des relevés d'inventaire : enregistre une version.`);};
   $('#smExp').onclick=()=>{const now=new Date().toISOString().replace(/\.\d{3}Z$/,'Z'),sig=x=>Object.assign({},x,{source:WERB.id,majLe:now.slice(0,10)});
     const meta={produit:WERB.produit,appVersion:WERB.version,auteur:WERB.auteur,generateur:WERB.ligne,creeLe:now.slice(0,10),modifieLe:now,modifiePar:USER.login,
@@ -40597,6 +40660,14 @@ async function recevoir(){const L=liaison(),E=WerbSocle.espace;if(!E.ouvert||!L.
   if(JSON.stringify(avantPlm)!==JSON.stringify(plm)){
     S.recus=Object.assign({},S.recus,{plm:{items:plm,majLe:maj,source:'site:plm'}});ch=true;
     log('Fiche SI','recus','Données reçues','Cycle de vie WerbExploitation (site:plm)',avantPlm.length+" référence(s)",plm.length+' référence(s), reçues le '+fmtD(maj));}
+  const fdp=(Array.isArray(ps.fichesDepannage)?ps.fichesDepannage:[]).filter(x=>x&&x.id&&x.titre).map(x=>({id:String(x.id),titre:String(x.titre),actifs:(Array.isArray(x.actifs)?x.actifs:[]).map(String),priorite:String(x.priorite||''),statut:String(x.statut||''),etat:String(x.etat||''),dernierTest:String(x.dernierTest||'')}));   // 1.51.0
+  const avantF=((recus('depannage')||{}).items)||[];
+  if(JSON.stringify(avantF)!==JSON.stringify(fdp)){S.recus=Object.assign({},S.recus,{depannage:{items:fdp,majLe:new Date().toISOString(),source:'site:fichesDepannage'}});ch=true;
+    log('Fiche SI','recus','Données reçues','Fiches de dépannage WerbExploitation (site:fichesDepannage)',avantF.length+' fiche(s)',fdp.length+' fiche(s)');}
+  const vmj=(Array.isArray(ps.versionsMaj)?ps.versionsMaj:[]).filter(x=>x&&x.tag&&x.version&&['firmware','versionOs'].includes(x.champ)).map(x=>{const o={};['id','tag','champ','version','versionAvant','element','nature','date','intervention','par'].forEach(k=>{o[k]=String(x[k]??'');});return o;});   // 1.51.0
+  const avantV=((recus('versionsMaj')||{}).items)||[];
+  if(JSON.stringify(avantV)!==JSON.stringify(vmj)){S.recus=Object.assign({},S.recus,{versionsMaj:{items:vmj,majLe:maj,source:'site:versionsMaj'}});ch=true;
+    log('Fiche SI','recus','Données reçues','Versions après mise à jour WerbExploitation (site:versionsMaj)',avantV.length+' version(s)',vmj.length+' version(s), reçues le '+fmtD(maj));}
   const inv=(Array.isArray(ps.inventaires)?ps.inventaires:[]).filter(x=>x&&x.tag).map(x=>{const o={};INV_CHAMPS.forEach(k=>{o[k]=String(x[k]??'');});return o;});
   const avantI=((recus('inventaires')||{}).items)||[];
   if(JSON.stringify(avantI)!==JSON.stringify(inv)){
@@ -40762,6 +40833,14 @@ const invMat=(key,i)=>({cpuInfo:key==='machines'?i.cpu:'',cpu:i.coeurs,threads:i
 function invEcarts(){const out=[];Object.entries(INV_LIENS).forEach(([key,ch])=>S[key].forEach(r=>{const i=invDe(r.tag);if(!i)return;
   const mat=invMat(key,i);Object.keys(mat).forEach(f=>{const av=String(r[f]||'').trim(),ap=String(mat[f]||'').trim(),c=TBL[key].cols.find(x=>x.f===f);if(ap&&!av&&c)out.push({key,r,f,l:c.l,avant:av,apres:ap});});
   ch.forEach(([f,src,siVide])=>{const av=String(r[f]||'').trim(),ap=String(i[src]||'').trim();if(!ap||av===ap||(siVide&&av))return;out.push({key,r,f,l:TBL[key].cols.find(c=>c.f===f).l,avant:av,apres:ap});});}));return out;}
+/* Versions après mise à jour (1.51.0, site:versionsMaj) : la dernière intervention réalisée dans WerbExploitation (firmware ou version OS)
+   est proposée comme écart à valider ; rien n'est écrit sans « Appliquer », chaque reprise est tracée au journal avec la référence de l'intervention.
+   Firmware : actifs réseau (Version firmware). Version OS : machines physiques et virtuelles (Version OS). */
+const VMAJ_CIBLES={firmware:[['rsx','fw']],versionOs:[['machines','vos'],['vms','vos']]};
+function majEcarts(){const out=[];(((recus('versionsMaj')||{}).items)||[]).forEach(v=>{(VMAJ_CIBLES[v.champ]||[]).forEach(([key,f])=>S[key].forEach(r=>{
+  if(upT(r.tag)!==upT(v.tag))return;const av=String(r[f]||'').trim();if(av===v.version.trim())return;
+  out.push({key,r,f,l:TBL[key].cols.find(c=>c.f===f).l,avant:av,apres:v.version.trim(),v});}));});return out;}
+function majAppliquer(e){const T=TBL[e.key];e.r[e.f]=e.apres;log(T.obj,e.r.id,T.label(e.r),e.l+' (mise à jour WerbExploitation'+(e.v.date?' du '+fmtDay(e.v.date):'')+(e.v.intervention?', intervention '+e.v.intervention:'')+')',e.avant,e.apres);}
 function invAppliquer(e){const T=TBL[e.key];e.r[e.f]=e.apres;log(T.obj,e.r.id,T.label(e.r),e.l+' (relevé d\'inventaire)',e.avant,e.apres);}
 const PLM_ORDRE={ko:0,warn:1,ok:2,'':3};
 /* Difficulté de mise à jour (site:difficultesMaj, WerbExploitation 1.40.0) : niveau N1 à N5 par TAG (barème en six critères, score sur 55),
@@ -41483,8 +41562,8 @@ function render(){if(!DB||!USER)return;if(cur==='users')cur='dash';
     CTX.hosts[g.toUpperCase()]=t;CTX.hostOpts.push({v:g,t:g+(m.libelle?' – '+m.libelle:'')+' ('+t.toLowerCase()+')'});}));
   CTX.lnk={};['routes','nat'].forEach(k=>S[k].forEach(r=>{const g=upT(r.actif);if(g){const o=CTX.lnk[g]=CTX.lnk[g]||{routes:0,nat:0};o[k]++;}}));
   MENU_LAT.rendre({actif:cur});
-  const sec=estGuide(cur)?'guide':cur;document.querySelectorAll('main section').forEach(s=>s.classList.toggle('act',s.id==='s-'+sec));
-  datalists();(estGuide(cur)?renderGuide:R[cur]||(()=>renderTable(cur)))();applyRO();bar();}
+  const sec=estGuide(cur)?'guide':cur;document.querySelectorAll('main section').forEach(s=>s.classList.toggle('act',s.id==='s-'+sec||(sec==='echanges'&&s.id==='s-liaisons'&&!ECV)));   // 1.51.0 : liaisons WAN en haut de la page des échanges
+  datalists();(estGuide(cur)?renderGuide:R[cur]||(()=>renderTable(cur)))();if(cur==='echanges'&&!ECV)renderTable('liaisons');applyRO();bar();}
 function rerender(){setTimeout(()=>{const ae=document.activeElement,k=ae&&ae.dataset?ae.dataset.k:null;render();
   if(k){const el=document.querySelector(`[data-k="${CSS.escape(k)}"]`);if(el&&!el.disabled){el.focus();if(el.tagName==='INPUT'&&el.type==='text'&&el.select)el.select();}}},0);}
 
@@ -41498,7 +41577,7 @@ document.addEventListener('change',e=>{const el=e.target;if(!USER)return;   // t
   if(el.dataset.selrow){const [k,id]=el.dataset.selrow.split('|'),s=SELT[k]=SELT[k]||new Set();if(el.checked)s.add(id);else s.delete(id);render();return;}
   if(el.dataset.selall2){const k=el.dataset.selall2,s=SELT[k]=new Set();if(el.checked)document.querySelectorAll(`#w-${k} tr[data-rid]`).forEach(x=>s.add(x.dataset.rid));render();return;}
   if(el.dataset.voirarch){VOIR_ARCH[el.dataset.voirarch]=el.checked;render();return;}});
-document.addEventListener('change',e=>{const el=e.target,t=el.dataset.t;if(!t||!USER)return;const f=el.dataset.f,val=el.type==='checkbox'?el.checked:(el.classList.contains('wr')?el.value.replace(/\s*\r?\n\s*/g,' ').trim():el.value.trim());
+document.addEventListener('change',e=>{const el=e.target,t=el.dataset.t;if(!t||!USER)return;const f=el.dataset.f;let val=el.type==='checkbox'?el.checked:(el.classList.contains('wr')?el.value.replace(/\s*\r?\n\s*/g,' ').trim():el.value.trim());
   if(t==='si'){siChange(el,val);return;}
   if(t==='defdic'){if(!can('admin'))return;const n=el.dataset.n,D=S.defDIC=S.defDIC||{},c=D[f]=D[f]||{},av=c[n]||'';if(val)c[n]=String(val);else delete c[n];if(!Object.keys(c).length)delete D[f];if(!Object.keys(D).length)delete S.defDIC;
     log('Référentiels','defdic','Définition '+DIC_NOM[f]+' niveau '+n,'Définition du niveau',av,val);rerender();return;}
@@ -41526,6 +41605,9 @@ document.addEventListener('change',e=>{const el=e.target,t=el.dataset.t;if(!t||!
     else{S.vlans[id]=S.vlans[id]||{};log('VLAN','v'+id,lbv,{vname:'Nom du VLAN',sw:'COUCHE_SW',ip:'Bloc adresse IP',mask:'Masque',gw:'Passerelle',nogw:'Sans passerelle',comment:'Commentaires'}[f],S.vlans[id][f],val);S.vlans[id][f]=val;}}
   else if(t==='row'){const key=el.dataset.tb,T=TBL[key],r=S[key].find(x=>x.id===el.dataset.id);if(!r)return;const c=T.cols.find(x=>x.f===f);
     if(f==='tag'&&tagVerrouille(key,r)){el.value=r.tag;return;}   // MAP-5 : renommage par l'administrateur seulement (✎)
+    if((key==='routes'||key==='nat')&&f==='actif'&&val){const o=hostOpts().find(x=>upT(x.v)===upT(val));if(!o){el.value=r.actif||'';setStatus(`Machine « ${val} » absente des machines physiques et virtuelles.`,true);return;}val=o.v;}
+    if(key==='ips'&&f==='vlan'&&val){const u=upT(val),o=netOpts().find(x=>upT(x.t)===u||upT(x.v)===u||upT(x.t.split(' – ')[0])===u||upT((x.t.split(' – ')[1]||'').replace(/ \(isolé\)$/,''))===u);   // 1.51.0 : libellé, ID ou nom du réseau
+      if(!o){const a=netOpts().find(x=>String(x.v)===String(r.vlan));el.value=a?a.t:(r.vlan||'');setStatus(`Réseau « ${val} » absent de la matrice VLAN : choisissez un réseau de la liste.`,true);return;}val=o.v;}
     /* 1.51.0 : un TAG du Plan IP doit exister dans les inventaires (l'import en masse l'accepte, signalé au contrôle de cohérence) ;
        un TAG d'inventaire ne peut pas reprendre celui d'un autre actif (coffret, actif réseau, machine physique ou virtuelle) */
     if(key==='ips'&&f==='tag'&&val&&!allTags().has(upT(val))){el.value=r.tag||'';setStatus(`TAG « ${val} » absent des inventaires : enregistrez d'abord l'actif (Inventaires), puis choisissez son TAG.`,true);return;}
@@ -41539,6 +41621,7 @@ document.addEventListener('change',e=>{const el=e.target,t=el.dataset.t;if(!t||!
   rerender();});
 document.addEventListener('click',async e=>{if(!USER)return;
   const ga=e.target.closest('[data-goactif]');if(ga){allerActif(ga.dataset.goactif);return;}
+  const pc=e.target.closest('[data-pca]');if(pc){await ouvrirPca(pc.dataset.pca);return;}
   const vb=e.target.closest('[data-vol]');if(vb){const [k,id]=vb.dataset.vol.split('|');ouvrirVolumes(k,id);return;}
   const gn=e.target.closest('[data-gnav]');if(gn){e.preventDefault();cur=gn.dataset.gnav;render();window.scrollTo(0,0);return;}
   if(e.target.closest('[data-mdp]')){WerbSocle.telecharger(new Blob([mdpTexte()+'\n'],{type:'text/plain;charset=utf-8'}),`Arborescence_coffre_${new Date().toISOString().slice(0,10)}.txt`,'text/plain');return;}
@@ -41760,7 +41843,7 @@ async function entrerAvec(u,nouvelle){USER=u;WerbSocle.verrou.identifier(u.nom);
   if(nouvelle){log('Base','base',FNAME,'Création','','base créée');try{await commit('Création de la base');}catch(err){alert('Base créée en mémoire mais non enregistrée : '+err.message);}
     cur='smsi';enter(true);setStatus('Base créée (version '+BASEV+') — rattache-la à un espace WerbSMSI, puis importe ton classeur Excel');return;}
   if(!await prendreVerrou())return;enter(false);}
-/* Session verrouillée (15 min d'inactivité) : compte de l'espace, mot de passe ; identification par le nom : simple reprise */
+/* Session verrouillée (bouton 🔒) : compte de l'espace, mot de passe ; identification par le nom : simple reprise */
 function gateVerrou(msg,u){
   gate(`<h3>Session verrouillée</h3><p class="hint">📁 ${esc(FNAME)} · ${esc(u.nom)}</p><p class="warn">${esc(msg)}</p>
   <form id="gF">${u.compte?`<label>Mot de passe du compte ${esc(u.login)}<input id="gP" type="password" autocomplete="current-password" required></label>`:''}
@@ -41795,8 +41878,8 @@ function enter(resume){ungate();render();poke();watch();LISTES={};LISTES_MSG='';
 function closeBase(){if(pending.length){if(!confirm(`${pending.length} modification(s) non enregistrée(s) seront perdues : rien n'est conservé dans le navigateur. Fermer la base ?`))return;
     if(confirm('Télécharger un brouillon de ces modifications (pour ressaisie) avant de fermer ?'))dlDraft();}
   clearTimeout(idleT);WerbSocle.verrou.liberer();LECTURE=false;WerbSocle.espace.fermer();DEMO_BASE=false;DB=null;S=null;USER=null;HANDLE=null;pending=[];NEUFS=new Set();TR=null;BADGE_AFF=null;ETQ.sel.clear();ETQ.edit='';ETQ.badge='';banner('');bar();gateBase();}
-function lockS(msg){if(!USER)return;const u=USER;USER=null;TR=null;BADGE_AFF=null;clearTimeout(idleT);gateVerrou(msg||'Session verrouillée après 15 minutes d\'inactivité.',u);}
-function poke(){clearTimeout(idleT);if(USER)idleT=setTimeout(()=>lockS(),IDLE);}
+function lockS(msg){if(!USER)return;const u=USER;USER=null;TR=null;BADGE_AFF=null;clearTimeout(idleT);gateVerrou(msg||'Session verrouillée.',u);}
+function poke(){clearTimeout(idleT);}   // 1.51.0 : la session reste ouverte (plus de verrouillage après inactivité) ; 🔒 verrouille à la demande
 ['mousemove','keydown','click'].forEach(ev=>document.addEventListener(ev,poke,{passive:true}));
 
 /* ---------- ZIP (lecture / écriture) ---------- */
@@ -41971,7 +42054,7 @@ async function exportXlsx(){const sh=[],T=(name,d,w)=>sh.push({name,rows:[d.h,..
     ...S.isoNets.filter(n=>n.n).map(n=>[n.zone||'',+n.vid||1,+n.vid||1,true,n.perim||'',n.libelle||'','Isolé',{v:n.n,s:XS[n.st]||XS['En service']},'','','','','','','','',''])]});
   const vd=DATA.vlans();sh.push({name:'TableIP_VLAN',w:[26,26,9,8,14,16,16,15,15,30,30,11,8,9,18,15,15,8,8,12],rows:[vd.h,...vd.r]});
   const ipd=DATA.tbl('ips');ipd.h=TBL.ips.cols.map(c=>c.x);ipd.r=ipd.r.map(r=>{r[1]=r[1]?+r[1]:'';r[14]=r[14]==='Oui';r[16]=r[16]==='Oui';return r;});T('TableIP',ipd,[24,8,22,18,15,12,15,15,18,18,12,18,12,30,7,14,14]);
-  for(const [k,sn] of [['coffrets','Lst_Coffret'],['rsx','Lst_Actifs_RSX'],['machines','Lst_MachinePhysique'],['vms','Lst_MachineVirtuelle'],['flux','MatriceFlux'],['echanges','Echanges_Exterieur'],['routes','Routes'],['nat','NAT']]){const Tb=TBL[k];
+  for(const [k,sn] of [['coffrets','Lst_Coffret'],['rsx','Lst_Actifs_RSX'],['machines','Lst_MachinePhysique'],['vms','Lst_MachineVirtuelle'],['flux','MatriceFlux'],['liaisons','Liaisons_WAN'],['echanges','Echanges_Exterieur'],['routes','Routes'],['nat','NAT']]){const Tb=TBL[k];
     const XC=Tb.cols.filter(c=>c.x);sh.push({name:sn,rows:[XC.map(c=>c.x),...S[k].map(r=>XC.map(c=>c.t===B?!!r[c.f]:(r[c.f]==null?'':r[c.f])))]});}
   const XP=TBL.procs.cols.filter(c=>c.x),XE=TBL.proc.cols.filter(c=>c.x),pc=new Map(S.procs.map(p=>[p.id,p.code]));
   sh.push({name:'Procedures',w:[16,40,22,9,12,20,20,14,14,16,50,50,50,50,30],rows:[XP.map(c=>c.x),...S.procs.map(r=>XP.map(c=>r[c.f]==null?'':r[c.f]))]});
@@ -42265,7 +42348,7 @@ function matrixPrint(){return `<table><thead><tr><th>Zone</th><th>Plage</th><th>
   return `<tr><td ${bg}>${esc(z.zone)}</td><td ${bg}><b>${b}–${b+9}</b></td><td ${bg}>${z.isole?'Oui':''}</td><td ${bg}>${esc(z.perim)}</td><td ${bg}>${esc(z.libelle)}</td>${z.cells.map((c,u)=>c.n?`<td style="background:${CC[c.st]||CC['Réservé']}"><small>${b+u}</small> <b>${esc(c.n)}</b></td>`:`<td ${bg} style="color:#777;background:${CC[z.crit]}">libre</td>`).join('')}</tr>`;}).join('')}${S.isoNets.filter(n=>n.n).map(n=>`<tr><td>${esc(n.zone)}</td><td><b>VLAN ${esc(n.vid)}</b></td><td>Oui</td><td>${esc(n.perim)}</td><td>${esc(n.libelle)}</td><td colspan="10" style="background:${CC[n.st]||CC['En service']}"><b>${esc(n.n)}</b> (réseau isolé)</td></tr>`).join('')}</tbody></table>
   <p>${CRITS.map(c=>`<span style="background:${CC[c]};padding:1px 6px">${c}</span> ${esc(critTxt(c))}`).join(' · ')}<br>${STATS.map(s=>`<span style="background:${CC[s]};padding:1px 6px">${s}</span> ${esc(STAT_TXT[s])}`).join(' · ')}</p>`;}
 $('#bPrint').onclick=()=>{if(!USER)return;if(cur==='refs'||cur==='smsi'||cur==='aide'){alert('Cet onglet n\'est pas imprimable.');return;}
-  const T={dash:'Synthèse et contrôles de cohérence',matrix:'Matrice de réservation des VLAN',vlans:'Table IP VLAN',hist:'Historique des versions et journal des modifications'};
+  const T={echanges:"Liaisons et échanges extérieurs",dash:'Synthèse et contrôles de cohérence',matrix:'Matrice de réservation des VLAN',vlans:'Table IP VLAN',hist:'Historique des versions et journal des modifications'};
   let title=T[cur]||TBL[cur].title,body;
   if(cur==='proc'){const p=S.procs.find(x=>x.id===$('#fp-proc').value),C2=TBL.proc.cols;
     if(PVIEW==='doc'&&p){title=p.code+' – '+p.titre+' (v'+p.version+')';body=`<div class="doc">${procDoc(p)}</div>`;}
