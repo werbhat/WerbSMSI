@@ -463,3 +463,11 @@ td.mt-cel { border-left: 4px solid var(--tt); font-weight: 600; }
 .cb-t td.cb-case label { white-space: nowrap; cursor: pointer; }
 .cb-t tr.cb-masque td:first-child b { opacity: .7; }
 .cb-aide { padding: 0 5px; font-size: 12px; line-height: 18px; border-radius: 50%; }
+
+/* Préparer les modèles (1.33.0) */
+.mp-etapes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 18px; margin: 8px 0; }
+.mp-etapes > div { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+.mp-gen { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.mp-gen input[type=text] { width: 100%; box-sizing: border-box; }
+.mp-rapport { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin-top: 8px; }
+.mp-rapport ul { list-style: none; padding-left: 0; margin: 6px 0; } .mp-rapport li { margin: 3px 0; }

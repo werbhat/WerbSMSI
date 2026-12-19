@@ -361,6 +361,7 @@ const WerbAudit = (() => {
       p += 46 + ln + lx + lc;
     }
     return {
+      noms: [...fichiers.keys()],
       async octets(nom) { const f = fichiers.get(nom); if (!f) return null; if (f.methode === 0) return f.data; if (f.methode === 8) return inflate(f.data); throw new Error("Compression du modèle non prise en charge."); },
       async texte(nom) { const b = await this.octets(nom); return b ? td.decode(b) : null; },
     };
@@ -538,6 +539,6 @@ const WerbAudit = (() => {
   const n2c = n => String(n).padStart(2, "0");
 
   return Object.freeze({ FAMILLES, PROFILS, profil, referentiel, correspondance, famillesDuProfil, libObjet, tableObjet, derniereMaj, compter,
-    creer, m, couleurs: { NAVY, GRIS, ROUGE, ENCRE }, lireModele, preparer, nomSur, n2c, humain, feuillesBase, FAMILLE_MODULE });
+    creer, m, couleurs: { NAVY, GRIS, ROUGE, ENCRE }, lireModele, lireZip, preparer, nomSur, n2c, humain, feuillesBase, FAMILLE_MODULE });
 })();
 window.WerbAudit = WerbAudit;

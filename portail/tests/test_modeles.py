@@ -7,7 +7,9 @@
 Contrôles : inventaire Modeles_docs/modeles.json intégré au portail (une ligne par modèle, groupés Word, Visio, Excel, JSON ; rôle,
 modules, balises, emplacement dans l'espace) ; menu Outils › Modèles de documents ; sans espace : « espace non ouvert » ; espace de
 démonstration ouvert : modèles présents dans modeles/ et modeles/schemas/ ; modèle retiré de l'espace : absent signalé ; fichier
-hors inventaire listé (le logo ne l'est pas) ; l'espace n'est jamais modifié ; aucune erreur JavaScript.
+hors inventaire listé (le logo ne l'est pas) ; l'espace n'est pas modifié par la seule consultation ; 🛠 Préparer (1.33.0) : modèle de départ Visio,
+vérification, dépôt d'un modèle absent ; fichier illisible refusé ; en-tête Word généré (logo, couleur, devise), aperçu PDF, dépôt avec archive de la version en place ;
+aucune erreur JavaScript.
 """
 import argparse
 import base64
@@ -124,6 +126,55 @@ def main() -> int:
         ok("absent" in pg.inner_text("tr[data-modele='Visio/Modele_zones_conduits_A3.vstx']") and "1 modèle(s) à déposer" in main_(), "modèle retiré de l'espace : absent signalé")
         apres = pg.evaluate(LISTER)
         ok(set(apres) == set(avant) - {"modeles/schemas/Modele_zones_conduits_A3.vstx"}, "l'espace n'est pas modifié par la page")
+
+        print("Préparer un modèle Visio absent : départ, vérification, dépôt")
+        import io, re, zipfile, zlib, struct
+        LIRE_B64 = """async chemin => { let d = await navigator.storage.getDirectory(); const parts = chemin.split("/"); const nom = parts.pop();
+          for (const p of parts) d = await d.getDirectoryHandle(p); const u = new Uint8Array(await (await (await d.getFileHandle(nom)).getFile()).arrayBuffer());
+          let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }"""
+        pg.click("tr[data-modele='Visio/Modele_zones_conduits_A3.vstx'] [data-act=mpOuvrir]"); pg.wait_for_selector("[data-mp]")
+        with pg.expect_download() as dl:
+            pg.click("[data-mp] [data-act=mpDepart]")
+        dep = Path(dl.value.path()).read_bytes()
+        ok(dep == (RACINE / "Modeles_docs" / "Visio" / "Modele_zones_conduits_A3.vstx").read_bytes(), "modèle de départ Visio téléchargé (référence de WerbSMSI)")
+        pg.set_input_files("#mpFichier", files=[{"name": "Modele_zones_conduits_A3.vstx", "mimeType": "application/octet-stream", "buffer": dep}]); pg.wait_for_selector("[data-mp-rapport]")
+        rap = pg.inner_text("[data-mp-rapport]")
+        ok("lisible" in rap and "Toutes les balises attendues" in rap, "vérification : fichier lisible, toutes les balises du cartouche")
+        pg.click("[data-mp] [data-act=mpDemander]"); pg.click("[data-mp-confirmer] [data-act=mpDeposer]"); pg.wait_for_selector("[data-mp-msg]:has-text('déposé')")
+        ok(base64.b64decode(pg.evaluate(LIRE_B64, "SMSI/modeles/schemas/Modele_zones_conduits_A3.vstx")) == dep and "présent" in pg.inner_text("tr[data-modele='Visio/Modele_zones_conduits_A3.vstx']"),
+           "déposé dans modeles/schemas/, ligne « présent »")
+
+        print("Fichier illisible")
+        pg.set_input_files("#mpFichier", files=[{"name": "faux.vstx", "mimeType": "application/octet-stream", "buffer": b"pas une archive"}]); pg.wait_for_timeout(300)
+        ok("illisible" in pg.inner_text("[data-mp-rapport]") and pg.locator("[data-mp] [data-act=mpDemander]").is_disabled(), "fichier illisible : erreur, dépôt impossible")
+
+        print("Générer l'en-tête Word, aperçu, dépôt avec archive")
+        ancien = base64.b64decode(pg.evaluate(LIRE_B64, "SMSI/modeles/Modele_entete.docx"))
+        pg.click("tr[data-modele='Word/Modele_entete.docx'] [data-act=mpOuvrir]"); pg.wait_for_selector("[data-mp-gen]")
+        def png(w, h, rgb):
+            brut = b"".join(bytes([0]) + bytes(rgb) * w for _ in range(h))
+            ch = lambda typ, d: struct.pack(">I", len(d)) + typ + d + struct.pack(">I", zlib.crc32(typ + d) & 0xffffffff)
+            return bytes([0x89]) + b"PNG" + bytes([13, 10, 26, 10]) + ch(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + ch(b"IDAT", zlib.compress(brut)) + ch(b"IEND", b"")
+        pg.set_input_files("#mpLogo", files=[{"name": "logo.png", "mimeType": "image/png", "buffer": png(60, 20, (200, 30, 30))}]); pg.wait_for_timeout(200)
+        pg.evaluate("() => { const c = document.querySelector('#mpCouleur'); c.value = '#0a7a4b'; c.dispatchEvent(new Event('change', { bubbles: true })); }")
+        pg.fill("#mpDevise", "Sécurité d'abord (fictif)"); pg.dispatch_event("#mpDevise", "change")
+        pg.click("[data-act=mpGenerer]"); pg.wait_for_selector("[data-mp-rapport]:has-text('généré')", timeout=15000)
+        rap = pg.inner_text("[data-mp-rapport]")
+        ok("Document Word lisible" in rap and "En-tête présent" in rap and "Logo" in rap and "Numéros de page" in rap and "{{CLASSIFICATION}}" in rap, "en-tête généré vérifié : en-tête, pied, logo, numéros de page, balises")
+        with pg.expect_download() as dl:
+            pg.click("[data-mp] [data-act=mpApercu]")
+        ok(Path(dl.value.path()).read_bytes().startswith(b"%PDF"), "aperçu PDF de l'en-tête téléchargé")
+        pg.click("[data-mp] [data-act=mpDemander]")
+        ok("archivée" in pg.inner_text("[data-mp-confirmer]"), "confirmation : la version en place sera archivée")
+        pg.click("[data-mp-confirmer] [data-act=mpDeposer]"); pg.wait_for_selector("[data-mp-msg]:has-text('archivée')")
+        liste = pg.evaluate(LISTER)
+        arch = [f for f in liste if f.startswith("modeles/_archives/Modele_entete_") and f.endswith(".docx")]
+        ok(len(arch) == 1 and base64.b64decode(pg.evaluate(LIRE_B64, "SMSI/" + arch[0])) == ancien, f"ancienne version archivée à l'identique ({arch[:1]})")
+        neuf = zipfile.ZipFile(io.BytesIO(base64.b64decode(pg.evaluate(LIRE_B64, "SMSI/modeles/Modele_entete.docx"))))
+        hd = neuf.read("word/header1.xml").decode("utf-8")
+        ok('w:val="0A7A4B"' in hd and "Sécurité d'abord (fictif)" in hd and "{{TITRE}}" in hd and neuf.read("word/media/image1.png")[1:4] == b"PNG",
+           "nouveau modèle : couleur, devise, balises conservées, logo remplacé")
+        ok(not ({f for f in liste} - set(apres) - {"modeles/schemas/Modele_zones_conduits_A3.vstx", arch[0] if arch else ""}), "seuls le modèle déposé et l'archive ont été écrits")
         ctx.close()
     srv.shutdown()
     ok(not erreurs, "aucune erreur JavaScript" + (f" : {erreurs}" if erreurs else ""))

@@ -66,6 +66,22 @@ Le cahier de WerbPresta traite de l'**organisation et des pratiques** du prestat
 
 ## 4. Évaluer le prestataire
 
+**Suivre l'avancement.** La colonne *Évaluation* de la liste et l'encadré *Avancement* de la fiche montrent où en est chaque évaluation :
+
+| État | Quand |
+|---|---|
+| À préparer | ni questionnaire envoyé, ni réponse |
+| Envoyé | vous indiquez la date d'envoi du questionnaire ; la réponse est attendue 30 jours plus tard (modifiable) |
+| Envoyé — à relancer | la date de réponse attendue est passée : point d'attention, et lien vers l'adresse e-mail du prestataire |
+| Répondu | dès la première réponse saisie |
+| Validé | **✔ Valider**, ou signature de l'évaluateur (date et auteur gardés) |
+| En révision | une réponse a changé depuis la validation, ou l'évaluation a été **↺ Rouverte** : validez de nouveau |
+
+**Signaler l'envoi du questionnaire.** Après avoir remis le questionnaire au prestataire (*📝 Questionnaire à remettre (Word)*, envoyé par courriel ou remis en main propre) : fiche du prestataire › carte **Évaluation** › encadré **Avancement** › saisissez la date dans **« Questionnaire envoyé le »**. La **« Réponse attendue le »** se remplit à 30 jours ; ajustez-la si vous avez convenu d'un autre délai. Passé cette date sans réponse, l'évaluation passe « à relancer ».
+
+L'**adresse e-mail** du prestataire se saisit dans l'identité de sa fiche (lien ✉ pour lui écrire). Elle sert à l'envoi et aux relances : elle n'apparaît ni dans les documents Word ni dans ce qui est publié.
+
+
 Quand le prestataire vous retourne le questionnaire complété, saisissez ses réponses dans la carte **Évaluation** de sa fiche :
 
 - pour chaque exigence retenue : **oui**, **partiel**, **non** ou **sans objet**, et le commentaire ou la preuve fournie (la date de l'évaluation se pose à la première réponse) ;
@@ -75,6 +91,15 @@ Quand le prestataire vous retourne le questionnaire complété, saisissez ses r�
 *🤝 Prestataires › Écarts* rassemble les écarts de tous les prestataires, les ouverts d'abord, par échéance.
 
 **📄 Rapport d'évaluation (Word)** présente la synthèse, le score par domaine, les écarts et les réponses détaillées : à transmettre au prestataire avec les actions attendues.
+
+**✍ Signer l'évaluation.** Sous les réponses, le bloc *Signatures de l'évaluation* recueille une **signature électronique simple** :
+
+- **✍ Signer (évaluateur)** : votre identité vient de votre compte de l'espace (ou du nom saisi, hors espace) ; indiquez votre fonction, cochez « Lu et approuvé » et signez dans le cadre (souris, stylet ou doigt) ;
+- **✍ Signature du prestataire** : son représentant signe sur votre poste (nom, fonction, organisation, tracé), ou vous joignez le **questionnaire qu'il a déjà signé** (PDF ou image) : WerbPresta en relève l'empreinte SHA-256, rangez le fichier avec son dossier.
+
+Chaque signature garde la date, l'heure et l'**empreinte du contenu signé** (réponses et commentaires). Si une réponse change ensuite, la signature passe à « contenu modifié depuis la signature » : faites signer de nouveau. Le suivi des écarts (action, échéance, statut) ne remet pas en cause la signature. Le rapport d'évaluation Word reprend les signatures (tracés compris) et l'empreinte.
+
+> C'est une signature **simple** (règlement eIDAS) : elle prouve qui a validé quoi et quand, sans certificat. Pour une valeur juridique plus forte (signature avancée ou qualifiée), passez par le service de signature de votre entreprise avec le rapport Word.
 
 **🗄 Archiver et commencer une nouvelle évaluation** garde la synthèse dans l'**historique** (date, score, nombre d'écarts, version du modèle), efface les réponses pour la prochaine campagne et fixe la **prochaine revue** à 12 mois si elle n'est pas déjà planifiée. Reprenez les écarts encore ouverts dans la nouvelle évaluation.
 

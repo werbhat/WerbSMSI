@@ -7,6 +7,21 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.18.0] — 2026-12
+
+### Ajouts
+- **Avancement de l'évaluation** : colonne *Évaluation* de la liste et encadré *Avancement* de la fiche — **À préparer**, **Envoyé** (date d'envoi du questionnaire, réponse attendue à 30 jours par défaut ; **à relancer** une fois la date passée, point d'attention et lien e-mail), **Répondu** (dès la première réponse), **Validé** (bouton ✔ Valider, ou signature de l'évaluateur ; date et auteur), **En révision** (réponse modifiée depuis la validation, ou ↺ Rouvrir). L'état à l'archivage rejoint l'historique.
+- **Adresse e-mail du prestataire** dans l'identité de la fiche (format contrôlé, lien ✉) : pour l'envoi du questionnaire et les relances ; reprise ni dans les documents Word ni dans les publications.
+- **Signature électronique de l'évaluation** (carte *Évaluation*, ✍) : signature électronique **simple** au sens du règlement eIDAS, hors ligne. **Évaluateur** : identité du compte de l'espace connecté (sinon nom saisi, signalé comme déclaratif), fonction, mention « Lu et approuvé », **tracé manuscrit** (souris, stylet, doigt). **Prestataire** : nom, fonction, organisation, tracé sur le poste, ou **document déjà signé joint** (PDF, image : son empreinte SHA-256 est relevée, le fichier reste rangé avec le dossier du prestataire). Chaque signature porte la date et l'heure et l'**empreinte SHA-256 du contenu signé** (réponses et commentaires, date et auteur de l'évaluation, niveau du cahier, version du modèle) : une réponse modifiée après la signature la rend « contenu modifié depuis la signature » ; le suivi des écarts (action, échéance, statut) n'en fait pas partie. Retrait possible, journalisé.
+- **Rapport d'évaluation Word** : section *5. Signatures* (signataires, date, mention, image du tracé ou document joint et son empreinte), empreinte du contenu signé et niveau de signature.
+- Composant `sources/src/esignature.js` (WerbSignature : pavé de signature, empreinte canonique, vérification), écrit pour être repris par d'autres modules ; socle 1.19.0.
+
+### Corrigé
+- **Guide du prestataire (Word)** : les marques des blocs de niveau de lecture (`:::debutant`, `:::plus`, `:::expert`, `:::`) n'apparaissent plus dans le document ; le titre d'un bloc est gardé quand aucun titre ne le suit (« Pour qui »).
+
+### Modifié
+- Tableaux de garde du cahier d'exigences, du questionnaire, du rapport d'évaluation et du guide du prestataire : ligne « Rédigé avec » / « Document produit avec » retirée.
+
 ## [1.17.0] — 2026-12
 
 ### Ajouté

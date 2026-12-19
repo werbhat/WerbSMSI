@@ -2,7 +2,7 @@
   "charte": "1.0",
   "id": "werbpresta",
   "produit": "WerbPresta",
-  "version": "1.17.0",
+  "version": "1.18.0",
   "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
@@ -15,7 +15,7 @@
   "entree": "application/WerbPresta.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "708399b693a40d5c155468e482bdbd9e3d5e82d561957cc0a3955577e1889549"
+    "valeur": "5118a66c54ca2d65975fc75dfb69d846c0a59802a2017b04852b0dc6b8e576f0"
   },
   "donnees": {
     "format": "WERBPRESTA",

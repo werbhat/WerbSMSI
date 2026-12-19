@@ -1448,6 +1448,143 @@ Le fichier est absent de l'espace : seule sa déclaration est retirée, rien n'e
     return true;
   }
 
+
+  /* ===================================================== préparer et déposer les modèles (1.33.0, 🛠️ Outils › Modèles de documents)
+     Pour chaque modèle de l'inventaire : modèle de départ intégré au portail (jamais le modèle réel de l'entreprise), vérification d'un
+     fichier (archive lisible, balises trouvées / manquantes / inconnues, en-tête, pied de page, logo, numéros de page), aperçu PDF de
+     l'en-tête Word, génération d'un en-tête Word (logo, couleur, devise) à partir du modèle minimal, puis dépôt dans l'espace à
+     l'emplacement prévu : la version en place est d'abord archivée dans modeles/_archives/, rien n'est écrasé (charte §5.6). */
+  const MP = { f: "", cand: null, rapport: null, demande: false, gen: { couleur: "#1F3864", devise: "", logo: null }, travail: false };
+  const MP_TAILLE = { Word: 8, Visio: 20, Excel: 20 };
+  const b64Octets = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const extDe = n => (/\.([a-z0-9]+)$/i.exec(n || "") || ["", ""])[1].toLowerCase();
+  const mpModele = () => MODELES.find(x => x.fichier === MP.f) || null;
+  const mpDepart = x => (window.WERB_MODELES_DEPART || {})[x.fichier] || "";
+  // Vérification : [[niveau ("ok" | "info" | "warn" | "err"), texte]] ; bloquant si une erreur
+  async function mpVerifier(x, octets, nom) {
+    const r = [], ext = extDe(nom), attendu = extDe(x.fichier), max = (MP_TAILLE[x.type] || 20) * 1048576;
+    if (ext !== attendu && !(attendu === "docx" && ext === "dotx")) r.push(["err", `Extension .${ext || "?"} : le modèle attendu est un fichier .${attendu}.`]);
+    if (octets.length > max) r.push(["err", `Fichier trop volumineux (${taille(octets.length)}) : ${MP_TAILLE[x.type] || 20} Mo au plus${x.type === "Word" ? " — allégez les images" : ""}.`]);
+    else r.push(["ok", `Taille : ${taille(octets.length)}.`]);
+    if (x.type === "JSON") { try { JSON.parse(new TextDecoder().decode(octets)); r.push(["ok", "JSON lisible."]); } catch (e) { r.push(["err", "JSON illisible : " + e.message]); } return r; }
+    let trouvees = [];
+    try {
+      if (x.type === "Word") {
+        const g = await A.lireModele(octets.buffer.slice(octets.byteOffset, octets.byteOffset + octets.length));
+        r.push(["ok", "Document Word lisible."]);
+        r.push(g.entete.length ? ["ok", "En-tête présent."] : ["warn", "Pas d'en-tête : les documents n'auront ni logo ni titre en haut de page."]);
+        r.push(g.pied.length ? ["ok", "Pied de page présent."] : ["warn", "Pas de pied de page."]);
+        r.push(Object.keys(g.images).length ? ["ok", `Logo ou image d'en-tête : ${Object.keys(g.images).length}.`] : ["info", "Aucune image dans l'en-tête (pas de logo)."]);
+        r.push(JSON.stringify(g.pied).includes('"champ"') || JSON.stringify(g.entete).includes('"champ"') ? ["ok", "Numéros de page (champs PAGE / NUMPAGES)."] : ["info", "Pas de numéro de page : le dossier d'audit l'ajoute, les modules non."]);
+        r.push(["info", `Marges : haut ${(g.marges.top / 567).toFixed(1)} cm, bas ${(g.marges.bottom / 567).toFixed(1)} cm, gauche ${(g.marges.left / 567).toFixed(1)} cm, droite ${(g.marges.right / 567).toFixed(1)} cm.`]);
+        trouvees = g.balises; MP.gabarit = g;
+      } else {
+        const z = await A.lireZip(octets.buffer.slice(octets.byteOffset, octets.byteOffset + octets.length));
+        const xmls = z.noms.filter(n => /\.xml$/i.test(n));
+        if (!xmls.length) throw new Error("archive sans contenu XML");
+        r.push(["ok", `Fichier ${x.type} lisible (${z.noms.length} parties).`]);
+        let txt = ""; for (const n of xmls) txt += (await z.texte(n) || "").replace(/<[^>]+>/g, "") + " ";
+        trouvees = [...new Set((txt.match(/\{\{\s*[A-Z_]+\s*\}\}/g) || []).map(b => b.replace(/[{}\s]/g, "")))];
+      }
+    } catch (e) { r.push(["err", `Fichier illisible : ${e.message}`]); return r; }
+    const att = x.balises || [], manq = att.filter(b => !trouvees.includes(b)), inconnues = trouvees.filter(b => !att.includes(b));
+    if (att.length) r.push(manq.length ? ["warn", `Balises absentes (laissées vides, ou ajoutez-les) : ${manq.map(b => `{{${b}}}`).join(" ")}`] : ["ok", `Toutes les balises attendues sont présentes (${att.length}).`]);
+    if (trouvees.length) r.push(["info", `Balises trouvées : ${trouvees.map(b => `{{${b}}}`).join(" ")}`]);
+    if (inconnues.length) r.push(["warn", `Balises inconnues, laissées telles quelles par les modules : ${inconnues.map(b => `{{${b}}}`).join(" ")} — vérifiez l'orthographe.`]);
+    if (x.type === "Word" && !trouvees.includes("CLASSIFICATION")) r.push(["warn", "Pas de {{CLASSIFICATION}} : la mention de diffusion n'apparaîtra pas sur les documents des modules."]);
+    return r;
+  }
+  async function mpCharger(octets, nom, source) {
+    const x = mpModele(); if (!x) return;
+    MP.gabarit = null; MP.cand = { nom, octets, source }; MP.demande = false;
+    MP.rapport = await mpVerifier(x, octets, nom);
+    render();
+  }
+  // En-tête Word généré depuis le modèle minimal fictif : logo (PNG, hauteur conservée), couleur des titres, devise sous le logo
+  async function mpGenerer() {
+    const x = mpModele(), b64 = x && mpDepart(x); if (!b64) throw new Error("modèle de départ absent du portail");
+    const z = await A.lireZip(b64Octets(b64).buffer), entrees = [], quand = Date.now();
+    const coul = /^#[0-9a-f]{6}$/i.test(MP.gen.couleur) ? MP.gen.couleur.slice(1).toUpperCase() : "1F3864";
+    let png = null, wh = null;
+    if (MP.gen.logo) {
+      const bmp = await createImageBitmap(MP.gen.logo), c = document.createElement("canvas"), h = Math.min(240, bmp.height), w = Math.round(bmp.width * h / bmp.height);
+      c.width = w; c.height = h; c.getContext("2d").drawImage(bmp, 0, 0, w, h);
+      png = new Uint8Array(await (await new Promise(r => c.toBlob(r, "image/png"))).arrayBuffer()); wh = [w, h];
+    }
+    const esx = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
+    for (const n of z.noms) {
+      let o = await z.octets(n);
+      if (/^word\/(header|footer)\d*\.xml$/.test(n)) {
+        let s = new TextDecoder().decode(o);
+        s = s.replace(/w:val="C00000"/g, `w:val="${coul}"`);
+        if (wh && /^word\/header/.test(n)) {
+          const cy = 480000, cx = Math.min(1600000, Math.round(cy * wh[0] / wh[1]));
+          s = s.replace(/(<wp:extent cx=")\d+(" cy=")\d+(")/, `$1${cx}$2${cy}$3`).replace(/(<a:ext cx=")\d+(" cy=")\d+(")/, `$1${cx}$2${cy}$3`);
+        }
+        if (MP.gen.devise.trim() && /^word\/header/.test(n)) {
+          const i = s.indexOf("</w:drawing>"), j = i < 0 ? -1 : s.indexOf("</w:p>", i);
+          if (j > 0) s = s.slice(0, j + 6) + `<w:p><w:r><w:rPr><w:i/><w:color w:val="${coul}"/><w:sz w:val="14"/></w:rPr><w:t xml:space="preserve">${esx(MP.gen.devise.trim().slice(0, 120))}</w:t></w:r></w:p>` + s.slice(j + 6);
+        }
+        o = new TextEncoder().encode(s);
+      } else if (png && /^word\/media\/image1\.png$/.test(n)) o = png;
+      entrees.push({ chemin: n, data: o, modifie: quand });
+    }
+    const blob = await zipper(entrees);
+    await mpCharger(new Uint8Array(await blob.arrayBuffer()), "Modele_entete.docx", "genere");
+  }
+  async function mpApercu() {
+    const x = mpModele(); if (!x || !MP.gabarit) return;
+    const val = { TITRE: "Titre du document", PROJET: "Projet exemple", REFERENCE: "REF-2026-001", VERSION: "1.0", DATE: frDate(new Date().toISOString().slice(0, 10)), CLASSIFICATION: "Diffusion restreinte",
+      ORGANISATION: (P.groupe || {}).organisation || "Organisation", SITE: "LYON", MOA: "Direction", PRESTATAIRE: "Destinataire", MODULE: "WerbSMSI" };
+    const d = A.creer({ titre: "Aperçu du modèle", gabarit: A.preparer(MP.gabarit), valeurs: val });
+    d.h1("Aperçu du modèle de document"); d.p("En-tête et pied de page de votre modèle Word, remplis avec des valeurs d'exemple. Les modules et le dossier d'audit les reprennent sur chaque page.");
+    d.kv(Object.entries(val).map(([k, v]) => [`{{${k}}}`, v]));
+    WerbSocle.telecharger(d.blob(), "Apercu_modele_entete.pdf", "application/pdf");
+  }
+  // Dépôt : archive de la version en place (modeles/_archives/<nom>_<horodatage>.<ext>), puis écriture du nouveau fichier
+  async function mpDeposer() {
+    const x = mpModele(); if (!x || !x.espace || !MP.cand) return;
+    const actuel = await E.fichier(x.espace).catch(() => null);
+    let archive = "";
+    if (actuel) {
+      const d = new Date(), p2 = v => String(v).padStart(2, "0"), base = x.espace.split("/").pop().replace(/\.[^.]+$/, ""), ext = extDe(x.espace);
+      archive = `modeles/_archives/${base}_${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}_${p2(d.getHours())}${p2(d.getMinutes())}${p2(d.getSeconds())}.${ext}`;
+      if (await E.fichier(archive).catch(() => null)) throw new Error(`${archive} existe déjà : recommencez dans une seconde.`);
+      await ecrireBrut(archive, new Uint8Array(await actuel.arrayBuffer()));
+    }
+    await ecrireBrut(x.espace, MP.cand.octets);
+    const relu = await E.fichier(x.espace);
+    if (!relu || relu.size !== MP.cand.octets.length) throw new Error("relecture du fichier déposé incorrecte");
+    P.modeles = await chargerModeles();
+    if (x.type === "Word") AUD.modele = null;   // le dossier d'audit relira le nouveau modèle
+    return archive;
+  }
+  function mpVue() {
+    const x = mpModele(); if (!x) return "";
+    const depart = mpDepart(x), word = x.type === "Word" && /Modele_entete/.test(x.fichier), r = MP.rapport, bloquant = r && r.some(l => l[0] === "err");
+    const ico = { ok: "✔", info: "ℹ", warn: "⚠", err: "✖" }, cls = { ok: "b-ok", info: "", warn: "b-warn", err: "b-ko" };
+    const peutDeposer = !!(x.espace && MP.cand && r && !bloquant && E.ouvert && adminEspace());
+    return `<div class="card" data-mp>${titre("🛠", `Préparer : ${esc(x.titre)}`, "orange")}
+      <p class="small muted">${esc(x.role)}${x.espace ? ` Emplacement dans l'espace : <code>${esc(x.espace)}</code>.` : ""}</p>
+      <div class="mp-etapes">
+        <div><b>1. Partir d'un modèle</b><br>${depart ? `<button class="small" data-act="mpDepart">⬇ Modèle de départ</button> <span class="small muted">${word ? "modèle minimal fictif, balises en place" : "modèle de référence de WerbSMSI"}</span>` : `<span class="small muted">pas de modèle de départ intégré</span>`}</div>
+        ${word ? `<div data-mp-gen><b>ou générer l'en-tête Word</b>
+          <div class="mp-gen"><label class="small">Logo (PNG, JPEG)<input type="file" id="mpLogo" accept=".png,.jpg,.jpeg"></label>${MP.gen.logo ? `<span class="small">${esc(MP.gen.logo.name)}</span>` : ""}
+          <label class="small">Couleur des titres <input type="color" id="mpCouleur" value="${esc(MP.gen.couleur)}"></label>
+          <label class="small">Devise ou mention sous le logo <input type="text" id="mpDevise" maxlength="120" value="${esc(MP.gen.devise)}" placeholder="facultatif"></label>
+          <button class="small primary" data-act="mpGenerer"${MP.travail ? " disabled" : ""}>🎨 Générer l'en-tête</button></div></div>` : ""}
+        <div><b>2. Vérifier votre fichier</b><br><label class="btn small">🔍 Choisir un fichier…<input type="file" id="mpFichier" hidden accept=".${esc(extDe(x.fichier))}${x.type === "Word" ? ",.dotx" : ""}"></label></div>
+      </div>
+      ${r ? `<div class="mp-rapport" data-mp-rapport><b>${esc(MP.cand.nom)}</b> <span class="small muted">(${MP.cand.source === "genere" ? "généré par le portail" : "fichier choisi"}, ${esc(taille(MP.cand.octets.length))})</span>
+        <ul>${r.map(([n, txt]) => `<li class="mp-${n}"><span class="badge ${cls[n]}">${ico[n]}</span> ${esc(txt)}</li>`).join("")}</ul>
+        <div class="row">${x.type === "Word" && MP.gabarit ? `<button class="small" data-act="mpApercu">👁 Aperçu PDF de l'en-tête</button>` : ""}${MP.cand.source === "genere" ? `<button class="small" data-act="mpTelecharger">⬇ Télécharger le modèle généré</button>` : ""}
+          ${x.espace ? `<button class="small primary" data-act="mpDemander"${peutDeposer ? "" : " disabled"} title="${esc(!E.ouvert ? "Ouvrez l'espace" : !adminEspace() ? "Réservé à l'administrateur de l'espace" : bloquant ? "Corrigez d'abord les erreurs" : `Déposer dans ${x.espace}`)}">📥 Déposer dans l'espace</button>` : ""}</div>
+        ${MP.demande ? `<div class="warnbox small" data-mp-confirmer>Le fichier sera écrit dans <code>${esc(x.espace)}</code>. ${P.modeles && P.modeles.fichiers[x.espace] ? `La version en place est d'abord <b>archivée</b> dans <code>modeles/_archives/</code> : rien n'est perdu.` : "Aucune version en place."} Les modules l'utiliseront à leur prochaine lecture du modèle.
+          <div class="row" style="margin-top:6px"><button class="primary" data-act="mpDeposer">Confirmer le dépôt</button><button data-act="mpAnnuler">Annuler</button></div></div>` : ""}</div>` : ""}
+      ${MP.msg ? `<div class="infobox small" data-mp-msg>${MP.msg}</div>` : ""}
+      <div class="row" style="margin-top:8px"><button class="small" data-act="mpFermer">Fermer</button></div></div>`;
+  }
+
   VUES.modeles = () => {
     const m = P.modeles, types = [...new Set(MODELES.map(x => x.type))];
     const etat = x => !x.espace ? `<span class="small muted">pas à déposer</span>` : !E.ouvert || !m ? `<span class="small muted">espace non ouvert</span>`
@@ -1455,7 +1592,8 @@ Le fichier est absent de l'espace : seule sa déclaration est retirée, rien n'e
     const connus = new Set(MODELES.map(x => x.espace).filter(Boolean));
     const autres = m ? Object.keys(m.fichiers).filter(f => !connus.has(f) && !/^modeles\/[^/]+\.(png|jpe?g|svg)$/i.test(f)) : [];
     const absents = m && E.ouvert ? MODELES.filter(x => x.espace && !m.fichiers[x.espace]) : [];
-    return `<h1>📄 Modèles de documents</h1><p class="sub">Les modèles Word, Visio et Excel de l'environnement : à quoi ils servent, quels modules les utilisent et où les déposer dans l'espace.</p>
+    return `<h1>📄 Modèles de documents</h1><p class="sub">Les modèles Word, Visio et Excel de l'environnement : à quoi ils servent, quels modules les utilisent et où les déposer dans l'espace. <b>🛠 Préparer</b> : partir d'un modèle, le vérifier (balises, en-tête, logo), en voir l'aperçu et le déposer dans l'espace.</p>
+      ${mpVue()}
       <div class="infobox small">Référence des modèles : dossier <code>WerbSMSI/Modeles_docs/</code> de l'environnement (inventaire <code>README.md</code>). Dans l'espace du groupe, déposez le modèle Word dans <code>modeles/</code> et les modèles Visio dans <code>modeles/schemas/</code> : lecture pour tous, écriture pour l'équipe SMSI du groupe. Les modules copient le modèle Word dans leur base (« Modèle commun de l'espace ») ; WerbCartoSI lit les modèles Visio sans les copier.</div>
       ${E.ouvert && m ? (absents.length ? `<div class="warnbox small">${absents.length} modèle(s) à déposer dans l'espace « ${esc((P.groupe || {}).organisation || "")} » : ${absents.map(x => `<code>${esc(x.espace)}</code>`).join(", ")}.</div>` : `<div class="infobox small">Tous les modèles à déposer sont présents dans l'espace « ${esc((P.groupe || {}).organisation || "")} ».</div>`)
         : `<p class="small muted">Ouvrez l'espace (🏢 Groupe) pour vérifier la présence des modèles dans <code>modeles/</code>.</p>`}
@@ -1463,7 +1601,7 @@ Le fichier est absent de l'espace : seule sa déclaration est retirée, rien n'e
         <div class="tablewrap"><table class="t"><thead><tr><th style="width:24%">Modèle</th><th>À quoi il sert</th><th style="width:18%">Modules</th><th style="width:20%">Emplacement dans l'espace</th><th style="width:12%">Espace ouvert</th></tr></thead><tbody>
         ${MODELES.filter(x => x.type === ty).map(x => `<tr data-modele="${esc(x.fichier)}"><td><b>${esc(x.titre)}</b><div class="small mono muted">Modeles_docs/${esc(x.fichier)}</div></td>
           <td>${esc(x.role)}${x.balises && x.balises.length ? `<div class="small muted">Balises : ${x.balises.map(b => `{{${esc(b)}}}`).join(" ")}</div>` : ""}</td>
-          <td class="small">${esc((x.modules || []).join(", "))}</td><td class="small mono">${x.espace ? esc(x.espace) : "—"}</td><td>${etat(x)}</td></tr>`).join("")}</tbody></table></div></div>`).join("")
+          <td class="small">${esc((x.modules || []).join(", "))}</td><td class="small mono">${x.espace ? esc(x.espace) : "—"}</td><td>${etat(x)}${x.type !== "JSON" ? `<br><button class="small" data-act="mpOuvrir" data-f="${esc(x.fichier)}" title="Modèle de départ, vérification, aperçu, dépôt dans l'espace">🛠 Préparer</button>` : ""}</td></tr>`).join("")}</tbody></table></div></div>`).join("")
         || `<div class="infobox">Aucun inventaire de modèles dans ce portail (Modeles_docs/modeles.json absent à l'assemblage).</div>`}
       ${autres.length ? `<div class="card"><h2>Autres fichiers des dossiers de modèles</h2><p class="small muted">Présents dans l'espace, absents de l'inventaire : modèles propres au groupe, ou fichiers à ranger.</p><ul>${autres.map(f => `<li class="mono small">${esc(f)}</li>`).join("")}</ul></div>` : ""}`;
   };
@@ -2127,6 +2265,20 @@ Le fichier est absent de l'espace : seule sa déclaration est retirée, rien n'e
     audFamilles(el) { AUD.familles = new Set(el.dataset.p === "tout" ? A.FAMILLES.map(f => f.code) : el.dataset.p === "aucune" ? [] : A.famillesDuProfil(AUD.profil, AUD.entite)); render(); },
     audDemander() { AUD.demande = true; AUD.erreur = ""; render(); },
     audAnnuler() { AUD.demande = false; render(); },
+    mpOuvrir(el) { MP.f = el.dataset.f; MP.cand = null; MP.rapport = null; MP.demande = false; MP.msg = ""; MP.gabarit = null; render(); const c = $("[data-mp]"); if (c) c.scrollIntoView({ block: "start" }); },
+    mpFermer() { MP.f = ""; MP.cand = null; MP.rapport = null; MP.msg = ""; render(); },
+    mpDepart() { const x = mpModele(), b = x && mpDepart(x); if (!b) return; WerbSocle.telecharger(new Blob([b64Octets(b)]), x.fichier.split("/").pop(), "application/octet-stream", { brut: true }); },
+    async mpGenerer() { MP.travail = true; MP.msg = ""; render(); try { await mpGenerer(); MP.msg = "En-tête généré à partir du modèle minimal : vérifiez l'aperçu, puis téléchargez-le pour l'ajuster dans Word ou déposez-le dans l'espace."; } catch (e) { MP.msg = "Génération impossible : " + esc(e.message); } finally { MP.travail = false; render(); } },
+    mpApercu() { mpApercu().catch(e => toast("Aperçu impossible : " + e.message, "err")); },
+    mpTelecharger() { if (MP.cand) WerbSocle.telecharger(new Blob([MP.cand.octets]), MP.cand.nom, "application/octet-stream", { brut: true }); },
+    mpDemander() { MP.demande = true; render(); },
+    mpAnnuler() { MP.demande = false; render(); },
+    async mpDeposer() {
+      MP.demande = false; MP.travail = true; render();
+      try { const a = await mpDeposer(); const x = mpModele(); MP.msg = `Modèle déposé dans <code>${esc(x.espace)}</code>${a ? ` ; version précédente archivée dans <code>${esc(a)}</code>` : ""}.`; toast("Modèle déposé dans l'espace.", "ok"); }
+      catch (e) { MP.msg = "Dépôt impossible : " + esc(e.message); toast("Dépôt impossible : " + e.message, "err"); }
+      finally { MP.travail = false; render(); }
+    },
     audAide() { audAideFenetre(); },
     cbLigne(el) { const m = moduleParId(el.dataset.id); cbNiveaux().forEach(n => { if (cbLibre(m, n)) CB.coche.add(`${m.id}|${n}`); }); render(); },
     cbColonne(el) { const n = el.dataset.n; cbModules().forEach(m => { if (cbLibre(m, n)) CB.coche.add(`${m.id}|${n}`); }); render(); },
@@ -2222,6 +2374,10 @@ Le fichier est absent de l'espace : seule sa déclaration est retirée, rien n'e
     if (t.dataset.audFam) { AUD.familles[t.checked ? "add" : "delete"](t.dataset.audFam); render(); return; }
     if (t.dataset.audPer) { AUD.perimetre[t.checked ? "add" : "delete"](t.dataset.audPer); render(); return; }
     if (t.dataset.cb) { CB.coche[t.checked ? "add" : "delete"](t.dataset.cb); render(); return; }
+    if (t.id === "mpFichier" && t.files && t.files[0]) { const f = t.files[0]; t.value = ""; await mpCharger(new Uint8Array(await f.arrayBuffer()), f.name, "fichier"); return; }
+    if (t.id === "mpLogo" && t.files && t.files[0]) { MP.gen.logo = t.files[0]; render(); return; }
+    if (t.id === "mpCouleur") { MP.gen.couleur = t.value; return; }
+    if (t.id === "mpDevise") { MP.gen.devise = t.value; return; }
     if (t.id === "audAnnexes") { AUD.annexes = t.checked; render(); return; }
     if (t.name === "audFormat") { AUD.format = t.value; render(); return; }
     if (t.dataset.audPieces && t.files && t.files.length) { audAjouterPieces(t.dataset.audPieces, [...t.files]); t.value = ""; render(); return; }
