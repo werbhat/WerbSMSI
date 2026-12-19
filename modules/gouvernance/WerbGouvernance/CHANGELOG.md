@@ -10,7 +10,11 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 ## [1.31.0] — 2026-12
 
+### Ajouts
+- **Dossier d'audit du portail** (socle 1.19.0) : ouvert depuis 🏢 Groupe › Préparer un audit, le module affiche l'encadré **📎 Dossier d'audit** et envoie au portail, en un clic, ses exports utiles à un audit — PSSI et charte utilisateur (Word), politiques thématiques approuvées (Word), base complète (Excel). Les fichiers sont produits par les exports habituels puis envoyés au portail (canal de la page, jeton de la demande) au lieu d'être téléchargés ; le portail les range dans le dossier de la famille de preuves. Rien n'est écrit par le module.
+
 ### Modifié
+- **Procédures publiées** (`groupe:procedures`, nouvel objet de la charte) : code, titre, domaine, version, statut, propriétaire, validation, prochaine revue, fréquence, nombre d'étapes — jamais le texte des étapes ni les procédures obsolètes ; lues par WerbMap et le portail. Le catalogue des procédures du SMSI est désormais unifié ici (import depuis WerbMap pour les procédures locales).
 - **Principes et règles : lien règle ↔ mesure du socle robuste.** La mesure garde l'identifiant de sa règle et la règle celui de sa mesure ; le lien est vérifié à chaque affichage : une mesure supprimée ou archivée rend sa règle « à envoyer au socle », une même mesure citée par deux règles n'est gardée que par une seule (celle d'origine, sinon celle dont le texte correspond), l'identifiant d'une mesure supprimée n'est jamais réutilisé. Correction tracée au journal.
 - **Sections et règles ajoutées** : « + Ajouter une section » (nom, domaine du socle) et « + Ajouter une règle » dans chaque section ; une règle ajoutée (intitulé, références, preuve, section) se traite comme un principe du catalogue (décision, niveau, règle, envoi au socle, synthèses, PSSI). Sections déplaçables (▲ ▼) pour modifier l'ordre, repris dans les synthèses et la PSSI.
 

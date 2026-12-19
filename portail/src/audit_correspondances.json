@@ -1,0 +1,48 @@
+{
+ "format": "WERBSMSI-AUDIT-CORRESPONDANCES",
+ "schema": 1,
+ "note": "Dossier d'audit du portail (Groupe › Préparer un audit) : familles de preuves (portail/src/audit.js › FAMILLES) qui documentent chaque rubrique du référentiel NIS2 et chaque mesure du guide d'hygiène de l'ANSSI. Lignes des référentiels : charte/exigences/referentiels.json, intégrées à l'assemblage. Données maintenues à la main ; une rubrique ou une mesure absente est signalée « à fournir » dans la synthèse.",
+ "correspondances": {
+  "nis2": {
+   "1": ["cartographie", "gouvernance"],
+   "2.A": ["gouvernance"],
+   "2.B": ["gouvernance"],
+   "2.C": ["conformite", "gouvernance"],
+   "3.A": ["fournisseurs", "cartographie"],
+   "3.B": ["fournisseurs"],
+   "4": ["sensibilisation", "acces"],
+   "5.A": ["cartographie"],
+   "5.B": ["exploitation"],
+   "6": ["gouvernance", "cartographie"],
+   "7.A": ["cartographie", "conformite"],
+   "7.B": ["cartographie", "exploitation"],
+   "8": ["acces", "cartographie"],
+   "9": ["conformite", "exploitation"],
+   "10.A": ["acces"],
+   "10.B": ["acces"],
+   "10.C": ["acces"],
+   "11.A": ["acces"],
+   "11.B": ["acces"],
+   "12": ["continuite", "controle"],
+   "13": ["continuite", "exploitation"],
+   "14": ["continuite"],
+   "15": ["continuite", "sensibilisation"],
+   "16": ["risques"],
+   "17": ["controle", "conformite"],
+   "18": ["conformite", "exploitation"],
+   "19": ["acces", "cartographie"],
+   "20": ["controle", "exploitation"]
+  },
+  "anssi-hygiene": {
+   "1": ["sensibilisation"], "2": ["sensibilisation"], "3": ["fournisseurs"], "4": ["cartographie", "risques"], "5": ["acces"],
+   "6": ["acces", "gouvernance"], "7": ["cartographie", "conformite"], "8": ["acces"], "9": ["acces"], "10": ["gouvernance", "acces"],
+   "11": ["conformite"], "12": ["conformite"], "13": ["acces"], "14": ["conformite"], "15": ["gouvernance"],
+   "16": ["conformite", "gouvernance"], "17": ["conformite"], "18": ["cartographie"], "19": ["cartographie"], "20": ["cartographie"],
+   "21": ["cartographie", "conformite"], "22": ["cartographie"], "23": ["cartographie"], "24": ["gouvernance"], "25": ["cartographie", "fournisseurs"],
+   "26": ["gouvernance"], "27": ["acces", "cartographie"], "28": ["cartographie"], "29": ["acces"], "30": ["gouvernance"],
+   "31": ["gouvernance"], "32": ["gouvernance"], "33": ["gouvernance"], "34": ["exploitation"], "35": ["exploitation"],
+   "36": ["exploitation", "controle"], "37": ["exploitation"], "38": ["controle"], "39": ["gouvernance"], "40": ["continuite"],
+   "41": ["risques"], "42": ["fournisseurs"]
+  }
+ }
+}

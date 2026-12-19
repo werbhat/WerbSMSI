@@ -129,7 +129,7 @@ Les durées valent pour une entreprise de taille moyenne avec un à trois sites 
 
 - La direction **annonce** la démarche et nomme le référent cyber et les correspondants de site.
 - Le périmètre est fixé : quels sites, quelles activités, quels systèmes (informatique de gestion, systèmes industriels, ou les deux).
-- Dans le **portail WerbSMSI**, *🛠️ Outils › Mise en place* : créer l'espace du groupe et des sites, puis appliquer les droits décrits dans `DROITS.md` sur le drive.
+- Dans le **portail WerbSMSI**, *🏠 Accueil › Créer mon espace* : créer l'espace du groupe et des sites, puis *🏠 Accueil › Créer les bases* pour les bases de chaque site, puis appliquer les droits décrits dans `DROITS.md` sur le drive.
 - Activer l'historique des versions du drive et prévoir la **sauvegarde de l'espace** (*⚙️ Administration › Sauvegarde et restauration*).
 - Dans **WerbGouvernance**, déclarer les **rôles**.
 - Dans **WerbAcademie**, créer l'académie du groupe : elle contient d'emblée six formations prêtes à adapter. Planifier tout de suite la session **« Cybersécurité : le rôle des dirigeants »** pour l'équipe de direction.
@@ -252,7 +252,7 @@ Les questions à poser à votre référent :
 ## 9. Vos premiers pas cette semaine
 
 1. Nommer le référent cyber et le correspondant du site pilote.
-2. Ouvrir le **portail WerbSMSI** et créer l'espace (*🛠️ Outils › Mise en place*).
+2. Ouvrir le **portail WerbSMSI** et créer l'espace (*🏠 Accueil › Créer mon espace*), puis les bases (*🏠 Accueil › Créer les bases*).
 3. Appliquer les droits du dossier (`DROITS.md`) avec votre informatique.
 4. Ouvrir **WerbMap** sur le site pilote et commencer l'inventaire des équipements critiques.
 5. Lister dans **WerbPresta** les prestataires qui ont un accès à distance au site pilote.

@@ -2,7 +2,7 @@
 /* Portail WerbSMSI : rubriques et modules publiés, espace du groupe, vues par site, consolidation des synthèses,
    vérification des empreintes, liens vers les bases (un clic ouvre le module sur la base d'un site), mise en place guidée.
    Le portail n'écrit que sur action explicite : création d'un espace ou d'un site, déclaration d'une base, restauration d'une sauvegarde,
-   publication des listes de choix du groupe (sa propre publication, publications/werbsmsi.json).
+   publication des listes de choix du groupe (sa propre publication, publications/werbsmsi.json) ; dossier d'audit écrit hors de l'espace (charte §5.6).
    Le registre et les manifestes des modules sont intégrés à l'assemblage (window.REGISTRE). */
 "use strict";
 (() => {
@@ -198,12 +198,24 @@
     return h ? `<div class="bases"><div class="small muted">Bases de l'espace${man.ouvertureParLien ? " – cliquer pour ouvrir" : " – cliquer pour copier le chemin"}</div><div class="chips">${h}</div></div>` : "";
   }
 
+  /* Couleur et icône des modules du niveau site (1.33.0) : une teinte propre à chaque module (angle de couleur), reprise sur sa tuile
+     (page du site), sur son raccourci au-dessus des bases du site et dans la colonne Module du tableau, pour le reconnaître d'un coup d'œil.
+     Icônes : celles du bandeau des modules (socle). Clair et sombre : style.css (.mt, --mh). */
+  const MOD_SITE = { werbebios: "🎯", werbiec62443: "⚙️", werbexploitation: "🛠️", werbexploitad: "🗝️", werbpresta: "🤝", werbassets: "📦", werbrecette: "✅",
+    werbveille: "📡", werbmap: "🗺️", werbcartosi: "🧭", werbrgpd: "🔐", werbnis2: "🛡️", werbpentest: "🕵️", werbpcr: "🚨",
+    werbgouvernance: "🏛️", werbreferentiels: "📚", werbacademie: "🎓", werbcyberarcade: "🎮", werbdoctech: "🗂️" };   // modules du groupe (raccourcis de la page du groupe)
+  // Couleur d'un module = couleur de son étape du parcours (mêmes teintes que les cartes « Modules du niveau site »), clair et sombre (socle)
+  const etapeDuModule = id => { const m = moduleParId(id); return m ? etapesAffichees().find(e => modulesEtape(e).some(x => x.id === m.id)) || null : null; };
+  const teinteEtape = e => { if (!e) return ""; const [f, c] = WerbSocle.teinteCss(e.teinte); return ` style="--tf:${f};--tt:${c}"`; };
+  const teinteModule = id => teinteEtape(etapeDuModule(id));
+  const iconeModule = id => MOD_SITE[id] ? MOD_SITE[id] + " " : "";
   function tuileModule(m, niveau) {
     const man = m.manifeste;
     const lien = lienModule(m) && WerbSocle.lien.avecContexte(lienModule(m), { theme: WerbSocle.theme.mode, niveau: niveauLecture(), utilisateur: P.utilisateur, ticket: connecte() ? P.ticket : "",
       sigle: E.ouvert && P.groupe ? P.groupe.sigle || "" : "", organisation: E.ouvert && P.groupe ? P.groupe.organisation || "" : "" });   // thème (§7.5), nom (§5.5), nommage des exports (§7.8)
     const etat = { publie: ["publié", "b-ok"], "a-integrer": ["à intégrer", "b-warn"], "a-creer": ["à créer", ""] }[m.etat] || [m.etat, ""];
-    return `<div class="tile"><h3>${esc(man ? man.produit : libelleModule(m.id))}</h3>
+    const mt = (niveau === "site" || niveau === "groupe") && etapeDuModule(m.id);
+    return `<div class="tile${mt ? " mt" : ""}"${mt ? teinteModule(m.id) : ""} data-module="${esc(m.id)}"><h3${mt ? ` data-ico="${esc(iconeModule(m.id).trim())}"` : ""}>${esc(man ? man.produit : libelleModule(m.id))}</h3>
       <div class="desc">${esc(man ? man.description : "")}</div>
       <div class="row small" style="margin:6px 0">${badge(etat[0], etat[1])}${man ? `<span class="muted">v${esc(man.version)} · ${man.donnees ? esc(man.portees.join(" + ")) : "📖 lecture seule, sans base"}</span>` : ""}
       ${man && man.auteur !== "@WerbHat" ? `<span class="muted">${esc(man.signature)}</span>` : ""}</div>
@@ -284,6 +296,9 @@
     const sites = g.sites || [];
     const pubG = P.pubGroupe || { objets: {}, fichiers: [] };
     let h = `<h1>🏢 ${esc(g.organisation)}</h1><p class="sub">Vue groupe · ${sites.length} site(s)${g.responsable ? ` · ${esc(g.responsable)}` : ""}</p>`;
+    // Accès rapide aux bases du groupe (1.33.0) : en tête de page, les mêmes cases que sur la page d'un site (couleur de l'étape, regroupées par étape)
+    const rq = raccourcisSite(P.basesGroupe || [], "");
+    if (rq) h += `<div class="card" data-acces-groupe>${titre("🧭", "Accès rapide aux bases du groupe", "bleu")}${rq}</div>`;
     if (P.manquants.length) h += `<div class="warnbox"><b>${P.manquants.length} dossier(s) de rubrique absent(s)</b> : ${P.manquants.map(d => `<code>${esc(d)}/</code>`).join(" ")}.
       Une rubrique a été ajoutée à WerbSMSI après la création de l'espace : ses bases se rangent dans ces dossiers.
       <div class="row" style="margin-top:8px"><button class="primary" data-act="creerDossiers">📁 Créer les dossiers manquants</button><span class="small muted">Dossiers vides seulement : aucun fichier n'est créé ni modifié.</span></div></div>`;
@@ -448,6 +463,102 @@
     return out.sort((a, b) => (a.sev === b.sev ? 0 : a.sev === "ko" ? -1 : 1) || (a.ech || "9999").localeCompare(b.ech || "9999"));
   }
 
+  /* ===================================================== référentiel documentaire (1.33.0) */
+  /* Documents du SMSI rangés par fonction (prescriptif, descriptif, externe) : pour chaque type, les éléments principaux déjà publiés
+     par les modules et un raccourci vers le module qui les tient (ouvert sur la bonne base, sur le document quand le module le sait).
+     Lecture seule : rien n'est écrit, rien n'est recopié. Les preuves (suivis, PV, rapports) restent dans chaque module. */
+  const DOC = { site: "" };
+  const docAuj = () => new Date().toISOString().slice(0, 10);
+  const docBaseSite = (code, mod) => ((P.sites[code] || {}).bases || []).find(b => b.module === mod && b.present) || null;
+  const docBaseGroupe = mod => (P.basesGroupe || []).find(b => b.module === mod && b.present) || null;
+  // Lien vers le module sur une base ; q : paramètres d'entrée lus par le module (ex. vue=fichesTech&fiche=…)
+  function docLien(mod, b, site = "", q = "") {
+    const m = moduleParId(mod), h = m && b ? lienBase(m, b, site) : null;
+    if (!h || !q) return h;
+    const i = h.indexOf("#"), av = i < 0 ? h : h.slice(0, i);
+    return av + (av.includes("?") ? "&" : "?") + q + (i < 0 ? "" : h.slice(i));
+  }
+  const docOuvrir = (href, txt = "Ouvrir", titreLien = "") => href ? `<a class="btn small" href="${esc(href)}" target="_blank" rel="noopener"${titreLien ? ` title="${esc(titreLien)}"` : ""}>${esc(txt)}</a>` : "";
+  const docEchu = d => /^\d{4}-\d{2}-\d{2}$/.test(d || "") && d < docAuj();
+  // Bloc d'un type de document : titre, d'où vient l'information, tableau des éléments, raccourci vers le module
+  function docType({ id, icone, type, lie, source, mod, base, site = "", entete, lignes, vide }) {
+    const href = docLien(mod, base, site), m = moduleParId(mod);
+    return `<div class="doc-type" data-doc-type="${esc(id)}"><div class="row doc-type-t"><h3>${icone} ${esc(type)}</h3><span class="small muted">se lie à : ${esc(lie)} · source : ${esc(source)}</span><span class="spacer"></span>
+      ${href ? `<a class="btn small primary" href="${esc(href)}" target="_blank" rel="noopener" data-doc-module="${esc(mod)}" title="${esc(`Ouvrir ${m ? m.manifeste.produit : mod} sur ${base.libelle || base.chemin}`)}">Ouvrir ${esc(m ? m.manifeste.produit : mod)} ↗</a>` : `<span class="small muted">${m ? "aucune base accessible" : "module absent du portail"}</span>`}</div>
+      ${lignes.length ? `<div class="tablewrap"><table class="t doc-t"><thead><tr>${entete.map(x => `<th>${esc(x)}</th>`).join("")}<th></th></tr></thead><tbody>${lignes.join("")}</tbody></table></div>` : `<p class="small muted">${vide}</p>`}</div>`;
+  }
+  const docFamille = (emoji, nom, sous, teinte, corps) => `<div class="card doc-famille" data-doc-famille="${esc(nom)}">${titre(emoji, esc(nom), teinte)}<p class="small muted">${sous}</p>${corps}</div>`;
+  VUES.documents = () => {
+    if (!P.groupe) return `<h1>📚 Référentiel documentaire</h1><div class="infobox">Ouvrez l'espace WerbSMSI du groupe pour voir les documents du SMSI publiés par les modules.</div>`;
+    const tous = sitesAccessibles(); if (!tous.some(s => s.code === DOC.site)) DOC.site = (tous[0] || {}).code || "";
+    const code = DOC.site, g = (P.pubGroupe || {}).objets || {}, bGouv = docBaseGroupe("werbgouvernance");
+    const regles = Array.isArray(g.politiques) ? g.politiques : [], dep = code ? objetsSite(code, "deploiementPolitiques") : [];
+    // Politiques du groupe : une ligne par politique (ses règles regroupées), application sur le site choisi
+    const pols = [...regles.reduce((m, r) => { const k = r.politique || r.code; if (!m.has(k)) m.set(k, { id: k, code: r.code, titre: r.titrePolitique || k, version: r.version, approuveLe: r.approuveLe, proprietaire: r.proprietaire, n: 0, ids: [] }); const x = m.get(k); x.n++; x.ids.push(r.id); return m; }, new Map()).values()];
+    const appli = p => { const l = dep.filter(d => p.ids.includes(d.regle)); if (!code || !l.length) return code ? `<span class="small muted">non évaluée sur ${esc(code)}</span>` : "";
+      const ok = l.filter(d => d.etat === "appliquee").length; return `${badge(`${ok} / ${p.n} appliquée(s)`, ok === p.n ? "b-ok" : "b-warn")}${l.some(d => d.aReevaluer) ? " " + badge("à réévaluer", "b-warn") : ""}`; };
+    const ligPol = p => `<tr><td><b>${esc(p.code || p.id)}</b></td><td>${esc(p.titre)}</td><td>${esc(p.version || "")}</td><td>${esc(frDate(p.approuveLe) || "—")}</td><td>${esc(p.proprietaire || "")}</td><td>${p.n} règle(s)</td><td>${appli(p)}</td><td>${docOuvrir(docLien("werbgouvernance", bGouv))}</td></tr>`;
+    const estCfg = p => /^CFG$/i.test(p.code || "") || /configuration/i.test(p.titre);
+    const bExp = code ? docBaseSite(code, "werbexploitation") : null, bCarto = code ? docBaseSite(code, "werbcartosi") : null, bAssets = code ? docBaseSite(code, "werbassets") : null;
+    const bPresta = (code ? docBaseSite(code, "werbpresta") : null) || docBaseGroupe("werbpresta");
+    // Fiches et documents opérationnels du site (WerbExploitation)
+    const rfx = code ? objetsSite(code, "reflexes").filter(r => String(r.titre || "").trim()).sort(rfxTri) : [];
+    const dep2 = code ? objetsSite(code, "fichesDepannage") : [], docs = code ? objetsSite(code, "documents") : [];
+    const fbk = docs.filter(d => d.type === "Fiche réflexe"), mops = docs.filter(d => d.type === "Mode opératoire");
+    // Procédures du groupe (groupe:procedures, WerbGouvernance) et documentation constructeur (groupe:catalogue, WerbExploitation du groupe)
+    const procs = Array.isArray(g.procedures) ? g.procedures : [], mats = (Array.isArray(g.catalogue) ? g.catalogue : []).filter(x => x.nature === "materiel");
+    const bExpG = docBaseGroupe("werbexploitation"), url = u => /^https?:\/\/[^\s"'<>]+$/i.test(String(u || "")) ? String(u) : "";
+    const ext = (u, t) => url(u) ? `<a href="${esc(url(u))}" target="_blank" rel="noopener noreferrer" title="${esc(url(u))}">${t}</a>` : "";
+    const lienExp = (q, t) => docOuvrir(docLien("werbexploitation", bExp, code, q), "Ouvrir", t);
+    const etatB = e => !e ? "" : badge(e, /à jour|valid/i.test(e) ? "b-ok" : /échec|mot de passe/i.test(e) ? "b-ko" : "b-warn");
+    // Schémas (WerbCartoSI) : un par identifiant, depuis les exigences couvertes
+    const schemas = code ? [...objetsSite(code, "cartographies").flatMap(c => c.schemas || []).reduce((m, s) => { if (s && s.id && !m.has(s.id)) m.set(s.id, s); return m; }, new Map()).values()] : [];
+    const dur = code ? objetsSite(code, "durcissement")[0] : null;
+    const cadres = Array.isArray(g.prestataires) ? g.prestataires : [], evals = code ? objetsSite(code, "evaluationsPrestataires") : [];
+    const choix = `<div class="grc-chips doc-sites" role="group" aria-label="Site">${tous.map(s => `<button type="button" data-act="docSite" data-p="${esc(s.code)}" aria-pressed="${s.code === code}">📍 ${esc(s.code)}</button>`).join("")}</div>`;
+    return `<h1>📚 Référentiel documentaire</h1><p class="sub">Les documents du SMSI rangés par fonction — ce qui dit quoi faire, ce qui décrit comment c'est, ce qui vient de l'extérieur — avec, pour chaque type, ce que les modules ont publié et un raccourci vers le module qui le tient. Lecture seule.</p>
+      <div class="row" style="margin-bottom:10px"><span class="small muted">Documents du groupe et du site :</span>${choix || `<span class="small muted">aucun site accessible</span>`}</div>
+      ${docFamille("🧭", "Prescriptif", "Dit quoi faire. Revue : politiques en revue de direction annuelle ; procédures à leur date de revue ; modes opératoires à chaque changement de version ou de modèle ; fiches réflexes testées au moins une fois par an et après chaque incident.", "violet",
+        docType({ id: "politiques", icone: "📜", type: "Politiques et charte", lie: "domaine", source: "WerbGouvernance (groupe:politiques)", mod: "werbgouvernance", base: bGouv,
+          entete: ["Code", "Politique", "Version", "Approuvée le", "Propriétaire", "Règles", code ? `Application sur ${code}` : "Application"], lignes: pols.filter(p => !estCfg(p)).map(ligPol), vide: "Aucune politique publiée par WerbGouvernance." })
+        + docType({ id: "procedures", icone: "📘", type: "Procédures", lie: "domaine, processus", source: "WerbGouvernance (groupe:procedures)", mod: "werbgouvernance", base: bGouv,
+          entete: ["Code", "Procédure", "Domaine", "Version", "Statut", "Prochaine revue", "Étapes"],
+          lignes: procs.map(x => `<tr><td><b>${esc(x.code)}</b></td><td>${esc(x.titre)}</td><td>${esc(x.domaine || "")}</td><td>${esc(x.version || "")}</td><td>${esc(x.statut || "")}</td><td>${docEchu(x.prochaineRevue) ? badge("revue échue " + frDate(x.prochaineRevue), "b-warn") : esc(frDate(x.prochaineRevue) || "")}</td><td>${x.etapes || ""}</td><td>${docOuvrir(docLien("werbgouvernance", bGouv))}</td></tr>`),
+          vide: "Aucune procédure publiée par WerbGouvernance." })
+        + docType({ id: "reflexes", icone: "☎️", type: "Fiches réflexes usagers", lie: "SI, service", source: "WerbExploitation (site:reflexes)", mod: "werbexploitation", base: bExp, site: code,
+          entete: ["Fiche", "Priorité", "Catégorie", "Vérifiée le"], lignes: rfx.map(r => `<tr><td>${esc(r.titre)}</td><td>${esc(r.priorite || "")}</td><td>${esc(r.categorie || "")}</td><td>${esc(frDate(r.verifieLe) || "jamais")}</td><td>${docOuvrir(rfxLien(code, r.id))}</td></tr>`),
+          vide: code ? `Aucune fiche réflexe publiée par ${esc(code)}.` : "Choisissez un site." })
+        + docType({ id: "depannage", icone: "🛟", type: "Fiches de dépannage technique (mini PCA / PRA)", lie: "actif critique, SI", source: "WerbExploitation (site:fichesDepannage)", mod: "werbexploitation", base: bExp, site: code,
+          entete: ["Scénario de panne", "Actifs", "Priorité", "État", "Dernier test"], lignes: dep2.map(f => `<tr><td>${esc(f.titre)}</td><td class="mono small">${esc((f.actifs || []).join(", "))}</td><td>${esc(f.priorite || "")}</td><td>${etatB(f.etat)}</td><td>${esc(frDate(f.dernierTest) || "jamais")}</td><td>${lienExp(`vue=fichesTech&fiche=${encodeURIComponent(f.id)}`, "Ouvrir la fiche dans WerbExploitation")}</td></tr>`),
+          vide: code ? `Aucune fiche de dépannage publiée par ${esc(code)}.` : "Choisissez un site." })
+        + docType({ id: "sauvegarde", icone: "💾", type: "Fiches réflexes de sauvegarde", lie: "solution de sauvegarde, SI", source: "WerbExploitation (site:documents)", mod: "werbexploitation", base: bExp, site: code,
+          entete: ["Situation", "Solution", "SI", "Statut", "Dernier exercice"], lignes: fbk.map(d => `<tr><td>🚨 ${esc(d.titre)}</td><td>${esc(d.solution || "")}</td><td>${esc(d.si || "")}</td><td>${esc(d.statut || "")}</td><td>${esc(frDate(d.date) || "jamais")}</td><td>${lienExp(`vue=catalogueBck&fiche=${encodeURIComponent(d.id)}`, "Ouvrir dans le Catalogue des outils de sauvegarde")}</td></tr>`),
+          vide: code ? `Aucune fiche réflexe de sauvegarde publiée par ${esc(code)}.` : "Choisissez un site." })
+        + docType({ id: "modesop", icone: "🛠️", type: "Modes opératoires et instructions de travail", lie: "type ou modèle d'actif, TAG, solution", source: "WerbExploitation (site:documents)", mod: "werbexploitation", base: bExp, site: code,
+          entete: ["Titre", "Domaine", "Se rattache à", "Type", "Date", "Rangé dans"], lignes: mops.map(d => `<tr><td>📘 ${esc(d.titre)}</td><td>${esc(d.domaine || "")}</td><td class="small">${esc([d.typeActif, d.modele, (d.actifs || []).join(", "), d.solution, d.si].filter(Boolean).join(" · "))}</td><td>${esc(d.statut || "")}</td><td>${esc(frDate(d.date) || "")}</td><td>${esc(d.emplacement || "")}</td><td>${lienExp(`vue=catalogueBck&fiche=${encodeURIComponent(d.id)}`, "Ouvrir le mode opératoire dans WerbExploitation")}</td></tr>`),
+          vide: code ? `Aucun mode opératoire publié par ${esc(code)}.` : "Choisissez un site." }))}
+      ${docFamille("🔎", "Descriptif", "Décrit comment c'est. Revue : standard de configuration chaque année et à chaque vulnérabilité majeure ; schémas à la date de revue prévue.", "cyan",
+        docType({ id: "standards", icone: "🧱", type: "Standards de configuration (baselines)", lie: "type d'actif", source: "WerbGouvernance (règles CFG), appliquées par WerbAssets et WerbExploitation (durcissement)", mod: "werbgouvernance", base: bGouv,
+          entete: ["Code", "Politique", "Version", "Approuvée le", "Propriétaire", "Règles", code ? `Application sur ${code}` : "Application"], lignes: pols.filter(estCfg).map(ligPol), vide: "Aucun standard de configuration publié par WerbGouvernance." })
+        + (code ? `<div class="doc-type doc-sous" data-doc-type="application"><div class="row small"><span class="muted">Application sur ${esc(code)} :</span>
+            ${dur ? `<span>durcissement des machines (WerbExploitation) : conformité moyenne <b>${esc(dur.conformiteMoyenne ?? "—")} %</b>, ${esc((dur.machines || {}).total ?? 0)} machine(s) relevée(s), ${esc(dur.ecartsATraiter ?? 0)} écart(s) à traiter</span> ${docOuvrir(docLien("werbexploitation", bExp, code), "Durcissement ↗")}` : `<span class="muted">aucun relevé de durcissement publié</span>`}
+            ${bAssets ? docOuvrir(docLien("werbassets", bAssets, code), "Règles de configuration (WerbAssets) ↗") : ""}</div></div>` : "")
+        + docType({ id: "schemas", icone: "🗺️", type: "Schémas et plans", lie: "coffret, zone, VLAN", source: "WerbCartoSI (site:cartographies)", mod: "werbcartosi", base: bCarto, site: code,
+          entete: ["Schéma", "Type", "Version", "Statut", "Prochaine revue"], lignes: schemas.map(s => `<tr><td><b>${esc(s.id)}</b> ${esc(s.titre || "")}</td><td>${esc(s.type || "")}</td><td>${esc(s.version || "")}</td><td>${esc(s.statut || "")}</td><td>${docEchu(s.prochaineRevue) ? badge("revue échue " + frDate(s.prochaineRevue), "b-warn") : esc(frDate(s.prochaineRevue) || "")}</td><td></td></tr>`),
+          vide: code ? `Aucun schéma publié par ${esc(code)}.` : "Choisissez un site." }))}
+      ${docFamille("🤝", "Externe", "Vient de l'extérieur. Revue : contrats à l'échéance et au préavis ; évaluation des prestataires à la date prévue ; documentation constructeur à chaque nouvelle version.", "orange",
+        docType({ id: "prestataires", icone: "📑", type: "Contrats, SLA et plans d'assurance sécurité", lie: "prestataire, SI", source: "WerbPresta (groupe:prestataires, site:evaluationsPrestataires)", mod: "werbpresta", base: bPresta, site: bPresta && bPresta === docBaseGroupe("werbpresta") ? "" : code,
+          entete: ["Prestataire", "Rôle ou type", "Contrat / criticité", "Évaluation", "Prochaine revue"],
+          lignes: [...cadres.map(x => `<tr><td><b>${esc(x.nom)}</b> <span class="small muted">contrat cadre du groupe</span></td><td>${esc(x.role || "")}</td><td class="mono small">${esc(x.contrat || "")}</td><td></td><td></td><td></td></tr>`),
+            ...evals.map(x => `<tr><td><b>${esc(x.nom)}</b> <span class="small muted">${esc(code)}</span></td><td>${esc(x.type || "")}</td><td>${esc(x.criticite || "")}</td><td>${x.score !== undefined && x.score !== null ? esc(x.score) + " %" : ""}${x.ecartsOuverts ? " · " + badge(x.ecartsOuverts + " écart(s)", x.ecartsEnRetard ? "b-ko" : "b-warn") : ""}</td><td>${docEchu(x.prochaineRevue) ? badge("échue " + frDate(x.prochaineRevue), "b-warn") : esc(frDate(x.prochaineRevue) || "")}</td><td></td></tr>`)],
+          vide: "Aucun prestataire publié par WerbPresta." })
+        + docType({ id: "constructeur", icone: "🏭", type: "Documentation constructeur", lie: "modèle d'actif", source: "WerbExploitation du groupe (groupe:catalogue, Références matériel)", mod: "werbexploitation", base: bExpG,
+          entete: ["Constructeur", "Modèle", "Type d'actif", "Firmware recommandé", "Notice / datasheet", "Mises à jour"],
+          lignes: mats.map(x => `<tr><td>${esc(x.fabricant || "")}</td><td><b>${esc(x.produit)}</b> ${esc(x.libelle || "")}</td><td>${esc(x.typeActif || "")}</td><td class="mono small">${esc(x.firmware || "")}</td><td>${ext(x.notice, "📄 Notice ↗") || '<span class="small muted">—</span>'}</td><td>${ext(x.lienFw, "⬇ Site du constructeur ↗") || '<span class="small muted">—</span>'}</td><td></td></tr>`),
+          vide: "Aucune référence matériel publiée par le catalogue du groupe (WerbExploitation)." }))}
+      <p class="small muted" data-doc-note>Non recensés ici : les <b>preuves</b> (suivis, journaux, PV de recette, rapports d'audit et de test d'intrusion), qui restent dans chaque module ; les <b>notes techniques</b> propres à un actif (fiches des actifs de WerbMap, configurations de WerbAssets) : ouvrez l'actif dans son module.</p>`;
+  };
+
   VUES.grc = () => {
     if (!P.groupe) return `<h1>📊 Tableau de bord GRC</h1><div class="infobox">Ouvrez l'espace WerbSMSI du groupe pour consolider les publications des sites.</div>`;
     const E2 = grcEchelles(), tous = sitesAccessibles(), sites = grcSites(), risques = grcRisques(), conf = grcConformite(tous), at = grcATraiter();
@@ -530,6 +641,18 @@
       ${(pub.conflits || []).length ? `<div class="warnbox">Objets publiés par plusieurs modules : ${esc(pub.conflits.map(c => `${c.objet} (${c.modules.join(", ")})`).join(" ; "))}</div>` : ""}`;
   }
 
+  /* Raccourcis vers les modules du site (1.33.0) : tableau horizontal (une case par base présente du site, couleur du module, icône, module et
+     base), juste au-dessus du tableau des bases, pour basculer vite vers un module (nouvel onglet, sur la base du site, comme « Ouvrir »). */
+  function raccourcisSite(bases, site) {
+    const mq = masques(), l = bases.filter(b => b.present && !mq.has(b.module)).map(b => { const mod = moduleParId(b.module); return { b, href: mod ? lienBase(mod, b, site) : null }; }).filter(x => x.href);
+    if (!l.length) return "";
+    // Regroupés par étape du parcours, dans l'ordre des étapes ; chaque groupe porte la couleur de son étape
+    const groupes = etapesAffichees().map(e => ({ e, l: l.filter(x => { const g = etapeDuModule(x.b.module); return g && g.id === e.id; }) })).filter(g => g.l.length);
+    return `<div class="raccourcis-wrap"><div class="raccourcis-site" data-raccourcis-site aria-label="Raccourcis vers les modules du site, par étape du parcours">${groupes.map(({ e, l: lg }) =>
+      `<div class="rg" data-etape="${esc(e.id || "autres")}"${teinteEtape(e)}><div class="rg-t">${e.id ? `<span class="pc-num">${e.ordre}</span> ` : ""}${esc(e.libelle)}</div><div class="rg-cases" role="list">${lg.map(({ b, href }) =>
+      `<div class="mt-case" role="listitem"><a class="mt-lien" href="${esc(href)}" target="_blank" rel="noopener" data-module="${esc(b.module)}" title="${esc(`Ouvrir ${libelleModule(b.module)} sur « ${b.libelle || b.fichier} » (nouvel onglet)`)}">
+        <span class="mt-ico">${iconeModule(b.module).trim() || "🧩"}</span><span class="mt-nom">${esc(libelleModule(b.module))}</span><span class="mt-sous">${esc((b.libelle || b.fichier.split("/").pop()).slice(0, 40))}</span></a></div>`).join("")}</div></div>`).join("")}</div></div>`;
+  }
   function basesHtml(bases, site = "") {
     if (!bases.length) return `<p class="small muted">Aucune base.</p>`;
     return `<div class="tablewrap"><table class="t"><thead><tr><th>Module</th><th>Base</th><th>État</th><th>Dernière modification</th><th>Ouverte par</th><th></th></tr></thead><tbody>
@@ -538,13 +661,385 @@
         const v = WerbSocle.verrou.actif(b.verrou) ? `🔒 ${esc(b.verrou.par)}<div class="small muted">${esc(WerbSocle.verrou.quand(b.verrou.depuis))}</div>`
           : b.verrou && b.verrou.par ? `<span class="small muted" title="Verrou de plus de ${WerbSocle.verrou.DUREE_H} h : ignoré">${esc(b.verrou.par)} (verrou expiré)</span>` : "";
         const m = b.meta || {}, mod = moduleParId(b.module), href = mod && b.present ? lienBase(mod, b, site) : null;
-        return `<tr><td>${esc(libelleModule(b.module))}</td><td>${esc(b.libelle || "")}<div class="mono">${esc(b.fichier)}</div></td><td>${etat}</td>
+        const mt = etapeDuModule(b.module);
+        return `<tr><td${mt ? ` class="mt-cel"${teinteModule(b.module)} data-ico="${esc(iconeModule(b.module).trim())}"` : ""}>${esc(libelleModule(b.module))}</td><td>${esc(b.libelle || "")}<div class="mono">${esc(b.fichier)}</div></td><td>${etat}</td>
           <td class="small">${esc(frDate(b.modifie))}${m.modifiePar ? `<br>${esc(m.modifiePar)}` : ""}${m.appVersion ? ` · v${esc(m.appVersion)}` : ""}</td><td>${v}</td>
           <td style="white-space:nowrap">${href ? `<a class="btn small" href="${esc(href)}" target="_blank" rel="noopener">Ouvrir</a>` : ""}
           ${!b.present && b.declaree ? `<button class="small danger" data-act="retirerBase" data-chemin="${esc(b.chemin)}" data-code="${esc(site)}" title="Le fichier n'existe plus (base supprimée ou déplacée) : retirer sa déclaration de ${site ? "werbsmsi.site.json" : "werbsmsi.groupe.json"}">Retirer</button>` : ""}
           ${b.present && !b.declaree ? `<button class="small" data-act="declarer" data-chemin="${esc(b.chemin)}" data-module="${esc(b.module)}" data-code="${esc(site)}" title="Ajouter cette base à ${site ? "werbsmsi.site.json" : "werbsmsi.groupe.json"}">Déclarer</button>` : ""}</td></tr>`;
       }).join("")}</tbody></table></div>`;
   }
+
+  /* ===================================================== dossier d'audit (1.33.0, 📊 Pilotage et audit › Préparer un audit)
+     Profil d'audit (NIS2, hygiène ANSSI), périmètre (groupe, sites) et familles de preuves → un PDF A4 par famille, une synthèse avec la
+     correspondance exigences → preuves et un bordereau (empreintes SHA-256), habillés de l'en-tête et du pied de page du modèle Word choisi
+     (balises {{…}} remplies). Lecture des publications seulement ; le dossier est écrit, après autorisation, dans le dossier choisi par
+     l'utilisateur, hors de l'espace, sur deux niveaux au plus, sans jamais remplacer un fichier existant (charte §5.6). Moteur : audit.js. */
+  const A = window.WerbAudit;
+  const AUD = { profil: "nis2", entite: "ee", perimetre: null, familles: null, ref: "", version: "1.0", date: "", moa: "", destinataire: "",
+    classification: "Diffusion restreinte", modele: null, chargeModele: false, demande: false, travail: false, resultat: null, erreur: "", pieces: {}, annexes: true, format: "zip", mdp: "", mdpPerso: false, mdpVoir: false, saisie: "" };
+  /* Archive chiffrée (1.33.0) : le dossier d'audit est produit en mémoire puis écrit en une seule archive .zip AES-256 (format WinZip AE-1,
+     celui de la sauvegarde de l'espace : 7-Zip, WinZip), sans aucun fichier en clair sur le disque. Mot de passe tiré au hasard (25 caractères
+     sans ambiguïté) ou choisi (12 caractères au moins), gardé en mémoire le temps de la page, jamais écrit : il se transmet à l'auditeur par
+     un autre canal que l'archive. */
+  const AUD_ALPHA = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+  function audMdpTirer() {
+    const u = crypto.getRandomValues(new Uint8Array(64)), c = [];
+    for (const x of u) { if (x < 224 && c.length < 25) c.push(AUD_ALPHA[x % AUD_ALPHA.length]); }   // 224 = 4 × 56 : tirage sans biais
+    return c.join("").replace(/(.{5})(?=.)/g, "$1-");
+  }
+  // Pièces complémentaires (exports des modules, procédures signées, comptes rendus) : gardées en mémoire, copiées dans le dossier de la famille
+  const AUD_PJ_EXT = ["pdf", "docx", "xlsx", "xlsm", "pptx", "odt", "ods", "csv", "txt", "md", "json", "png", "jpg", "jpeg", "vsdx", "zip"];
+  const AUD_PJ_MO = 50, AUD_PJ_TOTAL_MO = 500;
+  const audPieces = code => AUD.pieces[code] || [];
+  const audPiecesTotal = () => Object.values(AUD.pieces).flat().reduce((a, x) => a + x.fichier.size, 0);
+  // Nom rangé : PJ_<nom d'origine normalisé>.<ext>, suffixé -2, -3… en cas de doublon dans la famille
+  function audNomPiece(code, nom) {
+    const i = nom.lastIndexOf("."), ext = i > 0 ? nom.slice(i + 1).toLowerCase() : "", base = `PJ_${A.nomSur(i > 0 ? nom.slice(0, i) : nom, 70)}`;
+    const pris = new Set(audPieces(code).map(x => x.nom.toLowerCase()));
+    let n = `${base}.${ext}`; for (let k = 2; pris.has(n.toLowerCase()); k++) n = `${base}-${k}.${ext}`;
+    return n;
+  }
+  function audAjouterPieces(code, fichiers) {
+    const refus = [];
+    for (const f of fichiers) {
+      const ext = (f.name.split(".").pop() || "").toLowerCase();
+      if (!f.name.includes(".") || !AUD_PJ_EXT.includes(ext)) { refus.push(`${f.name} : type de fichier non admis`); continue; }
+      if (f.size > AUD_PJ_MO * 1048576) { refus.push(`${f.name} : plus de ${AUD_PJ_MO} Mo`); continue; }
+      if (audPiecesTotal() + f.size > AUD_PJ_TOTAL_MO * 1048576) { refus.push(`${f.name} : le dossier dépasserait ${AUD_PJ_TOTAL_MO} Mo de pièces`); continue; }
+      (AUD.pieces[code] = AUD.pieces[code] || []).push({ nom: audNomPiece(code, f.name), origine: f.name, fichier: f });
+    }
+    AUD.erreur = refus.length ? `Pièce(s) refusée(s) — ${refus.join(" ; ")}. Types admis : ${AUD_PJ_EXT.join(", ")}.` : "";
+    return refus;
+  }
+  /* Exports envoyés par les modules (socle 1.19.0, WerbSocle.audit) : le lien « Base ↗ » de la carte des pièces ouvre le module avec
+     ?export=audit&jeton=…&famille=… ; le module renvoie ses exports sur le canal « werbsmsi-audit » avec le même jeton (tiré au hasard à
+     chaque ouverture du portail). Les fichiers passent par les mêmes contrôles qu'un ajout manuel. */
+  const AUD_JETON = [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join("");
+  function audLienExport(href, famille) {
+    const i = href.indexOf("#"), av = i < 0 ? href : href.slice(0, i);
+    return av + (av.includes("?") ? "&" : "?") + `export=audit&jeton=${AUD_JETON}&famille=${encodeURIComponent(famille)}` + (i < 0 ? "" : href.slice(i));
+  }
+  if (typeof BroadcastChannel !== "undefined") {
+    const canal = new BroadcastChannel("werbsmsi-audit");
+    canal.onmessage = e => {
+      const m = e.data || {};
+      if (m.type !== "pieces" || m.jeton !== AUD_JETON || !Array.isArray(m.fichiers)) return;
+      const f = A.FAMILLES.find(x => x.code === m.famille);
+      if (!f) { canal.postMessage({ type: "recu", jeton: m.jeton, n: 0, refus: ["famille inconnue"] }); return; }
+      const produit = String(m.produit || m.module || "module").slice(0, 40), avant = audPieces(f.code).length;
+      const fichiers = m.fichiers.filter(x => x && typeof x.nom === "string" && x.octets instanceof ArrayBuffer).slice(0, 20)
+        .map(x => new File([x.octets], x.nom.replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_").slice(0, 120), { type: String(x.type || "") }));
+      const refus = audAjouterPieces(f.code, fichiers);
+      audPieces(f.code).slice(avant).forEach(pj => { pj.origine = `${produit} : ${pj.origine}`; });
+      const n = audPieces(f.code).length - avant;
+      canal.postMessage({ type: "recu", jeton: m.jeton, n, refus });
+      if (n) toast(`${n} export(s) de ${produit} ajouté(s) aux pièces « ${f.titre} ».`, "ok");
+      if (P.vue === "audit") render();
+    };
+  }
+  const AUD_CLASSES = ["Diffusion restreinte", "Confidentiel", "Usage interne"];
+  const AUD_MODELE = "modeles/Modele_entete.docx";
+  const audAuj = () => new Date().toISOString().slice(0, 10);
+  function audInit() {
+    if (!AUD.date) AUD.date = audAuj();
+    if (!AUD.ref) AUD.ref = `AUD-${AUD.date.slice(0, 4)}-${A.profil(AUD.profil).court}`;
+    if (!AUD.perimetre) AUD.perimetre = new Set(["groupe", ...sitesAccessibles().map(s => s.code)]);
+    if (!AUD.familles) AUD.familles = new Set(A.famillesDuProfil(AUD.profil, AUD.entite));
+  }
+  const audNiveaux = () => ["groupe", ...sitesAccessibles().map(s => s.code)];
+  const audObjets = niv => niv === "groupe" ? ((P.pubGroupe || {}).objets || {}) : (((P.sites[niv] || {}).pub || {}).objets || {});
+  const audLibNiveau = niv => niv === "groupe" ? `Groupe — ${P.groupe.organisation || P.groupe.sigle || ""}` : `Site ${niv} — ${((P.groupe.sites || []).find(s => s.code === niv) || {}).nom || ""}`;
+  // Contenu publié d'une famille à un niveau : nombre d'éléments, dernière mise à jour
+  function audCellule(f, niv) {
+    const cles = f.objets[niv === "groupe" ? "groupe" : "site"] || [], o = audObjets(niv);
+    const l = cles.map(k => ({ k, v: o[k], n: A.compter(o[k]), maj: A.derniereMaj(o[k]) }));
+    return { applicable: cles.length > 0, n: l.reduce((a, x) => a + x.n, 0), maj: l.map(x => x.maj).filter(Boolean).sort().pop() || "", objets: l };
+  }
+  const audAge = maj => maj ? Math.floor((Date.now() - new Date(maj).getTime()) / 864e5) : null;
+  const audSelection = () => A.FAMILLES.filter(f => AUD.familles.has(f.code));
+  const audPerimetre = () => audNiveaux().filter(n => AUD.perimetre.has(n));
+  const audDossier = () => `${AUD.date}_${A.profil(AUD.profil).court}_${A.nomSur(AUD.ref, 40)}`;
+  const audNomFamille = f => `${A.n2c(f.n)}_${f.dossier}`;
+  function audValeurs(titreDoc, refDoc) {
+    return { TITRE: titreDoc, PROJET: `Audit ${A.profil(AUD.profil).libelle}`, REFERENCE: refDoc, VERSION: AUD.version, DATE: frDate(AUD.date), CLASSIFICATION: AUD.classification,
+      ORGANISATION: P.groupe.organisation || "", SITE: audPerimetre().map(n => n === "groupe" ? "Groupe" : n).join(", "), MOA: AUD.moa, PRESTATAIRE: AUD.destinataire, MODULE: "WerbSMSI" };
+  }
+  const audDoc = (titreDoc, refDoc) => A.creer({ titre: titreDoc, gabarit: AUD.modele && AUD.modele.gabarit ? A.preparer(AUD.modele.gabarit) : null, valeurs: audValeurs(titreDoc, refDoc),
+    defaut: { gauche: `${P.groupe.organisation || ""} — ${titreDoc}`, droite: `Réf. ${refDoc} · v${AUD.version} · ${frDate(AUD.date)}` } });
+  const audInfos = refDoc => [["Audit", A.profil(AUD.profil).libelle + (AUD.profil === "nis2" ? ` — entité ${AUD.entite === "ei" ? "importante" : "essentielle"}` : "")], ["Organisation", P.groupe.organisation || ""],
+    ["Référence", refDoc], ["Version", `${AUD.version} du ${frDate(AUD.date)}`], ["Commanditaire", AUD.moa || "—"], ["Destinataire", AUD.destinataire || "—"],
+    ["Périmètre", audPerimetre().map(audLibNiveau).join(" ; ")], ["Classification", AUD.classification], ["Produit par", `${WERB.produit} v${WERB.version}, le ${frDate(new Date().toISOString())}${P.utilisateur ? ` par ${P.utilisateur}` : ""}`]];
+  const audMention = () => `${AUD.classification} : document réservé aux personnes désignées pour cet audit (commanditaire, auditeurs). Ne pas diffuser ni recopier hors de ce cercle ; le ranger avec des droits d'accès restreints.`;
+
+  // PDF d'une famille : pour chaque niveau du périmètre, chaque objet publié en tableau (champs sensibles exclus)
+  function audPdfFamille(f) {
+    const refDoc = `${AUD.ref}-${A.n2c(f.n)}`, d = audDoc(`${A.n2c(f.n)} · ${f.titre}`, refDoc);
+    d.h1(`${A.n2c(f.n)} · ${f.titre}`); d.kv(audInfos(refDoc)); d.alerte(audMention());
+    let vide = true;
+    for (const niv of audPerimetre()) {
+      const c = audCellule(f, niv); if (!c.applicable) continue;
+      d.h2(audLibNiveau(niv));
+      for (const x of c.objets) {
+        if (!x.n) { d.p(`${A.libObjet(x.k)} : rien de publié.`, { f: "I", c: A.couleurs.GRIS }); continue; }
+        vide = false;
+        d.h3(`${A.libObjet(x.k)} — ${x.n} élément(s)${x.maj ? `, mis à jour le ${frDate(x.maj)}` : ""}`);
+        if (Array.isArray(x.v)) {
+          const t = A.tableObjet(x.v);
+          if (t.colonnes.length) d.table(t.colonnes, t.lignes);
+          if (t.omis) d.p(`${t.omis} autre(s) champ(s) non repris ici : voir la base du module (bordereau).`, { s: 8, f: "I", c: A.couleurs.GRIS });
+        } else d.kv(Object.entries(x.v).filter(([k, v]) => !["source", "majLe"].includes(k) && !k.startsWith("_") && typeof v !== "object").slice(0, 30).map(([k, v]) => [A.humain(k), String(v)]));
+      }
+    }
+    if (vide) d.alerte("Aucune donnée publiée pour cette famille sur le périmètre retenu : preuves à fournir par un autre moyen.");
+    return d;
+  }
+  // Synthèse : informations de l'audit, contenu du dossier, correspondance exigences → preuves, points d'attention
+  function audPdfSynthese() {
+    const p = A.profil(AUD.profil), r = A.referentiel(AUD.profil), refDoc = `${AUD.ref}-00`, d = audDoc(`Synthèse du dossier d'audit ${p.court}`, refDoc);
+    d.h1(`Dossier d'audit — ${p.libelle}`); d.kv([...audInfos(refDoc), ["Référentiel", r ? `${r.nom}${r.version ? ` (version ${r.version})` : ""}` : p.libelle]]); d.alerte(audMention());
+    const sel = audSelection(), etat = f => { const n = audPerimetre().map(niv => audCellule(f, niv)).filter(c => c.applicable); return { n: n.reduce((a, c) => a + c.n, 0), maj: n.map(c => c.maj).filter(Boolean).sort().pop() || "" }; };
+    d.h2("1. Contenu du dossier");
+    d.table([{ t: "N°", w: 4 }, { t: "Famille de preuves", w: 26 }, { t: "Fichier", w: 30 }, { t: "Éléments", w: 9 }, { t: "Dernière mise à jour", w: 13 }],
+      sel.map(f => { const e = etat(f), pj = audPieces(f.code).length, ba = AUD.annexes ? (audAnnexes().get(f.code) || []).length : 0;
+        return [A.n2c(f.n), f.titre, `${audNomFamille(f)}/${audNomFamille(f)}.pdf${ba ? ` + détail de ${ba} base(s) (Excel)` : ""}${pj ? ` + ${pj} pièce(s) jointe(s)` : ""}`, String(e.n), e.maj ? frDate(e.maj) : "—"]; }));
+    d.h2("2. Correspondance exigences → preuves");
+    d.p(p.parRubrique ? "Une ligne par rubrique du référentiel (identifiants des exigences rappelés). Preuve jointe : au moins une famille de preuves retenue porte des données publiées, le détail d'une base ou une pièce jointe." : "Une ligne par mesure. Preuve jointe : au moins une famille de preuves retenue porte des données publiées, le détail d'une base ou une pièce jointe.", { s: 8.5, c: A.couleurs.GRIS });
+    const lignes = A.correspondance(AUD.profil, AUD.entite), annexes = AUD.annexes ? audAnnexes() : new Map(), nbA = c => (annexes.get(c) || []).length, dispo = new Set(sel.filter(f => etat(f).n > 0 || audPieces(f.code).length || nbA(f.code)).map(f => f.code));
+    const titreF = c => (A.FAMILLES.find(f => f.code === c) || {}).n;
+    let groupe = null, bloc = [];
+    const vider = () => { if (bloc.length) d.table([{ t: p.parRubrique ? "Rubrique" : "Mesure", w: 30 }, { t: "Exigences", w: 18 }, { t: "Familles de preuves", w: 16 }, { t: "État", w: 12 }], bloc); bloc = []; };
+    let aFournir = 0;
+    for (const l of lignes) {
+      if (l.groupe !== groupe) { vider(); groupe = l.groupe; d.h3(groupe); }
+      const jointes = l.familles.filter(c => dispo.has(c)), ok = jointes.length > 0; if (!ok) aFournir++;
+      bloc.push([p.parRubrique ? l.titre : `${l.cle} · ${l.titre}`, l.ids.join(", "), l.familles.length ? l.familles.map(c => A.n2c(titreF(c))).join(", ") : "—",
+        [A.m(ok ? "Preuve jointe" : "À fournir", "B", 8, ok ? [0.1, 0.45, 0.2] : A.couleurs.ROUGE)]]);
+    }
+    vider();
+    d.h2("3. Points d'attention");
+    const pts = [];
+    if (aFournir) pts.push(`${aFournir} ${p.parRubrique ? "rubrique(s)" : "mesure(s)"} sans preuve jointe : à documenter par l'entité (procédure, compte rendu, capture…).`);
+    sel.forEach(f => { const e = etat(f); if (!e.n && !audPieces(f.code).length && !nbA(f.code)) pts.push(`${f.titre} : aucune donnée publiée sur le périmètre, aucune pièce jointe.`); else if (!e.n) pts.push(`${f.titre} : aucune donnée publiée ; preuves apportées par le détail des bases ou les pièces jointes.`); else if (audAge(e.maj) > GRC_FRAIS) pts.push(`${f.titre} : dernière mise à jour le ${frDate(e.maj)}, plus de ${GRC_FRAIS} jours — à actualiser avant l'audit.`); });
+    const nonLus = (P.groupe.sites || []).filter(s => !(P.sites[s.code] || {}).accessible); if (nonLus.length) pts.push(`Sites non lus (droits du dossier) : ${nonLus.map(s => s.code).join(", ")}.`);
+    if (!pts.length) pts.push("Aucun point d'attention.");
+    pts.forEach(t => d.p(`• ${t}`));
+    d.p("Les tableaux reprennent les données publiées par les modules (publications de l'espace) ; les champs sensibles (mots de passe, empreintes, jetons) ne sont jamais repris. Le détail reste dans les bases des modules, listées dans le bordereau.", { s: 8, f: "I", c: A.couleurs.GRIS });
+    return d;
+  }
+  // Bases des modules qui publient les objets d'une famille, sur le périmètre : pièces détaillées à exporter depuis chaque module
+  function audAnnexes() {
+    const sel = audSelection().map(f => f.code), out = new Map(sel.map(c => [c, []]));
+    for (const niv of audPerimetre()) {
+      const bases = niv === "groupe" ? (P.basesGroupe || []) : ((P.sites[niv] || {}).bases || []);
+      for (const b of bases.filter(x => x.present)) {
+        const m = moduleParId(b.module); if (!m) continue;
+        const pub = ((m.manifeste && m.manifeste.echanges) || {}).publie || [];
+        const cands = [A.FAMILLE_MODULE[m.id], ...A.FAMILLES.filter(f => ["groupe", "site"].some(n => (f.objets[n] || []).some(o => pub.includes(`${n}:${o}`)))).map(f => f.code)].filter(Boolean);
+        const fam = cands.find(c => sel.includes(c)); if (!fam) continue;
+        out.get(fam).push({ niv, b, id: m.id, module: libelleModule(m.id), chemin: b.chemin, modifie: b.modifie });
+      }
+    }
+    return out;
+  }
+  const audNomAnnexe = (x, pris) => { const stem = x.chemin.split("/").pop().replace(/\.[a-z0-9]+\.json$/i, "").replace(/\.json$/i, "");
+    const base = `PJ_Base_${A.nomSur(stem, 60)}`; let n = `${base}.xlsx`; for (let k = 2; pris.has(n.toLowerCase()); k++) n = `${base}-${k}.xlsx`; pris.add(n.toLowerCase()); return n; };
+  // Classeur Excel du détail d'une base : feuille « Informations », puis une feuille par tableau ou rubrique de la base
+  async function audClasseurBase(x) {
+    const j = await E.lire(x.chemin);
+    if (!j) throw new Error(`${x.chemin} : base illisible (droits du dossier)`);
+    const fs = A.feuillesBase(j), T = v => ({ v, s: WerbXlsx.STYLE.titre }), noms = new Set(["informations"]);
+    const nomF = n => { const b = n.replace(/[[\]:*?/\\]/g, " ").slice(0, 31); let r = b, k = 2; while (noms.has(r.toLowerCase())) r = b.slice(0, 27) + " " + k++; noms.add(r.toLowerCase()); return r; };
+    const meta = j.meta || {};
+    const info = { nom: "Informations", largeurs: [30, 80], lignes: [[T("Rubrique"), T("Valeur")], ["Module", `${x.module}${meta.appVersion ? " " + meta.appVersion : ""}`], ["Niveau", x.niv === "groupe" ? "Groupe" : `Site ${x.niv}`],
+      ["Base", x.chemin], ["Modifiée le", meta.modifieLe ? frDate(meta.modifieLe) : x.modifie ? frDate(x.modifie) : ""], ["Modifiée par", meta.modifiePar || ""], ["Dossier d'audit", `${AUD.ref} — ${AUD.classification}`],
+      ["Extrait le", frDate(new Date().toISOString())], ["Extrait par", `${WERB.produit} v${WERB.version}${P.utilisateur ? ` (${P.utilisateur})` : ""}`],
+      ["Non repris", "journal, verrou, comptes, modèles et fichiers embarqués, champs sensibles (mots de passe, empreintes, jetons)"], [], [T("Feuille"), T("Lignes")]] };
+    const feuilles = fs.map(f => { const nom = nomF(f.nom); info.lignes.push([nom, String(f.lignes.length) + (f.tronque ? ` (sur ${f.tronque})` : "")]);
+      return { nom, largeurs: f.colonnes.map(c => f.type === "champs" ? (c === "Champ" ? 32 : 80) : Math.min(50, Math.max(12, String(c).length + 4))), lignes: [f.colonnes.map(T), ...f.lignes.map(l => l.map(v => typeof v === "string" ? WerbXlsx.date(v) : v))] }; });
+    return WerbXlsx.classeur([info, ...feuilles], { titre: `${x.module} — ${x.chemin}`, signature: WERB.ligne });
+  }
+
+  function audBases(f) {
+    const out = [];
+    for (const niv of audPerimetre()) {
+      const pre = niv === "groupe" ? "groupe" : "site", objs = (f.objets[pre] || []).map(k => `${pre}:${k}`);
+      const mods = REG.modules.filter(m => m.manifeste && ((m.manifeste.echanges || {}).publie || []).some(o => objs.includes(o))).map(m => m.id);
+      const bases = niv === "groupe" ? (P.basesGroupe || []) : ((P.sites[niv] || {}).bases || []);
+      bases.filter(b => b.present && mods.includes(b.module)).forEach(b => out.push({ niv, b, id: b.module, module: libelleModule(b.module), chemin: b.chemin, modifie: b.modifie }));
+    }
+    return out;
+  }
+  function audPdfBordereau(produits) {
+    const refDoc = `${AUD.ref}-BOR`, d = audDoc("Bordereau des pièces du dossier d'audit", refDoc);
+    d.h1("Bordereau des pièces"); d.kv(audInfos(refDoc)); d.alerte(audMention());
+    d.h2("1. Pièces du dossier");
+    d.p("Empreinte SHA-256 de chaque fichier, pour vérifier qu'il n'a pas été modifié après la production du dossier (Get-FileHash sous Windows). Origine : produit par le portail, détail d'une base de l'espace (classeur Excel extrait par le portail), ou pièce jointe (nom du fichier d'origine).", { s: 8.5, c: A.couleurs.GRIS });
+    d.table([{ t: "Fichier", w: 28 }, { t: "Origine", w: 16 }, { t: "Pages", w: 5 }, { t: "Taille", w: 7 }, { t: "SHA-256", w: 44 }], produits.map(x => [x.chemin, x.base ? `Détail de la base : ${x.origine.replace(/^Base /, "")}` : x.origine ? `Pièce jointe : ${x.origine}` : "Portail", x.pages ? String(x.pages) : "—", taille(x.taille), x.sha]), { z: 7.5 });
+    d.h2("2. Bases des modules sur le périmètre");
+    d.p(AUD.annexes ? "Le détail de chacune de ces bases est joint en classeur Excel (PJ_Base_…) dans le dossier de sa famille ; les rapports Word ou PDF des modules s'ajoutent depuis le module." : "Le détail des preuves reste dans ces bases : exports à produire depuis chaque module (rapport PDF, classeur Excel) et à joindre à la famille s'ils ne le sont pas déjà.", { s: 8.5, c: A.couleurs.GRIS });
+    const rangs = audSelection().flatMap(f => audBases(f).map(b => [`${A.n2c(f.n)} · ${f.titre}`, b.niv === "groupe" ? "Groupe" : b.niv, b.module, b.chemin, b.modifie ? frDate(b.modifie) : "—"]));
+    if (rangs.length) d.table([{ t: "Famille", w: 22 }, { t: "Niveau", w: 8 }, { t: "Module", w: 14 }, { t: "Base", w: 34 }, { t: "Modifiée le", w: 12 }], rangs, { z: 7.5 });
+    else d.p("Aucune base de module présente sur le périmètre.", { f: "I", c: A.couleurs.GRIS });
+    return d;
+  }
+  // Plan du dossier : [{ dossier, nom, doc }] (niveau 1 : dossier de l'audit ; niveau 2 : 00_Synthese et un dossier par famille)
+  function audPlan() {
+    const plan = audSelection().map(f => ({ famille: f.code, dossier: audNomFamille(f), nom: `${audNomFamille(f)}.pdf`, faire: () => audPdfFamille(f) }));
+    return [{ dossier: "00_Synthese", nom: "00_Synthese_et_correspondance.pdf", faire: audPdfSynthese }, ...plan];
+  }
+  async function audProduire(ecrire) {
+    const produits = [], annexes = audAnnexes();
+    for (const x of audPlan()) {
+      const doc = x.faire(), blob = doc.blob(), u = new Uint8Array(await blob.arrayBuffer());
+      await ecrire(x.dossier, x.nom, blob);
+      produits.push({ chemin: `${x.dossier}/${x.nom}`, pages: doc.pages, taille: blob.size, sha: await WerbSocle.sha256(u) });
+      for (const pj of x.famille ? audPieces(x.famille) : []) {
+        const o = new Uint8Array(await pj.fichier.arrayBuffer());
+        await ecrire(x.dossier, pj.nom, new Blob([o]));
+        produits.push({ chemin: `${x.dossier}/${pj.nom}`, origine: pj.origine, pages: 0, taille: o.length, sha: await WerbSocle.sha256(o) });
+      }
+      if (AUD.annexes && x.famille) {
+        const pris = new Set(audPieces(x.famille).map(pj => pj.nom.toLowerCase()));
+        for (const b of annexes.get(x.famille) || []) {
+          const nom = audNomAnnexe(b, pris), blob = await audClasseurBase(b), o = new Uint8Array(await blob.arrayBuffer());
+          await ecrire(x.dossier, nom, blob);
+          produits.push({ chemin: `${x.dossier}/${nom}`, origine: `Base ${b.chemin}`, base: true, pages: 0, taille: o.length, sha: await WerbSocle.sha256(o) });
+        }
+      }
+    }
+    const bor = audPdfBordereau(produits), bb = bor.blob();
+    await ecrire("00_Synthese", "00_Bordereau.pdf", bb);
+    produits.push({ chemin: "00_Synthese/00_Bordereau.pdf", pages: bor.pages, taille: bb.size, sha: await WerbSocle.sha256(new Uint8Array(await bb.arrayBuffer())) });
+    return produits;
+  }
+  const audExiste = async (d, nom, dossier) => { try { await (dossier ? d.getDirectoryHandle(nom) : d.getFileHandle(nom)); return true; } catch (e) { if (e.name === "NotFoundError" || e.name === "TypeMismatchError") return e.name === "TypeMismatchError"; throw e; } };
+  async function audModeleCharger(fichier, source) {
+    AUD.chargeModele = true; AUD.erreur = "";
+    try {
+      if (fichier.size > 8 * 1024 * 1024) throw new Error("modèle trop volumineux (8 Mo maximum)");
+      AUD.modele = { source, nom: fichier.name, gabarit: await A.lireModele(await fichier.arrayBuffer()) };
+    } catch (e) { AUD.modele = { source, nom: fichier.name, gabarit: null, erreur: e.message }; }
+    finally { AUD.chargeModele = false; }
+  }
+  async function audModeleEspace() {
+    const f = await E.fichier(AUD_MODELE).catch(() => null);
+    if (f) await audModeleCharger(f, "espace"); else AUD.modele = { source: "aucun", nom: "", gabarit: null };
+    render();
+  }
+
+
+  /* Aide en fenêtre (❓ Aide de la page) : les étapes, ce que chaque module doit avoir publié, les exports envoyés par les modules */
+  const AUD_EXPORTS = { werbnis2: "grille d'audit, base complète", werbebios: "rapport Word, analyse complète", werbgouvernance: "PSSI, charte, politiques approuvées, base complète",
+    werbexploitation: "registres, fiches réflexes, de sauvegarde et de dépannage", werbmap: "inventaires, fiches des SI, rapport des échanges" };
+  function audAideFenetre() {
+    if ($("#aud-aide")) return;
+    const pub = f => { const objs = ["groupe", "site"].flatMap(n => (f.objets[n] || []).map(o => `${n}:${o}`));
+      return REG.modules.filter(m => m.manifeste && ((m.manifeste.echanges || {}).publie || []).some(o => objs.includes(o))).map(m => m.manifeste.produit); };
+    const lignes = A.FAMILLES.map(f => { const mods = [...new Set(pub(f))];
+      return `<tr><td>${A.n2c(f.n)}</td><td>${esc(f.titre)}</td><td>${mods.length ? mods.map(x => `<b>${esc(x)}</b>`).join(", ") : `<span class="muted">portail (sources publiques) ou pièces jointes</span>`}</td></tr>`; }).join("");
+    const exp = Object.entries(AUD_EXPORTS).map(([id, l]) => { const m = moduleParId(id); return m && m.manifeste ? `<tr><td><b>${esc(m.manifeste.produit)}</b></td><td>${esc(l)}</td></tr>` : ""; }).join("");
+    const guide = WerbGuides.entrees().find(([, l]) => /audit/i.test(l));
+    const v = document.createElement("div"); v.id = "aud-aide"; v.className = "fen-back";
+    v.innerHTML = `<div class="fen aud-aide" role="dialog" aria-modal="true" aria-labelledby="aud-aide-titre" tabindex="-1"><h2 id="aud-aide-titre">❓ Préparer un audit — mode d'emploi</h2>
+      <h3>Les étapes de la page</h3>
+      <ol>
+        <li><b>Profil et en-tête</b> : NIS2 ou hygiène ANSSI ; référence, version, date, commanditaire, destinataire et classification remplissent les balises <code>{{…}}</code> du modèle Word du groupe (<code>${esc(AUD_MODELE)}</code>), repris en en-tête et pied de chaque page.</li>
+        <li><b>Périmètre et familles</b> : cochez le groupe, les sites et les familles de preuves. Chaque case montre ce qui est <b>publié</b> : nombre d'éléments, date, « à jour », « ${GRC_FRAIS} j » ou « rien de publié ».</li>
+        <li><b>Détail des bases et pièces</b> : le portail joint <b>automatiquement</b> le détail de chaque base du périmètre (un classeur Excel par base, lu dans l'espace, sans ouvrir les modules) ; ajoutez vos fichiers (procédure signée, compte rendu, capture). Facultatif : les rapports Word ou PDF des modules, depuis la partie repliée.</li>
+        <li><b>Produire le dossier</b> : en <b>archive chiffrée</b> (.zip AES-256, recommandé : mot de passe tiré au hasard, à donner à l'auditeur par un autre canal que l'archive) ou en dossier en clair. Après votre autorisation, le portail écrit, hors de l'espace, un dossier daté — <code>00_Synthese</code> (synthèse et correspondance exigences → preuves, bordereau avec empreintes) et un dossier par famille (PDF de la famille et pièces <code>PJ_…</code>). Rien n'est jamais remplacé.</li>
+      </ol>
+      <h3>Pourquoi publier depuis les modules ?</h3>
+      <p>Les PDF de famille reprennent les <b>publications</b> de l'espace, pas les bases : un module qui n'a pas publié, ou publié il y a longtemps, laisse sa famille vide ou ancienne. Avant l'audit, ouvrez chaque module concerné sur la base du groupe ou du site et utilisez <b>Intégration WerbSMSI › Publier</b> (ou le bouton de publication du module), puis revenez ici : la case passe à « à jour » une fois l'espace relu (rouvrir l'espace ou recharger la page).</p>
+      <div class="tablewrap"><table class="t"><thead><tr><th>N°</th><th>Famille de preuves</th><th>Modules qui la publient</th></tr></thead><tbody>${lignes}</tbody></table></div>
+      <h3>Facultatif : rapports mis en forme des modules</h3>
+      <p class="small">Le détail des bases suffit pour un audit. Pour joindre aussi un rapport mis en forme, ouvrez la partie repliée de l'étape 3 : depuis le bouton ↗ d'une base, ces modules affichent l'encadré <b>📎 Dossier d'audit</b> : cochez les exports, puis <b>Envoyer au portail</b>. Laissez cette page ouverte pendant l'envoi. Pour les autres modules, exportez depuis le module puis <b>Ajouter…</b>.</p>
+      <div class="tablewrap"><table class="t"><thead><tr><th>Module</th><th>Exports envoyés</th></tr></thead><tbody>${exp}</tbody></table></div>
+      <p class="small muted">Le dossier contient des données en ${esc(AUD.classification.toLowerCase())} : rangez-le dans un dossier aux droits limités au commanditaire et aux auditeurs.</p>
+      <div class="fen-a">${guide ? `<button data-act="audAideGuide" data-g="${esc(guide[0])}">📖 Guide complet</button>` : ""}<span class="spacer"></span><button class="primary" data-act="audAideFermer">Fermer</button></div></div>`;
+    v.addEventListener("keydown", e => { if (e.key === "Escape") v.remove(); });
+    v.addEventListener("click", e => { if (e.target === v) v.remove(); });
+    document.body.appendChild(v); v.querySelector(".fen").focus();
+  }
+
+  VUES.audit = () => {
+    if (!P.groupe) return `<h1>🗂️ Préparer un audit</h1><div class="infobox">Ouvrez l'espace WerbSMSI du groupe pour préparer un dossier d'audit.</div>`;
+    audInit();
+    if (!AUD.modele && !AUD.chargeModele) { AUD.chargeModele = true; setTimeout(audModeleEspace, 0); }
+    const p = A.profil(AUD.profil), niveaux = audNiveaux(), recommandees = new Set(A.famillesDuProfil(AUD.profil, AUD.entite));
+    const champ = (id, lib, val, aide = "", type = "text") => `<label class="aud-champ"><span class="small muted">${esc(lib)}</span><input type="${type}" data-aud="${id}" value="${esc(val)}"${aide ? ` placeholder="${esc(aide)}"` : ""}></label>`;
+    const choix = (id, lib, val, opts) => `<label class="aud-champ"><span class="small muted">${esc(lib)}</span><select data-aud="${id}">${opts.map(([v, t]) => `<option value="${esc(v)}"${v === val ? " selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
+    const mo = AUD.modele, g = mo && mo.gabarit;
+    const etatModele = AUD.chargeModele ? `<span class="small muted">Lecture du modèle…</span>`
+      : g ? `${badge("modèle lu", "b-ok")} <b>${esc(mo.nom)}</b>${mo.source === "espace" ? ` <span class="small muted">(${esc(AUD_MODELE)})</span>` : ""}<br><span class="small">Balises trouvées : ${g.balises.length ? g.balises.map(b => `<code>{{${esc(b)}}}</code>`).join(" ") : "aucune"}${g.balises.includes("CLASSIFICATION") ? "" : ` — <b>{{CLASSIFICATION}} absente : la mention « ${esc(AUD.classification)} » sera ajoutée au pied de page</b>`}</span>`
+      : mo && mo.erreur ? `${badge("modèle illisible", "b-ko")} ${esc(mo.nom)} : ${esc(mo.erreur)}`
+      : `${badge("sans modèle", "b-warn")} <span class="small">Aucun modèle Word : en-tête simple (organisation, titre, référence). Le modèle commun du groupe se range dans <code>${esc(AUD_MODELE)}</code>.</span>`;
+    const val = audValeurs("<titre du document>", `${AUD.ref}-NN`);
+    const cellule = (f, niv) => {
+      const c = audCellule(f, niv); if (!c.applicable) return `<td class="small muted">—</td>`;
+      const age = audAge(c.maj), dans = AUD.perimetre.has(niv) && AUD.familles.has(f.code);
+      const b = !c.n ? badge("rien de publié", "b-ko") : age !== null && age > GRC_FRAIS ? badge(`${age} j`, "b-warn") : badge("à jour", "b-ok");
+      return `<td class="small${dans ? "" : " muted"}" data-aud-cel="${esc(f.code)}|${esc(niv)}">${c.n} élément(s)<br>${c.maj ? esc(frDate(c.maj)) + " " : ""}${b}</td>`;
+    };
+    const plan = audPlan(), dossier = audDossier();
+    const annexes = AUD.annexes ? audAnnexes() : new Map(), nbA = c => (annexes.get(c) || []).length;
+    const nbPj = plan.reduce((a, x) => a + (x.famille ? audPieces(x.famille).length + nbA(x.famille) : 0), 0);
+    const arbo = [`📁 <dossier choisi>/`, `  📁 ${dossier}/`, ...plan.flatMap(x => [`    📁 ${x.dossier}/`, `      📄 ${x.nom}`, ...(x.famille ? audPieces(x.famille).map(pj => `      📎 ${pj.nom}`) : []), ...(x.famille && nbA(x.famille) ? [`      📊 PJ_Base_… (${nbA(x.famille)} classeur(s) Excel)`] : [])]).concat([`      📄 00_Bordereau.pdf  (dans 00_Synthese)`])];
+    let h = `<div class="row aud-tete"><h1>🗂️ Préparer un audit</h1><button class="primary aud-aide-btn" data-act="audAide" title="Les étapes de la page et ce que les modules doivent avoir publié" aria-haspopup="dialog">❓ Aide : étapes et publications</button></div><p class="sub">Dossier de preuves pour un audit ${esc("NIS2")} ou d'hygiène ANSSI : un PDF A4 par famille de preuves, une synthèse avec la correspondance exigences → preuves et un bordereau, habillés de l'en-tête de votre modèle Word. Le portail lit les publications des modules ; il écrit le dossier, après votre autorisation, dans le dossier que vous choisissez, hors de l'espace.</p>`;
+    h += `<div class="card" data-aud-profil>${titre("🎯", "1. Profil d'audit et en-tête des documents", "violet")}
+      <div class="aud-grille">${choix("profil", "Profil d'audit", AUD.profil, A.PROFILS.map(x => [x.id, x.libelle]))}
+        ${AUD.profil === "nis2" ? choix("entite", "Entité NIS2", AUD.entite, [["ee", "Entité essentielle"], ["ei", "Entité importante"]]) : ""}
+        ${champ("ref", "Référence de l'audit ({{REFERENCE}})", AUD.ref)}${champ("version", "Version ({{VERSION}})", AUD.version)}${champ("date", "Date ({{DATE}})", AUD.date, "", "date")}
+        ${champ("moa", "Commanditaire ({{MOA}})", AUD.moa, "ex. Direction générale")}${champ("destinataire", "Destinataire / auditeur ({{PRESTATAIRE}})", AUD.destinataire, "ex. Cabinet d'audit")}
+        ${choix("classification", "Classification ({{CLASSIFICATION}})", AUD.classification, AUD_CLASSES.map(x => [x, x]))}</div>
+      <h3>Modèle de document</h3><p class="small muted">L'en-tête et le pied de page du modèle Word (texte, tableau, logo, numéros de page) sont repris sur chaque page ; les balises <code>{{TITRE}}</code>, <code>{{REFERENCE}}</code>, <code>{{CLASSIFICATION}}</code>… sont remplies avec les valeurs ci-dessus.</p>
+      <div class="row"><button data-act="audModeleEspace"${AUD.chargeModele ? " disabled" : ""}>Modèle du groupe</button><label class="btn">Autre modèle Word…<input type="file" id="audModeleFichier" accept=".docx,.dotx" hidden></label><button data-act="audSansModele">Sans modèle</button></div>
+      <p data-aud-modele>${etatModele}</p>
+      <details><summary class="small">Valeurs des balises</summary><div class="tablewrap"><table class="t"><tbody>${Object.entries(val).map(([k, v]) => `<tr><td><code>{{${esc(k)}}}</code></td><td>${esc(v)}</td></tr>`).join("")}</tbody></table></div></details></div>`;
+    h += `<div class="card" data-aud-familles>${titre("🧩", "2. Périmètre et familles de preuves", "bleu")}
+      <div class="row">${niveaux.map(n => `<label class="aud-per"><input type="checkbox" data-aud-per="${esc(n)}"${AUD.perimetre.has(n) ? " checked" : ""}> ${n === "groupe" ? "🏢 Groupe" : "📍 " + esc(n)}</label>`).join("")}
+        <span class="spacer"></span><button class="small" data-act="audFamilles" data-p="profil">Familles du profil</button><button class="small" data-act="audFamilles" data-p="tout">Tout</button><button class="small" data-act="audFamilles" data-p="aucune">Aucune</button></div>
+      <div class="tablewrap"><table class="t aud-t"><thead><tr><th></th><th>N°</th><th>Famille de preuves</th><th>${esc(p.court)}</th>${niveaux.map(n => `<th>${n === "groupe" ? "Groupe" : esc(n)}</th>`).join("")}</tr></thead><tbody>
+      ${A.FAMILLES.map(f => `<tr data-aud-famille="${esc(f.code)}"><td><input type="checkbox" data-aud-fam="${esc(f.code)}"${AUD.familles.has(f.code) ? " checked" : ""} aria-label="${esc(f.titre)}"></td><td>${A.n2c(f.n)}</td><td><b>${esc(f.titre)}</b><br><span class="small muted">${esc([...f.objets.groupe, ...f.objets.site].filter((x, i, t) => t.indexOf(x) === i).map(A.libObjet).join(", "))}</span></td>
+        <td>${recommandees.has(f.code) ? badge("utile", "b-ok") : `<span class="small muted">—</span>`}</td>${niveaux.map(n => cellule(f, n)).join("")}</tr>`).join("")}</tbody></table></div>
+      <p class="small muted">« ${GRC_FRAIS} j » : dernière mise à jour publiée il y a plus de ${GRC_FRAIS} jours. Les tableaux du PDF reprennent les données publiées ; les champs sensibles (mots de passe, empreintes, jetons) ne sont jamais repris.</p></div>`;
+    const pret = AUD.familles.size > 0 && AUD.perimetre.size > 0;
+    const lienB = (x, fam) => { const m = moduleParId(x.id), l = m ? lienBase(m, x.b, x.niv === "groupe" ? "" : x.niv) : null, href = l ? audLienExport(l, fam) : null;
+      return href ? `<a class="btn small" href="${esc(href)}" target="_blank" rel="noopener" data-aud-base="${esc(x.chemin)}" title="${esc(`Ouvrir ${x.module} sur ${x.chemin} : ses exports d'audit s'envoient au portail en un clic`)}">${esc(x.module)} · ${esc(x.niv === "groupe" ? "Groupe" : x.niv)} ↗</a>` : `<span class="small muted">${esc(x.module)} · ${esc(x.niv)}</span>`; };
+    const puce = x => `<span class="chip" data-aud-annexe="${esc(x.chemin)}" title="${esc(x.chemin)}">📊 ${esc(x.module)} · ${esc(x.niv === "groupe" ? "Groupe" : x.niv)}</span>`;
+    h += `<div class="card" data-aud-pj>${titre("📎", "3. Détail des bases et pièces complémentaires", "vert")}
+      <label class="aud-auto"><input type="checkbox" id="audAnnexes"${AUD.annexes ? " checked" : ""}> <b>Joindre automatiquement le détail des bases</b> du périmètre — un classeur Excel par base (une feuille par tableau), lu directement dans l'espace, sans ouvrir les modules.</label>
+      <p class="small muted">Chaque base est rangée une seule fois, dans la famille de son module. Journal, verrou, comptes, fichiers embarqués et champs sensibles (mots de passe, empreintes, jetons) ne sont jamais repris. Ajoutez aussi vos propres pièces — procédure signée, compte rendu, capture (${esc(AUD_PJ_EXT.join(", "))} ; ${AUD_PJ_MO} Mo par fichier, ${AUD_PJ_TOTAL_MO} Mo en tout). Tout est inscrit au bordereau avec son empreinte et compte comme preuve dans la synthèse.</p>
+      ${audSelection().length ? `<div class="tablewrap"><table class="t aud-t"><thead><tr><th>N°</th><th>Famille</th><th>Détail joint automatiquement</th><th>Pièces jointes</th><th></th></tr></thead><tbody>
+      ${audSelection().map(f => `<tr data-aud-pj-famille="${esc(f.code)}"><td>${A.n2c(f.n)}</td><td><b>${esc(f.titre)}</b></td><td>${AUD.annexes ? ((annexes.get(f.code) || []).map(puce).join(" ") || `<span class="small muted">aucune base</span>`) : `<span class="small muted">désactivé</span>`}</td>
+        <td>${audPieces(f.code).map((pj, i) => `<div class="small" data-aud-piece="${esc(pj.nom)}">📎 ${esc(pj.nom)} <span class="muted">(${esc(taille(pj.fichier.size))}${pj.nom.slice(3) !== pj.origine ? ` · ${esc(pj.origine)}` : ""})</span> <button class="small" data-act="audRetirerPiece" data-f="${esc(f.code)}" data-i="${i}" title="Retirer cette pièce" aria-label="Retirer ${esc(pj.nom)}">✕</button></div>`).join("") || `<span class="small muted">—</span>`}</td>
+        <td><label class="btn small">Ajouter…<input type="file" multiple hidden data-aud-pieces="${esc(f.code)}" accept="${esc(AUD_PJ_EXT.map(x => "." + x).join(","))}"></label></td></tr>`).join("")}</tbody></table></div>
+      <details class="aud-modules"><summary>Facultatif : joindre aussi les rapports mis en forme des modules (Word, PDF)</summary>
+        <p class="small muted">Le bouton d'une base ouvre le module ; WerbNIS2, WerbEBIOS, WerbGouvernance, WerbExploitation et WerbMap affichent alors l'encadré <b>📎 Dossier d'audit</b> qui renvoie leurs rapports ici en un clic. Pour les autres modules, exportez puis <b>Ajouter…</b>.</p>
+        <div class="tablewrap"><table class="t aud-t"><tbody>${audSelection().map(f => `<tr data-aud-mod-famille="${esc(f.code)}"><td>${A.n2c(f.n)}</td><td>${esc(f.titre)}</td><td><div class="row">${audBases(f).map(x => lienB(x, f.code)).join("") || `<span class="small muted">aucune base</span>`}</div></td></tr>`).join("")}</tbody></table></div></details>` : `<p class="small muted">Retenez au moins une famille de preuves.</p>`}</div>`;
+    if (AUD.format === "zip" && !AUD.mdp && !AUD.mdpPerso) AUD.mdp = audMdpTirer();
+    const zip = AUD.format === "zip", arboZ = zip ? [`📁 <dossier choisi>/`, `  🔒 ${dossier}.zip  (AES-256, mot de passe)`, ...arbo.slice(1).map(l => "    " + l)] : arbo;
+    const mdpOk = !zip || (AUD.mdp && AUD.mdp.length >= MDP_MIN);
+    const blocMdp = !zip ? "" : `<div class="aud-mdp" data-aud-mdp>
+        <div class="small muted">Mot de passe de l'archive — à transmettre à l'auditeur <b>par un autre canal</b> que l'archive (téléphone, SMS, remise en main propre), jamais dans le même courriel. Il n'est enregistré nulle part : notez-le avant de quitter la page.</div>
+        ${AUD.mdpPerso ? `<div class="row"><input type="password" id="audMdpSaisie" placeholder="${MDP_MIN} caractères au moins" autocomplete="new-password" spellcheck="false" value="${esc(AUD.saisie)}"><button class="small" data-act="audMdpValider">Utiliser ce mot de passe</button><button class="small" data-act="audMdpTirage">Revenir au mot de passe tiré au hasard</button></div>
+          ${AUD.mdp ? `<div class="small">${badge("mot de passe choisi enregistré pour cette page", "b-ok")}</div>` : ""}`
+        : `<div class="row"><code class="aud-mdp-val" data-aud-mdp-val>${esc(AUD.mdpVoir ? AUD.mdp : AUD.mdp.replace(/[^-]/g, "•"))}</code><button class="small" data-act="audMdpVoir">${AUD.mdpVoir ? "Masquer" : "Afficher"}</button><button class="small" data-act="audMdpCopier">Copier</button><button class="small" data-act="audMdpTirage">Nouveau tirage</button><button class="small" data-act="audMdpPerso">Choisir le mien</button></div>`}</div>`;
+    h += `<div class="card" data-aud-produire>${titre("🖨️", "4. Produire le dossier", "orange")}
+      <div class="row aud-format"><label><input type="radio" name="audFormat" value="zip"${zip ? " checked" : ""}> 🔒 <b>Archive chiffrée</b> (.zip AES-256 protégé par mot de passe, recommandé : aucun fichier en clair sur le disque)</label>
+        <label><input type="radio" name="audFormat" value="dossier"${zip ? "" : " checked"}> 📁 Dossier en clair</label></div>
+      ${blocMdp}
+      <pre class="aud-arbo">${esc(arboZ.join("\n"))}</pre>
+      ${AUD.demande ? `<div class="warnbox" data-aud-autorisation><b>Autorisation d'écriture</b><br>Le portail va écrire dans le dossier que vous allez choisir : ${zip ? `une seule archive chiffrée <code>${esc(dossier)}.zip</code> (suffixée si elle existe déjà) contenant` : `il y crée le dossier <code>${esc(dossier)}</code> (suffixé s'il existe déjà), puis`} ${plan.length + 1} fichier(s) PDF${nbPj ? ` et ${nbPj} pièce(s) (détail des bases, pièces jointes)` : ""} dans ${plan.length} sous-dossier(s). Aucun fichier existant n'est remplacé ; rien n'est écrit dans l'espace WerbSMSI.<br>Le dossier contient des données en <b>${esc(AUD.classification.toLowerCase())}</b> : choisissez un emplacement aux droits restreints.
+        <div class="row" style="margin-top:8px"><button class="primary" data-act="audEcrire">J'autorise l'écriture et je choisis le dossier…</button><button data-act="audAnnuler">Annuler</button></div></div>`
+        : `<div class="row"><button class="primary" data-act="audDemander"${pret && mdpOk && !AUD.travail ? "" : " disabled"}>Choisir le dossier cible…</button><button data-act="audApercu"${pret && !AUD.travail ? "" : " disabled"}>Aperçu de la synthèse (téléchargement)</button>${AUD.travail ? `<span class="small muted">Production en cours…</span>` : ""}</div>`}
+      ${AUD.erreur ? `<div class="warnbox">${esc(AUD.erreur)}</div>` : ""}
+      ${AUD.resultat && AUD.resultat.archive ? `<div class="infobox" data-aud-archive><b>🔒 Archive chiffrée écrite : ${esc(AUD.resultat.dossier)}</b> (${esc(taille(AUD.resultat.archive.taille))}, ${AUD.resultat.produits.length} fichiers)
+        <p class="small">À transmettre à l'auditeur : l'archive (clé USB chiffrée, partage sécurisé, courriel) et, <b>par un autre canal</b>, le mot de passe. Elle s'ouvre avec 7-Zip ou WinZip (AES-256) ; les noms des fichiers restent visibles, pas leur contenu.</p>
+        <div class="small">Empreinte SHA-256 de l'archive, à communiquer avec le mot de passe pour que l'auditeur vérifie qu'elle n'a pas été modifiée : <code class="mono" data-aud-archive-sha>${esc(AUD.resultat.archive.sha)}</code> <button class="small" data-act="audFicheCopier">Copier la fiche de transmission</button></div></div>` : ""}
+      ${AUD.resultat ? `<div class="infobox" data-aud-resultat><b>${AUD.resultat.archive ? "Contenu de l'archive" : "Dossier écrit"} : ${esc(AUD.resultat.dossier)}</b> (${AUD.resultat.produits.length} fichiers)<div class="tablewrap"><table class="t"><thead><tr><th>Fichier</th><th>Pages</th><th>Taille</th><th>SHA-256</th></tr></thead><tbody>${AUD.resultat.produits.map(x => `<tr><td>${esc(x.chemin)}</td><td>${x.pages || "—"}</td><td>${esc(taille(x.taille))}</td><td class="small mono">${esc(x.sha.slice(0, 16))}…</td></tr>`).join("")}</tbody></table></div></div>` : ""}</div>`;
+    return h;
+  };
 
   /* ===================================================== fiches réflexes du site (1.32.0) */
   /* Cas d'urgence publiés par WerbExploitation (site:reflexes, à l'initiative du site) : une MINI-LISTE compacte (deux lignes par entrée, hauteur maximale, défilement dans son cadre),
@@ -627,7 +1122,7 @@
       <div><div class="small muted">Risques publiés</div><strong>${rq.length}</strong></div>
       <div><div class="small muted">Exigences couvertes par des schémas</div><strong>${ca.length ? `${ca.filter(x => x.etat === "couverte").length} / ${ca.length}` : "—"}</strong></div>
       <div><div class="small muted">Conformité</div>${conf.length ? conf.map(c => `<div class="small">${esc(c.referentiel)} – ${esc(c.perimetre || "")} : <strong>${esc(c.taux)} %</strong></div>`).join("") : "<strong>—</strong>"}</div></div></div>`;
-    h += `<div class="card">${titre("🗂️", "Bases du site", "ardoise")}${basesHtml(d.bases, s.code)}
+    h += `<div class="card">${titre("🗂️", "Bases du site", "ardoise")}${raccourcisSite(d.bases, s.code)}${basesHtml(d.bases, s.code)}
       <p class="small muted">Une base « non déclarée » est présente dans le dossier du site mais absente de <code>werbsmsi.site.json</code> : le bouton <b>Déclarer</b> l'y ajoute ; une base « absente » (fichier supprimé ou déplacé) se retire de la déclaration par <b>Retirer</b>. <b>Ouvrir</b> lance le module sur la base.</p></div>`;
     const fo = formationsGroupe(), fs = fo ? (fo.parSite || []).find(x => x.site === s.code) : null;
     if (fs) h += `<div class="card" data-formations-site>${titre("🎓", "Formation et sensibilisation", "olive")}<div class="tablewrap"><table class="t">${enteteFormation}<tbody>
@@ -656,7 +1151,6 @@
     onglet: "espace",
     espace: { organisation: "", sigle: "", classification: CLASSIFICATIONS[0], responsable: "", sites: [{ code: "", nom: "", entite: "", correspondant: "" }] },
     site: { code: "", nom: "", entite: "", correspondant: "" },
-    module: { id: "", produit: "", rubrique: "", portees: [], description: "", dest: "" },
   };
   const DROITS_MD = `# Droits d'accès recommandés – WerbSMSI
 
@@ -702,23 +1196,8 @@
     if (!f.nom.trim()) e.nom = "Nom du site obligatoire.";
     return e;
   }
-  function erreursModule(f = F.module) {
-    const e = {}, rub = RUBRIQUES.find(r => r.id === f.rubrique);
-    if (!/^[a-z][a-z0-9-]{1,40}$/.test(f.id)) e.id = "Identifiant : minuscules, chiffres et tirets, 2 caractères min. (ex. werbexemple).";
-    else if (REG.modules.some(m => m.id === f.id)) e.id = `L'identifiant ${f.id} est déjà pris par un module du registre.`;
-    if (!/^Werb[A-Za-z0-9_]{1,40}$/.test(f.produit)) {
-      const corr = /^werb/i.test(f.produit) ? "Werb" + f.produit.slice(4).replace(/[^A-Za-z0-9_]/g, "") : "";
-      e.produit = `Produit : préfixe « Werb » (W majuscule), sans espace ni accent${corr && /^Werb[A-Za-z0-9_]{1,40}$/.test(corr) ? ` — proposition : ${corr}` : " (ex. WerbExemple)"}.`;
-    }
-    if (!rub) e.rubrique = "Choisissez une rubrique du registre.";
-    else if (!f.portees.length || f.portees.some(p => !(rub.portees || []).includes(p))) e.portees = `Niveaux autorisés pour cette rubrique : ${(rub.portees || []).join(", ")}.`;
-    if (!f.description.trim()) e.description = "Description obligatoire (une phrase).";
-    if (!f.dest.trim()) e.dest = "Dossier du dépôt du module (vide ou inexistant), par exemple à côté de WerbSMSI.";
-    return e;
-  }
 
   const champ = (form, k, label, err, attrs = "") => `<div><label class="f">${esc(label)}</label><input data-form="${form}" data-k="${k}" value="${esc(F[form][k])}" ${attrs}>${err[k] ? `<div class="err">${esc(err[k])}</div>` : ""}</div>`;
-  const commandes = l => `<pre class="cmd">${esc(l.join("\n"))}</pre><button data-act="copierCommandes">📋 Copier les commandes</button>`;
 
   function ongletEspace() {
     const f = F.espace, err = erreursEspace(), ok = !Object.keys(err).length, sites = f.sites.filter(s => s.code || s.nom);
@@ -744,10 +1223,7 @@
 └── sites/
 ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIERS_SITE.map(d => d + "/").join(" · ")})`).join("\n") || "    (aucun site pour l'instant)"}`)}</pre>
       <div class="row"><button class="primary" data-act="creerEspace"${ok && E.disponible ? "" : " disabled"}>📁 Choisir le dossier parent et créer ${esc(dossier)}</button>
-      <span class="small muted">${ok ? "Choisissez le dossier du drive protégé qui contiendra l'espace (ex. le partage SMSI)." : "Complétez les champs signalés."}</span></div>
-      <details style="margin-top:10px"><summary class="small">Commandes Python équivalentes (pour mémoire ou pour un script)</summary>
-      ${commandes([`python .\\charte\\outils\\werb_charte.py groupe --dest ${psq("<dossier parent>\\" + dossier)} --organisation ${psq(f.organisation || "…")}${f.sigle ? ` --sigle ${f.sigle}` : ""} --classification ${psq(f.classification)}`,
-        ...sites.map(s => `python .\\charte\\outils\\werb_charte.py site ${psq("<dossier parent>\\" + dossier)} --code ${s.code || "?"} --nom ${psq(s.nom || "…")}${s.entite ? ` --entite ${psq(s.entite)}` : ""}`)])}</details></div>`;
+      <span class="small muted">${ok ? "Choisissez le dossier du drive protégé qui contiendra l'espace (ex. le partage SMSI)." : "Complétez les champs signalés."}</span></div></div>`;
   }
 
   function ongletSite() {
@@ -760,25 +1236,132 @@ ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIE
       <span class="small muted">Crée le dossier du site et ses sous-dossiers, <code>werbsmsi.site.json</code>, et l'ajoute à <code>werbsmsi.groupe.json</code>. Pensez ensuite aux droits (DROITS.md).</span></div></div>`;
   }
 
-  function ongletModule() {
-    const f = F.module, err = erreursModule(), ok = !Object.keys(err).length, rub = RUBRIQUES.find(r => r.id === f.rubrique);
-    const cmd = `python .\\charte\\outils\\werb_charte.py nouveau --id ${f.id || "<id>"} --produit ${f.produit || "<Produit>"} --rubrique ${f.rubrique || "<rubrique>"}${f.portees.length ? ` --portees ${f.portees.join(",")}` : ""} --description ${psq(f.description || "…")} --dest ${psq(f.dest || "<dossier du dépôt>")}`;
-    const d = psq(f.dest || "<dossier du dépôt>");
-    return `<div class="card">${titre("🧩", "Nouveau module (développeur)", "bleu")}<p class="small muted">Le formulaire contrôle les règles de la charte et prépare les commandes à lancer depuis le dossier WerbSMSI, dans PowerShell.</p><div class="grid g3">
-      ${champ("module", "id", "Identifiant technique *", err, 'placeholder="werbexemple"')}${champ("module", "produit", "Produit (nom affiché) *", err, 'placeholder="WerbExemple"')}
-      <div><label class="f">Rubrique *</label><select data-form="module" data-k="rubrique"><option value="">—</option>${RUBRIQUES.map(r => `<option value="${esc(r.id)}"${r.id === f.rubrique ? " selected" : ""}>${esc(r.libelle)}</option>`).join("")}</select>${err.rubrique ? `<div class="err">${esc(err.rubrique)}</div>` : ""}</div>
-      <div><label class="f">Niveaux d'utilisation *</label><div class="row">${(rub ? rub.portees : ["groupe", "site"]).map(p => `<label class="small"><input type="checkbox" data-fport="${p}"${f.portees.includes(p) ? " checked" : ""}> ${p}</label>`).join("")}</div>${err.portees ? `<div class="err">${esc(err.portees)}</div>` : ""}</div>
-      ${champ("module", "description", "Description *", err, 'placeholder="Une phrase sur le rôle du module"')}${champ("module", "dest", "Dossier du dépôt *", err, 'placeholder="C:\\\\Git\\\\WerbExemple"')}</div>
-      <h3>Commandes</h3>${ok ? commandes([cmd, `# puis, une fois le module écrit :`, `python .\\charte\\outils\\werb_charte.py construire ${d}`, `python .\\charte\\outils\\werb_charte.py empreinte ${d}`,
-        `python .\\charte\\outils\\werb_charte.py audit ${d}`, `python .\\charte\\outils\\werb_charte.py publier ${d}`]) : `<p class="small muted">Complétez les champs signalés pour obtenir les commandes.</p>`}</div>`;
-  }
 
   VUES.assistant = () => {
     const tab = (k, l) => `<button class="${F.onglet === k ? "primary" : ""}" data-act="onglet" data-k="${k}">${l}</button>`;
-    return `<h1>🛠️ Mise en place</h1><p class="sub">Création de l'espace de données et des sites sur le drive protégé, préparation d'un nouveau module.</p>
+    void tab;
+    return `<h1>🚀 Créer mon espace</h1><p class="sub">Création de l'espace de données du groupe et de ses sites sur le drive protégé. Une fois l'espace ouvert, les bases des modules se créent depuis <b>🏠 Accueil › Créer les bases</b>.</p>
       ${E.disponible ? "" : `<div class="warnbox">Ce navigateur ne permet pas d'écrire dans un dossier : utilisez Microsoft Edge.</div>`}
-      <div class="row" style="margin-bottom:12px">${tab("espace", "🏗️ Créer un espace")}${tab("site", "📍 Ajouter un site")}${tab("module", "🧩 Nouveau module")}</div>
-      ${F.onglet === "espace" ? ongletEspace() : F.onglet === "site" ? ongletSite() : ongletModule()}`;
+      ${ongletEspace()}`;
+  };
+  VUES.ajoutSite = () => `<h1>📍 Ajouter un site</h1><p class="sub">Nouveau site de l'espace ouvert : dossier, sous-dossiers de rubrique et <code>werbsmsi.site.json</code>. Ses bases se créent ensuite depuis <b>Créer les bases</b>.</p>${ongletSite()}
+    <div class="row" style="margin-top:8px"><button data-nav="bases">← Retour à Créer les bases</button></div>`;
+
+  /* ===================================================== créer les bases (1.33.0, 🏠 Accueil › Créer les bases)
+     Tableau modules × groupe et sites : l'administrateur coche les bases à créer. Au clic sur Créer, pour chaque case : relecture de la
+     déclaration du site ou du groupe et du dossier de rubrique — si une base du module existe déjà, rien n'est créé ; sinon la base vide
+     est écrite dans son dossier de rubrique (enveloppe de la charte §5.1 : format, schéma et version du module, groupeId, portée, site ;
+     données vides, complétées par le module à la première ouverture) puis déclarée avec un libellé. Rien n'est jamais remplacé (charte §5.6). */
+  const CB = { coche: new Set(), travail: false, rapport: null };
+  const cbModules = () => REG.modules.filter(m => m.etat === "publie" && m.manifeste && m.manifeste.donnees && m.manifeste.donnees.extension);
+  const cbCourt = (s, n = 95) => s.length <= n ? s : s.slice(0, n).replace(/[\s,;:·–-]+\S*$/, "") + "…";
+  const cbNiveaux = () => [...(voitGroupe() ? ["groupe"] : []), ...sitesAccessibles().map(s => s.code)];
+  const cbBases = niv => niv === "groupe" ? (P.basesGroupe || []) : ((P.sites[niv] || {}).bases || []);
+  const cbExiste = (m, niv) => cbBases(niv).find(b => idActuel(b.module) === m.id && (b.present || b.declaree)) || null;
+  const cbApplicable = (m, niv) => (m.manifeste.portees || []).includes(niv === "groupe" ? "groupe" : "site");
+  const cbLibre = (m, niv) => cbApplicable(m, niv) && !cbExiste(m, niv);
+  const cbNomSite = niv => niv === "groupe" ? (P.groupe.sigle || "GROUPE") : niv;
+  const cbPrefixe = m => { const p = m.manifeste.produit.replace(/^Werb/, ""); return p.length >= 4 ? p : m.manifeste.produit; };
+  function cbDossier(m, niv) {
+    const dispo = NIVEAU_DOSSIERS[niv === "groupe" ? "groupe" : "site"], rub = dispo.includes(m.manifeste.rubrique) ? m.manifeste.rubrique : dispo[0];
+    return niv === "groupe" ? `groupe/${rub}` : `sites/${niv}/${rub}`;
+  }
+  const cbChemin = (m, niv) => `${cbDossier(m, niv)}/${cbPrefixe(m)}_${cbNomSite(niv)}${m.manifeste.donnees.extension}`;
+  const cbLibelle = (m, niv) => `${m.manifeste.produit} — ${niv === "groupe" ? (P.groupe.organisation || "Groupe") : (((P.groupe.sites || []).find(s => s.code === niv) || {}).nom || niv)}`;
+  // Enveloppe vide de la charte (§5.1) : le module la complète à la première ouverture (tables vides, paramètres par défaut)
+  function cbEnveloppe(m, niv) {
+    const x = m.manifeste, quand = maintenant();
+    return { format: x.donnees.format, schema: x.donnees.schema, famille: "WERBSMSI",
+      meta: { produit: x.produit, appVersion: x.version, auteur: x.auteur || "@WerbHat", generateur: `${x.produit} v${x.version} – ${x.signature || "Développé par @WerbHat"}`,
+        creeLe: quand.slice(0, 10), modifieLe: quand, modifiePar: P.compte ? P.compte.nom : (P.utilisateur || "Portail WerbSMSI"), groupeId: P.groupe.groupeId,
+        portee: niv === "groupe" ? "groupe" : "site", ...(niv === "groupe" ? {} : { site: niv }), creePar: "Portail WerbSMSI (Créer les bases)" },
+      data: {} };
+  }
+  // Rappel en fenêtre : à quoi sert le module, où il s'utilise, ce qu'il publie et reçoit (manifeste intégré au portail)
+  function cbAideFenetre(id) {
+    const m = moduleParId(id); if (!m || !m.manifeste || $("#cb-aide")) return;
+    const x = m.manifeste, e = etapesAffichees().find(et => modulesEtape(et).includes(m)) || {};
+    const obj = l => [...new Set((l || []).map(o => { const [n, k] = o.split(":"); return `${n === "groupe" ? "groupe" : "site"} : ${A.libObjet(k)}`; }))];
+    const pub = obj((x.echanges || {}).publie), con = obj((x.echanges || {}).consomme);
+    const niveaux = (x.portees || []).map(n => n === "groupe" ? "🏢 groupe" : "📍 chaque site").join(" et ");
+    const v = document.createElement("div"); v.id = "cb-aide"; v.className = "fen-back";
+    v.innerHTML = `<div class="fen" role="dialog" aria-modal="true" aria-labelledby="cb-aide-t" tabindex="-1"><h2 id="cb-aide-t">${esc((iconeModule(m.id) || "📦").trim())} ${esc(x.produit)} <span class="small muted">v${esc(x.version)}</span></h2>
+      <p>${esc(x.description || "")}.</p>
+      <table class="t"><tbody>
+        <tr><th>Étape du parcours</th><td>${esc(e.emoji || "")} ${esc(e.libelle || "—")}</td></tr>
+        <tr><th>S'utilise au niveau</th><td>${esc(niveaux || "—")}</td></tr>
+        <tr><th>Publie pour les autres</th><td>${pub.length ? esc(pub.join(" · ")) : `<span class="muted">rien (outil de travail du site ou du groupe)</span>`}</td></tr>
+        <tr><th>Reçoit des autres</th><td>${con.length ? esc(con.join(" · ")) : `<span class="muted">rien</span>`}</td></tr>
+        <tr><th>Base créée</th><td><code>${esc(cbPrefixe(m))}_&lt;SITE&gt;${esc(x.donnees.extension)}</code> dans <code>${esc(x.rubrique)}/</code></td></tr>
+      </tbody></table>
+      <p class="small muted">Le guide complet s'ouvre depuis le module (menu ❓ Aide) ou dans le recueil de tous les guides.</p>
+      <div class="fen-a"><span class="spacer"></span><button class="primary" data-act="cbAideFermer">Fermer</button></div></div>`;
+    v.addEventListener("keydown", ev => { if (ev.key === "Escape") v.remove(); });
+    v.addEventListener("click", ev => { if (ev.target === v) v.remove(); });
+    document.body.appendChild(v); v.querySelector(".fen").focus();
+  }
+  async function cbCreer() {
+    const res = { crees: [], ignores: [], erreurs: [] };
+    const parNiveau = new Map();
+    for (const k of CB.coche) { const [id, niv] = k.split("|"); if (!parNiveau.has(niv)) parNiveau.set(niv, []); parNiveau.get(niv).push(id); }
+    for (const [niv, ids] of parNiveau) {
+      const desc = niv === "groupe" ? "werbsmsi.groupe.json" : `sites/${niv}/werbsmsi.site.json`;
+      try {
+        const j = await E.lire(desc);
+        if (!j || !j.data) throw new Error(`${desc} illisible (droits du dossier ?)`);
+        const decl = j.data.bases = j.data.bases || [];
+        let modifie = false;
+        for (const id of ids) {
+          const m = moduleParId(id), chemin = m && cbChemin(m, niv), rel = chemin && (niv === "groupe" ? chemin : chemin.slice(`sites/${niv}/`.length));
+          if (!m || !cbApplicable(m, niv)) { res.erreurs.push(`${id} · ${niv} : module non utilisable à ce niveau`); continue; }
+          // Vérification juste avant l'écriture : déclaration relue, et fichiers du module déjà présents dans le dossier de rubrique
+          const deja = decl.find(b => idActuel(b.module) === m.id);
+          const presents = ((await E.lister(cbDossier(m, niv))) || []).filter(f => f.type === "file" && f.nom.endsWith(m.manifeste.donnees.extension));
+          if (deja || presents.length) { res.ignores.push(`${m.manifeste.produit} · ${niv === "groupe" ? "Groupe" : niv} : une base existe déjà (${deja ? deja.fichier : presents[0].nom})`); continue; }
+          if (await E.lire(chemin)) { res.ignores.push(`${chemin} existe déjà`); continue; }
+          await E.ecrire(chemin, cbEnveloppe(m, niv));
+          decl.push({ module: m.id, fichier: rel, libelle: cbLibelle(m, niv) });
+          modifie = true;
+          res.crees.push({ id: m.id, niv, chemin, produit: m.manifeste.produit });
+        }
+        if (modifie) { Object.assign(j.meta || (j.meta = {}), { modifieLe: maintenant(), modifiePar: P.compte ? P.compte.nom : "Portail WerbSMSI" }); await E.ecrire(desc, j); }
+      } catch (e) { res.erreurs.push(`${niv === "groupe" ? "Groupe" : niv} : ${e.message}`); }
+    }
+    return res;
+  }
+  VUES.bases = () => {
+    if (!P.groupe) return `<h1>🧱 Créer les bases</h1><div class="infobox">Ouvrez d'abord l'espace du groupe.</div>`;
+    const niveaux = cbNiveaux(), mods = cbModules(), masq = masques();
+    const tete = niv => niv === "groupe" ? `🏢 Groupe` : `📍 ${esc(niv)}`;
+    const cel = (m, niv) => {
+      if (!cbApplicable(m, niv)) return `<td class="cb-na" title="${esc(`${m.manifeste.produit} ne s'utilise pas au niveau ${niv === "groupe" ? "du groupe" : "d'un site"}`)}">—</td>`;
+      const b = cbExiste(m, niv);
+      if (b) { const href = b.present ? lienBase(m, b, niv === "groupe" ? "" : niv) : null;
+        return `<td class="cb-ok" data-cb-existe="${esc(m.id)}|${esc(niv)}">✅ ${href ? `<a class="small" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(b.chemin || "")}">Ouvrir</a>`
+          : !b.present ? `<span class="small muted" title="Déclarée mais fichier absent">absente</span>` : `<span class="small muted" title="${esc(`${b.chemin || ""} — ce module s'ouvre seul, puis Ouvrir la base`)}">existe</span>`}</td>`; }
+      const k = `${m.id}|${niv}`;
+      return `<td class="cb-case"><label title="${esc(`Créer ${cbChemin(m, niv)}`)}"><input type="checkbox" data-cb="${esc(k)}"${CB.coche.has(k) ? " checked" : ""}> créer</label></td>`;
+    };
+    const lignes = etapesAffichees().map(e => {
+      const ms = mods.filter(m => modulesEtape(e).includes(m)); if (!ms.length) return "";
+      const [f, c] = WerbSocle.teinteCss(e.teinte || "ardoise");
+      return `<tr class="cb-etape"><th colspan="${niveaux.length + 2}" style="--tf:${f};--tt:${c}">${esc(e.emoji || "")} ${esc(e.libelle)}</th></tr>` + ms.map(m => `<tr data-cb-module="${esc(m.id)}"${masq.has(m.id) ? ' class="cb-masque"' : ""}>
+        <td><b>${esc(m.manifeste.produit)}</b> <button class="cb-aide" data-act="cbAide" data-id="${esc(m.id)}" title="${esc(`À quoi sert ${m.manifeste.produit} ?`)}" aria-label="${esc(`Aide : ${m.manifeste.produit}`)}" aria-haspopup="dialog">❓</button>${masq.has(m.id) ? ` <span class="small muted">(hors parcours)</span>` : ""}<br><span class="small muted">${esc(cbCourt(m.manifeste.description || ""))}</span></td>
+        <td><button class="small" data-act="cbLigne" data-id="${esc(m.id)}" title="Cocher toutes les cases libres de la ligne">ligne</button></td>${niveaux.map(n => cel(m, n)).join("")}</tr>`).join("");
+    }).join("");
+    const nb = CB.coche.size, r = CB.rapport;
+    return `<h1>🧱 Créer les bases</h1><p class="sub">Cochez, pour le groupe et chaque site, les modules dont il faut créer la base. Le portail vérifie qu'aucune base du module n'existe déjà, crée la base vide dans le bon dossier de l'espace, la rattache au groupe et au site, puis la déclare. Rien n'est jamais remplacé.</p>
+      <div class="card" data-cb>
+        <div class="row"><button class="small" data-act="cbParcours" title="Modules affichés pour ce parcours (⚙️ Paramètres) : toutes les cases libres">Modules de mon parcours</button><button class="small" data-act="cbTout">Tout</button><button class="small" data-act="cbAucun">Aucun</button>
+          <span class="spacer"></span><button class="small" data-nav="ajoutSite">📍 Ajouter un site…</button></div>
+        <div class="tablewrap"><table class="t cb-t"><thead><tr><th>Module</th><th></th>${niveaux.map(n => `<th>${tete(n)}<br><button class="small" data-act="cbColonne" data-n="${esc(n)}" title="Cocher toutes les cases libres de la colonne">colonne</button></th>`).join("")}</tr></thead><tbody>${lignes}</tbody></table></div>
+        <p class="small muted">✅ : la base existe (lien pour l'ouvrir) · — : module non utilisé à ce niveau. Chaque base s'ouvre avec le compte de l'espace, sans autre identification. Nom des bases : <code>&lt;Module&gt;_&lt;SITE&gt;.&lt;extension&gt;</code> dans le dossier de rubrique du module.</p>
+        <div class="row"><button class="primary" data-act="cbCreer"${nb && !CB.travail ? "" : " disabled"}>Créer ${nb} base(s)</button>${CB.travail ? `<span class="small muted">Création en cours…</span>` : ""}</div>
+        ${r ? `<div class="${r.erreurs.length ? "warnbox" : "infobox"}" data-cb-rapport><b>${r.crees.length} base(s) créée(s)</b>${r.ignores.length ? `, ${r.ignores.length} ignorée(s)` : ""}${r.erreurs.length ? `, ${r.erreurs.length} erreur(s)` : ""}
+          ${r.crees.length ? `<ul class="small">${r.crees.map(x => { const m = moduleParId(x.id), b = cbExiste(m, x.niv), h = b && b.present ? lienBase(m, b, x.niv === "groupe" ? "" : x.niv) : null;
+            return `<li data-cb-cree="${esc(x.chemin)}">${esc(x.produit)} · ${esc(x.niv === "groupe" ? "Groupe" : x.niv)} — <code>${esc(x.chemin)}</code>${h ? ` <a class="btn small" href="${esc(h)}" target="_blank" rel="noopener">Ouvrir ↗</a>` : ""}</li>`; }).join("")}</ul>` : ""}
+          ${r.ignores.length ? `<div class="small">Ignorées : ${r.ignores.map(esc).join(" ; ")}</div>` : ""}${r.erreurs.length ? `<div class="small">Erreurs : ${r.erreurs.map(esc).join(" ; ")}</div>` : ""}</div>` : ""}
+      </div>`;
   };
 
   async function creerEspace(parametres) {
@@ -950,15 +1533,19 @@ Le fichier est absent de l'espace : seule sa déclaration est retirée, rien n'e
   function renderNav() {
     const sites = P.groupe ? P.groupe.sites || [] : [];
     const attente = E.ouvert && !!P.groupe && !connecte(), sitesVus = sites.filter(s => !connecte() || voitSite(s.code));
-    const tGroupe = [...(voitGroupe() || sitesVus.length ? [["grc", "Tableau de bord GRC"]] : []), ...(voitGroupe() ? [["groupe", P.groupe.sigle || "Vue groupe"]] : [])];
+    /* Menu (1.33.0) : « Groupe et sites » = où sont les bases (page du groupe en premier, puis chaque site) ; « Pilotage et audit » = les vues
+       qui consolident les publications (tableau de bord, référentiel documentaire, dossier d'audit). Identifiants de page inchangés. */
+    const tGroupe = [...(voitGroupe() ? [["groupe", `Vue d'ensemble du groupe${P.groupe.sigle ? ` (${P.groupe.sigle})` : ""}`]] : []), ...sitesVus.map(s => ["site:" + s.code, `Site ${s.code}`])];
+    const tPilotage = [...(voitGroupe() || sitesVus.length ? [["grc", "Tableau de bord GRC"], ["documents", "Référentiel documentaire"]] : []), ...(voitGroupe() ? [["audit", "Préparer un audit"]] : [])];
     const tAdmin = E.ouvert ? (adminEspace() ? [["comptes", "Comptes et droits"], ["sauvegarde", "Sauvegarde et restauration"], ["listes", "Listes de choix du groupe"], ["sources", "Sources publiques"], ["parametres", "Paramètres"], ...(window.WerbAssistant ? [["ia", "Assistant IA"]] : [])] : [])
       : [["sauvegarde", "Sauvegarde et restauration"], ["listes", "Listes de choix du groupe"], ["sources", "Sources publiques"], ["parametres", "Paramètres"]];
-    MENU.splice(0, MENU.length, { g: "accueil", i: "🏠", l: "Accueil", c: "bleu", t: [["accueil", "Rubriques et modules"], ...(profilEspace() ? [["route", "Ma feuille de route"]] : [])] },
-      ...(P.groupe && !attente ? [...(tGroupe.length ? [{ g: "groupe", i: "🏢", l: "Groupe", c: "violet", t: tGroupe }] : []),
-        ...(sitesVus.length ? [{ g: "sites", i: "📍", l: "Sites", c: "vert", t: sitesVus.map(s => ["site:" + s.code, s.code]) }] : [])] : []),
-      ...(attente ? [] : [{ g: "outils", i: "🛠️", l: "Outils", c: "orange", t: [...(!E.ouvert || adminEspace() ? [["assistant", "Mise en place"]] : []), ["verif", "Vérifier les modules"], ...(outilsCompagnons().length ? [["compagnons", "Outils compagnons"]] : []), ["modeles", "Modèles de documents"]] },
+    MENU.splice(0, MENU.length, { g: "accueil", i: "🏠", l: "Accueil", c: "bleu", t: [...(!E.ouvert ? [["assistant", "Créer mon espace"]] : []), ...(E.ouvert && adminEspace() ? [["bases", "Créer les bases"]] : []),
+      ["accueil", "Rubriques et modules"], ...(profilEspace() ? [["route", "Ma feuille de route"]] : [])] },
+      ...(P.groupe && !attente ? [...(tGroupe.length ? [{ g: "groupe", i: "🏢", l: "Groupe et sites", c: "violet", t: tGroupe }] : []),
+        ...(tPilotage.length ? [{ g: "pilotage", i: "📊", l: "Pilotage et audit", c: "cyan", t: tPilotage }] : [])] : []),
+      ...(attente ? [] : [{ g: "outils", i: "🛠️", l: "Outils", c: "orange", t: [["verif", "Vérifier les modules"], ...(outilsCompagnons().length ? [["compagnons", "Outils compagnons"]] : []), ["modeles", "Modèles de documents"]] },
         ...(tAdmin.length ? [{ g: "admin", i: "⚙️", l: "Administration", c: "ardoise", t: tAdmin }] : [])]),
-      { g: "aide", i: "❓", l: "Aide", c: "olive", t: [...WerbGuides.entrees().filter(([id]) => guideEnRoute() && id === guideEnRoute().id), ["recueil", "📚 Recueil de tous les guides ↗"], ...WerbGuides.entrees().filter(([id]) => !guideEnRoute() || id !== guideEnRoute().id), ...((window.WERB_MEDIAS || {}).infographie_demarrer ? [["infographie", "Infographie : démarrer"]] : []), ["apropos", "À propos"]] });
+      { g: "aide", i: "❓", l: "Aide", c: "olive", t: [...WerbGuides.entrees(), ...((window.WERB_MEDIAS || {}).infographie_demarrer ? [["infographie", "Infographie : démarrer"]] : []), ["recueil", "📚 Recueil de tous les guides ↗"], ["apropos", "À propos"]] });   // guides dans l'ordre du parcours : comprendre, mettre en place, piloter, auditer, option IA
     const cnt = Object.fromEntries(sites.filter(s => !(P.sites[s.code] || {}).accessible).map(s => ["site:" + s.code, "🔒"]));
     menu.rendre({ actif: attente ? "" : P.vue === "site" ? "site:" + P.site : P.vue, compteurs: cnt,
       pied: `<footer class="sig"><strong>${esc(WERB.produit)}</strong><br>${esc(WERB.signature)}<br>v${esc(WERB.version)} · ${esc(window.BUILD_DATE)}</footer>` });
@@ -1450,6 +2037,7 @@ Le fichier est absent de l'espace : seule sa déclaration est retirée, rien n'e
       window.print();
     },
     grcPerimetre(el) { GRC.perimetre = el.dataset.p; GRC.cellule = null; render(); },
+    docSite(el) { DOC.site = el.dataset.p; render(); },
     grcVue(el) { GRC.vue = el.dataset.v; GRC.cellule = null; render(); },
     grcCase(el, e) { if (e) e.preventDefault(); const k = el.dataset.g ? [+el.dataset.g, +el.dataset.v] : null; GRC.cellule = k && !(GRC.cellule && GRC.cellule[0] === k[0] && GRC.cellule[1] === k[1]) ? k : null; render(); },
     async grcRelire(el, e) { if (e) e.preventDefault(); await chargerEspace(); render(); toast("Publications relues.", "ok"); },
@@ -1484,7 +2072,6 @@ Le fichier est absent de l'espace : seule sa déclaration est retirée, rien n'e
       render();
     },
     async copierChemin(el) { await copier(el.dataset.chemin, "Chemin copié (relatif au dossier de l'espace)."); },
-    async copierCommandes(el) { await copier(el.previousElementSibling.textContent, "Commandes copiées : collez-les dans PowerShell, depuis le dossier WerbSMSI."); },
     demo() { fenetreDemo(); },
     identifier() { fenetreIdentification(); },
     identValider() { validerIdentification(); },
@@ -1532,6 +2119,114 @@ Le fichier est absent de l'espace : seule sa déclaration est retirée, rien n'e
   };
 
   Object.assign(ACTIONS, ACTIONS_SAUVEGARDE, ACTIONS_PARAMETRES);
+
+  /* Dossier d'audit : actions et saisies (voir VUES.audit) */
+  Object.assign(ACTIONS, {
+    audModeleEspace() { AUD.modele = null; AUD.chargeModele = true; render(); audModeleEspace(); },
+    audSansModele() { AUD.modele = { source: "aucun", nom: "", gabarit: null }; render(); },
+    audFamilles(el) { AUD.familles = new Set(el.dataset.p === "tout" ? A.FAMILLES.map(f => f.code) : el.dataset.p === "aucune" ? [] : A.famillesDuProfil(AUD.profil, AUD.entite)); render(); },
+    audDemander() { AUD.demande = true; AUD.erreur = ""; render(); },
+    audAnnuler() { AUD.demande = false; render(); },
+    audAide() { audAideFenetre(); },
+    cbLigne(el) { const m = moduleParId(el.dataset.id); cbNiveaux().forEach(n => { if (cbLibre(m, n)) CB.coche.add(`${m.id}|${n}`); }); render(); },
+    cbColonne(el) { const n = el.dataset.n; cbModules().forEach(m => { if (cbLibre(m, n)) CB.coche.add(`${m.id}|${n}`); }); render(); },
+    cbTout() { cbModules().forEach(m => cbNiveaux().forEach(n => { if (cbLibre(m, n)) CB.coche.add(`${m.id}|${n}`); })); render(); },
+    cbAucun() { CB.coche.clear(); render(); },
+    cbAide(el) { cbAideFenetre(el.dataset.id); },
+    cbAideFermer() { const f = $("#cb-aide"); if (f) f.remove(); },
+    cbParcours() { const ms = masques(); CB.coche.clear(); cbModules().filter(m => !ms.has(m.id)).forEach(m => cbNiveaux().forEach(n => { if (cbLibre(m, n)) CB.coche.add(`${m.id}|${n}`); })); render(); },
+    async cbCreer() {
+      if (CB.travail || !CB.coche.size) return;
+      CB.travail = true; CB.rapport = null; render();
+      try {
+        CB.rapport = await cbCreer();
+        CB.coche.clear();
+        await E.relire(); await chargerEspace();
+        toast(`${CB.rapport.crees.length} base(s) créée(s)${CB.rapport.ignores.length ? `, ${CB.rapport.ignores.length} ignorée(s)` : ""}.`, CB.rapport.erreurs.length ? "err" : "ok");
+      } catch (e) { toast("Création interrompue : " + e.message, "err"); }
+      finally { CB.travail = false; P.vue = "bases"; render(); }
+    },
+    audMdpVoir() { AUD.mdpVoir = !AUD.mdpVoir; render(); },
+    audMdpTirage() { AUD.mdpPerso = false; AUD.saisie = ""; AUD.mdp = audMdpTirer(); render(); },
+    audMdpPerso() { AUD.mdpPerso = true; AUD.mdp = ""; AUD.saisie = ""; render(); const c = $("#audMdpSaisie"); if (c) c.focus(); },
+    audMdpValider() { const v = ($("#audMdpSaisie") || {}).value || ""; if (v.length < MDP_MIN) { toast(`Mot de passe trop court : ${MDP_MIN} caractères au moins.`, "err"); return; } AUD.mdp = v; AUD.saisie = ""; render(); },
+    async audMdpCopier() { try { await navigator.clipboard.writeText(AUD.mdp); toast("Mot de passe copié : collez-le dans le message destiné à l'auditeur (autre canal que l'archive).", "ok"); } catch (e) { toast("Copie impossible : affichez le mot de passe pour le recopier.", "err"); } },
+    // Fiche de transmission : archive, empreinte, mode d'emploi ; jamais le mot de passe
+    async audFicheCopier() {
+      const r = AUD.resultat; if (!r || !r.archive) return;
+      const txt = [`Dossier d'audit ${A.profil(AUD.profil).libelle} — ${P.groupe.organisation || ""}`, `Référence : ${AUD.ref} — version ${AUD.version} du ${frDate(AUD.date)}`, `Classification : ${AUD.classification}`,
+        `Archive : ${r.nom} (${taille(r.archive.taille)}, ${r.produits.length} fichiers)`, `Empreinte SHA-256 : ${r.archive.sha}`, "",
+        "Ouverture : 7-Zip ou WinZip (chiffrement AES-256). Le mot de passe vous est transmis séparément.", "Vérification de l'empreinte sous Windows : Get-FileHash .\\" + r.nom, "",
+        "Contenu : 00_Synthese (synthèse, correspondance exigences → preuves, bordereau des pièces avec leurs empreintes), puis un dossier par famille de preuves."].join("\n");
+      try { await navigator.clipboard.writeText(txt); toast("Fiche de transmission copiée (sans le mot de passe).", "ok"); } catch (e) { toast("Copie impossible.", "err"); }
+    },
+    audAideFermer() { const f = $("#aud-aide"); if (f) f.remove(); },
+    audAideGuide(el) { const f = $("#aud-aide"); if (f) f.remove(); P.vue = el.dataset.g; render(); $("#main").scrollTop = 0; },
+    audRetirerPiece(el) { const l = audPieces(el.dataset.f); l.splice(Number(el.dataset.i), 1); render(); },
+    async audApercu() {
+      AUD.travail = true; render();
+      try { const d = audPdfSynthese(); WerbSocle.telecharger(d.blob(), `${audDossier()}_Synthese_apercu.pdf`, "application/pdf"); }
+      catch (e) { AUD.erreur = "Aperçu impossible : " + e.message; }
+      finally { AUD.travail = false; render(); }
+    },
+    // Dossier cible choisi après l'autorisation (clic sur le bouton : geste de l'utilisateur exigé par Edge) ; jamais l'espace lui-même
+    async audEcrire() {
+      AUD.demande = false; AUD.erreur = ""; AUD.resultat = null;
+      let racine;
+      try { racine = await showDirectoryPicker({ mode: "readwrite", id: "werbsmsi-audit", startIn: "documents" }); }
+      catch (e) { if (e.name !== "AbortError") AUD.erreur = "Dossier non choisi : " + e.message; render(); return; }
+      AUD.travail = true; render();
+      try {
+        for (const f of ["werbsmsi.groupe.json", "werbsmsi.site.json"]) if (await audExiste(racine, f, false)) throw new Error("ce dossier est un espace WerbSMSI (ou un de ses sites) : choisissez un dossier hors de l'espace.");
+        if (await audExiste(racine, "publications", true) && await audExiste(racine, "groupe", true)) throw new Error("ce dossier ressemble à un espace WerbSMSI : choisissez un dossier hors de l'espace.");
+        const base = audDossier(); let nom = base;
+        if (AUD.format === "zip") {
+          if (!AUD.mdp || AUD.mdp.length < MDP_MIN) throw new Error(`mot de passe de l'archive absent ou trop court (${MDP_MIN} caractères au moins).`);
+          for (let i = 2; await audExiste(racine, `${nom}.zip`, false); i++) nom = `${base}_${i}`;
+          const entrees = [], quand = Date.now();
+          const enMemoire = async (dossier, fichier, blob) => {
+            const chemin = `${nom}/${dossier}/${fichier}`;
+            if (entrees.some(e => e.chemin === chemin)) throw new Error(`${dossier}/${fichier} en double : rien n'est remplacé.`);
+            entrees.push({ chemin, data: new Uint8Array(await blob.arrayBuffer()), modifie: quand });
+          };
+          const produits = await audProduire(enMemoire);
+          const archive = await zipper(entrees, AUD.mdp), octets = new Uint8Array(await archive.arrayBuffer());
+          const w = await (await racine.getFileHandle(`${nom}.zip`, { create: true })).createWritable();
+          await w.write(archive); await w.close();
+          AUD.resultat = { dossier: `${racine.name}/${nom}.zip`, nom: `${nom}.zip`, produits, archive: { taille: octets.length, sha: await WerbSocle.sha256(octets) } };
+          toast(`Archive chiffrée écrite : ${nom}.zip (${produits.length} fichiers).`, "ok");
+          return;
+        }
+        for (let i = 2; await audExiste(racine, nom, true); i++) nom = `${base}_${i}`;
+        const d1 = await racine.getDirectoryHandle(nom, { create: true }), sous = {};
+        const ecrire = async (dossier, fichier, blob) => {
+          const d2 = sous[dossier] || (sous[dossier] = await d1.getDirectoryHandle(dossier, { create: true }));
+          if (await audExiste(d2, fichier, false)) throw new Error(`${dossier}/${fichier} existe déjà : rien n'est remplacé.`);
+          const w = await (await d2.getFileHandle(fichier, { create: true })).createWritable();
+          await w.write(blob); await w.close();
+        };
+        AUD.resultat = { dossier: `${racine.name}/${nom}`, produits: await audProduire(ecrire) };
+        toast(`Dossier d'audit écrit : ${nom} (${AUD.resultat.produits.length} fichiers).`, "ok");
+      } catch (e) { AUD.erreur = "Dossier d'audit non écrit : " + e.message; }
+      finally { AUD.travail = false; render(); }
+    },
+  });
+  document.addEventListener("change", async e => {
+    const t = e.target;
+    if (t.dataset.aud) {
+      const k = t.dataset.aud, ancien = A.profil(AUD.profil).court;
+      AUD[k] = t.value;
+      if (k === "profil" || k === "entite") { AUD.familles = new Set(A.famillesDuProfil(AUD.profil, AUD.entite)); if (k === "profil" && AUD.ref.endsWith("-" + ancien)) AUD.ref = AUD.ref.slice(0, -ancien.length) + A.profil(AUD.profil).court; }
+      render(); return;
+    }
+    if (t.dataset.audFam) { AUD.familles[t.checked ? "add" : "delete"](t.dataset.audFam); render(); return; }
+    if (t.dataset.audPer) { AUD.perimetre[t.checked ? "add" : "delete"](t.dataset.audPer); render(); return; }
+    if (t.dataset.cb) { CB.coche[t.checked ? "add" : "delete"](t.dataset.cb); render(); return; }
+    if (t.id === "audAnnexes") { AUD.annexes = t.checked; render(); return; }
+    if (t.name === "audFormat") { AUD.format = t.value; render(); return; }
+    if (t.dataset.audPieces && t.files && t.files.length) { audAjouterPieces(t.dataset.audPieces, [...t.files]); t.value = ""; render(); return; }
+    if (t.id === "audModeleFichier" && t.files && t.files[0]) { const f = t.files[0]; t.value = ""; render(); await audModeleCharger(f, "fichier"); render(); }
+  });
 
   /* ===================================================== listes de choix du groupe (⚙️ Administration, charte §5.9) */
   // Listes métier déclarées par les modules (module.json › listes, intégrés à l'assemblage), avec leurs valeurs publiées ou, à
@@ -2016,9 +2711,7 @@ Le fichier est absent de l'espace : seule sa déclaration est retirée, rien n'e
     const val = /^(code|sigle)$/.test(d.k || "") ? el.value.toUpperCase().trim() : el.value;
     if (d.form) F[d.form][d.k] = val;
     else if (d.fsite !== undefined) F.espace.sites[+d.fsite][d.k] = val;
-    else if (d.fport) { const s = new Set(F.module.portees); if (el.checked) s.add(d.fport); else s.delete(d.fport); F.module.portees = ["groupe", "site"].filter(x => s.has(x)); }
     else return false;
-    if (d.form === "module" && d.k === "rubrique") { const r = RUBRIQUES.find(x => x.id === val); F.module.portees = r ? (r.portees || []).slice() : []; }
     return true;
   }
   const cleChamp = el => el && el.dataset ? ["form", "fsite", "fport", "k"].filter(k => el.dataset[k] !== undefined).map(k => `[data-${k}="${CSS.escape(el.dataset[k])}"]`).join("") : "";
@@ -2054,8 +2747,8 @@ Le fichier est absent de l'espace : seule sa déclaration est retirée, rien n'e
   const voitSite = code => connecte() && (CPT.peut(P.compte, code) || CPT.peut(P.compte, CPT.GROUPE));
   const libRole = r => CPT.LIBELLES[r] || "—";
   // Pages réservées une fois l'espace ouvert : condition d'accès
-  const ACCES = { groupe: () => voitGroupe(), site: () => voitSite(P.site), grc: () => voitGroupe() || sitesAccessibles().length > 0,
-    assistant: () => adminEspace(), sauvegarde: () => adminEspace(), listes: () => adminEspace(), sources: () => adminEspace(), parametres: () => adminEspace(), comptes: () => adminEspace(), ia: () => adminEspace() };
+  const ACCES = { groupe: () => voitGroupe(), audit: () => voitGroupe(), site: () => voitSite(P.site), grc: () => voitGroupe() || sitesAccessibles().length > 0,
+    assistant: () => adminEspace(), bases: () => adminEspace(), ajoutSite: () => adminEspace(), sauvegarde: () => adminEspace(), listes: () => adminEspace(), sources: () => adminEspace(), parametres: () => adminEspace(), comptes: () => adminEspace(), ia: () => adminEspace() };
   const autorise = vue => !E.ouvert || !ACCES[vue] || ACCES[vue]();
 
   async function ouvrirSession(c) {
@@ -2349,7 +3042,7 @@ Le fichier est absent de l'espace : seule sa déclaration est retirée, rien n'e
         { n: 2, titre: "Connaître son SI", objectif: "Inventaires, réseaux, brassage et schémas d'architecture, par site.", modules: ["werbmap", "werbassets", "werbcartosi"], livrable: "Une cartographie fiable et à jour." },
         { n: 3, titre: "Comprendre les risques", objectif: "Analyse de risques EBIOS RM, barèmes du groupe, plans de traitement.", modules: ["werbebios"], livrable: "Des risques hiérarchisés et traités." },
         { n: 4, titre: "Maîtriser les exigences", objectif: "NIS2, IEC 62443, RGPD, prestataires : écarts et plans d'actions.", modules: ["werbnis2", "werbiec62443", "werbpresta", "werbrgpd"], livrable: "Une conformité mesurée, site par site." },
-        { n: 5, titre: "Contrôler le terrain", objectif: "Exploitation, recettes réseau, tests d'intrusion, remédiations.", modules: ["werbexploitation", "werbrecette", "werbpentest"], livrable: "Des contrôles et des preuves." },
+        { n: 5, titre: "Contrôler le terrain", objectif: "Exploitation, recettes réseau, tests d'intrusion, remédiations, documentation des constructeurs.", modules: ["werbexploitation", "werbrecette", "werbpentest", "werbdoctech"], livrable: "Des contrôles et des preuves." },
         { n: 6, titre: "Assurer la résilience", objectif: "Plans de continuité et de reprise, veille de vulnérabilités.", modules: ["werbpcr", "werbveille"], livrable: "Une capacité de reprise testée." },
         { n: 7, titre: "Faire vivre le SMSI", objectif: "Formation, sensibilisation, revues de direction, tableau de bord GRC.", modules: ["werbacademie", "werbcyberarcade", "werbgouvernance"],
           livrable: "Une amélioration continue.", retour: "Boucle d'amélioration : les constats des étapes 5 et 6 alimentent l'étape 1 et l'étape 3." },

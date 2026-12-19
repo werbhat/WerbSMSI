@@ -72,7 +72,7 @@ table.grid{border-collapse:collapse;width:100%;min-width:max-content}
 .grid td{padding:2px 4px;border-bottom:1px solid var(--filet);vertical-align:middle;white-space:nowrap}
 .grid td.wrapt{white-space:normal;max-width:380px}
 .grid td.ctr{text-align:center}
-.grid td.selc .go-actif{margin-left:3px;padding:0 4px;font-size:12px}.grid td.selc .pca-ico{margin-left:2px;padding:0 3px;font-size:13px}.grid td.selc .go-actif.vide{color:var(--muted,#888)}
+.grid td.selc .go-actif{margin-left:3px;padding:0 4px;font-size:12px}.grid td.selc .pca-ico,.grid td.selc .doc-ico{margin-left:2px;padding:0 3px;font-size:13px}.leg-pas{display:inline-block;margin-left:3px;padding:0 4px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.02em;background:var(--card);color:var(--warn);border:1px solid currentColor;vertical-align:middle}.leg-pas.ko{color:var(--err)}.grid td.selc .go-actif.vide{color:var(--muted,#888)}
 .grid tr.flash td{background-color:#ffe9a8!important;transition:background-color .4s}
 .tag-aide{position:absolute;z-index:80;min-width:240px;max-width:420px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card,#fff);color:var(--ink,#1d2330);box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:12px}
 .combo-liste{position:absolute;z-index:90;max-height:260px;overflow:auto;background:var(--card,#fff);color:var(--ink,#1d2330);border:1px solid var(--line,#ccd);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:13px;padding:2px 0}.combo-it{padding:3px 10px;cursor:pointer;white-space:nowrap;font-family:ui-monospace,Consolas,monospace}.combo-it:hover,.combo-it.act{background:var(--survol,#e8eef9)}.combo-vide{padding:4px 10px;color:var(--muted,#888)}
@@ -36745,13 +36745,13 @@ const WERB = Object.freeze((() => {
 window.WERB = WERB;
 console.info(`%c${WERB.produit}%c v${WERB.version} — ${WERB.signature}`, "font-weight:bold;color:#0d2238", "color:#595959");
 
-/*! WerbSMSI socle 1.18.0 – Développé par @WerbHat */
+/*! WerbSMSI socle 1.19.0 – Développé par @WerbHat */
 /* Fonctions communes à tous les modules WerbSMSI (charte 1.0).
    Copier ce fichier tel quel dans sources/src/ : ne pas le modifier dans un module,
    faire évoluer la version de la charte à la place.
    Prérequis : signature.js chargé avant (objet global WERB). */
 const WerbSocle = Object.freeze((() => {
-  const VERSION = "1.18.0";
+  const VERSION = "1.19.0";
   const FAMILLE = "WERBSMSI";
   const TAILLE_MAX = 20 * 1024 * 1024;
   const prefixe = () => `werb.${WERB.id}.`;
@@ -37916,11 +37916,86 @@ const WerbSocle = Object.freeze((() => {
   // Nom du fichier : préfixe « SIGLE-SITE_ » de l'espace (charte §7.8, socle 1.12.0), sauf base du module et { brut: true }
   function telecharger(contenu, nom, type = "application/octet-stream", { brut = false } = {}) {
     if (!brut) nom = nommage.fichier(nom);
+    if (captureAudit) { captureAudit.push({ nom, blob: contenu instanceof Blob ? contenu : new Blob([contenu], { type }) }); return; }   // export pour le dossier d'audit (1.19.0)
     const url = URL.createObjectURL(contenu instanceof Blob ? contenu : new Blob([contenu], { type }));
     const a = Object.assign(document.createElement("a"), { href: url, download: nom });
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
+
+
+  /* ---------- Export pour le dossier d'audit du portail (socle 1.19.0, charte §5.6) ----------
+     Le portail (🏢 Groupe › Préparer un audit) ouvre le module sur une base avec « ?export=audit&jeton=…&famille=… ». Le module déclare
+     ses exports utiles à un audit : WerbSocle.audit.declarer([{ id, libelle, faire: async () => { …export existant… } }]). Le socle affiche
+     alors un encadré « Dossier d'audit » ; sur clic, chaque export choisi est produit par la fonction habituelle du module, mais le
+     fichier, au lieu d'être téléchargé, est capturé (WerbSocle.telecharger) puis envoyé au portail par un canal de diffusion de la page
+     (BroadcastChannel « werbsmsi-audit », même origine seulement), avec le jeton de la demande. Le portail l'ajoute aux pièces de la
+     famille. Rien n'est écrit sur le disque par le module ; sans demande du portail, rien ne s'affiche. */
+  let captureAudit = null;
+  const audit = (() => {
+    const q = typeof location !== "undefined" ? new URLSearchParams(location.search || "") : new URLSearchParams("");
+    const demande = q.get("export") === "audit" && /^[0-9a-f]{16,64}$/.test(q.get("jeton") || "")
+      ? { jeton: q.get("jeton"), famille: (q.get("famille") || "").replace(/[^a-z0-9]/gi, "").slice(0, 30) } : null;
+    let exports = [], etat = "", envoi = false;
+    // Exécute fn en capturant les fichiers qu'elle « télécharge » ; renvoie [{ nom, blob }]
+    async function capturer(fn) {
+      const avant = captureAudit, liste = []; captureAudit = liste;
+      try { await fn(); } finally { captureAudit = avant; }
+      return liste;
+    }
+    // Envoie des fichiers au portail ; renvoie la réponse du portail { n, refus } (ou lève une erreur sans réponse après 8 s)
+    async function envoyer(fichiers) {
+      if (!demande) throw new Error("Aucune demande du portail.");
+      if (typeof BroadcastChannel === "undefined") throw new Error("Ce navigateur ne permet pas l'envoi au portail.");
+      const canal = new BroadcastChannel("werbsmsi-audit");
+      const charges = [];
+      for (const f of fichiers) charges.push({ nom: f.nom, type: f.blob.type || "application/octet-stream", octets: await f.blob.arrayBuffer() });
+      try {
+        return await new Promise((resolve, reject) => {
+          const fin = setTimeout(() => reject(new Error("le portail n'a pas répondu : laissez la page « Préparer un audit » ouverte, puis recommencez.")), 8000);
+          canal.onmessage = e => { const m = e.data || {}; if (m.type === "recu" && m.jeton === demande.jeton) { clearTimeout(fin); resolve({ n: m.n || 0, refus: m.refus || [] }); } };
+          canal.postMessage({ type: "pieces", jeton: demande.jeton, famille: demande.famille, module: WERB.id, produit: WERB.produit, version: WERB.version, fichiers: charges });
+        });
+      } finally { canal.close(); }
+    }
+    function cadre() {
+      if (typeof document === "undefined" || !demande || !exports.length || !document.body) return;
+      let el = document.getElementById("werb-audit");
+      if (!el) { el = document.createElement("div"); el.id = "werb-audit"; el.className = "noprint"; el.setAttribute("role", "region"); el.setAttribute("aria-label", "Dossier d'audit"); document.body.appendChild(el); }
+      el.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:9000;max-width:380px;background:var(--card,#fff);color:var(--ink,#1d2330);border:2px solid #2e7d32;border-radius:8px;padding:10px 12px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-size:13px";
+      el.innerHTML = `<b>📎 Dossier d'audit</b>${demande.famille ? ` <span style="opacity:.75">· famille ${esc(demande.famille)}</span>` : ""}
+        <div style="margin:4px 0 6px;opacity:.85">Exports à joindre au dossier préparé dans le portail (ouvrez d'abord la base) :</div>
+        ${exports.map(x => `<label style="display:block"><input type="checkbox" data-werb-audit="${esc(x.id)}" checked> ${esc(x.libelle)}</label>`).join("")}
+        <div style="margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button type="button" class="primary" data-werb-audit-envoyer${envoi ? " disabled" : ""}>Envoyer au portail</button><button type="button" data-werb-audit-fermer>Fermer</button></div>
+        <div data-werb-audit-etat style="margin-top:6px">${esc(etat)}</div>`;
+      el.querySelector("[data-werb-audit-fermer]").onclick = () => el.remove();
+      el.querySelector("[data-werb-audit-envoyer]").onclick = () => produire([...el.querySelectorAll("[data-werb-audit]:checked")].map(c => c.dataset.werbAudit));
+    }
+    async function produire(ids) {
+      if (envoi) return;
+      envoi = true; etat = "Production des exports…"; cadre();
+      const fichiers = [], erreurs = [];
+      for (const x of exports.filter(e => ids.includes(e.id))) {
+        try { const l = await capturer(x.faire); if (!l.length) erreurs.push(`${x.libelle} : rien produit (base ouverte ?)`); fichiers.push(...l); }
+        catch (e) { erreurs.push(`${x.libelle} : ${e.message}`); }
+      }
+      try {
+        if (!fichiers.length) throw new Error("aucun fichier à envoyer.");
+        const r = await envoyer(fichiers);
+        etat = `✔ ${r.n} fichier(s) reçu(s) par le portail${r.refus.length ? ` ; refusé(s) : ${r.refus.join(" ; ")}` : ""}${erreurs.length ? ` ; ${erreurs.join(" ; ")}` : ""}.`;
+      } catch (e) { etat = `Envoi impossible : ${e.message}${erreurs.length ? ` (${erreurs.join(" ; ")})` : ""}`; }
+      envoi = false; cadre();
+    }
+    return Object.freeze({
+      get demande() { return demande ? { ...demande } : null; },
+      // Exports proposés par le module : [{ id, libelle, faire }] ; l'encadré n'apparaît que sur demande du portail
+      declarer(liste) {
+        exports = (Array.isArray(liste) ? liste : []).filter(x => x && x.id && typeof x.faire === "function");
+        if (typeof document !== "undefined" && document.readyState === "loading") document.addEventListener("DOMContentLoaded", cadre); else cadre();
+      },
+      capturer, envoyer, produire,
+    });
+  })();
 
   /* ---------- Lien vers une base de l'espace (charte §5.5) ---------- */
 
@@ -38503,7 +38578,7 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poser); else { bandeau.menuBouton(); bandeau.icone(); }
   }
 
-  return Object.freeze({ VERSION, FAMILLE, LOGO, afficherLogo, purger, preference, activerPurgeAutomatique, esc, enveloppe, lireEnveloppe, qualifier, decomposer, sha256, accesDirect, ouvrir, enregistrer, telecharger, espace, lien, nommage, menu, bandeau, tables, TEINTES, teinteCss, verrou, listes, theme, comptes, ia });
+  return Object.freeze({ VERSION, FAMILLE, LOGO, afficherLogo, purger, preference, activerPurgeAutomatique, esc, enveloppe, lireEnveloppe, qualifier, decomposer, sha256, accesDirect, ouvrir, enregistrer, telecharger, espace, lien, nommage, menu, bandeau, tables, TEINTES, teinteCss, verrou, listes, theme, comptes, ia, audit });
 })());
 window.WerbSocle = WerbSocle;
 
@@ -39998,7 +40073,7 @@ const MENU=[{g:'pilot',i:'📊',l:'Pilotage',c:'bleu',t:[['dash','Tableau de bor
  {g:'inv',i:'🗄️',l:'Inventaires',c:'vert',t:[['coffrets','Coffrets'],['rsx','Actifs réseau'],['machines','Machines physiques'],['vms','Machines virtuelles'],['etiq','Étiquettes'],['si','Liste des SI'],['mdp','Mots de passe']]},
  {g:'net',i:'🌐',l:'Réseau & adressage',c:'cyan',t:[['matrix','Matrice VLAN'],['vlans','Table IP VLAN'],['ips','Plan IP']]},
  {g:'rt',i:'🔀',l:'Routage & filtrage',c:'orange',t:[['routes','Routes'],['nat','NAT'],['flux','Matrice de flux'],['echanges',"Liaisons et échanges extérieurs"]]},
- {g:'doc',i:'📘',l:'Procédures SMSI',c:'violet',t:[['procs','Catalogue des procédures'],['proc','Fiches de procédure']]},
+ {g:'doc',i:'📘',l:'Procédures SMSI',c:'violet',t:[['procsGroupe','Procédures du groupe']]},
  {g:'adm',i:'⚙️',l:'Administration',c:'ardoise',t:[['refs','Référentiels'],['hist','Historique'],['smsi','Intégration WerbSMSI']]},
  {g:'aide',i:'❓',l:'Aide',c:'olive',t:[['aide','Guide du module'],...WerbGuides.entrees()]}];
 /* Guides d'accompagnement (charte §7.4) : guides/*.md intégrés par le build, lus par guides.js ; vue « guide:… » dans la section s-guide */
@@ -40029,7 +40104,7 @@ const MENU_SIG=`<footer class="sig"><b>${esc(WERB.produit)}</b><br>${esc(WERB.si
   <section id="s-hist"><div class="panel"><h3 id="hTitle">Versions enregistrées</h3><div class="wrap" style="max-height:240px" id="hver"></div></div>
    <div class="panel"><h3>Journal des modifications</h3><div class="bar"><select id="jv"></select><input id="jq" placeholder="🔍 Filtrer (utilisateur, objet, valeur…)" size="34"></div>
    <div class="wrap" style="max-height:calc(100vh - 470px);min-height:200px" id="hjour"></div></div></section>
-  <section id="s-smsi"></section>`;
+  <section id="s-smsi"></section><section id="s-procsGroupe"></section>`;
   $('#main').innerHTML=h;})();
 
 /* ---------- Tri et filtres ---------- */
@@ -40275,7 +40350,7 @@ function renderTable(key){const T=TBL[key],q=($('#q-'+key).value||'').toLowerCas
   const toutes=rows.length&&rows.every(r=>sel.has(r.id));
   let h=`<table class="grid" data-table="${key}"><thead><tr><th class="selc"><input type="checkbox" data-selall2="${key}"${toutes?' checked':''} title="Tout sélectionner (lignes affichées)" aria-label="Tout sélectionner"></th>${T.cols.map(c=>thS(key,c.f,c.l,'',c.tip).replace('<th class=',`<th data-col="${c.f}" class=`)).join('')}<th></th></tr></thead><tbody>`,prev=null;
   rows.forEach(r=>{if(grp&&r.pid+'|'+r.phase!==prev){prev=r.pid+'|'+r.phase;h+=`<tr class="grp-h"><td colspan="${T.cols.length+2}">${esc(r.phase||'(sans phase)')}</td></tr>`;}
-    h+=`<tr data-rid="${r.id}"><td class="selc"><input type="checkbox" data-selrow="${key}|${r.id}"${sel.has(r.id)?' checked':''} aria-label="Sélectionner">${['rsx','machines','vms'].includes(key)?iconePca(r.tag):''}${key==='ips'?(upT(r.tag)&&allTags().has(upT(r.tag))?`<button class="icon go-actif" data-goactif="${esc(r.tag)}" title="Voir l'actif ${esc(r.tag)} dans son inventaire">↗</button>`:'<span class="go-actif vide" title="Aucun actif inventorié">·</span>'):''}</td>`+T.cols.map(c=>cellHtml(key,r,c)).join('')+`<td>${key==='proc'?`<button class="icon" data-mv="${r.id}|-1" title="Monter dans la phase">▲</button><button class="icon" data-mv="${r.id}|1" title="Descendre dans la phase">▼</button>`:''}${key==='echanges'?`<button class="icon" data-echopen="${r.id}" title="Ouvrir la fiche de cet échange">✎</button>`:''}${key==='procs'?`<button class="icon" data-popen="${r.id}" title="Ouvrir la fiche rédigée">📄</button>`:''}<button class="icon" data-del="${key}" data-id="${r.id}" title="Supprimer">🗑</button></td></tr>`;});
+    h+=`<tr data-rid="${r.id}"><td class="selc"><input type="checkbox" data-selrow="${key}|${r.id}"${sel.has(r.id)?' checked':''} aria-label="Sélectionner">${['rsx','machines','vms'].includes(key)?iconePca(r.tag)+iconeDoc(r)+pastilleLegacy(r.tag):''}${key==='ips'?(upT(r.tag)&&allTags().has(upT(r.tag))?`<button class="icon go-actif" data-goactif="${esc(r.tag)}" title="Voir l'actif ${esc(r.tag)} dans son inventaire">↗</button>`:'<span class="go-actif vide" title="Aucun actif inventorié">·</span>'):''}</td>`+T.cols.map(c=>cellHtml(key,r,c)).join('')+`<td>${key==='proc'?`<button class="icon" data-mv="${r.id}|-1" title="Monter dans la phase">▲</button><button class="icon" data-mv="${r.id}|1" title="Descendre dans la phase">▼</button>`:''}${key==='echanges'?`<button class="icon" data-echopen="${r.id}" title="Ouvrir la fiche de cet échange">✎</button>`:''}${key==='procs'?`<button class="icon" data-popen="${r.id}" title="Ouvrir la fiche rédigée">📄</button>`:''}<button class="icon" data-del="${key}" data-id="${r.id}" title="Supprimer">🗑</button></td></tr>`;});
   if(!rows.length)h+=`<tr><td colspan="${T.cols.length+2}" class="hint" style="padding:12px">Aucune ligne.</td></tr>`;
   archVues.forEach(r=>{h+=`<tr class="archivee" title="${esc('Archivée le '+fmtD((r.archive||{}).le)+((r.archive||{}).par?' par '+r.archive.par:''))}"><td class="selc"><input type="checkbox" data-selrow="${key}|${r.id}"${sel.has(r.id)?' checked':''} aria-label="Sélectionner">🗄</td>`+T.cols.map(c=>`<td>${esc(dispCell(c,r))}</td>`).join('')+'<td></td></tr>';});
   outilsTable(key,arch.length);
@@ -40480,6 +40555,8 @@ function smsiCoffrets(){const vus=new Set(),out=[];S.coffrets.forEach(r=>{const 
   const o={id:g};if(String(r.libelle||'').trim())o.libelle=String(r.libelle).trim();if(String(r.niveau||'').trim())o.niveau=String(r.niveau).trim();if(r.crit)o.criticite='critique';out.push(o);});return out;}
 /* Échanges avec l'extérieur publiés (site:echanges, 1.50.0) pour WerbEBIOS (risques), WerbRGPD (données personnelles) et WerbNIS2 (écosystème) :
    aucune adresse IP ni port, aucun commentaire libre ; la règle de flux n'est donnée que par sa présence */
+/* Points d'entrée (1.51.0, site:pointsEntree) : point d'entrée, passerelle (TAG), type et rôle de la liaison, opérateur — ni IP publique, ni contrat, ni débit. Lus par WerbExploitation (demandes de flux). */
+function smsiPoints(){return S.liaisons.filter(r=>!r.archive&&String(r.point||'').trim()).map(r=>({id:String(r.id),point:String(r.point).trim(),tag:String(r.tag||'').trim(),type:String(r.type||''),role:String(r.role||''),operateur:String(r.operateur||'')}));}
 function smsiEchanges(){return S.echanges.filter(r=>!r.archive&&(r.correspondant||r.donnees)).map(r=>{const o={id:String(r.id)},k=echRisque(r);
   [['si','si'],['typeCorr','typeCorrespondant'],['correspondant','correspondant'],['sens','sens'],['typeDonnees','typeDonnees'],['classif','classification'],['protocole','protocole'],['methode','methode'],['auth','authentification']].forEach(([a,b])=>{const v=sansIP(r[a]).trim();if(v)o[b]=v;});
   const dn=sansIP(r.donnees).trim().slice(0,200);if(dn)o.donnees=dn;
@@ -40552,7 +40629,7 @@ function renderSmsi(){const E=WerbSocle.espace,L=liaison(),g=E.groupe,ed=can('ed
   <h3 style="margin-top:12px">Écarts proposés</h3>
   <table class="grid" data-releve-ecarts><thead><tr><th>Machine</th><th>Champ</th><th>Valeur actuelle</th><th>Valeur relevée</th><th></th></tr></thead><tbody>${ec.map((e,i)=>`<tr><td class="b">${esc(e.tag)}</td><td>${esc(e.l)}</td><td>${esc(e.avant)||'<span class="hint">vide</span>'}</td><td>${esc(e.apres)}</td><td><button data-relapp="${i}"${ed}>Appliquer</button></td></tr>`).join('')||`<tr><td colspan="5" class="hint">${can('edit')?'Aucun écart : fiches, plan d\'adressage et routes à jour.':'Lecture seule.'}</td></tr>`}</tbody></table>
   ${ec.length>1?`<p><button id="relAppAll"${ed}>Appliquer les ${ec.length} écarts</button></p>`:''}`:'<p class="hint">Aucun relevé importé.</p>'}</div>`;})()}
-  <div class="panel"><h3>Publier vers le site</h3><p>${zs.length} zone(s), ${cs.length} conduit(s), ${as.length} actif(s) (TAG, type, famille, zone, libellé, criticité, emplacement, coffret, OS, hyperviseur, fonction, marque, modèle, version firmware, commentaire) et ${sis.length} système(s) d'information (nom, fonction, D / I / C, ID des VLAN, TAG des actifs : WerbEBIOS les reprend comme biens supports), ainsi que ${vls.length} VLAN (ID, nom, réseau, zone, statut, couche : WerbAssets les propose dans les fiches pare-feu et switch), ${cfs.length} coffret(s) (TAG, libellé, niveau, criticité : les baies du brassage de WerbAssets) et les ${fls.length} règle(s) active(s) de la matrice de flux (source et destination par TAG ou nom de réseau, zones, protocole, port, action, pare-feu, justification : WerbCartoSI en tire l'annexe des schémas de flux). Les adresses IP (y compris l'adressage des VLAN et une adresse saisie dans une règle), numéros de série, règles désactivées et le contenu des fiches SI (RACI, saisies) ne sont pas publiés.</p>
+  <div class="panel"><h3>Publier vers le site</h3><p>${zs.length} zone(s), ${cs.length} conduit(s), ${as.length} actif(s) (TAG, type, famille, zone, libellé, criticité, emplacement, coffret, OS, hyperviseur, fonction, marque, modèle, version firmware, commentaire) et ${sis.length} système(s) d'information (nom, fonction, D / I / C, ID des VLAN, TAG des actifs : WerbEBIOS les reprend comme biens supports), ainsi que ${vls.length} VLAN (ID, nom, réseau, zone, statut, couche : WerbAssets les propose dans les fiches pare-feu et switch), ${cfs.length} coffret(s) (TAG, libellé, niveau, criticité : les baies du brassage de WerbAssets) et les ${fls.length} règle(s) active(s) de la matrice de flux (source et destination par TAG ou nom de réseau, zones, protocole, port, action, pare-feu, justification : WerbCartoSI en tire l'annexe des schémas de flux), ainsi que les <span data-pub-points>${smsiPoints().length} point(s) d'entrée</span> (point d'entrée, passerelle, type et rôle de la liaison, opérateur : WerbExploitation les propose dans les demandes de flux ; ni IP publique, ni contrat). Les adresses IP (y compris l'adressage des VLAN et une adresse saisie dans une règle), numéros de série, règles désactivées et le contenu des fiches SI (RACI, saisies) ne sont pas publiés.</p>
   ${pending.length?'<p class="warn">Des modifications ne sont pas enregistrées : enregistre une version avant de publier.</p>':''}
   <p data-pub-auto><label><input type="checkbox" id="smAuto"${L.autoPub?' checked':''}${ok&&can('admin')?'':' disabled'}> <b>Publier automatiquement après chaque enregistrement</b></label>
    <span class="hint">Option éteinte par défaut, réservée à l'administrateur (exception à « Publier est une action explicite ») : l'enregistrement d'une version republie sans confirmation, sauf si les contrôles comptent une erreur. Tracée « automatique » au journal ; une erreur de publication n'annule pas l'enregistrement.</span>
@@ -40577,7 +40654,7 @@ function renderSmsi(){const E=WerbSocle.espace,L=liaison(),g=E.groupe,ed=can('ed
     const meta={produit:WERB.produit,appVersion:WERB.version,auteur:WERB.auteur,generateur:WERB.ligne,creeLe:now.slice(0,10),modifieLe:now,modifiePar:USER.login,
       module:WERB.id,portee:'site',publiePar:USER.login,publieLe:now};
     if(L.groupeId)meta.groupeId=L.groupeId;if(L.site)meta.site=L.site;
-    const pub={format:'WERBSMSI-PUBLICATION',schema:1,famille:'WERBSMSI',meta,data:{zones:zs.map(({_vlans,...z})=>sig(z)),conduits:cs.map(sig),actifs:as.map(sig),si:sis.map(sig),vlans:vls.map(sig),flux:fls.map(sig),coffrets:cfs.map(sig),echanges:ecs.map(sig)}};
+    const pub={format:'WERBSMSI-PUBLICATION',schema:1,famille:'WERBSMSI',meta,data:{zones:zs.map(({_vlans,...z})=>sig(z)),conduits:cs.map(sig),actifs:as.map(sig),si:sis.map(sig),vlans:vls.map(sig),flux:fls.map(sig),coffrets:cfs.map(sig),echanges:ecs.map(sig),pointsEntree:smsiPoints().map(sig)}};
     const nom=`werbmap_publication_${L.site||'SITE'}_${stamp()}.json`;dl(nom,JSON.stringify(pub,null,1),'application/json');
     log('WerbSMSI','publication','Export de publication',nom,'',`${zs.length} zone(s), ${cs.length} conduit(s), ${as.length} actif(s)`);render();
     setStatus('Fichier de publication exporté : à importer dans WerbExploitation (Parc & cycle de vie › Actifs du site (WerbMap) › Importer une publication WerbMap…).');};
@@ -40595,7 +40672,7 @@ function renderSmsi(){const E=WerbSocle.espace,L=liaison(),g=E.groupe,ed=can('ed
     if(nv&&!confirm("Activer la publication automatique ?\nÀ chaque enregistrement d'une version, la publication vers le site "+L.site+" sera refaite sans confirmation (sauf erreur dans les contrôles).")){e.target.checked=false;return;}
     log('WerbSMSI','autopub','Publication automatique','Publier à l\'enregistrement',L.autoPub?'oui':'non',nv?'oui':'non');if(nv)S.meta.werbsmsi.autoPub=true;else delete S.meta.werbsmsi.autoPub;render();};
   $('#smPub').onclick=async()=>{if(!confirm(`Publier ${zs.length} zone(s), ${cs.length} conduit(s), ${as.length} actif(s), ${cfs.length} coffret(s) et ${sis.length} SI vers le site ${L.site} ?\nLes modules du site et le groupe pourront les lire.`))return;
-    try{const objets={zones:zs.map(({_vlans,...z})=>z),conduits:cs,actifs:as,si:sis,vlans:vls,flux:fls,coffrets:cfs,echanges:ecs};
+    try{const objets={zones:zs.map(({_vlans,...z})=>z),conduits:cs,actifs:as,si:sis,vlans:vls,flux:fls,coffrets:cfs,echanges:ecs,pointsEntree:smsiPoints()};
       const chemin=await E.publier({niveau:'site',site:L.site,objets,utilisateur:USER.login});
       log('WerbSMSI','publication','Publication',chemin,'',`${zs.length} zone(s), ${cs.length} conduit(s), ${as.length} actif(s), ${sis.length} SI, ${vls.length} VLAN, ${cfs.length} coffret(s)`);render();
       setStatus('Publication effectuée — elle est tracée au journal de la prochaine version.');}catch(e){SMSI_ERR='Publication impossible : '+e.message;render();}};}
@@ -40664,6 +40741,19 @@ async function recevoir(){const L=liaison(),E=WerbSocle.espace;if(!E.ouvert||!L.
   const avantF=((recus('depannage')||{}).items)||[];
   if(JSON.stringify(avantF)!==JSON.stringify(fdp)){S.recus=Object.assign({},S.recus,{depannage:{items:fdp,majLe:new Date().toISOString(),source:'site:fichesDepannage'}});ch=true;
     log('Fiche SI','recus','Données reçues','Fiches de dépannage WerbExploitation (site:fichesDepannage)',avantF.length+' fiche(s)',fdp.length+' fiche(s)');}
+  const pro=(Array.isArray(pg.procedures)?pg.procedures:[]).filter(x=>x&&(x.code||x.titre)).map(x=>{const o={};['id','code','titre','domaine','version','statut','proprietaire','valideeLe','prochaineRevue','frequence'].forEach(k=>{o[k]=String(x[k]??'');});o.etapes=Math.max(0,Math.round(+x.etapes||0));return o;});   // groupe:procedures (1.51.0)
+  const avantPr=((recus('procedures')||{}).items)||[];
+  if(JSON.stringify(avantPr)!==JSON.stringify(pro)){S.recus=Object.assign({},S.recus,{procedures:{items:pro,majLe:maj,source:'groupe:procedures'}});ch=true;
+    log('Fiche SI','recus','Données reçues','Procédures du groupe WerbGouvernance (groupe:procedures)',avantPr.length+' procédure(s)',pro.length+' procédure(s), reçues le '+fmtD(maj));}
+  const dtc=(Array.isArray(pg.documentationTech)?pg.documentationTech:[]).filter(x=>x&&x.cle&&x.fabricant&&x.produit).map(x=>({cle:String(x.cle),nature:x.nature==='logiciel'?'logiciel':'materiel',fabricant:String(x.fabricant),produit:String(x.produit),
+    types:(Array.isArray(x.types)?x.types:[]).map(String).slice(0,12),documents:Math.max(0,Math.round(+x.documents||0)),versions:(Array.isArray(x.versions)?x.versions:[]).map(String).slice(0,20),derniere:String(x.derniere||''),chemin:String(x.chemin||''),bibliotheque:String(x.bibliotheque||'')}));   // groupe:documentationTech (WerbDocTech 0.2.0)
+  const avantDt=((recus('docTech')||{}).items)||[];
+  if(JSON.stringify(avantDt)!==JSON.stringify(dtc)){S.recus=Object.assign({},S.recus,{docTech:{items:dtc,majLe:maj,source:'groupe:documentationTech'}});ch=true;
+    log('Fiche SI','recus','Données reçues','Documentation constructeur WerbDocTech (groupe:documentationTech)',avantDt.length+' modèle(s)',dtc.length+' modèle(s), reçus le '+fmtD(maj));}
+  const dbk=(Array.isArray(ps.documents)?ps.documents:[]).filter(x=>x&&x.titre&&['Fiche réflexe','Mode opératoire'].includes(x.type)).map(x=>{const o={};['id','type','domaine','titre','solution','si','typeActif','modele','statut','date','emplacement'].forEach(k=>{o[k]=String(x[k]??'');});o.actifs=(Array.isArray(x.actifs)?x.actifs:[]).map(String);return o;});   // site:documents (1.51.0)
+  const avantDb=((recus('documentsBck')||{}).items)||[];
+  if(JSON.stringify(avantDb)!==JSON.stringify(dbk)){S.recus=Object.assign({},S.recus,{documentsBck:{items:dbk,majLe:maj,source:'site:documents'}});ch=true;
+    log('Fiche SI','recus','Données reçues','Documents opérationnels WerbExploitation (site:documents)',avantDb.length+' document(s)',dbk.length+' document(s), reçus le '+fmtD(maj));}
   const vmj=(Array.isArray(ps.versionsMaj)?ps.versionsMaj:[]).filter(x=>x&&x.tag&&x.version&&['firmware','versionOs'].includes(x.champ)).map(x=>{const o={};['id','tag','champ','version','versionAvant','element','nature','date','intervention','par'].forEach(k=>{o[k]=String(x[k]??'');});return o;});   // 1.51.0
   const avantV=((recus('versionsMaj')||{}).items)||[];
   if(JSON.stringify(avantV)!==JSON.stringify(vmj)){S.recus=Object.assign({},S.recus,{versionsMaj:{items:vmj,majLe:maj,source:'site:versionsMaj'}});ch=true;
@@ -40673,7 +40763,7 @@ async function recevoir(){const L=liaison(),E=WerbSocle.espace;if(!E.ouvert||!L.
   if(JSON.stringify(avantI)!==JSON.stringify(inv)){
     S.recus=Object.assign({},S.recus,{inventaires:{items:inv,majLe:maj,source:'site:inventaires'}});ch=true;
     log('Fiche SI','recus','Données reçues','Inventaires de machines WerbExploitation (site:inventaires)',avantI.length+' machine(s)',inv.length+' machine(s), reçues le '+fmtD(maj));}
-  const dif=(Array.isArray(ps.difficultesMaj)?ps.difficultesMaj:[]).filter(x=>x&&x.tag&&DIF_NIV.includes(String(x.niveau))).map(difNorm);
+  const dif=(Array.isArray(ps.difficultesMaj)?ps.difficultesMaj:[]).filter(x=>x&&x.tag&&(DIF_NIV.includes(String(x.niveau))||x.legacy===true)).map(difNorm);   // LEGACY sans évaluation : 1.51.0
   const avantD=((recus('difficultes')||{}).items)||[];
   if(JSON.stringify(avantD)!==JSON.stringify(dif)){
     S.recus=Object.assign({},S.recus,{difficultes:{items:dif,majLe:maj,source:'site:difficultesMaj'}});ch=true;
@@ -40848,7 +40938,7 @@ const PLM_ORDRE={ko:0,warn:1,ok:2,'':3};
    critique ou visé par un risque EBIOS élevé (un des deux niveaux les plus hauts de l'échelle du groupe, résiduel s'il est coté). */
 const DIF_NIV=['N1','N2','N3','N4','N5'],DIF_LIB={N1:'Très facile',N2:'Facile',N3:'Modérée',N4:'Difficile',N5:'Très difficile'};
 const DIF_ALERTE=['N4','N5'];
-const difNorm=x=>({id:String(x.id||'DIF-'+x.tag),tag:String(x.tag),niveau:String(x.niveau),libelleNiveau:String(x.libelleNiveau||DIF_LIB[x.niveau]||''),score:Math.round(+x.score||0),releve:x.releve===true,evalueLe:String(x.evalueLe||''),
+const difNorm=x=>({id:String(x.id||'DIF-'+x.tag),tag:String(x.tag),niveau:DIF_NIV.includes(String(x.niveau))?String(x.niveau):'',libelleNiveau:String(x.libelleNiveau||DIF_LIB[x.niveau]||''),legacy:x.legacy===true,contreMesures:x.contreMesures===true,score:Math.round(+x.score||0),releve:x.releve===true,evalueLe:String(x.evalueLe||''),
   evaluations:(Array.isArray(x.evaluations)?x.evaluations:[]).filter(e=>e&&typeof e==='object').map(e=>({registre:String(e.registre||''),objet:String(e.objet||''),niveau:String(e.niveau||''),score:Math.round(+e.score||0),notes:String(e.notes||''),evalueLe:String(e.evalueLe||'')}))});
 function difDe(t){const k=upT(t);return k?((((recus('difficultes')||{}).items)||[]).find(x=>upT(x.tag)===k)||null):null;}
 /* Redondance (1.43.0) : actifs redondants entre eux, quelle que soit leur table (actif réseau, machine physique ou virtuelle), déclarés par
@@ -40875,11 +40965,25 @@ const redRow=t=>{const g=upT(t);for(const k of RED_TABLES){const r=S[k].find(x=>
 function siRedondance(c){const G=redGroupes(),red=[],seuls=[];c.actifs.forEach(a=>{const r=redRow(a.tag);
   if(r&&String(r.redGrp||'').trim())red.push({tag:a.tag,groupe:String(r.redGrp).trim(),mode:r.redMode||'',role:r.redRole||'',avec:redAutres(r,G).join(', ')||'⚠ seul membre'});
   else if(a.crit)seuls.push(a.tag);});return {red,seuls};}
-function difCol(t){const d=difDe(t);return d?d.niveau+' · '+d.libelleNiveau+(d.score?' ('+d.score+')':''):'';}
+function difCol(t){const d=difDe(t);return d?[d.legacy?'LEGACY'+(d.contreMesures?'':' (sans contre-mesures)'):'',d.niveau?d.niveau+' · '+d.libelleNiveau+(d.score?' ('+d.score+')':''):''].filter(Boolean).join(' · '):'';}
+/* Actif LEGACY (1.51.0, site:difficultesMaj de WerbExploitation) : plus de mise à jour possible ; pastille rouge si aucune contre-mesure n'est décrite */
+/* Documentation constructeur (WerbDocTech 0.2.0, groupe:documentationTech) : icône 📄 quand le modèle de l'actif (marque + modèle) ou son
+   système d'exploitation a au moins un document dans la bibliothèque du groupe. Pas de suivi des versions : celles-ci sont indicatives (infobulle). */
+const kDoc=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+function docsActif(r){const L=((recus('docTech')||{}).items)||[];if(!L.length||!r)return [];const out=[];
+  const mod=r.modele||r.reference||'';   // modèle : « Modèle » des machines, « reference » des actifs réseau
+  if(String(r.marque||'').trim()&&String(mod).trim()){const c=kDoc(r.marque)+'|'+kDoc(mod),d=L.find(x=>x.nature!=='logiciel'&&x.cle===c);if(d)out.push(d);}
+  const os=kDoc(r.os);if(os)L.filter(x=>x.nature==='logiciel').forEach(x=>{const kp=kDoc(x.produit);if(kp&&kp.length>=3&&os.includes(kp)&&!out.includes(x))out.push(x);});
+  return out;}
+const iconeDoc=r=>{const l=docsActif(r);if(!l.length)return '';
+  const tip=l.map(x=>`${x.fabricant} ${x.produit} : ${x.documents} document(s) — ${x.types.join(', ')}${x.versions.length?' — versions documentées : '+x.versions.join(', '):''}`).join('\n');
+  return `<button class="icon doc-ico" data-doctech="${esc(l.map(x=>x.cle).join(' '))}" title="${esc('Documentation constructeur (bibliothèque WerbDocTech)\n'+tip+'\nClic : copier le chemin du dossier')}" aria-label="Documentation constructeur">📄</button>`;};
+const cheminDoc=x=>(x.bibliotheque?x.bibliotheque.replace(/[\\/]+$/,'')+'\\':'')+x.chemin.replace(/\//g,'\\');
+const pastilleLegacy=t=>{const d=difDe(t);return d&&d.legacy?`<span class="leg-pas${d.contreMesures?'':' ko'}" data-legacy="${esc(t)}" title="${esc('Actif LEGACY (WerbExploitation) : plus de mise à jour possible — '+(d.contreMesures?'contre-mesures décrites dans WerbExploitation':'aucune contre-mesure décrite : à traiter dans WerbExploitation (Mises à jour des actifs)'))}">LEGACY</span>`:'';};
 const difSev=n=>n==='N5'||n==='N4'?'sev-err':n==='N3'?'sev-warn':'sev-info';
 // Risque « élevé » : niveau (résiduel s'il est coté, sinon brut) parmi les deux plus hauts de l'échelle reçue (4 niveaux par défaut)
 function risqueEleve(r){const ns=((S.recus&&S.recus.niveauxRisque)||[]).map(e=>+e.niveau).filter(n=>n>0),max=ns.length?Math.max(...ns):4;return (r.niveauResiduel||r.niveauBrut)>=max-1;}
-const BCK_CHAMPS=['id','etat','categorie','typeDonnees','donnees','actifSource','actifDestination','periodicite','mode','dernierTest','statutTest'];
+const BCK_CHAMPS=['id','etat','categorie','typeDonnees','donnees','actifSource','actifDestination','periodicite','mode','dernierTest','statutTest','si','solution'];   // si, solution : 1.51.0
 const BCK_TEST={'a-jour':'à jour',echu:'échu',jamais:'jamais testé'};
 const bckTest=b=>b.etat==='ACTIF'?(BCK_TEST[b.statutTest]||''):'';
 function bckReperes(l){const act=l.filter(b=>b.etat==='ACTIF');
@@ -40917,7 +41021,7 @@ function siCalc(s){const vl=vlanList(),cles=new Set(s.vlans.map(String)),vs=vl.f
   const risques=(((recus('risques')||{}).items)||[]).map(r=>Object.assign({},r,{touches:r.actifs.filter(g=>tags.has(upT(g)))})).filter(r=>r.touches.length)
     .sort((a,b)=>b.niveauBrut-a.niveauBrut||(b.niveauResiduel||b.niveauBrut)-(a.niveauResiduel||a.niveauBrut)||a.id.localeCompare(b.id));
   const rmax=risques.length?{brut:Math.max(...risques.map(r=>r.niveauBrut)),res:Math.max(...risques.map(r=>r.niveauResiduel||r.niveauBrut))}:null;
-  const bck=(((recus('sauvegardes')||{}).items)||[]).filter(b=>tags.has(upT(b.actifSource))).sort((a,b)=>String(a.id).localeCompare(String(b.id),'fr',{numeric:true}));
+  const bck=(((recus('sauvegardes')||{}).items)||[]).filter(b=>tags.has(upT(b.actifSource))||(b.si&&norm(b.si)===norm(s.nom))).sort((a,b)=>String(a.id).localeCompare(String(b.id),'fr',{numeric:true}));
   const plm=(((recus('plm')||{}).items)||[]).map(x=>Object.assign({},x,{touches:x.tags.filter(g=>tags.has(upT(g)))})).filter(x=>x.touches.length)
     .sort((a,b)=>(PLM_ORDRE[a.gravite]??3)-(PLM_ORDRE[b.gravite]??3)||String(a.fabricant+a.produit+a.version).localeCompare(String(b.fabricant+b.produit+b.version),'fr',{numeric:true}));
   const rem=(((recus('remediations')||{}).items)||[]).filter(r=>tags.has(upT(r.actif))).sort((a,b)=>String(a.mission).localeCompare(String(b.mission),'fr',{numeric:true})||String(a.actif).localeCompare(String(b.actif),'fr',{numeric:true}));
@@ -40927,7 +41031,8 @@ function siCalc(s){const vl=vlanList(),cles=new Set(s.vlans.map(String)),vs=vl.f
   const maint=actifs.map(a=>{const d=difDe(a.tag),rs=risques.filter(r=>r.touches.some(g=>upT(g)===upT(a.tag))&&risqueEleve(r));
     return Object.assign({},a,{d,risquesEleves:rs,alerte:!!d&&DIF_ALERTE.includes(d.niveau)&&(a.crit||rs.length>0)});})
     .sort((a,b)=>(b.alerte-a.alerte)||((b.d?DIF_NIV.indexOf(b.d.niveau):-1)-(a.d?DIF_NIV.indexOf(a.d.niveau):-1))||((b.d?b.d.score:0)-(a.d?a.d.score:0))||String(a.tag).localeCompare(String(b.tag),'fr',{numeric:true}));
-  return {maint,carto,vs,flux,ech:[...ech.values()].sort((a,b)=>b.n-a.n||String(a.nom).localeCompare(b.nom)),actifs,p1:s.prios.filter(p=>p.p==='P1').length,risques,rmax,bck,bckR:bckReperes(bck),plm,rem,remT:remTotaux(rem),presta};}
+  const sols=new Set(bck.map(b=>norm(b.solution)).filter(Boolean)),docs=(((recus('documentsBck')||{}).items)||[]).filter(d=>(d.si&&norm(d.si)===norm(s.nom))||(d.solution&&sols.has(norm(d.solution)))||(d.actifs||[]).some(g=>tags.has(upT(g))));   // 1.51.0
+  return {maint,carto,vs,flux,ech:[...ech.values()].sort((a,b)=>b.n-a.n||String(a.nom).localeCompare(b.nom)),actifs,p1:s.prios.filter(p=>p.p==='P1').length,risques,rmax,bck,bckR:bckReperes(bck),docs,bckSi:bck.some(b=>b.si&&norm(b.si)===norm(s.nom)),plm,rem,remT:remTotaux(rem),presta};}
 // RACI : une seule valeur par case ; par tâche, un seul A et au moins un R
 function raciAlertes(s){return s.raci.taches.map(t=>{const v=s.raci.acteurs.map(a=>s.raci.cases[t.id+'|'+a]);const a=v.filter(x=>x==='A').length,r=v.filter(x=>x==='R').length;
   return {t,m:[a!==1?(a?a+' A (un seul attendu)':'aucun A'):'',r?'':'aucun R'].filter(Boolean).join(', ')};}).filter(x=>x.m&&s.raci.acteurs.length);}
@@ -41034,11 +41139,15 @@ function siFiche(s){const c=siCalc(s),vl=vlanList(),roles=S.refs.roles||[],K=ech
      `<p><button class="small" data-echnew="${esc(s.nom)}"${s.nom?'':' disabled'}>➕ Nouvel échange</button> ${L.length?`<button class="small" data-echrap="${esc(s.nom)}">⬇ Rapport Word des échanges</button>`:''}</p>`;})()}</div>
    <div class="si-2"><div class="panel si-cadre"><h3>Sauvegardes</h3><table class="grid"><thead>${tete(['Critère','Valeur'])}</thead><tbody>${lignes('sauv',[['c'],['v']],'Aucun critère.')}</tbody></table>${ajout('sauv','Critère')}</div>
     <div class="panel si-cadre"><h3>Redondance et continuité</h3><table class="grid"><thead>${tete(['Élément','Redondance'])}</thead><tbody>${lignes('redon',[['e'],['v','sel',['Oui','Non','Partielle']]],'Aucun élément.')}</tbody></table>${ajout('redon','Élément')}${siRedHtml(c)}</div></div>
-   <div class="panel si-cadre"><h3>Registre de sauvegardes ${recu('sauvegardes','WerbExploitation')}</h3><p class="hint">Sauvegardes du registre de WerbExploitation dont la source est un actif du SI.</p>
+   <div class="panel si-cadre"><h3>Registre de sauvegardes ${recu('sauvegardes','WerbExploitation')}</h3><p class="hint">Sauvegardes de l'inventaire de WerbExploitation dont la source est un actif du SI, ou déclarées pour ce SI (colonne « SI concerné »).</p>
+    <p class="legend" data-bck-si><span>${c.bckSi?'✅':'⚠'} Sauvegarde déclarée pour ce SI : ${c.bckSi?'oui':'non'}</span></p>
     ${c.bck.length?`<p class="legend"><span>${c.bckR.horsLigne?'✅':'⚠'} Sauvegarde hors ligne (BCK_3) active : ${c.bckR.horsLigne?'oui':'non'}</span><span>${c.bckR.tests===null?'—':c.bckR.tests?'✅':'⚠'} Tests de restauration à jour : ${c.bckR.tests===null?'aucune sauvegarde active':c.bckR.tests?'oui':'non'}</span></p>`:''}
     <table class="grid"><thead><tr><th>Réf.</th><th>Données</th><th>Catégorie</th><th>État</th><th>Source</th><th>Destination</th><th>Périodicité</th><th>Dernier test</th><th>Statut</th></tr></thead><tbody>${c.bck.map(b=>`<tr><td class="mono">${esc(b.id)}</td><td>${esc(b.donnees)}${b.typeDonnees?` <span class="hint">${esc(b.typeDonnees)}</span>`:''}</td><td>${esc(b.categorie)}</td><td>${esc(b.etat)}</td>
      <td class="b">${esc(b.actifSource)}</td><td>${esc(b.actifDestination)}</td><td>${esc(b.periodicite)}</td><td>${esc(fmtDay(b.dernierTest))}</td><td>${bckTest(b)?`<span class="${b.statutTest==='a-jour'?'sev-info':'sev-warn'}">${esc(bckTest(b))}</span>`:''}</td></tr>`).join('')
      ||`<tr><td colspan="9" class="hint">${recus('sauvegardes')?'Aucune sauvegarde du registre n\'a pour source un actif du SI.':'Aucune donnée reçue : publiez le registre des sauvegardes dans WerbExploitation, puis ouvrez l\'espace WerbSMSI ici (Liste des SI › ⟳ Actualiser).'}</td></tr>`}</tbody></table></div>
+   <div class="panel si-cadre" data-si-docbck><h3>Fiches réflexes et modes opératoires ${recu('documentsBck','WerbExploitation')}</h3><p class="hint">Fiches réflexes de sauvegarde et modes opératoires de WerbExploitation (site:documents) pour ce SI, ses actifs ou ses solutions de sauvegarde. Seule leur existence est connue ici : le détail se consulte dans WerbExploitation.</p>
+    <table class="grid"><thead><tr><th>Type</th><th>Titre</th><th>Domaine / solution</th><th>Statut / type</th><th>Date</th><th>Rangé dans</th></tr></thead><tbody>${c.docs.map(d=>`<tr><td>${d.type==='Fiche réflexe'?'🚨':'📘'} ${esc(d.type)}</td><td class="b">${esc(d.titre)}</td><td>${esc([d.domaine,d.solution].filter(Boolean).join(' · '))}</td><td>${esc(d.statut)}</td><td>${esc(fmtDay(d.date))}</td><td>${esc(d.emplacement||'')}</td></tr>`).join('')
+     ||`<tr><td colspan="6" class="hint">${recus('documentsBck')?'Aucune fiche réflexe ni mode opératoire pour ce SI.':'Aucune donnée reçue : publiez depuis WerbExploitation (Intégration WerbSMSI › 📤 Publier).'}</td></tr>`}</tbody></table></div>
    <div class="panel si-cadre" data-si-plm><h3>Cycle de vie (PLM) ${recu('plm','WerbExploitation')}</h3><p class="hint">Matériels, logiciels et systèmes d'exploitation installés sur les actifs du SI, avec leur statut de support (registres Matériel et PLM et Référentiel logiciel de WerbExploitation).</p>
     ${c.plm.length?`<p class="legend"><span>${c.plm.some(x=>x.gravite==='ko')?'⚠':'✅'} Hors support ou en fin de vie : ${c.plm.filter(x=>x.gravite==='ko').length}</span><span>${c.plm.some(x=>x.gravite==='warn')?'⚠':'✅'} À surveiller (fin de support proche, support étendu, version à mettre à jour) : ${c.plm.filter(x=>x.gravite==='warn'||x.versionCible&&x.nature==='logiciel').length}</span></p>`:''}
     <table class="grid"><thead><tr><th>Nature</th><th>Fabricant / éditeur</th><th>Produit</th><th>Version</th><th>Statut</th><th>Fin de support</th><th>Fin de vie</th><th>Version cible</th><th>Actifs du SI</th></tr></thead><tbody>${c.plm.map(x=>`<tr><td>${x.nature==='logiciel'?(x.libelle==="Système d'exploitation"?'OS':'Logiciel'):'Matériel'}</td><td>${esc(x.fabricant)}</td><td class="b">${esc(x.produit)}</td><td>${esc(x.version)}</td>
@@ -41049,7 +41158,7 @@ function siFiche(s){const c=siCalc(s),vl=vlanList(),roles=S.refs.roles||[],K=ech
       return `<p class="legend">${DIF_NIV.map(n=>{const k=ev.filter(a=>a.d.niveau===n).length;return k?`<span><span class="${difSev(n)}">${n}</span> ${esc(DIF_LIB[n])} : ${k}</span>`:'';}).join('')}<span>Non évalués : ${m.length-ev.length}</span></p>
       ${al.length?`<p class="sev-err" data-maint-alerte>⚠ ${al.length} actif(s) difficile(s) à maintenir et exposé(s) : ${al.map(a=>esc(a.tag)).join(', ')} — mesures compensatoires à prévoir.</p>`:ev.length?'<p class="hint">✅ Aucun actif N4 ou N5 critique ou visé par un risque élevé.</p>':''}`;})()}
     <table class="grid"><thead><tr><th>TAG</th><th>Libellé</th><th>Type</th><th>Critique</th><th>Difficulté MAJ</th><th>Score</th><th>Évalué le</th><th>Évaluations</th><th>Risques élevés</th></tr></thead><tbody>${c.maint.filter(a=>a.d).map(a=>`<tr${a.alerte?' class="maint-alerte"':''}><td class="b">${a.alerte?'⚠ ':''}${esc(a.tag)}</td><td>${esc(a.libelle)}</td><td>${esc(a.type)}</td><td>${a.crit?'Oui':''}</td>
-     <td><span class="${difSev(a.d.niveau)}">${esc(a.d.niveau+' · '+a.d.libelleNiveau)}</span>${a.d.releve?' <span class="hint" title="Un critère noté 5 relève le niveau d\'un cran">(relevé)</span>':''}</td><td class="num">${a.d.score||''}</td><td>${esc(fmtDay(a.d.evalueLe))}</td>
+     <td>${pastilleLegacy(a.tag)}${a.d.niveau?`<span class="${difSev(a.d.niveau)}">${esc(a.d.niveau+' · '+a.d.libelleNiveau)}</span>`:'<span class="hint">non évaluée</span>'}${a.d.releve?' <span class="hint" title="Un critère noté 5 relève le niveau d\'un cran">(relevé)</span>':''}</td><td class="num">${a.d.score||''}</td><td>${esc(fmtDay(a.d.evalueLe))}</td>
      <td>${a.d.evaluations.map(e=>`${esc(e.objet)} <span class="hint">${esc(e.niveau)}</span>`).join('<br>')}</td><td>${a.risquesEleves.map(r=>esc(r.id)).join(', ')}</td></tr>`).join('')
      ||`<tr><td colspan="9" class="hint">${recus('difficultes')?'Aucun actif du SI n\'est évalué dans WerbExploitation (registres Mises à jour et Applicatifs, colonne Difficulté MAJ).':'Aucune donnée reçue : évaluez la difficulté dans WerbExploitation et publiez (Intégration WerbSMSI › 📤 Publier), puis ouvrez l\'espace WerbSMSI ici (Liste des SI › ⟳ Actualiser).'}</td></tr>`}</tbody></table></div>
    <div class="panel si-cadre"><h3>Synthèse des risques</h3><table class="grid"><thead>${tete(['Domaine','Niveau'])}</thead><tbody>${lignes('risques',[['d'],['n','sel',SI_NIVEAUX]],'Aucun domaine.')}</tbody></table>${ajout('risques','Domaine')}</div>
@@ -41554,14 +41663,27 @@ function etqAppareilsEvents(){
     B.minuterie=setTimeout(()=>{if(BADGE_AFF===B&&B.ecran){B.ecran=false;if(cur==='etiq')renderEtiq();}},120000);renderEtiq();
     const z=$('#s-etiq [data-badge-ecran]');if(z)z.scrollIntoView({block:'center'});};
   if($('#etqBdEcranFin'))$('#etqBdEcranFin').onclick=()=>{if(BADGE_AFF){BADGE_AFF.ecran=false;clearTimeout(BADGE_AFF.minuterie);}renderEtiq();};}
-const R={etiq:renderEtiq,mdp:renderMdp,si:renderSI,dash:renderDash,matrix:renderMatrix,vlans:renderVlans,refs:renderRefs,hist:renderHist,proc:renderProc,smsi:renderSmsi,aide:renderAide};
+/* Procédures (1.51.0) : le catalogue des procédures est tenu par WerbGouvernance (base du groupe) et publié (groupe:procedures) ; WerbMap
+   l'affiche en lecture. Les procédures locales d'une base (anciennes versions) restent accessibles tant qu'il en reste, pour être importées
+   dans WerbGouvernance (Procédures › Importer depuis WerbMap), puis retirées. */
+const procsLocales=()=>S.procs.filter(p=>!p.archive);
+function menuProcedures(){const g=MENU.find(x=>x.g==='doc');if(!g)return;const n=procsLocales().length;
+  g.t=[['procsGroupe','Procédures du groupe'],...(n?[['procs','Procédures locales (à migrer)'],['proc','Fiches de procédure (locales)']]:[])];}
+function renderProcsGroupe(){const r=recus('procedures'),L=(r&&r.items)||[],auj=new Date().toISOString().slice(0,10),loc=procsLocales(),dans=new Set(L.map(p=>upT(p.code)));
+  $('#s-procsGroupe').innerHTML=`<div class="bar"><h2>Procédures du groupe ${recu('procedures','WerbGouvernance')}</h2></div>
+  <p class="hint">Le catalogue des procédures du SMSI est tenu par <b>WerbGouvernance</b> (base du groupe) : rédaction, étapes, validation et revue s'y font. WerbMap en affiche la liste publiée (groupe:procedures), sans le texte des étapes ; ouvrez WerbGouvernance depuis le portail pour les consulter.</p>
+  <table class="grid" data-procs-groupe><thead><tr><th>Code</th><th>Titre</th><th>Domaine</th><th>Version</th><th>Statut</th><th>Validée le</th><th>Prochaine revue</th><th>Fréquence</th><th>Étapes</th></tr></thead><tbody>${L.map(p=>`<tr><td class="b mono">${esc(p.code)}</td><td>${esc(p.titre)}</td><td>${esc(p.domaine)}</td><td>${esc(p.version)}</td><td>${esc(p.statut)}</td><td>${esc(fmtDay(p.valideeLe))}</td><td>${p.prochaineRevue&&p.prochaineRevue<auj?`<span class="sev-warn">revue échue ${esc(fmtDay(p.prochaineRevue))}</span>`:esc(fmtDay(p.prochaineRevue))}</td><td>${esc(p.frequence)}</td><td class="num">${p.etapes||''}</td></tr>`).join('')
+    ||`<tr><td colspan="9" class="hint">${r?'Aucune procédure publiée par WerbGouvernance.':"Aucune donnée reçue : ouvrez l'espace WerbSMSI et rattachez la base au site (Intégration WerbSMSI › ⟳ Actualiser)."}</td></tr>`}</tbody></table>
+  ${loc.length?`<div class="panel" data-procs-locales style="margin-top:12px"><h3>Procédures locales de cette base (à migrer)</h3><p class="hint">Ces procédures ont été rédigées dans WerbMap avant le catalogue du groupe. Importez-les dans WerbGouvernance (<i>Procédures › Importer depuis WerbMap</i>, avec ce fichier), puis archivez-les ici : le menu « Procédures locales » disparaît quand il n'en reste plus.</p>
+    <table class="grid"><thead><tr><th>Code</th><th>Titre</th><th>Étapes</th><th>Catalogue du groupe</th></tr></thead><tbody>${loc.map(p=>`<tr><td class="b mono">${esc(p.code||'')}</td><td>${esc(p.titre||'')}</td><td class="num">${S.proc.filter(e=>e.pid===p.id).length}</td><td>${dans.has(upT(p.code))?'<span class="sev-info">✓ déjà au catalogue du groupe : peut être archivée</span>':'<span class="sev-warn">à importer dans WerbGouvernance</span>'}</td></tr>`).join('')}</tbody></table></div>`:''}`;}
+const R={etiq:renderEtiq,procsGroupe:renderProcsGroupe,mdp:renderMdp,si:renderSI,dash:renderDash,matrix:renderMatrix,vlans:renderVlans,refs:renderRefs,hist:renderHist,proc:renderProc,smsi:renderSmsi,aide:renderAide};
 function applyRO(){if(can('edit'))return;document.querySelectorAll('main [data-t]:not([data-t=ref]),main [data-del],main [data-next],main [data-add],main [data-addiso],main [data-isodel],main [data-mv],main [data-pmodel],main [data-mimp],main [data-siact]').forEach(e=>e.disabled=true);}
 function render(){if(!DB||!USER)return;if(cur==='users')cur='dash';
   CTX.vm=vlanMap();CTX.ipc={};CTX.tagIps={};S.ips.forEach(a=>{const i=ip2i(a.ip||'');if(i!==null&&!rebut(a)&&!vlanUn(a.vlan))CTX.ipc[i]=(CTX.ipc[i]||0)+1;const g=(a.tag||'').trim().toUpperCase();if(g&&a.ip)(CTX.tagIps[g]=CTX.tagIps[g]||[]).push({ip:a.ip,id:vidOf(a.vlan)});});
   CTX.hosts={};CTX.hostOpts=[];[['machines','Physique'],['vms','Virtuelle']].forEach(([k,t])=>S[k].forEach(m=>{const g=(m.tag||'').trim();if(!g||CTX.hosts[g.toUpperCase()])return;
     CTX.hosts[g.toUpperCase()]=t;CTX.hostOpts.push({v:g,t:g+(m.libelle?' – '+m.libelle:'')+' ('+t.toLowerCase()+')'});}));
   CTX.lnk={};['routes','nat'].forEach(k=>S[k].forEach(r=>{const g=upT(r.actif);if(g){const o=CTX.lnk[g]=CTX.lnk[g]||{routes:0,nat:0};o[k]++;}}));
-  MENU_LAT.rendre({actif:cur});
+  menuProcedures();MENU_LAT.rendre({actif:cur});
   const sec=estGuide(cur)?'guide':cur;document.querySelectorAll('main section').forEach(s=>s.classList.toggle('act',s.id==='s-'+sec||(sec==='echanges'&&s.id==='s-liaisons'&&!ECV)));   // 1.51.0 : liaisons WAN en haut de la page des échanges
   datalists();(estGuide(cur)?renderGuide:R[cur]||(()=>renderTable(cur)))();if(cur==='echanges'&&!ECV)renderTable('liaisons');applyRO();bar();}
 function rerender(){setTimeout(()=>{const ae=document.activeElement,k=ae&&ae.dataset?ae.dataset.k:null;render();
@@ -41622,6 +41744,8 @@ document.addEventListener('change',e=>{const el=e.target,t=el.dataset.t;if(!t||!
 document.addEventListener('click',async e=>{if(!USER)return;
   const ga=e.target.closest('[data-goactif]');if(ga){allerActif(ga.dataset.goactif);return;}
   const pc=e.target.closest('[data-pca]');if(pc){await ouvrirPca(pc.dataset.pca);return;}
+  const dc=e.target.closest('[data-doctech]');if(dc){const cles=dc.dataset.doctech.split(' '),ch=(((recus('docTech')||{}).items)||[]).filter(x=>cles.includes(x.cle)).map(cheminDoc);
+    try{await navigator.clipboard.writeText(ch.join('\n'));setStatus('Chemin de la documentation copié : '+ch.join(' ; ')+' — collez-le dans l\'Explorateur.');}catch(err){alert('Documentation constructeur :\n'+ch.join('\n'));}return;}
   const vb=e.target.closest('[data-vol]');if(vb){const [k,id]=vb.dataset.vol.split('|');ouvrirVolumes(k,id);return;}
   const gn=e.target.closest('[data-gnav]');if(gn){e.preventDefault();cur=gn.dataset.gnav;render();window.scrollTo(0,0);return;}
   if(e.target.closest('[data-mdp]')){WerbSocle.telecharger(new Blob([mdpTexte()+'\n'],{type:'text/plain;charset=utf-8'}),`Arborescence_coffre_${new Date().toISOString().slice(0,10)}.txt`,'text/plain');return;}
@@ -41686,15 +41810,15 @@ $('#bCsv').onclick=()=>{const fw=$('#fv-flux').value,rows=S.flux.filter(r=>!fw||
   dl(`Regles_${fw||'TOUS'}_${stamp()}.csv`,[cols.map(c=>c.l).join(','),...rows.map(r=>cols.map(c=>q(r[c.f])).join(','))].join('\r\n'),'text/csv');};
 
 /* ---------- Fichier de base : ouverture / enregistrement ---------- */
-function dl(name,content,type){const b=content instanceof Blob?content:new Blob([content],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=WerbSocle.nommage.fichier(name);document.body.appendChild(a);a.click();
-  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);}
+function dl(name,content,type){WerbSocle.telecharger(content instanceof Blob?content:new Blob([content],{type}),name,type||'application/octet-stream');}   // nommage SIGLE-SITE_ et capture pour le dossier d'audit (socle 1.19.0)
 async function perm(h){try{let p=await h.queryPermission({mode:'readwrite'});if(p!=='granted')p=await h.requestPermission({mode:'readwrite'});return p==='granted';}catch(e){return false;}}
 async function openDB(txt,name,h,mode){let raw;try{raw=JSON.parse(txt);}catch(e){throw new Error('Fichier illisible (JSON invalide).');}META_SITE=(raw&&raw.meta&&raw.meta.site)||'';
   raw=fromFile(raw);
   if(raw.format!==FMT){if(raw.zones)raw={format:FMT,schema:3,version:0,users:[],data:raw,versions:[],journal:[]};else throw new Error('Ce fichier n\'est pas une base de cet outil.');}
   INTEG=await verify(raw);
   DB={format:FMT,schema:3,version:raw.version||0,savedAt:raw.savedAt||'',savedBy:raw.savedBy||'',users:Array.isArray(raw.users)?raw.users:[],data:merge(raw.data),versions:Array.isArray(raw.versions)?raw.versions:[],journal:Array.isArray(raw.journal)?raw.journal:[]};
-  S=DB.data;FNAME=name;HANDLE=h||null;MODE=mode;BASEV=DB.version;pending=[];NEUFS=new Set();banner('');}
+  S=DB.data;FNAME=name;HANDLE=h||null;MODE=mode;BASEV=DB.version;pending=[];NEUFS=new Set();banner('');
+  if(S&&S.meta&&!String(S.meta.site||'').trim()&&META_SITE)S.meta.site=META_SITE;}   // base créée par le portail (Créer les bases) : site de l'en-tête de la base
 async function readRemote(){return fromFile(JSON.parse(await (await HANDLE.getFile()).text()||'{}'));}
 async function commit(comment,nouveauFichier=false){
   if(MODE==='fsa'){if(!await perm(HANDLE))throw new Error('Accès en écriture au fichier refusé.');
@@ -41730,8 +41854,8 @@ async function publierAuto(){const L=liaison(),E=WerbSocle.espace;
   try{const err=checks().filter(a=>a.s==='err').length;
     if(err){AUTOPUB.le=new Date().toISOString();AUTOPUB.ok=false;AUTOPUB.msg=`suspendue : ${err} erreur(s) dans les contrôles (Tableau de bord)`;setStatus('Publication automatique suspendue : '+err+' erreur(s) à corriger avant de publier.');return;}
     const zs=smsiZones(),cs=smsiConduits(),as=smsiActifs(),sis=smsiSI(),vls=smsiVlans(),fls=smsiFlux(),cfs=smsiCoffrets(),ecs=smsiEchanges();
-    const chemin=await E.publier({niveau:'site',site:L.site,objets:{zones:zs.map(({_vlans,...z})=>z),conduits:cs,actifs:as,si:sis,vlans:vls,flux:fls,coffrets:cfs,echanges:ecs},utilisateur:USER.login});
-    const detail=`${zs.length} zone(s), ${cs.length} conduit(s), ${as.length} actif(s), ${sis.length} SI, ${vls.length} VLAN, ${cfs.length} coffret(s), ${ecs.length} échange(s)`;
+    const chemin=await E.publier({niveau:'site',site:L.site,objets:{zones:zs.map(({_vlans,...z})=>z),conduits:cs,actifs:as,si:sis,vlans:vls,flux:fls,coffrets:cfs,echanges:ecs,pointsEntree:smsiPoints()},utilisateur:USER.login});
+    const detail=`${zs.length} zone(s), ${cs.length} conduit(s), ${as.length} actif(s), ${sis.length} SI, ${vls.length} VLAN, ${cfs.length} coffret(s), ${ecs.length} échange(s), ${smsiPoints().length} point(s) d'entrée`;
     DB.journal.push({v:BASEV,ts:new Date().toISOString(),user:USER.login,obj:'WerbSMSI',id:chemin,champ:'Publication automatique',avant:'',apres:detail});   // rattachée à la version qui vient d'être enregistrée
     AUTOPUB.le=new Date().toISOString();AUTOPUB.ok=true;AUTOPUB.msg=detail;
     setStatus('Publication automatique effectuée : '+detail+'.');if(cur==='smsi')render();}
@@ -42359,6 +42483,14 @@ $('#bPrint').onclick=()=>{if(!USER)return;if(cur==='refs'||cur==='smsi'||cur==='
   const m=S.meta;
   $('#printArea').className='';$('#printArea').innerHTML=`<div class="ph"><div><b>${esc(m.org)}</b><br>Site : ${esc(m.site||'—')}</div><div class="pt">${esc(title)}</div><div class="pr">Réf. : ${esc(m.ref||'—')} · Base v${BASEV}${pending.length?' (+'+pending.length+' modif. non enregistrées)':''}<br>Rédacteur : ${esc(m.auteur||'—')}<br>Édité le ${new Date().toLocaleDateString('fr-FR')} par ${esc(USER.nom)}</div></div>${body}<div class="pf">${esc(m.org)} ${m.ref?'– '+esc(m.ref)+' ':''}– ${esc(title)} – version ${BASEV} – ${SIGN}</div>`;
   window.print();};
+
+/* ---------- Dossier d'audit du portail (socle 1.19.0) : exports proposés quand le portail les demande (encadré « 📎 Dossier d'audit ») */
+const auditBase=()=>{if(!S||!USER)throw new Error("ouvrez d'abord la base et connectez-vous");};
+WerbSocle.audit.declarer([
+  {id:'classeur',libelle:'Inventaires du site : VLAN, actifs, flux, SI (Excel)',faire:async()=>{auditBase();dl(`${(S.meta.ref||'WerbMap').replace(/[\\/:*?"<>|]/g,'_')}_v${BASEV}_${stamp()}.xlsx`,await exportXlsx());}},
+  {id:'fichesSi',libelle:'Fiches de synthèse des SI (Word, une par SI)',faire:async()=>{auditBase();for(const s of S.si||[])dl(`Fiche_SI_${(s.nom||'SI').replace(/[^\w-]+/g,'_')}_${stamp()}.docx`,await siWordBlob(s));}},
+  {id:'echanges',libelle:'Rapport des échanges de données (Word)',faire:async()=>{auditBase();if((S.echanges||[]).some(r=>!r.archive))await echRapport('');}},
+]);
 
 /* ---------- Démarrage ---------- */
 if(!window.crypto||!crypto.subtle){gate('<p class="warn">Ce navigateur ne fournit pas les fonctions cryptographiques nécessaires. Utilise Microsoft Edge ou Chrome à jour.</p>');}

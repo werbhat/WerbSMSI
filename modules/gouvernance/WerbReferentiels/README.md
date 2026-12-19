@@ -1,7 +1,7 @@
 # WerbReferentiels
 
 > Référentiels cyber par nature d'exigence : réglementation (NIS2, CRA, RGPD), normes (ISO 27001, IEC 62443), guides (ANSSI, NIST) — cartes, correspondances
-> Version **1.13.5** — Développé par **@WerbHat**
+> Version **1.13.6** — Développé par **@WerbHat**
 
 ---
 
@@ -151,7 +151,7 @@ python <WerbSMSI>\charte\outils\werb_charte.py publier .
 
 ## Historique des versions
 
-Version courante : **1.13.5** de décembre 2026 — bandeau sur le modèle WerbMap (socle 1.18.0). Précédente : **1.13.4** de décembre 2026 — assistant IA optionnel activé comme dans les autres modules (rien sans déclaration dans l'espace). Précédente : **1.13.3** de décembre 2026 — référence croisée régénérée : règles de configuration des équipements réseau de WerbGouvernance 1.30.0 (citations IEC 62443-3-3 et ISO/IEC 27001). Précédente : **1.13.2**. Détail dans [CHANGELOG.md](CHANGELOG.md).
+Version courante : **1.13.6** de décembre 2026 — bandeau sur le modèle WerbMap (socle 1.18.0). Précédente : **1.13.4** de décembre 2026 — assistant IA optionnel activé comme dans les autres modules (rien sans déclaration dans l'espace). Précédente : **1.13.3** de décembre 2026 — référence croisée régénérée : règles de configuration des équipements réseau de WerbGouvernance 1.30.0 (citations IEC 62443-3-3 et ISO/IEC 27001). Précédente : **1.13.2**. Détail dans [CHANGELOG.md](CHANGELOG.md).
 
 ---
 

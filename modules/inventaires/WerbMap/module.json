@@ -14,7 +14,7 @@
   "entree": "application/WerbMap.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "d64c08a2b68a9cc86aae2b9140cb7908c71ea29a88fc244a3b99e7dd8a938c1b"
+    "valeur": "261df085bb812e5781fc8aee98058733a12ed848f1c27e008c12b43894573c5c"
   },
   "donnees": {
     "format": "WERBMAP",
@@ -33,10 +33,12 @@
       "site:vlans",
       "site:flux",
       "site:coffrets",
-      "site:echanges"
+      "site:echanges",
+      "site:pointsEntree"
     ],
     "consomme": [
       "groupe:sites",
+      "groupe:documentationTech",
       "groupe:listes",
       "groupe:echelles",
       "site:syntheseRisques",
@@ -48,7 +50,11 @@
       "site:plm",
       "site:inventaires",
       "site:reprise",
-      "site:difficultesMaj"
+      "site:difficultesMaj",
+      "site:fichesDepannage",
+      "site:versionsMaj",
+      "site:documents",
+      "groupe:procedures"
     ]
   },
   "compatPortail": ">=1.0.0",

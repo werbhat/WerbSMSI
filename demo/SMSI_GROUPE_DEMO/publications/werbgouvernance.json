@@ -1185,6 +1185,83 @@
     "source": "werbgouvernance",
     "majLe": "2026-12-14"
    }
+  ],
+  "procedures": [
+   {
+    "id": "p1",
+    "code": "PRO-GOV-001",
+    "titre": "Revue de direction du SMSI",
+    "domaine": "Gouvernance",
+    "version": "1.1",
+    "statut": "Validée",
+    "proprietaire": "RSSI groupe",
+    "valideeLe": "2026-01-20",
+    "prochaineRevue": "2027-01-20",
+    "frequence": "Annuelle",
+    "etapes": 3,
+    "source": "werbgouvernance",
+    "majLe": "2026-12-18"
+   },
+   {
+    "id": "p2",
+    "code": "PRO-IAM-001",
+    "titre": "Gestion des comptes à privilège",
+    "domaine": "Identification",
+    "version": "1.0",
+    "statut": "Validée",
+    "proprietaire": "RSSI groupe",
+    "valideeLe": "2026-03-02",
+    "prochaineRevue": "2027-03-02",
+    "frequence": "Annuelle",
+    "etapes": 2,
+    "source": "werbgouvernance",
+    "majLe": "2026-12-18"
+   },
+   {
+    "id": "p3",
+    "code": "PRO-BCK-001",
+    "titre": "Sauvegarde et restauration des systèmes OT",
+    "domaine": "Rétablissement",
+    "version": "0.9",
+    "statut": "En revue",
+    "proprietaire": "Responsable d'exploitation OT",
+    "valideeLe": "",
+    "prochaineRevue": "2026-12-15",
+    "frequence": "Annuelle",
+    "etapes": 2,
+    "source": "werbgouvernance",
+    "majLe": "2026-12-18"
+   },
+   {
+    "id": "p4",
+    "code": "PRO-PRE-001",
+    "titre": "Intervention d'un prestataire sur le SI industriel",
+    "domaine": "Fournisseurs",
+    "version": "0.3",
+    "statut": "Brouillon",
+    "proprietaire": "Acheteur référent prestataires",
+    "valideeLe": "",
+    "prochaineRevue": "2026-11-30",
+    "frequence": "Annuelle",
+    "etapes": 0,
+    "source": "werbgouvernance",
+    "majLe": "2026-12-18"
+   },
+   {
+    "id": "p5",
+    "code": "PRO-PLM-001",
+    "titre": "Cycle de vie des équipements (PLM)",
+    "domaine": "PLM – Cycle de vie",
+    "version": "1.0",
+    "statut": "Brouillon",
+    "proprietaire": "",
+    "valideeLe": "",
+    "prochaineRevue": "",
+    "frequence": "Annuelle",
+    "etapes": 19,
+    "source": "werbgouvernance",
+    "majLe": "2026-12-18"
+   }
   ]
  }
 }

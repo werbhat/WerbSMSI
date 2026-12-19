@@ -103,7 +103,7 @@ def main() -> int:
         connexion("ADMIN.demo", "Demo-Admin-2026")
         ok("Groupe Démo Industrie" in pg.inner_text("#main h1") and "Administrateur DEMO" in pg.inner_text("#tb-user"), "connecté (identifiant sans casse) : page du groupe, nom dans le bandeau")
         m = menu()
-        ok(all(x in m for x in ("grc", "groupe", "site:LYON", "site:NANTES", "comptes", "parametres", "assistant")), "menu complet d'un administrateur du groupe")
+        ok(all(x in m for x in ("grc", "groupe", "site:LYON", "site:NANTES", "comptes", "parametres", "bases")), "menu complet d'un administrateur du groupe")
         hrefs = pg.eval_on_selector_all("a[href*='werbsmsi=']", "l => l.map(a => a.getAttribute('href'))") or []
         pg.click("#sidebar [data-wnav=accueil]"); pg.wait_for_timeout(200)
         hrefs = pg.eval_on_selector_all("#main .tile a.btn.primary", "l => l.map(a => a.getAttribute('href'))")
@@ -167,7 +167,7 @@ def main() -> int:
         print("Éditeur d'un site")
         connexion("rssi.lyon", "Lyon-Secret-2026!")
         m = menu()
-        ok("site:LYON" in m and "site:NANTES" not in m and "groupe" not in m and "comptes" not in m and "assistant" not in m, f"menu : LYON seulement, ni groupe ni administration ({m})")
+        ok("site:LYON" in m and "site:NANTES" not in m and "groupe" not in m and "comptes" not in m and "bases" not in m, f"menu : LYON seulement, ni groupe ni administration ({m})")
         ok("LYON" in pg.inner_text("#main h1"), "arrivée sur la page de son site")
         pg.click("#sidebar [data-wnav=grc]"); pg.wait_for_timeout(200)
         ok(pg.locator("[data-grc-traiter]").count() == 1 and pg.locator(".grc-chips button").count() == 2, "tableau de bord limité à ses sites")

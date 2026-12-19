@@ -328,6 +328,35 @@
     "source": "werbmap",
     "majLe": "2026-12-02"
    }
+  ],
+  "pointsEntree": [
+   {
+    "id": "lia-lyon-1",
+    "point": "Internet usine (SD-WAN)",
+    "tag": "FW_OT01",
+    "type": "Fibre FTTO",
+    "role": "SD-WAN (agrégée)",
+    "operateur": "Opérateur A (fictif)",
+    "source": "werbmap"
+   },
+   {
+    "id": "lia-lyon-2",
+    "point": "Internet usine (SD-WAN)",
+    "tag": "FW_OT01",
+    "type": "4G",
+    "role": "SD-WAN (agrégée)",
+    "operateur": "Opérateur B (fictif)",
+    "source": "werbmap"
+   },
+   {
+    "id": "lia-lyon-3",
+    "point": "Télémaintenance prestataires",
+    "tag": "FW_OT01",
+    "type": "Fibre FTTH",
+    "role": "Dédiée (VPN groupe, télémaintenance…)",
+    "operateur": "Opérateur C (fictif)",
+    "source": "werbmap"
+   }
   ]
  }
 }

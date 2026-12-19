@@ -197,21 +197,21 @@ def main() -> int:
         print("— Guide « En route avec WerbSMSI » (premiers pas, portail 1.23.0)")
         ok_aide = page.locator("#sidebar [data-wnav=aide]").count() == 0
         entrees = page.locator("#sidebar .wm-cat:last-of-type [data-wnav]").evaluate_all("l => l.map(x => x.dataset.wnav)")
-        check(ok_aide and page.locator("#sidebar [data-wnav='guide:0-en-route-avec-werbsmsi']").count() == 1
-              and page.locator("#sidebar [data-wnav]").evaluate_all("l => l.map(x => x.dataset.wnav)").index("guide:0-en-route-avec-werbsmsi")
+        check(ok_aide and page.locator("#sidebar [data-wnav='guide:2-en-route-avec-werbsmsi']").count() == 1
+              and page.locator("#sidebar [data-wnav]").evaluate_all("l => l.map(x => x.dataset.wnav)").index("guide:2-en-route-avec-werbsmsi")
               < page.locator("#sidebar [data-wnav]").evaluate_all("l => l.map(x => x.dataset.wnav)").index("recueil"),
-              "menu ❓ Aide : « En route avec WerbSMSI » en premier, plus de page « Créer la base d'un site »")
+              "menu ❓ Aide : guides dans l'ordre du parcours (Démarrer, En route…) avant le recueil")
         check(page.locator("[data-en-route] a[data-nav]").count() == 1 and page.locator("[data-en-route] a[data-guide-onglet][target=_blank]").count() == 1, "accueil : guide des premiers pas proposé, aussi dans un nouvel onglet")
         page.click("[data-en-route] a[data-nav]"); page.wait_for_timeout(300)
         g = page.inner_text("#main")
         check(all(x in g for x in ("Départ — Préparer le voyage", "Station 1 — Le plan de la ligne", "Station 3 — Prendre les clés", "Station 4 — Distribuer les badges",
-                                   "Station 5 — Poser la première base", "Station 7 — Faire circuler", "Terminus — Le rythme de croisière", "Billet à composter"))
+                                   "Station 5 — Poser les bases", "Station 7 — Faire circuler", "Terminus — Le rythme de croisière", "Billet à composter"))
               and page.locator(".wg-doc figure img[src^='data:image/svg+xml']").count() == 1, "guide : départ, sept stations, terminus, billets, plan de la route (SVG intégré)")
         manifestes = [json.loads((RACINE / m["chemin"] / "module.json").read_text(encoding="utf-8")) for m in PUBLIES]
         absents = [man["produit"] for man in manifestes if "donnees" in man and not all(x in g for x in (man["produit"], man["donnees"]["extension"], f"/{man['rubrique']}/"))]
         check(not absents, f"guide : dossier et extension de chaque module publié du registre{(' – absents : ' + ', '.join(absents)) if absents else ''}")
         with page.expect_popup() as fen:
-            page.click("[data-guide-onglet='guide:0-en-route-avec-werbsmsi']")
+            page.click("[data-guide-onglet='guide:2-en-route-avec-werbsmsi']")
         onglet = fen.value
         onglet.wait_for_load_state(); onglet.wait_for_timeout(600)
         check("Station 4 — Distribuer les badges" in onglet.inner_text("body") and "Recueil_guides_WerbSMSI.html" in onglet.url and onglet.title().startswith("En route avec WerbSMSI"),
@@ -233,7 +233,10 @@ def main() -> int:
         check(all(s in guide for s in ("Le SMSI en cinq minutes", "Qui fait quoi", "La feuille de route sur douze mois", "Phase 0", "Phase 5", "Ce que le dirigeant doit faire", "Vos premiers pas cette semaine")),
               "guide affiché : SMSI, rôles, feuille de route en phases, rôle du dirigeant, premiers pas")
         check(all(m in guide for m in ("WerbGouvernance", "WerbEBIOS", "WerbMap", "WerbPCR", "WerbVeille")) and "Développé par @WerbHat" in guide, "guide : modules cités, signature")
-        check(page.locator("#sidebar [data-wnav^='guide:']").count() == 4, "menu ❓ Aide : quatre guides du portail (dont l'assistant IA optionnel, 1.25.0)")
+        ordre = page.locator("#sidebar [data-wnav^='guide:']").evaluate_all("l => l.map(x => x.dataset.wnav)")
+        check(ordre == ["guide:1-demarrer-avec-werbsmsi", "guide:2-en-route-avec-werbsmsi", "guide:3-tableau-de-bord-grc", "guide:4-dossier-audit", "guide:5-assistant-ia-optionnel"],
+              f"menu ❓ Aide : guides dans l'ordre du parcours — comprendre, mettre en place, piloter, auditer, option IA ({ordre})")
+        check(page.locator("#sidebar [data-wnav^='guide:']").count() == 5, "menu ❓ Aide : cinq guides du portail (dont l'assistant IA optionnel, 1.25.0, et Préparer un audit, 1.33.0)")
         capture(page, "portail_guide_demarrer")
         page.click("#sidebar [data-wnav=accueil]")
 
@@ -262,7 +265,9 @@ def main() -> int:
         page.wait_for_selector("h1:has-text('Groupe Démo Industrie')")
         check(page.locator("#sidebar .wm-cat").count() == 6 and page.locator("#sidebar [data-wnav='site:PARIS'] .wm-n").inner_text() == "🔒", "menu avec l'espace : Groupe et Sites ajoutés, site inaccessible marqué 🔒")
         capture(page, "portail_groupe")
-        lignes = page.locator("#main .card").first.locator("tbody tr").all_inner_texts()
+        lignes = page.locator("#main .card:has(h2:has-text('Sites'))").first.locator("tbody tr").all_inner_texts()
+        acces = page.locator("#main [data-acces-groupe]")
+        check(acces.count() == 1 and acces.evaluate("e => e.getBoundingClientRect().top") < 300 and acces.locator("a.mt-lien").count() >= 1 and acces.locator(".rg").count() >= 2, "page du groupe : accès rapide aux bases du groupe en tête de page, cases regroupées par étape")
         check(any("LYON" in l and "lisible" in l for l in lignes) and any("PARIS" in l and "non accessible" in l for l in lignes), "sites lisibles et site inaccessible distingués")
         conf = page.locator(".card:has(h2:has-text('Conformité par site')) tbody tr").all_inner_texts()
         check(len(conf) == 2 and any("62.5 %" in l for l in conf) and any("41.7 %" in l for l in conf), "conformité consolidée (LYON 62,5 %, NANTES 41,7 %)")
@@ -399,21 +404,14 @@ def main() -> int:
         check("Gouvernance_GDI" in mod.inner_text("#tb-status"), "WerbGouvernance : base du groupe ouverte depuis l'espace")
         mod.close()
 
-        print("— Mise en place : nouveau module")
-        page.click("#sidebar [data-wnav=assistant]")
-        page.click("[data-act=onglet][data-k=module]")
-        for k, v in {"id": "eva", "produit": "werbUT", "description": "test de texte", "dest": "C:\\Temp\\WerbUT"}.items():
-            page.fill(f"[data-form=module][data-k={k}]", v); page.press(f"[data-form=module][data-k={k}]", "Tab")
-        page.select_option("[data-form=module][data-k=rubrique]", "inventaires")   # rubrique du seul niveau site
-        page.wait_for_timeout(100)
-        check(page.is_visible(".err:has-text('proposition : WerbUT')"), "produit « werbUT » refusé avec la proposition « WerbUT »")
-        page.fill("[data-form=module][data-k=produit]", "WerbUT"); page.press("[data-form=module][data-k=produit]", "Tab")
-        page.wait_for_timeout(100)
-        cmd = page.inner_text("pre.cmd")
-        check("nouveau --id eva --produit WerbUT --rubrique inventaires --portees site --description 'test de texte'" in cmd, "commande « nouveau » générée, valide")
+        print("— Menu de l'espace ouvert")
+        check(page.locator("#sidebar [data-wnav=assistant]").count() == 0 and page.locator("#sidebar [data-wnav=bases]").count() == 1, "espace ouvert : « Créer mon espace » masqué, « Créer les bases » proposé")
+        check(page.locator("#sidebar [data-wnav=nouveauModule]").count() == 0 and page.locator("pre.cmd").count() == 0, "pas de page « Nouveau module » : les modules ne se créent pas depuis le portail")
 
-        print("— Mise en place : création d'un espace, d'un site, déclaration")
-        page.click("[data-act=onglet][data-k=espace]")
+        print("— Créer mon espace : création d'un espace, d'un site, déclaration")
+        page.click("#tb-actions [data-act=fermer]"); page.wait_for_timeout(300)
+        check(page.locator("#sidebar [data-wgrp=accueil] .wm-it").first.get_attribute("data-wnav") == "assistant", "sans espace : « Créer mon espace » en tête du menu Accueil")
+        page.click("#sidebar [data-wnav=assistant]")
         page.fill("[data-form=espace][data-k=organisation]", "Groupe Test (fictif)"); page.press("[data-form=espace][data-k=organisation]", "Tab")
         page.fill("[data-form=espace][data-k=sigle]", "tst"); page.press("[data-form=espace][data-k=sigle]", "Tab")
         page.fill("[data-fsite='0'][data-k=code]", "usine1"); page.press("[data-fsite='0'][data-k=code]", "Tab")
@@ -447,8 +445,8 @@ def main() -> int:
         page.wait_for_timeout(300)
         check(page.evaluate(DOSSIER, ["SMSI/SMSI_TST/groupe/continuite", "existe"]) and page.evaluate(DOSSIER, ["SMSI/SMSI_TST/sites/USINE1/continuite", "existe"])
               and page.locator("[data-act=creerDossiers]").count() == 0, "📁 Créer les dossiers manquants : dossiers créés, alerte levée")
-        page.click("#sidebar [data-wnav=assistant]")
-        page.click("[data-act=onglet][data-k=site]")
+        page.click("#sidebar [data-wnav=bases]")
+        page.click("[data-nav=ajoutSite]")
         page.fill("[data-form=site][data-k=code]", "usine2"); page.press("[data-form=site][data-k=code]", "Tab")
         page.fill("[data-form=site][data-k=nom]", "Usine 2 (fictive)"); page.press("[data-form=site][data-k=nom]", "Tab")
         page.wait_for_timeout(100)

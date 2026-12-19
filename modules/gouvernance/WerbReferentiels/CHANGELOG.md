@@ -4,6 +4,11 @@ Toutes les évolutions notables de WerbReferentiels sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), numérotation [SemVer](https://semver.org/lang/fr/).
 
 
+## [1.13.6] — 2026-12
+
+### Modifié
+- **Référence croisée régénérée** (`werb_charte.py exigences`) : WerbDocTech 0.1.0 publié ; mises à jour des guides de WerbExploitation 1.59.0 (sauvegardes, fiches, modes opératoires).
+
 ## [1.13.5] — 2026-12
 
 ### Modifié

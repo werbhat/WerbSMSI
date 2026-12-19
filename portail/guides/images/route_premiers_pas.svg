@@ -23,7 +23,7 @@
   <!-- stations : rangée du bas (retour) -->
   <g font-size="15" text-anchor="middle">
     <g><circle cx="950" cy="330" r="27" fill="#ffffff" stroke="#1e7d8c" stroke-width="6"/><text x="950" y="337" font-size="19" font-weight="700" fill="#1e7d8c">5</text>
-      <text x="950" y="385" font-weight="700" fill="#1d2330">Poser la première base</text><text x="950" y="404" fill="#5d6676">Créer, ranger, déclarer</text></g>
+      <text x="950" y="385" font-weight="700" fill="#1d2330">Poser les bases</text><text x="950" y="404" fill="#5d6676">Créer, ranger, déclarer</text></g>
     <g><circle cx="740" cy="330" r="27" fill="#ffffff" stroke="#1e7d8c" stroke-width="6"/><text x="740" y="337" font-size="19" font-weight="700" fill="#1e7d8c">6</text>
       <text x="740" y="385" font-weight="700" fill="#1d2330">Prendre le raccourci</text><text x="740" y="404" fill="#5d6676">Les puces du portail</text></g>
     <g><circle cx="530" cy="330" r="27" fill="#ffffff" stroke="#1f5fa8" stroke-width="6"/><text x="530" y="337" font-size="19" font-weight="700" fill="#1f5fa8">7</text>

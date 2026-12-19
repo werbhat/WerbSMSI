@@ -1,7 +1,7 @@
 <!-- WerbSMSI – Développé par @WerbHat : guide du tableau de bord GRC du portail -->
 # Tableau de bord GRC
 
-Le tableau de bord GRC rassemble, sur une seule page, la gouvernance, les risques et la conformité du groupe. Il s'ouvre depuis le menu **🏢 Groupe › Tableau de bord GRC**, une fois l'espace WerbSMSI ouvert.
+Le tableau de bord GRC rassemble, sur une seule page, la gouvernance, les risques et la conformité du groupe. Il s'ouvre depuis le menu **📊 Pilotage et audit › Tableau de bord GRC**, une fois l'espace WerbSMSI ouvert.
 
 Il ne contient aucune donnée propre : il **lit les publications** que les modules déposent dans l'espace (`publications/` du groupe et de chaque site). Il n'écrit rien. Un chiffre faux ou absent se corrige donc dans le module qui le publie, puis par une nouvelle publication.
 

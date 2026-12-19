@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbEBIOS v1.27.2 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbEBIOS v1.28.0 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbEBIOS</title>
 <meta name="application-name" content="WerbEBIOS">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbEBIOS v1.27.2 – Développé par @WerbHat">
+<meta name="generator" content="WerbEBIOS v1.28.0 – Développé par @WerbHat">
 <meta name="description" content="Analyse de risques EBIOS Risk Manager (ANSSI) du groupe et des sites : 5 ateliers, MITRE ATT&CK, rapport Word">
 <style>/*! WerbEBIOS – Développé par @WerbHat */
 :root {
@@ -36612,7 +36612,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbEBIOS";
-  const version = "1.27.2";
+  const version = "1.28.0";
   return {
     id: "werbebios",
     produit, version, auteur: "@WerbHat", signature,
@@ -36631,13 +36631,13 @@ const WERB = Object.freeze((() => {
 window.WERB = WERB;
 console.info(`%c${WERB.produit}%c v${WERB.version} — ${WERB.signature}`, "font-weight:bold;color:#1f3864", "color:#595959");
 
-/*! WerbSMSI socle 1.18.0 – Développé par @WerbHat */
+/*! WerbSMSI socle 1.19.0 – Développé par @WerbHat */
 /* Fonctions communes à tous les modules WerbSMSI (charte 1.0).
    Copier ce fichier tel quel dans sources/src/ : ne pas le modifier dans un module,
    faire évoluer la version de la charte à la place.
    Prérequis : signature.js chargé avant (objet global WERB). */
 const WerbSocle = Object.freeze((() => {
-  const VERSION = "1.18.0";
+  const VERSION = "1.19.0";
   const FAMILLE = "WERBSMSI";
   const TAILLE_MAX = 20 * 1024 * 1024;
   const prefixe = () => `werb.${WERB.id}.`;
@@ -37802,11 +37802,86 @@ const WerbSocle = Object.freeze((() => {
   // Nom du fichier : préfixe « SIGLE-SITE_ » de l'espace (charte §7.8, socle 1.12.0), sauf base du module et { brut: true }
   function telecharger(contenu, nom, type = "application/octet-stream", { brut = false } = {}) {
     if (!brut) nom = nommage.fichier(nom);
+    if (captureAudit) { captureAudit.push({ nom, blob: contenu instanceof Blob ? contenu : new Blob([contenu], { type }) }); return; }   // export pour le dossier d'audit (1.19.0)
     const url = URL.createObjectURL(contenu instanceof Blob ? contenu : new Blob([contenu], { type }));
     const a = Object.assign(document.createElement("a"), { href: url, download: nom });
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
+
+
+  /* ---------- Export pour le dossier d'audit du portail (socle 1.19.0, charte §5.6) ----------
+     Le portail (🏢 Groupe › Préparer un audit) ouvre le module sur une base avec « ?export=audit&jeton=…&famille=… ». Le module déclare
+     ses exports utiles à un audit : WerbSocle.audit.declarer([{ id, libelle, faire: async () => { …export existant… } }]). Le socle affiche
+     alors un encadré « Dossier d'audit » ; sur clic, chaque export choisi est produit par la fonction habituelle du module, mais le
+     fichier, au lieu d'être téléchargé, est capturé (WerbSocle.telecharger) puis envoyé au portail par un canal de diffusion de la page
+     (BroadcastChannel « werbsmsi-audit », même origine seulement), avec le jeton de la demande. Le portail l'ajoute aux pièces de la
+     famille. Rien n'est écrit sur le disque par le module ; sans demande du portail, rien ne s'affiche. */
+  let captureAudit = null;
+  const audit = (() => {
+    const q = typeof location !== "undefined" ? new URLSearchParams(location.search || "") : new URLSearchParams("");
+    const demande = q.get("export") === "audit" && /^[0-9a-f]{16,64}$/.test(q.get("jeton") || "")
+      ? { jeton: q.get("jeton"), famille: (q.get("famille") || "").replace(/[^a-z0-9]/gi, "").slice(0, 30) } : null;
+    let exports = [], etat = "", envoi = false;
+    // Exécute fn en capturant les fichiers qu'elle « télécharge » ; renvoie [{ nom, blob }]
+    async function capturer(fn) {
+      const avant = captureAudit, liste = []; captureAudit = liste;
+      try { await fn(); } finally { captureAudit = avant; }
+      return liste;
+    }
+    // Envoie des fichiers au portail ; renvoie la réponse du portail { n, refus } (ou lève une erreur sans réponse après 8 s)
+    async function envoyer(fichiers) {
+      if (!demande) throw new Error("Aucune demande du portail.");
+      if (typeof BroadcastChannel === "undefined") throw new Error("Ce navigateur ne permet pas l'envoi au portail.");
+      const canal = new BroadcastChannel("werbsmsi-audit");
+      const charges = [];
+      for (const f of fichiers) charges.push({ nom: f.nom, type: f.blob.type || "application/octet-stream", octets: await f.blob.arrayBuffer() });
+      try {
+        return await new Promise((resolve, reject) => {
+          const fin = setTimeout(() => reject(new Error("le portail n'a pas répondu : laissez la page « Préparer un audit » ouverte, puis recommencez.")), 8000);
+          canal.onmessage = e => { const m = e.data || {}; if (m.type === "recu" && m.jeton === demande.jeton) { clearTimeout(fin); resolve({ n: m.n || 0, refus: m.refus || [] }); } };
+          canal.postMessage({ type: "pieces", jeton: demande.jeton, famille: demande.famille, module: WERB.id, produit: WERB.produit, version: WERB.version, fichiers: charges });
+        });
+      } finally { canal.close(); }
+    }
+    function cadre() {
+      if (typeof document === "undefined" || !demande || !exports.length || !document.body) return;
+      let el = document.getElementById("werb-audit");
+      if (!el) { el = document.createElement("div"); el.id = "werb-audit"; el.className = "noprint"; el.setAttribute("role", "region"); el.setAttribute("aria-label", "Dossier d'audit"); document.body.appendChild(el); }
+      el.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:9000;max-width:380px;background:var(--card,#fff);color:var(--ink,#1d2330);border:2px solid #2e7d32;border-radius:8px;padding:10px 12px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-size:13px";
+      el.innerHTML = `<b>📎 Dossier d'audit</b>${demande.famille ? ` <span style="opacity:.75">· famille ${esc(demande.famille)}</span>` : ""}
+        <div style="margin:4px 0 6px;opacity:.85">Exports à joindre au dossier préparé dans le portail (ouvrez d'abord la base) :</div>
+        ${exports.map(x => `<label style="display:block"><input type="checkbox" data-werb-audit="${esc(x.id)}" checked> ${esc(x.libelle)}</label>`).join("")}
+        <div style="margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button type="button" class="primary" data-werb-audit-envoyer${envoi ? " disabled" : ""}>Envoyer au portail</button><button type="button" data-werb-audit-fermer>Fermer</button></div>
+        <div data-werb-audit-etat style="margin-top:6px">${esc(etat)}</div>`;
+      el.querySelector("[data-werb-audit-fermer]").onclick = () => el.remove();
+      el.querySelector("[data-werb-audit-envoyer]").onclick = () => produire([...el.querySelectorAll("[data-werb-audit]:checked")].map(c => c.dataset.werbAudit));
+    }
+    async function produire(ids) {
+      if (envoi) return;
+      envoi = true; etat = "Production des exports…"; cadre();
+      const fichiers = [], erreurs = [];
+      for (const x of exports.filter(e => ids.includes(e.id))) {
+        try { const l = await capturer(x.faire); if (!l.length) erreurs.push(`${x.libelle} : rien produit (base ouverte ?)`); fichiers.push(...l); }
+        catch (e) { erreurs.push(`${x.libelle} : ${e.message}`); }
+      }
+      try {
+        if (!fichiers.length) throw new Error("aucun fichier à envoyer.");
+        const r = await envoyer(fichiers);
+        etat = `✔ ${r.n} fichier(s) reçu(s) par le portail${r.refus.length ? ` ; refusé(s) : ${r.refus.join(" ; ")}` : ""}${erreurs.length ? ` ; ${erreurs.join(" ; ")}` : ""}.`;
+      } catch (e) { etat = `Envoi impossible : ${e.message}${erreurs.length ? ` (${erreurs.join(" ; ")})` : ""}`; }
+      envoi = false; cadre();
+    }
+    return Object.freeze({
+      get demande() { return demande ? { ...demande } : null; },
+      // Exports proposés par le module : [{ id, libelle, faire }] ; l'encadré n'apparaît que sur demande du portail
+      declarer(liste) {
+        exports = (Array.isArray(liste) ? liste : []).filter(x => x && x.id && typeof x.faire === "function");
+        if (typeof document !== "undefined" && document.readyState === "loading") document.addEventListener("DOMContentLoaded", cadre); else cadre();
+      },
+      capturer, envoyer, produire,
+    });
+  })();
 
   /* ---------- Lien vers une base de l'espace (charte §5.5) ---------- */
 
@@ -38389,7 +38464,7 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poser); else { bandeau.menuBouton(); bandeau.icone(); }
   }
 
-  return Object.freeze({ VERSION, FAMILLE, LOGO, afficherLogo, purger, preference, activerPurgeAutomatique, esc, enveloppe, lireEnveloppe, qualifier, decomposer, sha256, accesDirect, ouvrir, enregistrer, telecharger, espace, lien, nommage, menu, bandeau, tables, TEINTES, teinteCss, verrou, listes, theme, comptes, ia });
+  return Object.freeze({ VERSION, FAMILLE, LOGO, afficherLogo, purger, preference, activerPurgeAutomatique, esc, enveloppe, lireEnveloppe, qualifier, decomposer, sha256, accesDirect, ouvrir, enregistrer, telecharger, espace, lien, nommage, menu, bandeau, tables, TEINTES, teinteCss, verrou, listes, theme, comptes, ia, audit });
 })());
 window.WerbSocle = WerbSocle;
 
@@ -41204,7 +41279,7 @@ window.RapportWord = RapportWord;
     largeursDefaut(el) { const key = el.dataset.t; delete S.largeurs[key]; journaliser("Modification", "Présentation", TABLES[key].titre, "Largeurs des colonnes", "", "automatiques"); marquer(); render(); },
     exportExcel() {   // bandeau commun : toute la base
       const e = S.etude;
-      exportBase(refEtude(), [["Étude", e.nom], ["Référence", e.reference], ["Organisation", e.organisation], ["Périmètre", e.perimetre], ["Version", e.version], ["Date", e.date],
+      return exportBase(refEtude(), [["Étude", e.nom], ["Référence", e.reference], ["Organisation", e.organisation], ["Périmètre", e.perimetre], ["Version", e.version], ["Date", e.date],
         ["Classification", e.classification], ["Niveau", LIAISON.portee === "groupe" ? "Groupe" : WerbSocle.nommage.nomSite(LIAISON.site) || ""], ["Base", fichier.nom || "(non enregistrée)"]],
         Object.entries(TABLES).map(([k, T]) => feuilleXl(T.titre, T.cols.map(c => [c.t === "calc" ? r => c.fn(r).v : c.f, c.l]), tableau(k))));
     },
@@ -41419,6 +41494,12 @@ window.RapportWord = RapportWord;
 
   WerbSocle.nommage.contexte(() => ({ site: LIAISON.site || "" }));   // nommage des exports « SIGLE-SITE_ » et titres (socle 1.12.0, charte §7.8)
   render();
+  // Dossier d'audit du portail (socle 1.19.0) : exports proposés quand le portail les demande (encadré « 📎 Dossier d'audit »)
+  const auditBase = () => { if (!S) throw new Error("ouvrez d'abord la base"); };
+  WerbSocle.audit.declarer([
+    { id: "rapport", libelle: "Rapport de l'analyse EBIOS RM (Word)", faire: async () => { auditBase(); await ACTIONS.word(); } },
+    { id: "base", libelle: "Analyse complète : ateliers, scénarios, mesures (Excel)", faire: async () => { auditBase(); await ACTIONS.exportExcel(); } },
+  ]);
   WerbSocle.lien.ouvrirSansClic(user, () => ACTIONS.ouvrirLien());   // base demandée par le portail : ouverte sans clic si l'espace est accessible (socle 1.11.0)
 })();
 </script>

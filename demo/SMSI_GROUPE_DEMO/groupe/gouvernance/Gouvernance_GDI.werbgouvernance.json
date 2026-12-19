@@ -24,6 +24,16 @@
    "champ": "",
    "avant": "",
    "apres": "Base d'exemple fictive"
+  },
+  {
+   "date": "2026-12-18T09:00:00.000Z",
+   "par": "Exemple",
+   "action": "Import",
+   "objet": "Procédures",
+   "element": "WerbMap_LYON.werbmap.json",
+   "champ": "",
+   "avant": "",
+   "apres": "1 procédure(s), 19 étape(s) depuis WerbMap ; 0 déjà présente(s)"
   }
  ],
  "data": {
@@ -266,6 +276,24 @@
     "refsN": "IEC 62443-2-4 ; mesure MS-06",
     "declencheur": "Demande d'intervention.",
     "lien": ""
+   },
+   {
+    "id": "p5",
+    "code": "PRO-PLM-001",
+    "titre": "Cycle de vie des équipements (PLM)",
+    "domaine": "PLM – Cycle de vie",
+    "version": "1.0",
+    "statut": "Brouillon",
+    "proprio": "",
+    "approb": "",
+    "dateValid": "",
+    "revue": "",
+    "frequence": "Annuelle",
+    "objet": "Définir les étapes à suivre pour intégrer un nouvel équipement, intervenir sur un équipement existant ou le supprimer, afin de garantir la tenue à jour des inventaires, la sécurisation et la traçabilité.",
+    "perimetre": "Tous les équipements informatiques et industriels inventoriés dans WerbMap : coffrets, actifs réseau, machines physiques et virtuelles.",
+    "refsN": "ISO/IEC 27001:2022 – A.5.9 Inventaire des informations et autres actifs associés\nISO/IEC 27001:2022 – A.7.14 Élimination ou recyclage sécurisé(e) du matériel\nISO/IEC 27001:2022 – A.8.9 Gestion de la configuration",
+    "declencheur": "- Arrivée d'un nouvel équipement\n- Intervention sur un équipement (mise à jour, modification de configuration)\n- Retrait ou remplacement d'un équipement",
+    "lien": ""
    }
   ],
   "etapes": [
@@ -344,6 +372,215 @@
     "role": "Responsable d'exploitation OT",
     "moyens": "Plateforme de test",
     "preuve": "Procès-verbal (BCK-02)",
+    "lien": ""
+   },
+   {
+    "id": "e-plm-1",
+    "pid": "p5",
+    "phase": "INTEGRATION D'UN NOUVEL EQUIPEMENT",
+    "section": "ENREGISTREMENTS DES DONNEES",
+    "etape": "Identification de l'équipement par étiquetage physique",
+    "role": "",
+    "moyens": "Etiquette dymo",
+    "preuve": "",
+    "lien": ""
+   },
+   {
+    "id": "e-plm-2",
+    "pid": "p5",
+    "phase": "INTEGRATION D'UN NOUVEL EQUIPEMENT",
+    "section": "ENREGISTREMENTS DES DONNEES",
+    "etape": "Enregistrement les informations de l'équipement",
+    "role": "",
+    "moyens": "- Saisir repères et données dans feuille \"Liste équipements\"",
+    "preuve": "",
+    "lien": ""
+   },
+   {
+    "id": "e-plm-3",
+    "pid": "p5",
+    "phase": "INTEGRATION D'UN NOUVEL EQUIPEMENT",
+    "section": "CONFIGURATION ET SECURISATION",
+    "etape": "Suivre procédures de protection informatiques",
+    "role": "",
+    "moyens": "- se référer aux fichiers situé dans le dossier \"3.6 - PROCEDURES DE PROTECTION INFORMATIQUES\"",
+    "preuve": "",
+    "lien": ""
+   },
+   {
+    "id": "e-plm-4",
+    "pid": "p5",
+    "phase": "INTEGRATION D'UN NOUVEL EQUIPEMENT",
+    "section": "CONFIGURATION ET SECURISATION",
+    "etape": "Configuration des accès administrateurs\n  ---> Saisir toutes les données dans la feuille \"Identifiants\"",
+    "role": "",
+    "moyens": "- Supprimer si possible compte admin par défaut\n- Créer un nouveau compte admin\n- Créer des comptes utilisateurs avec droits spécifiques si besoins",
+    "preuve": "",
+    "lien": ""
+   },
+   {
+    "id": "e-plm-5",
+    "pid": "p5",
+    "phase": "INTEGRATION D'UN NOUVEL EQUIPEMENT",
+    "section": "CONFIGURATION ET SECURISATION",
+    "etape": "Suppression des services non utiles",
+    "role": "",
+    "moyens": "- Supprimer tous les services et protocoles en les désactivant",
+    "preuve": "",
+    "lien": ""
+   },
+   {
+    "id": "e-plm-6",
+    "pid": "p5",
+    "phase": "INTEGRATION D'UN NOUVEL EQUIPEMENT",
+    "section": "CONFIGURATION ET SECURISATION",
+    "etape": "Configuration réseaux",
+    "role": "",
+    "moyens": "- Saisir info dans la feuille \"Connexion IP\"",
+    "preuve": "",
+    "lien": ""
+   },
+   {
+    "id": "e-plm-7",
+    "pid": "p5",
+    "phase": "INTEGRATION D'UN NOUVEL EQUIPEMENT",
+    "section": "DOCUMENTATIONS",
+    "etape": "Classement de notices et documentations constructeurs",
+    "role": "",
+    "moyens": "- Créer un dossier pour chaque équipement dans le dossier \"2-Dossiers Equipements Docs et données\"\n- Récupérer et classer les notices et docs dans ce dossier",
+    "preuve": "",
+    "lien": ""
+   },
+   {
+    "id": "e-plm-8",
+    "pid": "p5",
+    "phase": "INTEGRATION D'UN NOUVEL EQUIPEMENT",
+    "section": "DOCUMENTATIONS",
+    "etape": "Mise à jour des plans et schémas",
+    "role": "",
+    "moyens": "- Mettre à jour les schémas d'armoire\n- Archiver les fichiers mis à jour",
+    "preuve": "",
+    "lien": ""
+   },
+   {
+    "id": "e-plm-9",
+    "pid": "p5",
+    "phase": "INTEGRATION D'UN NOUVEL EQUIPEMENT",
+    "section": "TRACABILITE",
+    "etape": "Tracer les modifications apportées",
+    "role": "",
+    "moyens": "- Renseigner le tableau de suivi des interventions",
+    "preuve": "",
+    "lien": ""
+   },
+   {
+    "id": "e-plm-10",
+    "pid": "p5",
+    "phase": "INTERVENTION SUR UN EQUIPEMENT EXISTANT",
+    "section": "CONFIGURATION ET SECURISATION",
+    "etape": "Mise à jour FIRMWARE",
+    "role": "",
+    "moyens": "",
+    "preuve": "",
+    "lien": ""
+   },
+   {
+    "id": "e-plm-11",
+    "pid": "p5",
+    "phase": "INTERVENTION SUR UN EQUIPEMENT EXISTANT",
+    "section": "CONFIGURATION ET SECURISATION",
+    "etape": "Mise à jour SOFTWARE",
+    "role": "",
+    "moyens": "",
+    "preuve": "",
+    "lien": ""
+   },
+   {
+    "id": "e-plm-12",
+    "pid": "p5",
+    "phase": "INTERVENTION SUR UN EQUIPEMENT EXISTANT",
+    "section": "DOCUMENTATIONS",
+    "etape": "Classement de notices et documentations constructeurs",
+    "role": "",
+    "moyens": "- Créer un dossier pour chaque équipement dans le dossier \"2-Dossiers Equipements Docs et données\"\n- Récupérer et classer les notices et docs dans ce dossier",
+    "preuve": "",
+    "lien": ""
+   },
+   {
+    "id": "e-plm-13",
+    "pid": "p5",
+    "phase": "INTERVENTION SUR UN EQUIPEMENT EXISTANT",
+    "section": "DOCUMENTATIONS",
+    "etape": "Mise à jour des plans et schémas",
+    "role": "",
+    "moyens": "- Mettre à jour les schémas d'armoire\n- Archiver les fichiers mis à jour",
+    "preuve": "",
+    "lien": ""
+   },
+   {
+    "id": "e-plm-14",
+    "pid": "p5",
+    "phase": "INTERVENTION SUR UN EQUIPEMENT EXISTANT",
+    "section": "TRACABILITE",
+    "etape": "Tracer les modifications apportées",
+    "role": "",
+    "moyens": "- Renseigner le tableau de suivi des interventions",
+    "preuve": "",
+    "lien": ""
+   },
+   {
+    "id": "e-plm-15",
+    "pid": "p5",
+    "phase": "SUPPRESSION D'UN EQUIPEMENT EXISTANT",
+    "section": "SUPPRESSION PHYSIQUE",
+    "etape": "Suppression de l'équipement",
+    "role": "",
+    "moyens": "",
+    "preuve": "",
+    "lien": ""
+   },
+   {
+    "id": "e-plm-16",
+    "pid": "p5",
+    "phase": "SUPPRESSION D'UN EQUIPEMENT EXISTANT",
+    "section": "SUPPRESSION PHYSIQUE",
+    "etape": "Suppression des liaisons avec le système",
+    "role": "",
+    "moyens": "",
+    "preuve": "",
+    "lien": ""
+   },
+   {
+    "id": "e-plm-17",
+    "pid": "p5",
+    "phase": "SUPPRESSION D'UN EQUIPEMENT EXISTANT",
+    "section": "DOCUMENTATIONS",
+    "etape": "Supprimer données équipements",
+    "role": "",
+    "moyens": "- Supprimer le dossier de l'équipement concerné qui se trouve dans le dossier \"2-Dossiers Equipements Docs et données\"",
+    "preuve": "",
+    "lien": ""
+   },
+   {
+    "id": "e-plm-18",
+    "pid": "p5",
+    "phase": "SUPPRESSION D'UN EQUIPEMENT EXISTANT",
+    "section": "DOCUMENTATIONS",
+    "etape": "Mise à jour des plans et schémas",
+    "role": "",
+    "moyens": "- Mettre à jour les schémas d'armoire\n- Archiver les fichiers mis à jour",
+    "preuve": "",
+    "lien": ""
+   },
+   {
+    "id": "e-plm-19",
+    "pid": "p5",
+    "phase": "SUPPRESSION D'UN EQUIPEMENT EXISTANT",
+    "section": "TRACABILITE",
+    "etape": "Tracer les modifications apportées",
+    "role": "",
+    "moyens": "- Renseigner le tableau de suivi des interventions",
+    "preuve": "",
     "lien": ""
    }
   ],

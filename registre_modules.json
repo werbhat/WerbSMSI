@@ -153,7 +153,7 @@
       "chemin": "modules/gouvernance/WerbReferentiels",
       "depot": "../WerbReferentiels",
       "etat": "publie",
-      "version": "1.13.5",
+      "version": "1.13.6",
       "etape": "gouverner"
     },
     {
@@ -185,7 +185,7 @@
       "chemin": "modules/risques/WerbEBIOS",
       "depot": "../WerbEBIOS",
       "etat": "publie",
-      "version": "1.27.2",
+      "version": "1.28.0",
       "etape": "risques"
     },
     {
@@ -193,7 +193,7 @@
       "chemin": "modules/conformite/WerbNIS2",
       "depot": "../WerbNIS2",
       "etat": "publie",
-      "version": "1.19.1",
+      "version": "1.20.0",
       "etape": "exigences"
     },
     {
@@ -281,7 +281,15 @@
       "chemin": "modules/exploitation/WerbExploitAD",
       "depot": "../WerbExploitAD",
       "etat": "publie",
-      "version": "0.1.1",
+      "version": "0.2.0",
+      "etape": "controler"
+    },
+    {
+      "id": "werbdoctech",
+      "chemin": "modules/exploitation/WerbDocTech",
+      "depot": "../WerbDocTech",
+      "etat": "publie",
+      "version": "0.2.0",
       "etape": "controler"
     }
   ],

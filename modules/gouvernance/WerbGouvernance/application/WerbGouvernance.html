@@ -166,14 +166,14 @@ label.chk-in input { width: auto; }
 /* Lancer la gouvernance (1.25.0) */
 .lc-niveaux{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px}
 .lc-nv{border-radius:999px}
-.lc-nv.on{background:var(--navy,#1b4b8a);color:#fff;border-color:transparent;font-weight:600}
+.lc-nv.on{font-weight:600}
 .lc-etapes{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
-.lc-etape{border:1px solid var(--line,#d6dbe3);background:var(--card,#fff);color:inherit;border-radius:10px;padding:7px 12px;cursor:pointer;font:inherit;font-size:13px}
-.lc-etape.on{border-color:var(--navy,#1b4b8a);box-shadow:0 0 0 2px color-mix(in srgb,var(--navy,#1b4b8a) 25%,transparent);font-weight:600}
+.lc-etape{border:1px solid var(--line);background:var(--card);color:inherit;border-radius:10px;padding:7px 12px;cursor:pointer;font:inherit;font-size:13px}
+.lc-etape.on{border-color:var(--navy);box-shadow:0 0 0 2px color-mix(in srgb,var(--navy) 25%,transparent);font-weight:600}
 .lc-q{margin:16px 0 22px}
 .lc-q textarea,.lc-q input,.lc-q select{width:100%}
 .lc-ex{margin-top:6px;font-size:13px}
-.lc-ex summary{cursor:pointer;color:var(--muted,#667)}
+.lc-ex summary{cursor:pointer;color:var(--muted)}
 .lc-prop textarea{width:100%}
 @media print{.lc-etapes,.lc-niveaux{display:none}}
 
@@ -230,13 +230,13 @@ const WERB = Object.freeze((() => {
 window.WERB = WERB;
 console.info(`%c${WERB.produit}%c v${WERB.version} — ${WERB.signature}`, "font-weight:bold;color:#1f3864", "color:#595959");
 
-/*! WerbSMSI socle 1.18.0 – Développé par @WerbHat */
+/*! WerbSMSI socle 1.19.0 – Développé par @WerbHat */
 /* Fonctions communes à tous les modules WerbSMSI (charte 1.0).
    Copier ce fichier tel quel dans sources/src/ : ne pas le modifier dans un module,
    faire évoluer la version de la charte à la place.
    Prérequis : signature.js chargé avant (objet global WERB). */
 const WerbSocle = Object.freeze((() => {
-  const VERSION = "1.18.0";
+  const VERSION = "1.19.0";
   const FAMILLE = "WERBSMSI";
   const TAILLE_MAX = 20 * 1024 * 1024;
   const prefixe = () => `werb.${WERB.id}.`;
@@ -1401,11 +1401,86 @@ const WerbSocle = Object.freeze((() => {
   // Nom du fichier : préfixe « SIGLE-SITE_ » de l'espace (charte §7.8, socle 1.12.0), sauf base du module et { brut: true }
   function telecharger(contenu, nom, type = "application/octet-stream", { brut = false } = {}) {
     if (!brut) nom = nommage.fichier(nom);
+    if (captureAudit) { captureAudit.push({ nom, blob: contenu instanceof Blob ? contenu : new Blob([contenu], { type }) }); return; }   // export pour le dossier d'audit (1.19.0)
     const url = URL.createObjectURL(contenu instanceof Blob ? contenu : new Blob([contenu], { type }));
     const a = Object.assign(document.createElement("a"), { href: url, download: nom });
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
+
+
+  /* ---------- Export pour le dossier d'audit du portail (socle 1.19.0, charte §5.6) ----------
+     Le portail (🏢 Groupe › Préparer un audit) ouvre le module sur une base avec « ?export=audit&jeton=…&famille=… ». Le module déclare
+     ses exports utiles à un audit : WerbSocle.audit.declarer([{ id, libelle, faire: async () => { …export existant… } }]). Le socle affiche
+     alors un encadré « Dossier d'audit » ; sur clic, chaque export choisi est produit par la fonction habituelle du module, mais le
+     fichier, au lieu d'être téléchargé, est capturé (WerbSocle.telecharger) puis envoyé au portail par un canal de diffusion de la page
+     (BroadcastChannel « werbsmsi-audit », même origine seulement), avec le jeton de la demande. Le portail l'ajoute aux pièces de la
+     famille. Rien n'est écrit sur le disque par le module ; sans demande du portail, rien ne s'affiche. */
+  let captureAudit = null;
+  const audit = (() => {
+    const q = typeof location !== "undefined" ? new URLSearchParams(location.search || "") : new URLSearchParams("");
+    const demande = q.get("export") === "audit" && /^[0-9a-f]{16,64}$/.test(q.get("jeton") || "")
+      ? { jeton: q.get("jeton"), famille: (q.get("famille") || "").replace(/[^a-z0-9]/gi, "").slice(0, 30) } : null;
+    let exports = [], etat = "", envoi = false;
+    // Exécute fn en capturant les fichiers qu'elle « télécharge » ; renvoie [{ nom, blob }]
+    async function capturer(fn) {
+      const avant = captureAudit, liste = []; captureAudit = liste;
+      try { await fn(); } finally { captureAudit = avant; }
+      return liste;
+    }
+    // Envoie des fichiers au portail ; renvoie la réponse du portail { n, refus } (ou lève une erreur sans réponse après 8 s)
+    async function envoyer(fichiers) {
+      if (!demande) throw new Error("Aucune demande du portail.");
+      if (typeof BroadcastChannel === "undefined") throw new Error("Ce navigateur ne permet pas l'envoi au portail.");
+      const canal = new BroadcastChannel("werbsmsi-audit");
+      const charges = [];
+      for (const f of fichiers) charges.push({ nom: f.nom, type: f.blob.type || "application/octet-stream", octets: await f.blob.arrayBuffer() });
+      try {
+        return await new Promise((resolve, reject) => {
+          const fin = setTimeout(() => reject(new Error("le portail n'a pas répondu : laissez la page « Préparer un audit » ouverte, puis recommencez.")), 8000);
+          canal.onmessage = e => { const m = e.data || {}; if (m.type === "recu" && m.jeton === demande.jeton) { clearTimeout(fin); resolve({ n: m.n || 0, refus: m.refus || [] }); } };
+          canal.postMessage({ type: "pieces", jeton: demande.jeton, famille: demande.famille, module: WERB.id, produit: WERB.produit, version: WERB.version, fichiers: charges });
+        });
+      } finally { canal.close(); }
+    }
+    function cadre() {
+      if (typeof document === "undefined" || !demande || !exports.length || !document.body) return;
+      let el = document.getElementById("werb-audit");
+      if (!el) { el = document.createElement("div"); el.id = "werb-audit"; el.className = "noprint"; el.setAttribute("role", "region"); el.setAttribute("aria-label", "Dossier d'audit"); document.body.appendChild(el); }
+      el.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:9000;max-width:380px;background:var(--card,#fff);color:var(--ink,#1d2330);border:2px solid #2e7d32;border-radius:8px;padding:10px 12px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-size:13px";
+      el.innerHTML = `<b>📎 Dossier d'audit</b>${demande.famille ? ` <span style="opacity:.75">· famille ${esc(demande.famille)}</span>` : ""}
+        <div style="margin:4px 0 6px;opacity:.85">Exports à joindre au dossier préparé dans le portail (ouvrez d'abord la base) :</div>
+        ${exports.map(x => `<label style="display:block"><input type="checkbox" data-werb-audit="${esc(x.id)}" checked> ${esc(x.libelle)}</label>`).join("")}
+        <div style="margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button type="button" class="primary" data-werb-audit-envoyer${envoi ? " disabled" : ""}>Envoyer au portail</button><button type="button" data-werb-audit-fermer>Fermer</button></div>
+        <div data-werb-audit-etat style="margin-top:6px">${esc(etat)}</div>`;
+      el.querySelector("[data-werb-audit-fermer]").onclick = () => el.remove();
+      el.querySelector("[data-werb-audit-envoyer]").onclick = () => produire([...el.querySelectorAll("[data-werb-audit]:checked")].map(c => c.dataset.werbAudit));
+    }
+    async function produire(ids) {
+      if (envoi) return;
+      envoi = true; etat = "Production des exports…"; cadre();
+      const fichiers = [], erreurs = [];
+      for (const x of exports.filter(e => ids.includes(e.id))) {
+        try { const l = await capturer(x.faire); if (!l.length) erreurs.push(`${x.libelle} : rien produit (base ouverte ?)`); fichiers.push(...l); }
+        catch (e) { erreurs.push(`${x.libelle} : ${e.message}`); }
+      }
+      try {
+        if (!fichiers.length) throw new Error("aucun fichier à envoyer.");
+        const r = await envoyer(fichiers);
+        etat = `✔ ${r.n} fichier(s) reçu(s) par le portail${r.refus.length ? ` ; refusé(s) : ${r.refus.join(" ; ")}` : ""}${erreurs.length ? ` ; ${erreurs.join(" ; ")}` : ""}.`;
+      } catch (e) { etat = `Envoi impossible : ${e.message}${erreurs.length ? ` (${erreurs.join(" ; ")})` : ""}`; }
+      envoi = false; cadre();
+    }
+    return Object.freeze({
+      get demande() { return demande ? { ...demande } : null; },
+      // Exports proposés par le module : [{ id, libelle, faire }] ; l'encadré n'apparaît que sur demande du portail
+      declarer(liste) {
+        exports = (Array.isArray(liste) ? liste : []).filter(x => x && x.id && typeof x.faire === "function");
+        if (typeof document !== "undefined" && document.readyState === "loading") document.addEventListener("DOMContentLoaded", cadre); else cadre();
+      },
+      capturer, envoyer, produire,
+    });
+  })();
 
   /* ---------- Lien vers une base de l'espace (charte §5.5) ---------- */
 
@@ -1988,7 +2063,7 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poser); else { bandeau.menuBouton(); bandeau.icone(); }
   }
 
-  return Object.freeze({ VERSION, FAMILLE, LOGO, afficherLogo, purger, preference, activerPurgeAutomatique, esc, enveloppe, lireEnveloppe, qualifier, decomposer, sha256, accesDirect, ouvrir, enregistrer, telecharger, espace, lien, nommage, menu, bandeau, tables, TEINTES, teinteCss, verrou, listes, theme, comptes, ia });
+  return Object.freeze({ VERSION, FAMILLE, LOGO, afficherLogo, purger, preference, activerPurgeAutomatique, esc, enveloppe, lireEnveloppe, qualifier, decomposer, sha256, accesDirect, ouvrir, enregistrer, telecharger, espace, lien, nommage, menu, bandeau, tables, TEINTES, teinteCss, verrou, listes, theme, comptes, ia, audit });
 })());
 window.WerbSocle = WerbSocle;
 
@@ -40139,11 +40214,17 @@ window.WERB_POLITIQUES = (() => {
   }
   // Revue de direction : la plus récente (date la plus grande, sinon la dernière saisie)
   const derniereRevue = () => S.revues.slice().sort((a, b) => String(a.date || "").localeCompare(String(b.date || ""))).pop();
+  /* Procédures publiées (groupe:procedures, 1.31.0) : catalogue unifié du SMSI, lu par WerbMap (Procédures du groupe) et par le portail
+     (Référentiel documentaire). Une procédure obsolète n'est pas publiée ; le texte des étapes reste dans la base. */
+  const objetsProcedures = () => S.procedures.filter(p => p.statut !== "Obsolète" && String(p.titre || p.code || "").trim()).map(p => ({ id: p.id, code: str(p.code) || p.id, titre: str(p.titre) || str(p.code),
+    domaine: str(p.domaine), version: str(p.version), statut: str(p.statut), proprietaire: str(p.proprio), valideeLe: str(p.dateValid), prochaineRevue: str(p.revue), frequence: str(p.frequence),
+    etapes: S.etapes.filter(e => e.pid === p.id).length }));
   function objetsPublies() {
     return {
       mesuresSocle: S.mesures.map(m => ({ id: m.id, titre: m.titre, domaine: m.domaine, obligatoire: m.obligatoire, references: m.references })),
       roles: S.roles.map(r => ({ id: r.id, nom: r.nom, niveau: NIVEAUX.includes(r.niveau) ? r.niveau : "groupe", missions: r.missions })),
       politiques: objetsPolitiques(),   // règles actives des politiques thématiques approuvées (1.27.0)
+      procedures: objetsProcedures(),   // 1.31.0 : catalogue des procédures (groupe:procedures), sans le texte des étapes
     };
   }
 
@@ -40758,7 +40839,7 @@ window.WERB_POLITIQUES = (() => {
       ${E.ouvert ? `<button class="primary" data-act="smsiLink">Rattacher au groupe ${esc(g.organisation)}</button><button data-act="smsiRelire">Relire les publications</button>` : ""}${LIAISON.portee ? `<button data-act="smsiUnlink">Détacher</button>` : ""}</div>
       <p class="small muted">Le dossier SMSI_&lt;GROUPE&gt; est redemandé à chaque session. Le rattachement est enregistré dans la base.</p></div>`;
     if (!ok) return h;
-    h += `<div class="card"><h2>Publier pour tous les sites</h2><p>${o.mesuresSocle.length} mesure(s) du socle, ${o.roles.length} rôle(s), ${o.politiques.length} règle(s) de politique thématique approuvée (${S.politiques.filter(p => p.statut === "approuvee").length} politique(s) ; ni brouillon, ni règle retirée). Écrit <code>publications/${esc(WERB.id)}.json</code>, lisible par tous les sites.</p>
+    h += `<div class="card"><h2>Publier pour tous les sites</h2><p>${o.mesuresSocle.length} mesure(s) du socle, ${o.roles.length} rôle(s), ${o.politiques.length} règle(s) de politique thématique approuvée (${S.politiques.filter(p => p.statut === "approuvee").length} politique(s) ; ni brouillon, ni règle retirée), <span data-pub-procedures>${o.procedures.length} procédure(s) du catalogue (titre, domaine, version, statut, revue ; ni le texte des étapes, ni les procédures obsolètes)</span>. Écrit <code>publications/${esc(WERB.id)}.json</code>, lisible par tous les sites.</p>
       ${dirty ? `<div class="warnbox">Des modifications ne sont pas enregistrées : enregistrez la base avant de publier.</div>` : ""}
       <div class="row"><button class="primary" data-act="smsiPublier"${dirty ? " disabled" : ""}>Publier</button><span class="small muted">${derniere ? `Dernière publication : ${esc(frDate(derniere.publieLe))} par ${esc(derniere.publiePar)}` : "Jamais publié"}</span></div></div>
       <div class="card"><h2>Sites</h2><table class="t"><thead><tr><th>Site</th><th>Accès</th><th>Publications lues</th></tr></thead><tbody>
@@ -40956,7 +41037,7 @@ window.WERB_POLITIQUES = (() => {
     const rp = reponsesPortail(), nouvelles = Object.keys(rp).filter(k => !LR(k)).length;
     return entete + (nouvelles ? `<div class="warnbox small noprint" data-reprise-portail style="margin-bottom:10px">🧭 <b>${nouvelles} réponse(s)</b> saisie(s) dans le portail (« Créons votre espace ») peuvent être reprises ici.
       <button class="small" data-act="lcReprise"${lectureSeule() ? " disabled" : ""}>Reprendre les réponses du portail</button></div>` : "") + `<div class="infobox small noprint" style="margin-bottom:10px">Répondez avec vos mots : il n'y a ni bonne ni mauvaise réponse, et rien n'est écrit dans la base avant que vous ayez relu les propositions. Les réponses sont enregistrées avec la base.</div>
-      <div class="lc-niveaux noprint"><span class="small muted">Niveau des questions :</span> ${LC.NIVEAUX.map(n => `<button class="small lc-nv${n === niv ? " on" : ""}" data-act="lcNiveau" data-n="${n}" aria-pressed="${n === niv}">${NIV_LIB[n][0]} ${NIV_LIB[n][1]}</button>`).join(" ")}
+      <div class="lc-niveaux noprint"><span class="small muted">Niveau des questions :</span> ${LC.NIVEAUX.map(n => `<button class="small lc-nv${n === niv ? " on primary" : ""}" data-act="lcNiveau" data-n="${n}" aria-pressed="${n === niv}">${NIV_LIB[n][0]} ${NIV_LIB[n][1]}</button>`).join(" ")}
         <span class="small muted">${niv === "decouverte" ? "Les questions essentielles seulement." : niv === "pratique" ? "Questions essentielles et complémentaires." : "Toutes les questions, y compris techniques."}</span></div>
       <div class="pssi-prog noprint"><div class="pssi-barre"><span style="width:${tot ? Math.round(rep / tot * 100) : 0}%"></span></div><span class="small muted">${rep} réponse(s) sur ${tot}</span></div>
       <div class="lc-etapes noprint">${blocs.map((b, i) => `<button class="lc-etape${i === bi ? " on" : ""}" data-act="lcBloc" data-i="${i}">${b.icone} ${esc(b.titre)} <span class="small muted">${nbBloc(b)}</span></button>`).join("")}</div>
@@ -42619,7 +42700,7 @@ window.WERB_POLITIQUES = (() => {
     largeursDefaut(el) { const key = el.dataset.t; delete S.largeurs[key]; journaliser("Modification", "Présentation", TABLES[key].titre, "Largeurs des colonnes", "", "automatiques"); marquer(); render(); },
     exportExcel() {   // bandeau commun : toute la base
       const o = S.organisation, pol = o.politique || {};
-      exportBase(o.nom || "Groupe", [["Organisation", o.nom], ["Périmètre", o.perimetre], ["Politique", [pol.titre, pol.reference, pol.version && "v" + pol.version].filter(Boolean).join(" · ")], ["Base", fichier.nom || "(non enregistrée)"]],
+      return exportBase(o.nom || "Groupe", [["Organisation", o.nom], ["Périmètre", o.perimetre], ["Politique", [pol.titre, pol.reference, pol.version && "v" + pol.version].filter(Boolean).join(" · ")], ["Base", fichier.nom || "(non enregistrée)"]],
         [...Object.entries(TABLES).map(([k, T]) => feuilleXl(T.titre, T.cols.map(c => [c.f, c.l]), S[k] || [])),
           ...(S.pssi ? [feuilleXl("PSSI principes et règles", [["id", "Principe", 10], [r => (principe(r.id) || {}).principe, "Énoncé", 50], [r => (DECISIONS.find(z => z[0] === r.decision) || [, ""])[1], "Décision", 14],
             ["niveau", "Niveau", 12], ["regle", "Règle", 70], ["justification", "Justification", 40], ["mesureId", "Mesure du socle", 14], [r => ((principe(r.id) || {}).anssi || []).join(", "), "Principes ANSSI", 22], ["cout", "Coût", 18], ["effort", "Effort", 18], ["impact", "Impact", 30], ["echeance", "Échéance", 14], ["applique", "Déjà en place", 12], ["actionId", "Action", 10]],
@@ -42717,7 +42798,7 @@ window.WERB_POLITIQUES = (() => {
     },
     async smsiPublier() {
       const o = objetsPublies();
-      if (!(await confirmer(`Publier ${o.mesuresSocle.length} mesure(s) du socle, ${o.roles.length} rôle(s) et ${o.politiques.length} règle(s) de politique thématique pour tous les sites ?`, "Publier"))) return;
+      if (!(await confirmer(`Publier ${o.mesuresSocle.length} mesure(s) du socle, ${o.roles.length} rôle(s), ${o.politiques.length} règle(s) de politique thématique et ${o.procedures.length} procédure(s) pour tous les sites ?`, "Publier"))) return;
       try {
         const chemin = await E.publier({ niveau: "groupe", objets: o, utilisateur: user });
         // 1.31.0 : les prestataires cadre sont publiés par WerbPresta (base du groupe) ; l'ancienne liste est retirée de la publication de ce module
@@ -42810,6 +42891,14 @@ window.WERB_POLITIQUES = (() => {
 
   WerbSocle.nommage.contexte(() => ({ site: "" }));   // base du groupe : exports « SIGLE_ » (socle 1.12.0, charte §7.8)
   render();
+  // Dossier d'audit du portail (socle 1.19.0) : exports proposés quand le portail les demande (encadré « 📎 Dossier d'audit »)
+  const auditBase = () => { if (!S) throw new Error("ouvrez d'abord la base"); };
+  WerbSocle.audit.declarer([
+    { id: "pssi", libelle: "PSSI (Word, au modèle de l'entreprise)", faire: async () => { auditBase(); await ACTIONS.pssiWord({ dataset: { d: "pssi" } }); } },
+    { id: "charte", libelle: "Charte utilisateur (Word)", faire: async () => { auditBase(); await ACTIONS.pssiWord({ dataset: { d: "charte" } }); } },
+    { id: "politiques", libelle: "Politiques thématiques approuvées (Word, une par politique)", faire: async () => { auditBase(); for (const x of (S.politiques || []).filter(x => x.statut === "approuvee")) await ACTIONS.ptWord({ dataset: { id: x.id } }); } },
+    { id: "base", libelle: "Base de gouvernance complète : rôles, socle, procédures, revues, actions (Excel)", faire: async () => { auditBase(); await ACTIONS.exportExcel(); } },
+  ]);
   WerbSocle.lien.ouvrirSansClic(user, () => ACTIONS.ouvrirLien());   // base demandée par le portail : ouverte sans clic si l'espace est accessible (socle 1.11.0)
 })();
 </script>

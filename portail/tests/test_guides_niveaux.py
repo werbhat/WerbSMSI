@@ -4,7 +4,7 @@
 
     python tests/test_guides_niveaux.py [--visible]
 
-Contrôles : les quatre guides du portail ont des zones repliables ; sélecteur Découverte / Pratique / Expert ; niveau Pratique par défaut ;
+Contrôles : les guides du portail ont des zones repliables ; sélecteur Découverte / Pratique / Expert ; niveau Pratique par défaut ;
 le parcours choisi dans « Je commence » règle le niveau (néophyte : Découverte) et est transmis aux modules dans le lien ; un choix fait dans
 la session l'emporte ; zones « Le cycle et les normes » (experts) du guide « Démarrer avec WerbSMSI » ; aucune erreur JavaScript.
 """
@@ -62,7 +62,7 @@ def main() -> int:
         for k, i in enumerate(ids):
             pg.click(f"#sidebar [data-wnav='{i}']"); pg.wait_for_timeout(200)
             check(pg.locator("#main .wg-niveaux [data-werb-niveau]").count() == 3 and pg.locator("#main details.wg-niv").count() >= 2, f"guide {k + 1} : sélecteur de niveau et zones repliables ({pg.locator('#main details.wg-niv').count()})")
-        pg.click(f"#sidebar [data-wnav='{ids[1]}']"); pg.wait_for_timeout(200)
+        pg.click(f"#sidebar [data-wnav='{next(i for i in ids if 'demarrer' in i)}']"); pg.wait_for_timeout(200)
         check(niveau() == "pratique", "niveau Pratique par défaut")
         check(pg.locator("#main details.wg-n-expert").count() >= 2 and "ISO/IEC 27001:2022" in pg.evaluate("document.querySelector('#main').textContent"), "« Démarrer avec WerbSMSI » : zone experts « Le cycle et les normes » (ISO 27001)")
         pg.click("[data-werb-niveau=decouverte]"); pg.wait_for_timeout(100)
@@ -78,7 +78,7 @@ def main() -> int:
         pg.click("[data-act=debutComplet]"); pg.wait_for_timeout(300)
         if pg.locator("#demo-fen").count():
             pg.click("#demo-fen [data-act=demoFermer]")
-        pg.click(f"#sidebar [data-wnav='{ids[1]}']"); pg.wait_for_timeout(200)
+        pg.click(f"#sidebar [data-wnav='{next(i for i in ids if 'demarrer' in i)}']"); pg.wait_for_timeout(200)
         check(niveau() == "expert", "parcours Expérimenté : niveau Expert par défaut")
         liens = pg.eval_on_selector_all("#main .tile a.btn.primary", "l => l.map(a => a.getAttribute('href'))") if False else []
         pg.click("[data-nav=accueil]") if False else None
@@ -86,7 +86,7 @@ def main() -> int:
         hrefs = pg.eval_on_selector_all("#main .tile a.btn.primary", "l => l.map(a => a.getAttribute('href'))")
         nv = [json.loads(urllib.parse.unquote(h.split("#werbsmsi=")[1])).get("nv") for h in hrefs if h and "#werbsmsi=" in h]
         check(nv and all(x == "expert" for x in nv), f"les liens vers les modules transmettent le niveau (nv = expert, {len(nv)} lien(s))")
-        pg.click(f"#sidebar [data-wnav='{ids[1]}']"); pg.wait_for_timeout(200)
+        pg.click(f"#sidebar [data-wnav='{next(i for i in ids if 'demarrer' in i)}']"); pg.wait_for_timeout(200)
         pg.click("[data-werb-niveau=decouverte]"); pg.wait_for_timeout(100)
         pg.click(f"#sidebar [data-wnav='{ids[0]}']"); pg.wait_for_timeout(200)
         check(niveau() == "decouverte", "un choix fait dans la session l'emporte sur le parcours")
