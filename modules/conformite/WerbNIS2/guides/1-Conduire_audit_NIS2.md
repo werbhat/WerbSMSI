@@ -70,7 +70,7 @@ Le **rapport d'audit** reprend le contexte, la synthèse, la couverture par rubr
 - **Campagnes d'audit** (menu Audit) : une campagne par année. Une base existante devient la campagne de son année d'évaluation.
 - **Reprendre la campagne N pour N+1** recopie cotations, commentaires, preuves et actions ouvertes ; chaque mesure reprise est marquée **à revoir**. Le filtre « À revoir » les liste ; « ✓ Confirmer la cotation » valide une cotation inchangée, une nouvelle cotation efface la marque. La nouvelle campagne garde la mention de son origine.
 - Les campagnes passées restent consultables et peuvent être rouvertes. Le **tableau de bord** montre une vignette par campagne (couverture, écarts, évolution) et la page des campagnes compare N-1 et N par rubrique.
-- **Versions** : chaque enregistrement crée une version numérotée, avec un commentaire obligatoire ; la page **Historique** liste les versions, puis le journal des modifications.
+- **Versions** : chaque enregistrement crée une version numérotée, avec un commentaire facultatif ; la page **Journal** liste les versions, puis le journal des modifications.
 
 :::expert Repères
 
@@ -89,7 +89,7 @@ Le **rapport d'audit** reprend le contexte, la synthèse, la couverture par rubr
 ## Repères
 
 - La grille reprend le **référentiel NIS2 du 17/03/2026** (document de travail) : 20 objectifs de sécurité, 152 moyens acceptables de conformité avec leurs identifiants officiels (1.1-EI/EE, 5.B.1-EE…) et leurs colonnes « Attendu d'une EI / d'une EE ». Deux mesures du document ont un identifiant qui ne concorde pas avec ces colonnes (12.6-EI/EE, non attendue d'une EI ; 14.5-EE, attendue d'une EI) : la colonne fait foi, le module le signale (⚠). Les textes de référence sont la directive (UE) 2022/2555 et sa transposition nationale.
-- **Bases créées avant WerbNIS2 1.12.0** (grille 2025, 152 points en 28 thématiques) : à l'ouverture, chaque cotation est reportée sur la mesure NIS2 correspondante (146 points sur 152). Les cotations sans correspondance restent visibles dans **Base › Reprise de la grille 2025**, à reporter à la main ; enregistrer la base conserve la reprise.
+- **Bases créées avant WerbNIS2 1.12.0** (grille 2025, 152 points en 28 thématiques) : à l'ouverture, chaque cotation est reportée sur la mesure NIS2 correspondante (146 points sur 152). Les cotations sans correspondance restent visibles dans **Administration › Reprise de la grille 2025**, à reporter à la main ; enregistrer la base conserve la reprise.
 - Le module de lecture **WerbReferentiels** présente la directive (champ d'application, articles 20, 21 et 23) et ses correspondances avec ISO/IEC 27001, le NIST CSF 2.0 et IEC 62443.
 
 

@@ -54,7 +54,7 @@ Dans chacun de ces modules : *Intégration WerbSMSI › Publier*.
 
 ## 2. Rattacher le plan à son site
 
-Dans *⚙️ Base › Intégration WerbSMSI* : **Choisir l'espace…**, choisir le site, **Rattacher**. Les événements redoutés, les systèmes d'information et les échelles du groupe sont copiés dans le plan. Après une nouvelle publication dans WerbEBIOS ou WerbMap, **⟳ Actualiser** les reprend.
+Dans *⚙️ Administration › Intégration WerbSMSI* : **Choisir l'espace…**, choisir le site, **Rattacher**. Les événements redoutés, les systèmes d'information et les échelles du groupe sont copiés dans le plan. Après une nouvelle publication dans WerbEBIOS ou WerbMap, **⟳ Actualiser** les reprend.
 
 Le plan se range dans `sites/<CODE>/continuite/`.
 

@@ -12,6 +12,13 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 ### Ajouts
 - **Dossier d'audit du portail** (socle 1.19.0) : ouvert depuis 🏢 Groupe › Préparer un audit, le module affiche l'encadré **📎 Dossier d'audit** et envoie au portail, en un clic, ses exports utiles à un audit — rapport de l'analyse (Word) et analyse complète (Excel). Les fichiers sont produits par les exports habituels puis envoyés au portail (canal de la page, jeton de la demande) au lieu d'être téléchargés ; le portail les range dans le dossier de la famille de preuves. Rien n'est écrit par le module.
 
+### Modifié
+- Rapport Word : ligne « Rédigé avec » retirée du tableau de garde et phrase « Document produit par… » retirée de la fin du rapport (mentions de la méthode ANSSI et des droits MITRE ATT&CK conservées).
+- **Bandeau allégé (socle 1.20.0)** : titre 18 px, puce du site entière (fichier, version et état d'enregistrement dans son infobulle), à droite le verrou au-dessus de l'utilisateur, puis seulement 💾 Enregistrer (en couleur, avec le nombre de modifications, tant que la base n'est pas enregistrée), 🖨 PDF, ⏏ Fermer et le bouton du thème. La ligne d'information grise disparaît ; sous 1400 px, icônes seules.
+- **Page « Fichier et échanges »** (menu Administration) : fichier, version, modifications en cours, et les actions sorties du bandeau (Ouvrir, Enregistrer sous, Import / Export Excel…).
+- **Versions vN.x** : 💾 Enregistrer propose une **révision vN.x** (modifications faites à un autre moment de la journée) ou une **nouvelle version vN+1**, avec un commentaire facultatif ; **Ctrl+S** enregistre directement une révision. Chaque ligne du journal porte sa version ; une base existante démarre en v1.
+- **Page « Journal »** commune : filtres (version, action, recherche), versions condensées (une ligne par version, clic = filtre), puis modifications détaillées par 50 lignes. Menu Administration dans l'ordre Intégration WerbSMSI, Fichier et échanges, référentiels, Journal.
+
 ## [1.27.2] — 2026-12
 
 ### Modifié

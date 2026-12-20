@@ -2,7 +2,7 @@
   "charte": "1.0",
   "id": "werbcyberarcade",
   "produit": "WerbCyberArcade",
-  "version": "1.11.2",
+  "version": "1.12.0",
   "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
@@ -14,7 +14,7 @@
   "entree": "application/WerbCyberArcade.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "e3d1011038976aa3c4916a32d696bed0e298605378068be606057597fc17394b"
+    "valeur": "5c42a613698c6867afbeaad9f457d2259fc4fe3eba1ed664b5e1aa074cc8a38d"
   },
   "donnees": {
     "format": "WERBCYBERARCADE",

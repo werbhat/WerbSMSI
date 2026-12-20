@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbReferentiels v1.13.6 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbReferentiels v1.14.0 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbReferentiels</title>
 <meta name="application-name" content="WerbReferentiels">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbReferentiels v1.13.6 – Développé par @WerbHat">
+<meta name="generator" content="WerbReferentiels v1.14.0 – Développé par @WerbHat">
 <meta name="description" content="Référentiels cyber par nature d'exigence : réglementation (NIS2, CRA, RGPD), normes (ISO 27001, IEC 62443), guides (ANSSI, NIST) — cartes, correspondances">
 <style>/*! WerbReferentiels – Développé par @WerbHat */
 :root { --navy: #1f3864; --navy-2: #2e5090; --ink: #1d2330; --muted: #5d6676; --line: #dfe3ea; --bg: #f3f5f9; --card: #fff; --rf-trait: #9fb3d6; }
@@ -180,6 +180,9 @@ mark { background: var(--surligne); color: inherit; border-radius: 2px; padding:
 .rf-sec-menu { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin: 12px 4px 3px; padding: 0 6px 2px; border-bottom: 1px solid currentColor; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
 .rf-sec-menu small { font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 10.5px; }
 @media print { .rf-natures, .rf-sec-menu { display: none; } }
+
+/* Bandeau (socle 1.20.0) : pas de sous-titre sous le nom du module ; #tb-titre reste pour le titre de l'onglet */
+html #topbar .brand small#tb-titre{display:none!important}
 </style>
 </head>
 <body>
@@ -187,8 +190,8 @@ mark { background: var(--surligne); color: inherit; border-radius: 2px; padding:
   <header id="topbar">
     <div class="brand"><span class="werb-logo"></span><div><strong>WerbReferentiels</strong><small id="tb-titre">Référentiels de cybersécurité</small></div></div>
     <div class="tb-recherche"><input type="search" id="recherche" placeholder="🔎 Rechercher dans les référentiels…" autocomplete="off" aria-label="Rechercher dans les référentiels"></div>
-    <span id="werb-theme"></span>
     <div class="tb-actions" id="tb-actions"></div>
+    <span id="werb-theme"></span>
   </header>
   <nav id="sidebar"></nav>
   <main id="main"></main>
@@ -274,7 +277,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbReferentiels";
-  const version = "1.13.6";
+  const version = "1.14.0";
   return {
     id: "werbreferentiels",
     produit, version, auteur: "@WerbHat", signature,
@@ -289,13 +292,13 @@ const WERB = Object.freeze((() => {
 window.WERB = WERB;
 console.info(`%c${WERB.produit}%c v${WERB.version} — ${WERB.signature}`, "font-weight:bold;color:#1f3864", "color:#595959");
 
-/*! WerbSMSI socle 1.18.0 – Développé par @WerbHat */
+/*! WerbSMSI socle 1.20.0 – Développé par @WerbHat */
 /* Fonctions communes à tous les modules WerbSMSI (charte 1.0).
    Copier ce fichier tel quel dans sources/src/ : ne pas le modifier dans un module,
    faire évoluer la version de la charte à la place.
    Prérequis : signature.js chargé avant (objet global WERB). */
 const WerbSocle = Object.freeze((() => {
-  const VERSION = "1.18.0";
+  const VERSION = "1.20.0";
   const FAMILLE = "WERBSMSI";
   const TAILLE_MAX = 20 * 1024 * 1024;
   const prefixe = () => `werb.${WERB.id}.`;
@@ -361,7 +364,7 @@ const WerbSocle = Object.freeze((() => {
     return {
       format: WERB.format, schema: WERB.schema, famille: FAMILLE, meta,
       verrou: base && base.verrou !== undefined ? base.verrou : verrou.valeur(),   // celui de la session qui a la main (§5.7)
-      journal: base && Array.isArray(base.journal) ? base.journal : [],
+      journal: versions.suivre(base && Array.isArray(base.journal) ? base.journal : []),
       data,
     };
   }
@@ -378,7 +381,7 @@ const WerbSocle = Object.freeze((() => {
       if (!Number.isInteger(j.schema) || j.schema < 1) throw new Error("Version de schéma absente ou invalide.");
       if (j.schema > WERB.schema) throw new Error(`Fichier créé par une version plus récente de ${WERB.produit} (schéma ${j.schema}).`);
       if (!j.data || typeof j.data !== "object") throw new Error("Bloc « data » absent.");
-      return { format: fmt, schema: j.schema, meta: j.meta || {}, verrou: j.verrou ?? null, journal: Array.isArray(j.journal) ? j.journal : [], data: j.data, ancien: false };
+      return { format: fmt, schema: j.schema, meta: j.meta || {}, verrou: j.verrou ?? null, journal: versions.ouvrir(Array.isArray(j.journal) ? j.journal : []), data: j.data, ancien: false };
     }
     if (WERB.formatsLus.includes(fmt) || (fmt === undefined && WERB.formatsLus.includes(""))) {
       return { format: fmt, schema: j.schema, meta: j.meta || {}, verrou: null, journal: [], data: j, ancien: true };
@@ -421,8 +424,15 @@ const WerbSocle = Object.freeze((() => {
 
   // Enregistre. Si « modifie » est fourni et que le fichier a changé depuis, lève une erreur code CONFLIT.
   // Le verrou est contrôlé avant l'écriture (un collègue a-t-il pris la main ?) et inscrit dans l'enveloppe ; refus = AbortError.
+  // Versions (1.20.0) : le bouton 💾 Enregistrer demande « révision vN.x » ou « nouvelle version vN+1 » (+ commentaire) ; Ctrl+S et les
+  // enregistrements automatiques font une révision sans question. Les lignes du journal non marquées reçoivent la version ; annulé = AbortError.
   async function enregistrer(objet, { poignee = null, nomSuggere = `base${WERB.extension}`, modifie = null } = {}) {
     const enveloppee = objet && typeof objet === "object" && objet.famille === FAMILLE;
+    const marque = enveloppee && Array.isArray(objet.journal) && !versions.externe ? await versions.marquer(objet) : null;
+    try { const r = await ecrireBase(objet, enveloppee, { poignee, nomSuggere, modifie }); if (marque) r.version = marque.version; return r; }
+    catch (e) { if (marque) marque.annuler(); throw e; }
+  }
+  async function ecrireBase(objet, enveloppee, { poignee, nomSuggere, modifie }) {
     if (accesDirect) {
       const nouveau = !poignee;
       if (!poignee) poignee = await showSaveFilePicker({ suggestedName: nomSuggere, types: types() });
@@ -1440,7 +1450,10 @@ const WerbSocle = Object.freeze((() => {
         if (!hote && !verrouEl) return;
         b = Object.assign(document.createElement("button"), { type: "button", className: "werb-theme" });
         b.addEventListener("click", e => { e.stopPropagation(); suivant(); });
-        if (hote) hote.appendChild(b); else verrouEl.parentNode.insertBefore(b, verrouEl);
+        const tb = document.getElementById("topbar");
+        if (hote) hote.appendChild(b);
+        else if (tb && document.getElementById("tb-actions")) tb.appendChild(b);     // bandeau cible (1.20.0) : tout à droite
+        else verrouEl.parentNode.insertBefore(b, verrouEl);
       }
       const [i, l] = MODES[mode];
       b.textContent = i;
@@ -1460,11 +1473,86 @@ const WerbSocle = Object.freeze((() => {
   // Nom du fichier : préfixe « SIGLE-SITE_ » de l'espace (charte §7.8, socle 1.12.0), sauf base du module et { brut: true }
   function telecharger(contenu, nom, type = "application/octet-stream", { brut = false } = {}) {
     if (!brut) nom = nommage.fichier(nom);
+    if (captureAudit) { captureAudit.push({ nom, blob: contenu instanceof Blob ? contenu : new Blob([contenu], { type }) }); return; }   // export pour le dossier d'audit (1.19.0)
     const url = URL.createObjectURL(contenu instanceof Blob ? contenu : new Blob([contenu], { type }));
     const a = Object.assign(document.createElement("a"), { href: url, download: nom });
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
+
+
+  /* ---------- Export pour le dossier d'audit du portail (socle 1.19.0, charte §5.6) ----------
+     Le portail (🏢 Groupe › Préparer un audit) ouvre le module sur une base avec « ?export=audit&jeton=…&famille=… ». Le module déclare
+     ses exports utiles à un audit : WerbSocle.audit.declarer([{ id, libelle, faire: async () => { …export existant… } }]). Le socle affiche
+     alors un encadré « Dossier d'audit » ; sur clic, chaque export choisi est produit par la fonction habituelle du module, mais le
+     fichier, au lieu d'être téléchargé, est capturé (WerbSocle.telecharger) puis envoyé au portail par un canal de diffusion de la page
+     (BroadcastChannel « werbsmsi-audit », même origine seulement), avec le jeton de la demande. Le portail l'ajoute aux pièces de la
+     famille. Rien n'est écrit sur le disque par le module ; sans demande du portail, rien ne s'affiche. */
+  let captureAudit = null;
+  const audit = (() => {
+    const q = typeof location !== "undefined" ? new URLSearchParams(location.search || "") : new URLSearchParams("");
+    const demande = q.get("export") === "audit" && /^[0-9a-f]{16,64}$/.test(q.get("jeton") || "")
+      ? { jeton: q.get("jeton"), famille: (q.get("famille") || "").replace(/[^a-z0-9]/gi, "").slice(0, 30) } : null;
+    let exports = [], etat = "", envoi = false;
+    // Exécute fn en capturant les fichiers qu'elle « télécharge » ; renvoie [{ nom, blob }]
+    async function capturer(fn) {
+      const avant = captureAudit, liste = []; captureAudit = liste;
+      try { await fn(); } finally { captureAudit = avant; }
+      return liste;
+    }
+    // Envoie des fichiers au portail ; renvoie la réponse du portail { n, refus } (ou lève une erreur sans réponse après 8 s)
+    async function envoyer(fichiers) {
+      if (!demande) throw new Error("Aucune demande du portail.");
+      if (typeof BroadcastChannel === "undefined") throw new Error("Ce navigateur ne permet pas l'envoi au portail.");
+      const canal = new BroadcastChannel("werbsmsi-audit");
+      const charges = [];
+      for (const f of fichiers) charges.push({ nom: f.nom, type: f.blob.type || "application/octet-stream", octets: await f.blob.arrayBuffer() });
+      try {
+        return await new Promise((resolve, reject) => {
+          const fin = setTimeout(() => reject(new Error("le portail n'a pas répondu : laissez la page « Préparer un audit » ouverte, puis recommencez.")), 8000);
+          canal.onmessage = e => { const m = e.data || {}; if (m.type === "recu" && m.jeton === demande.jeton) { clearTimeout(fin); resolve({ n: m.n || 0, refus: m.refus || [] }); } };
+          canal.postMessage({ type: "pieces", jeton: demande.jeton, famille: demande.famille, module: WERB.id, produit: WERB.produit, version: WERB.version, fichiers: charges });
+        });
+      } finally { canal.close(); }
+    }
+    function cadre() {
+      if (typeof document === "undefined" || !demande || !exports.length || !document.body) return;
+      let el = document.getElementById("werb-audit");
+      if (!el) { el = document.createElement("div"); el.id = "werb-audit"; el.className = "noprint"; el.setAttribute("role", "region"); el.setAttribute("aria-label", "Dossier d'audit"); document.body.appendChild(el); }
+      el.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:9000;max-width:380px;background:var(--card,#fff);color:var(--ink,#1d2330);border:2px solid #2e7d32;border-radius:8px;padding:10px 12px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-size:13px";
+      el.innerHTML = `<b>📎 Dossier d'audit</b>${demande.famille ? ` <span style="opacity:.75">· famille ${esc(demande.famille)}</span>` : ""}
+        <div style="margin:4px 0 6px;opacity:.85">Exports à joindre au dossier préparé dans le portail (ouvrez d'abord la base) :</div>
+        ${exports.map(x => `<label style="display:block"><input type="checkbox" data-werb-audit="${esc(x.id)}" checked> ${esc(x.libelle)}</label>`).join("")}
+        <div style="margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap"><button type="button" class="primary" data-werb-audit-envoyer${envoi ? " disabled" : ""}>Envoyer au portail</button><button type="button" data-werb-audit-fermer>Fermer</button></div>
+        <div data-werb-audit-etat style="margin-top:6px">${esc(etat)}</div>`;
+      el.querySelector("[data-werb-audit-fermer]").onclick = () => el.remove();
+      el.querySelector("[data-werb-audit-envoyer]").onclick = () => produire([...el.querySelectorAll("[data-werb-audit]:checked")].map(c => c.dataset.werbAudit));
+    }
+    async function produire(ids) {
+      if (envoi) return;
+      envoi = true; etat = "Production des exports…"; cadre();
+      const fichiers = [], erreurs = [];
+      for (const x of exports.filter(e => ids.includes(e.id))) {
+        try { const l = await capturer(x.faire); if (!l.length) erreurs.push(`${x.libelle} : rien produit (base ouverte ?)`); fichiers.push(...l); }
+        catch (e) { erreurs.push(`${x.libelle} : ${e.message}`); }
+      }
+      try {
+        if (!fichiers.length) throw new Error("aucun fichier à envoyer.");
+        const r = await envoyer(fichiers);
+        etat = `✔ ${r.n} fichier(s) reçu(s) par le portail${r.refus.length ? ` ; refusé(s) : ${r.refus.join(" ; ")}` : ""}${erreurs.length ? ` ; ${erreurs.join(" ; ")}` : ""}.`;
+      } catch (e) { etat = `Envoi impossible : ${e.message}${erreurs.length ? ` (${erreurs.join(" ; ")})` : ""}`; }
+      envoi = false; cadre();
+    }
+    return Object.freeze({
+      get demande() { return demande ? { ...demande } : null; },
+      // Exports proposés par le module : [{ id, libelle, faire }] ; l'encadré n'apparaît que sur demande du portail
+      declarer(liste) {
+        exports = (Array.isArray(liste) ? liste : []).filter(x => x && x.id && typeof x.faire === "function");
+        if (typeof document !== "undefined" && document.readyState === "loading") document.addEventListener("DOMContentLoaded", cadre); else cadre();
+      },
+      capturer, envoyer, produire,
+    });
+  })();
 
   /* ---------- Lien vers une base de l'espace (charte §5.5) ---------- */
 
@@ -1718,6 +1806,220 @@ const WerbSocle = Object.freeze((() => {
   // Boutons d'action du bandeau avec leur icône, identiques dans tous les modules. Le module place le HTML dans sa zone d'actions
   // (#tb-actions) et traite les data-act comme avant ; 🖨 PDF est traité par le socle (impression du navigateur, en clair).
   // Le bouton ☰ (afficher / masquer le menu latéral) est posé par le socle à droite du logo dès qu'un #sidebar existe.
+  /* ---------- Versions de la base et page Journal (socle 1.20.0) ---------- */
+
+  // Une base est en version vN ou vN.x. Chaque ligne du journal porte la version de l'enregistrement qui l'a gardée (« version ») ;
+  // les lignes sans version sont « en cours » (pas encore enregistrées). Une base d'avant 1.20.0 démarre en v1 : son journal est rattaché à v1.
+  const versions = (() => {
+    let suivi = null, demande = "", ext = false;     // journal de la base ouverte ; « demander » (bouton) ou « revision » (Ctrl+S) ; ext : versions tenues par le module
+    // Version d'une ligne : « version » (socle), sinon « v » (versions propres à un module, ex. WerbExploitation)
+    const vl = j => j ? (j.version !== undefined && j.version !== null && j.version !== "" ? j.version : j.v) : undefined;
+    const lire = v => { const m = String(v ?? "").trim().replace(/^v/i, "").match(/^(\d+)(?:\.(\d+))?$/); return m ? [+m[1], +(m[2] || 0)] : null; };
+    const libelle = ([n, x]) => x ? `${n}.${x}` : `${n}`;
+    const cmp = (a, b) => a[0] - b[0] || a[1] - b[1];
+    const SAUVE = new Set(["Enregistrement", "Version"]);
+    function courante(journal = suivi) {
+      let max = null;
+      (journal || []).forEach(j => { const v = lire(vl(j)); if (v && v[0] > 0 && (!max || cmp(v, max) > 0)) max = v; });   // v0 : antérieur au suivi des versions
+      return max ? libelle(max) : "";
+    }
+    function suivantes(journal = suivi) {
+      const c = lire(courante(journal));
+      return c ? { revision: libelle([c[0], c[1] + 1]), nouvelle: `${c[0] + 1}` } : { revision: "1", nouvelle: "1", premiere: true };
+    }
+    const enCours = (journal = suivi) => (journal || []).filter(j => j && !lire(vl(j)) && !SAUVE.has(j.action) && j.action !== "Ouverture");
+    function suivre(journal) { if (Array.isArray(journal)) suivi = journal; return journal; }
+    // À l'ouverture, toute ligne est déjà enregistrée : une ligne sans version (base d'avant 1.20.0) prend celle de l'enregistrement qui l'a
+    // gardée (la ligne numérotée suivante), sinon la dernière ; une base sans aucune version démarre en v1.
+    function ouvrir(journal) {
+      if (!ext && Array.isArray(journal) && journal.length) {
+        let suivante = courante(journal) || "1";
+        for (let i = journal.length - 1; i >= 0; i--) {
+          const j = journal[i]; if (!j || typeof j !== "object") continue;
+          const v = lire(vl(j));
+          if (v) suivante = libelle(v); else j.version = suivante;
+        }
+      }
+      return suivre(journal);
+    }
+    // Choix à l'enregistrement : renvoie { version, commentaire } ou null (annulé)
+    function dialogue(s, journal = suivi, n = enCours(journal).length) {
+      if (typeof document === "undefined") return Promise.resolve({ version: s.revision, commentaire: "" });
+      style();
+      return new Promise(res => {
+        const back = document.createElement("div");
+        back.className = "wver-back";
+        back.innerHTML = `<div class="wver-box" role="dialog" aria-modal="true" aria-labelledby="wverT"><h2 id="wverT">💾 Enregistrer la base</h2>
+          ${s.premiere ? `<p>Premier enregistrement : la base passe en <b>v1</b>.</p>` : `<p class="wver-n">Version actuelle : <b>v${esc(courante(journal))}</b>${n ? ` · ${n} modification${n > 1 ? "s" : ""} en cours` : ""}</p>
+          <label class="wver-c"><input type="radio" name="wverChoix" value="revision" checked> <span><b>Révision v${esc(s.revision)}</b><small>même version, modifications faites à un autre moment</small></span></label>
+          <label class="wver-c"><input type="radio" name="wverChoix" value="nouvelle"> <span><b>Nouvelle version v${esc(s.nouvelle)}</b><small>étape marquante : revue, validation, campagne…</small></span></label>`}
+          <label class="wver-l" for="wverCom">Commentaire (facultatif)</label><input id="wverCom" type="text" maxlength="200" placeholder="ce qui a changé, pourquoi…">
+          <p class="wver-n">Ctrl+S enregistre directement une révision, sans cette fenêtre.</p>
+          <div class="wver-a"><button type="button" data-wver="non">Annuler</button><button type="button" data-wver="oui" class="p">💾 Enregistrer</button></div></div>`;
+        const fin = ok => {
+          const choix = (back.querySelector("input[name=wverChoix]:checked") || {}).value || "revision";
+          const com = (back.querySelector("#wverCom").value || "").trim();
+          back.remove(); res(ok ? { version: choix === "nouvelle" ? s.nouvelle : s.revision, commentaire: com } : null);
+        };
+        back.addEventListener("click", e => { const k = e.target.dataset && e.target.dataset.wver; if (k) fin(k === "oui"); });
+        back.addEventListener("keydown", e => { if (e.key === "Escape") fin(false); if (e.key === "Enter" && e.target.tagName !== "BUTTON") { e.preventDefault(); fin(true); } });
+        document.body.appendChild(back);
+        back.querySelector("#wverCom").focus();
+      });
+    }
+    // Choix de la version du prochain enregistrement : fenêtre si le bouton 💾 a été cliqué, révision directe sinon (Ctrl+S, automatique).
+    // Renvoie { version, commentaire } ou null (annulé). Utilisé par le socle et par les modules qui tiennent leurs versions (externe).
+    // opts.demander : forcer (true) ou éviter (false) la fenêtre ; opts.enCours : nombre de modifications en cours (si le journal ne les porte pas)
+    async function choisir(journal = suivi, { demander, enCours: n } = {}) {
+      const s = suivantes(journal), mode = demande; demande = "";
+      return (demander !== undefined ? demander : mode === "demander") ? dialogue(s, journal, n !== undefined ? n : enCours(journal).length) : { version: s.revision, commentaire: "" };
+    }
+    // Lignes « Enregistrement » (ou « Version ») : une par version enregistrée, de la plus récente à la plus ancienne
+    function liste(journal = suivi) {
+      const parV = new Map();
+      (journal || []).forEach(x => { const v = lire(vl(x)); if (!v) return; const k = libelle(v); if (!parV.has(k)) parV.set(k, { v: k, n: v, lignes: [] }); parV.get(k).lignes.push(x); });
+      return [...parV.values()].sort((a, b) => cmp(b.n, a.n)).map(({ v, lignes }) => {
+        const enr = lignes.filter(x => SAUVE.has(x.action)).pop(), der = enr || lignes[lignes.length - 1] || {};
+        const com = enr ? (enr.commentaire !== undefined ? enr.commentaire : enr.action === "Version" ? enr.apres || "" : ((/^v?[\d.]+ – (.*)$/.exec(enr.apres || "") || [])[1] || "")) : "";
+        return { v, date: der.date || der.t || "", par: der.par || der.u || "", commentaire: com, changements: lignes.filter(x => !SAUVE.has(x.action) && x.action !== "Ouverture").length, lignes };
+      });
+    }
+    // Marque les lignes « en cours » de l'enveloppe avec la version choisie ; renvoie { version, annuler() } ; refus = AbortError
+    async function marquer(objet) {
+      const j = objet.journal; suivre(j);
+      const choix = await choisir(j);
+      if (!choix) throw annule();
+      const v = choix.version, touchees = [];
+      j.forEach(x => { if (x && typeof x === "object" && !lire(vl(x))) { x.version = v; touchees.push(x); } });
+      // Ligne « Enregistrement » posée par le module juste avant (sinon ajoutée ici) : elle porte la version et le commentaire
+      let enr = j.length && j[j.length - 1] && j[j.length - 1].action === "Enregistrement" && touchees.includes(j[j.length - 1]) ? j[j.length - 1] : null, ajoutee = false;
+      if (!enr) { enr = { date: maintenant(), par: objet.meta && objet.meta.modifiePar || verrou.utilisateur || "", action: "Enregistrement", objet: "Base", element: "", champ: "", avant: "", apres: "", version: v }; j.push(enr); ajoutee = true; }
+      const sauve = { champ: enr.champ, apres: enr.apres, commentaire: enr.commentaire };
+      enr.champ = "Version"; enr.apres = `v${v}${choix.commentaire ? ` – ${choix.commentaire}` : ""}`;
+      if (choix.commentaire) enr.commentaire = choix.commentaire; else delete enr.commentaire;
+      if (objet.meta) objet.meta.version = v;
+      return { version: v, annuler() {
+        touchees.forEach(x => { delete x.version; });
+        if (ajoutee) { const i = j.indexOf(enr); if (i >= 0) j.splice(i, 1); }
+        else { enr.champ = sauve.champ; enr.apres = sauve.apres; if (sauve.commentaire === undefined) delete enr.commentaire; else enr.commentaire = sauve.commentaire; }
+        if (objet.meta) objet.meta.version = courante(j) || undefined;
+      } };
+    }
+    // Le bouton 💾 demande la version, Ctrl+S fait une révision : repéré avant le traitement du module (phase de capture)
+    if (typeof window !== "undefined" && window.addEventListener) {
+      window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-act=enregistrer],[data-act=enregistrerSous]"); if (b) demande = "demander"; }, true);
+      window.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && String(e.key).toLowerCase() === "s") demande = "revision"; }, true);
+    }
+    const STYLE = `
+.wver-back{position:fixed;inset:0;z-index:10000;background:rgba(16,24,40,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.wver-box{background:#fff;color:#1d2330;max-width:500px;width:100%;border-radius:10px;padding:18px 20px;box-shadow:0 12px 40px rgba(0,0,0,.3);font:14px/1.45 system-ui,"Segoe UI",Arial,sans-serif;display:flex;flex-direction:column;gap:8px}
+.wver-box h2{margin:0;font-size:17px;color:#1f3864}.wver-box p{margin:0}.wver-n{font-size:12.5px;color:#5b6474}
+.wver-c{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid #d5dae3;border-radius:8px;cursor:pointer}
+.wver-c:has(input:checked){border-color:#1f3864;background:#eef3fb}.wver-c small{display:block;color:#5b6474;font-size:12px}.wver-c input{margin-top:3px}
+.wver-l{font-size:12.5px;color:#5b6474;margin-top:4px}.wver-box input[type=text]{font:inherit;padding:6px 8px;border:1px solid #c4cad4;border-radius:6px}
+.wver-a{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.wver-box button{font:inherit;padding:7px 14px;border-radius:6px;border:1px solid #c4cad4;background:#fff;color:#1d2330;cursor:pointer}.wver-box button.p{background:#1f3864;border-color:#1f3864;color:#fff}
+/* Page Journal */
+.wj{display:flex;flex-direction:column;gap:10px}
+.wj-filtres{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px}
+.wj-filtres label{opacity:.75}.wj-filtres select,.wj-filtres input{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--line,#d5dae3);border-radius:5px;background:var(--card,#fff);color:inherit}
+#werb-journal .wj-filtres label{display:inline;margin:0;font-size:13px;font-weight:400}#werb-journal .wj-filtres select,#werb-journal .wj-filtres input{width:auto;display:inline-block;margin:0;max-width:none}
+#werb-journal .wj-filtres input{min-width:260px}.wj-esp{flex:1}#werb-journal .wj-filtres button,#werb-journal .wj-pied button{width:auto;margin:0}
+.wj h2{font-size:15px;margin:8px 0 0}.wj h2 small{font-weight:400;opacity:.7;font-size:12px}
+.wj-defile{overflow:auto;border:1px solid var(--line,#d5dae3);border-radius:6px}.wj-det{max-height:560px}
+.wj-t{font-size:12.5px;border-collapse:collapse;width:100%}
+.wj-t th{position:sticky;top:0;background:var(--card,#fff);z-index:1;font-size:12px;padding:4px 7px;border-bottom:1px solid var(--line,#d5dae3);white-space:nowrap;text-align:left}
+.wj-t td{padding:0 7px;height:24px;border-bottom:1px solid var(--line,#e6e9ef);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px;vertical-align:middle}
+.wj-t .n{text-align:right;font-variant-numeric:tabular-nums}.wj-t td.d{font-variant-numeric:tabular-nums;opacity:.75}
+.wj-v tbody tr{cursor:pointer}.wj-v tbody tr:hover td{background:rgba(37,125,224,.08)}.wj-v tbody tr.sel td{background:rgba(37,125,224,.16);font-weight:600}
+.wj-v tbody tr.encours td:first-child{color:#c27a00;font-weight:700}
+.wj-rep{display:inline-flex;gap:4px}.wj-rep span{font-size:11px;padding:0 6px;border-radius:999px;border:1px solid var(--line,#d5dae3)}
+.wj-t td.val{font-family:Consolas,"Cascadia Mono",monospace;font-size:12px}.wj-t td.vx{font-weight:600}.wj-t td.vx.encours{color:#c27a00}
+.wj-pied{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.wj-pied button,.wj-filtres button{font:inherit;font-size:13px;padding:4px 10px;border-radius:5px;border:1px solid var(--line,#c4cad4);background:var(--card,#fff);color:inherit;cursor:pointer}
+@media print{.wj-filtres,.wj-pied{display:none!important}.wj-det{max-height:none}}`;
+    function style() {
+      if (typeof document !== "undefined" && !document.getElementById("werb-versions-style"))
+        document.head.appendChild(Object.assign(document.createElement("style"), { id: "werb-versions-style", textContent: STYLE }));
+    }
+    return Object.freeze({ lire, courante, suivantes, enCours, suivre, ouvrir, marquer, choisir, liste, style, SAUVE, get journal() { return suivi; },
+      get externe() { return ext; }, tenuParLeModule(oui = true) { ext = !!oui; } });
+  })();
+
+  // Page « Journal » commune (socle 1.20.0) : filtres, versions condensées (une ligne par version, clic = filtre), puis modifications détaillées
+  // (50 lignes, « Afficher 50 lignes de plus »). journal.vue(journal, { titre, intro }) renvoie le HTML ; le socle gère ensuite ses filtres.
+  const journal = (() => {
+    const E = { v: "", act: "", q: "", max: 50 };
+    let src = [];
+    const EN_COURS = "en cours";
+    const ver = x => { const v = versions.lire(x ? (x.version !== undefined && x.version !== null && x.version !== "" ? x.version : x.v) : undefined); return v ? (v[1] ? `${v[0]}.${v[1]}` : `${v[0]}`) : EN_COURS; };
+    const p2 = n => String(n).padStart(2, "0");
+    const fr = iso => { const d = new Date(iso); return isNaN(d) ? esc(iso || "") : `${p2(d.getDate())}/${p2(d.getMonth() + 1)}/${d.getFullYear()} ${p2(d.getHours())}:${p2(d.getMinutes())}`; };
+    // Lignes { date, par, action, objet, element, champ, avant, apres } ; { t, u, detail } acceptés (WerbIEC62443)
+    const D = x => x.date || x.t || "", P = x => x.par || x.u || "", EL = x => x.element !== undefined ? x.element : x.detail || "";
+    const texte = x => [P(x), x.action, x.objet, EL(x), x.champ, x.avant, x.apres, x.commentaire].join(" ").toLowerCase();
+    const garde = x => (!E.act || x.action === E.act) && (!E.q || texte(x).includes(E.q));
+    function liste() {
+      const enc = src.filter(x => ver(x) === EN_COURS && x.action !== "Ouverture");
+      return (enc.length ? [{ v: EN_COURS, date: "", par: "", commentaire: "", lignes: enc }] : []).concat(versions.liste(src));
+    }
+    function corps() {
+      const L = liste(), det = src.filter(x => (!E.v || ver(x) === E.v) && garde(x)).slice().reverse();
+      const lignesV = L.map(V => {
+        const v = V.v, m = V.lignes.filter(x => !versions.SAUVE.has(x.action) && x.action !== "Ouverture" && garde(x));
+        const rep = Object.entries(m.reduce((a, x) => (a[x.objet || "—"] = (a[x.objet || "—"] || 0) + 1, a), {})).sort((a, b) => b[1] - a[1]).slice(0, 4);
+        const enc = v === EN_COURS, com = V.commentaire || "";
+        return `<tr data-wj-v="${esc(v)}" class="${E.v === v ? "sel " : ""}${enc ? "encours" : ""}" title="${enc ? "Modifications pas encore enregistrées" : "Cliquer pour ne voir que cette version"}"><td>${enc ? "● Non enregistré" : `v${esc(v)}`}</td><td class="d">${enc ? "—" : fr(V.date)}</td><td>${esc(enc ? "" : V.par)}</td><td title="${esc(com)}">${esc(com || "—")}</td><td class="n">${m.length}</td><td><span class="wj-rep">${rep.map(([o, n]) => `<span>${esc(o)} ${n}</span>`).join("")}</span></td></tr>`;
+      }).join("");
+      const lignesD = det.slice(0, E.max).map(x => { const v = ver(x), enc = v === EN_COURS;
+        return `<tr><td class="d">${fr(D(x))}</td><td class="vx${enc ? " encours" : ""}">${enc ? EN_COURS : `v${esc(v)}`}</td><td title="${esc(P(x))}">${esc(P(x))}</td><td>${esc(x.action)}</td><td title="${esc(x.objet)}">${esc(x.objet)}</td><td title="${esc(EL(x))}">${esc(EL(x))}</td><td title="${esc(x.champ)}">${esc(x.champ)}</td><td class="val" title="${esc(x.avant)}">${esc(x.avant)}</td><td class="val" title="${esc(x.apres)}">${esc(x.apres)}</td></tr>`; }).join("");
+      return `<h2>Versions</h2><div class="wj-defile"><table class="wj-t wj-v" aria-label="Versions"><thead><tr><th>Version</th><th>Enregistrée le</th><th>Par</th><th>Commentaire</th><th class="n">Modif.</th><th>Répartition</th></tr></thead><tbody>${lignesV || `<tr><td colspan="6">Aucune modification.</td></tr>`}</tbody></table></div>
+        <h2>Modifications détaillées <small>— ${Math.min(E.max, det.length)} sur ${det.length}${E.v ? ` (${E.v === EN_COURS ? EN_COURS : "v" + esc(E.v)})` : ""}</small></h2>
+        <div class="wj-defile wj-det"><table class="wj-t wj-d" aria-label="Modifications détaillées"><thead><tr><th>Date</th><th>Version</th><th>Par</th><th>Action</th><th>Objet</th><th>Élément</th><th>Champ</th><th>Avant</th><th>Après</th></tr></thead><tbody>${lignesD || `<tr><td colspan="9">Aucune ligne.</td></tr>`}</tbody></table></div>
+        <div class="wj-pied">${det.length > E.max ? `<button type="button" data-wj="plus">Afficher 50 lignes de plus</button>` : ""}</div>`;
+    }
+    function filtres() {
+      const acts = [...new Set(src.map(x => x.action).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+      const vs = liste().map(V => V.v);
+      if (E.v && !vs.includes(E.v)) E.v = "";
+      if (E.act && !acts.includes(E.act)) E.act = "";
+      return `<div class="wj-filtres"><label for="wjVer">Version</label><select id="wjVer" data-wj="v"><option value="">Toutes</option>${vs.map(v => `<option value="${esc(v)}"${E.v === v ? " selected" : ""}>${v === EN_COURS ? "en cours" : "v" + esc(v)}</option>`).join("")}</select>
+        <label for="wjAct">Action</label><select id="wjAct" data-wj="act"><option value="">Toutes</option>${acts.map(a => `<option${E.act === a ? " selected" : ""}>${esc(a)}</option>`).join("")}</select>
+        <label for="wjQ">Rechercher</label><input id="wjQ" type="search" data-wj="q" placeholder="objet, élément, valeur, utilisateur…" value="${esc(E.q)}">
+        <span class="wj-esp"></span><button type="button" data-wj="raz">Tout afficher</button></div>`;
+    }
+    function maj(complet) {
+      const r = typeof document !== "undefined" && document.getElementById("werb-journal"); if (!r) return;
+      if (complet) r.querySelector(".wj-filtres").outerHTML = filtres();
+      r.querySelector(".wj-corps").innerHTML = corps();
+    }
+    if (typeof document !== "undefined") {
+      document.addEventListener("click", e => {
+        const t = e.target.closest && e.target.closest("#werb-journal [data-wj-v], #werb-journal button[data-wj]"); if (!t) return;
+        if (t.dataset.wjV !== undefined) { E.v = E.v === t.dataset.wjV ? "" : t.dataset.wjV; E.max = 50; maj(true); }
+        else if (t.dataset.wj === "plus") { E.max += 50; maj(false); }
+        else if (t.dataset.wj === "raz") { Object.assign(E, { v: "", act: "", q: "", max: 50 }); maj(true); }
+      });
+      const change = e => {
+        const t = e.target; if (!t.closest || !t.closest("#werb-journal") || !t.dataset.wj) return;
+        e.stopImmediatePropagation();     // filtres de la page : pas des données du module
+        if (t.dataset.wj === "v") { E.v = t.value; E.max = 50; maj(false); }
+        else if (t.dataset.wj === "act") { E.act = t.value; E.max = 50; maj(false); }
+        else if (t.dataset.wj === "q" && e.type === "input") { E.q = t.value.trim().toLowerCase(); E.max = 50; maj(false); }
+      };
+      document.addEventListener("change", change);
+      document.addEventListener("input", change);
+    }
+    function vue(j, { titre = "Journal", intro = "" } = {}) {
+      versions.style();
+      src = Array.isArray(j) ? j : [];
+      const nv = versions.liste(src).length;
+      return `<div class="wj" id="werb-journal"><h1>🧾 ${esc(titre)}</h1><p class="sub">${src.length} ligne${src.length > 1 ? "s" : ""} · ${nv} version${nv > 1 ? "s" : ""} enregistrée${nv > 1 ? "s" : ""}${versions.courante(src) ? ` · version actuelle v${esc(versions.courante(src))}` : ""}${intro ? ` · ${intro}` : ""}</p>
+        ${filtres()}<div class="wj-corps">${corps()}</div></div>`;
+    }
+    return Object.freeze({ vue, EN_COURS });
+  })();
+
   const bandeau = (() => {
     const ACTIONS = {
       nouveau: ["✨", "Nouveau", "Créer une nouvelle base"],
@@ -1736,7 +2038,7 @@ body.werb-sans-menu #sidebar{display:none!important}
 body.werb-sans-menu #app{grid-template-columns:1fr!important}
 .werb-bt-i{margin-right:5px}
 /* Nom du site ouvert : bien lisible dans le bandeau, qui reste bleu nuit en thème clair comme en thème sombre (puce sombre cerclée, texte jaune vif gras 15 px, contraste > 8:1) ; #tb-base pour la plupart des modules, .werb-site pour WerbMap */
-#tb-base,.werb-site{display:inline-block!important;opacity:1!important;margin-top:0;padding:2px 12px;border-radius:12px;background:rgba(0,0,0,.32);box-shadow:inset 0 0 0 1px rgba(255,213,74,.55);color:#ffd54a!important;font-size:15px!important;font-weight:700;line-height:1.35;letter-spacing:.2px;max-width:min(56vw,680px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
+#tb-base,.werb-site{display:inline-block!important;opacity:1!important;margin-top:0;padding:2px 12px;border-radius:12px;background:rgba(0,0,0,.32);box-shadow:inset 0 0 0 1px rgba(255,213,74,.55);color:#ffd54a!important;font-size:17px!important;font-weight:700;line-height:1.35;letter-spacing:.2px;max-width:min(56vw,680px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
 #tb-base:empty,.werb-site:empty,.werb-site[hidden]{display:none!important}
 #tb-base.werb-vide{background:none!important;padding:0!important;font-size:12px!important;font-weight:400!important;opacity:.85!important}
 /* Bandeau standard (socle 1.18.0, modèle WerbMap) : une seule ligne — logo, ☰, icône et nom du module, puce du site, ligne d'information grise
@@ -1744,34 +2046,81 @@ body.werb-sans-menu #app{grid-template-columns:1fr!important}
 #topbar,body>header{flex-wrap:nowrap!important;align-items:center!important;gap:10px!important;min-height:62px;padding-top:6px!important;padding-bottom:6px!important;background:var(--navy-fond,#1f3864)!important;color:#fff}
 #topbar .brand{min-width:0;flex:0 1 auto}
 #topbar .brand>div{display:flex!important;flex-direction:row;align-items:center;gap:10px;min-width:0}
-#topbar .brand strong,body>header h1{font-size:15px!important;font-weight:700!important;line-height:1.2!important;margin:0}
+#topbar .brand strong,body>header h1{font-size:18px!important;font-weight:700!important;line-height:1.2!important;margin:0}
 #topbar .brand small:not(#tb-base),body>header h1 small{display:block!important;font-size:12px!important;font-weight:400!important;opacity:.85!important;margin:0}
 #topbar .brand strong{white-space:nowrap}
 .werb-info{font-size:12px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;color:#fff}
 .werb-info b{color:#ffd54a}
 .werb-info .werb-alerte{color:#ffb4a8;font-weight:700}
-#tb-base,.werb-site{max-width:min(28vw,420px)!important}
+#tb-base,.werb-site{max-width:none!important;overflow:visible!important;text-overflow:clip!important}
 .werb-site{flex:none}
+/* Bandeau cible (socle 1.20.0) : logo · ☰ · titre 18 px · puce du site 17 px entière · … · verrou au-dessus de l'utilisateur · 💾 PDF ⏏ · thème */
+#topbar[data-werb-bandeau] .brand strong{font-size:18px!important}
+#topbar[data-werb-bandeau] #tb-base{font-size:17px!important;padding:3px 14px}
+#topbar[data-werb-bandeau] .brand{flex:none}
+#topbar[data-werb-bandeau] .tb-status{flex:1 1 auto!important;min-width:0;overflow:hidden}
+.werb-etat{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:2px;min-width:0;flex:0 1 auto;color:#fff}
+.werb-etat .werb-verrou{font-size:11.5px;padding:1px 9px}
+.werb-user{font-size:12.5px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+.werb-user:empty{display:none}
+.werb-bt.werb-chaud{background:var(--hot,#c27a00)!important;border-color:var(--hot-b,#e09a20)!important;color:#fff!important;font-weight:700}
+.werb-bt .werb-nb{display:inline-block;margin-left:5px;padding:0 6px;border-radius:999px;background:rgba(0,0,0,.25);font-size:11px;font-weight:700}
+#topbar[data-werb-bandeau]>button.werb-theme{flex:none}
 @media (max-width:1700px){body>header h1 small,#topbar .brand small:not(#tb-base){display:none!important}}
 #topbar .tb-status{flex:1 1 auto!important;min-width:0;justify-content:flex-start!important;flex-wrap:nowrap!important;overflow:hidden}
 #topbar .tb-actions{flex-wrap:nowrap!important;flex:none}
 #topbar button,body>header button{font-size:13px!important;padding:4px 8px!important;white-space:nowrap}
 body>header #binfo{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
-@media (max-width:1700px){.werb-bt .werb-bt-l{display:none}.werb-bt .werb-bt-i{margin-right:0}}
+@media (max-width:1400px){.werb-bt .werb-bt-l{display:none}.werb-bt .werb-bt-i{margin-right:0}}
+/* Page « Fichier et échanges » */
+.werb-fichier{display:flex;flex-direction:column;gap:14px;max-width:900px}
+.werb-fichier dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font-size:13.5px}.werb-fichier dt{opacity:.7}.werb-fichier dd{margin:0;word-break:break-all}
+.werb-fichier .werb-fic-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.werb-fichier .werb-fic-b{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--line,#d5dae3);background:var(--card,#fff);color:inherit;cursor:pointer}
+.werb-fichier .werb-fic-b:hover:not(:disabled){border-color:var(--accent,#257de0)}.werb-fichier .werb-fic-b:disabled{opacity:.5;cursor:not-allowed}
+.werb-fichier .werb-fic-b span:first-child{font-size:20px;line-height:1}.werb-fichier .werb-fic-b b{display:block}.werb-fichier .werb-fic-b small{display:block;opacity:.75;font-size:12px}
 @media print{.werb-menu-bt{display:none!important}}`;
     function style() {
       if (typeof document !== "undefined" && !document.getElementById("werb-bandeau-style"))
         document.head.appendChild(Object.assign(document.createElement("style"), { id: "werb-bandeau-style", textContent: STYLE }));
     }
     // HTML des boutons : noms d'ACTIONS ou [action, icône, libellé, infobulle] ; opts.desactives : actions désactivées (lecture seule…)
-    function boutons(liste, { desactives = [] } = {}) {
+    // Bandeau cible (1.20.0) : seuls 💾 Enregistrer, 🖨 PDF et ⏏ Fermer restent dans le bandeau ; les autres (Ouvrir, Enregistrer sous,
+    // Import / Export Excel, actions propres au module) vont sur la page « Fichier et échanges » (pageFichier). opts.tous : tout afficher.
+    const DANS_BANDEAU = ["enregistrer", "pdf", "fermer"];
+    let reste = [], resteDesactives = [], nonEnr = false;
+    const def = x => Array.isArray(x) ? x : [x, ...(ACTIONS[x] || ["", x, x])];
+    function boutons(liste, { desactives = [], tous = false } = {}) {
       style();
-      return liste.map(x => {
-        const [act, i, l, tt] = Array.isArray(x) ? x : [x, ...(ACTIONS[x] || ["", x, x])];
+      const garder = tous ? liste : liste.filter(x => DANS_BANDEAU.includes(def(x)[0]));
+      if (!tous) { reste = liste.filter(x => !DANS_BANDEAU.includes(def(x)[0])); resteDesactives = desactives.slice(); }
+      return garder.map(x => {
+        const [act, i, l, tt] = def(x);
         const attr = act === "pdf" ? `data-werb="pdf"` : `data-act="${esc(act)}"`;
-        return `<button type="button" class="werb-bt" ${attr} title="${esc(tt || l)}"${desactives.includes(act) ? " disabled" : ""}>`
-          + `<span class="werb-bt-i" aria-hidden="true">${esc(i)}</span><span class="werb-bt-l">${esc(l)}</span></button>`;
+        const chaud = act === "enregistrer" && nonEnr && !desactives.includes(act);
+        const nb = chaud && typeof nonEnr === "number" ? `<span class="werb-nb">${nonEnr}</span>` : "";
+        return `<button type="button" class="werb-bt${chaud ? " werb-chaud" : ""}" ${attr} title="${esc(chaud ? `${tt || l} — modifications non enregistrées${typeof nonEnr === "number" ? ` (${nonEnr})` : ""}` : (tt || l))}"${desactives.includes(act) ? " disabled" : ""}>`
+          + `<span class="werb-bt-i" aria-hidden="true">${esc(i)}</span><span class="werb-bt-l">${esc(l)}</span>${nb}</button>`;
       }).join("");
+    }
+    // Page « Fichier et échanges » (menu Administration, juste sous « Intégration WerbSMSI ») : informations sur la base et actions sorties du bandeau.
+    // o : { fichier, emplacement, titre, actions (sinon celles retirées du bandeau), desactives, intro, extra (HTML déjà échappé) }
+    const AIDES = { nouveau: "Repartir d'une base vide", ouvrir: "Choisir une autre base dans l'espace ou sur le disque", enregistrerSous: "Copier la base dans un autre fichier : la base ouverte devient ce fichier",
+      importExcel: "Reprendre des données depuis un classeur Excel", exportExcel: "Toute la base dans un classeur Excel (une feuille par objet)" };
+    function pageFichier(o = {}) {
+      style();
+      const liste = o.actions || reste, des = o.desactives || resteDesactives;
+      const v = o.version !== undefined ? o.version : versions.courante(), n = o.enCours !== undefined ? o.enCours : versions.enCours().length;
+      const info = [["Fichier", o.fichier || "pas encore enregistré"], o.emplacement ? ["Emplacement", o.emplacement] : null, o.titre ? ["Base", o.titre] : null,
+        ["Version", v ? `v${v}` : "aucune (premier enregistrement = v1)"], ["Modifications en cours", n ? `${n} — enregistrer pour les garder` : "aucune"]].filter(Boolean);
+      const bts = liste.filter(x => !DANS_BANDEAU.includes(def(x)[0])).map(x => {
+        const [act, i, l, tt] = def(x);
+        return `<button type="button" class="werb-fic-b" data-act="${esc(act)}"${des.includes(act) ? " disabled" : ""}><span aria-hidden="true">${esc(i)}</span><span><b>${esc(l)}</b><small>${esc(AIDES[act] || tt || "")}</small></span></button>`;
+      }).join("");
+      return `<div class="werb-fichier"><h1>🗂️ Fichier et échanges</h1>${o.intro ? `<p class="sub">${o.intro}</p>` : ""}
+        <dl>${info.map(([k, x]) => `<dt>${esc(k)}</dt><dd>${esc(x)}</dd>`).join("")}</dl>
+        ${bts ? `<h2>Actions</h2><div class="werb-fic-g">${bts}</div>` : ""}${o.extra || ""}
+        <p class="sub">💾 Enregistrer, 🖨 PDF et ⏏ Fermer restent dans le bandeau. Le choix « révision vN.x » ou « nouvelle version vN+1 » se fait à l'enregistrement ; l'historique est dans <b>Journal</b>.</p></div>`;
     }
     // ☰ : à droite du logo ; l'état (menu masqué) ne vaut que pour l'onglet ouvert, rien n'est conservé (§1)
     function menuBouton() {
@@ -1798,23 +2147,38 @@ body>header #binfo{min-width:0;overflow:hidden;text-overflow:ellipsis;white-spac
        d'information grise (#tb-status : « 📁 fichier · v3 · 👤 utilisateur (rôle) · ● Non enregistré »). Sans base ouverte : rien.
        etat({ ouvert, site, groupe, fichier, titre (nom de la base, en infobulle), version, alerteVersion, utilisateur, role, nonEnregistre, detailNonEnregistre, enregistre, extra }) ;
        nonEnregistre : booléen ou nombre de modifications ; extra : HTML ajouté en fin de ligne (déjà échappé par le module). */
+    // Bandeau cible (1.20.0) : la colonne de droite (verrou au-dessus de l'utilisateur) est posée avant les boutons, le thème tout à droite ;
+    // la ligne d'information grise disparaît (fichier et version passent dans l'infobulle de la puce du site).
+    function structure() {
+      if (typeof document === "undefined") return;
+      const tb = document.getElementById("topbar"), act = document.getElementById("tb-actions");
+      if (!tb || !act) return;
+      if (!tb.dataset.werbBandeau) {
+        tb.dataset.werbBandeau = "1";
+        const col = Object.assign(document.createElement("div"), { className: "werb-etat" });
+        const v = document.getElementById("werb-verrou");
+        if (v) col.appendChild(v);
+        col.appendChild(Object.assign(document.createElement("span"), { className: "werb-user", id: "werb-user" }));
+        act.before(col);
+      }
+      const th = document.querySelector("button.werb-theme");
+      if (th && !document.getElementById("werb-theme") && th.parentNode === tb && tb.lastElementChild !== th) tb.appendChild(th);
+    }
     function etat(o = {}) {
       if (typeof document === "undefined") return;
-      style(); icone();
-      const puce = document.getElementById("tb-base"), info = document.getElementById("tb-status");
+      style(); icone(); structure();
+      const puce = document.getElementById("tb-base"), info = document.getElementById("tb-status"), us = document.getElementById("werb-user");
       const site = o.ouvert ? (o.site ? `🏭 ${o.site}` : o.groupe ? "🏢 Groupe" : "") : "";
-      if (puce) { puce.textContent = site; puce.title = site ? (o.site ? `Site ${o.site}` : "Base du groupe") : ""; puce.classList.remove("werb-vide"); }
-      if (!info) return;
-      if (!o.ouvert) { info.innerHTML = ""; return; }
-      const n = o.nonEnregistre, part = [];
-      if (o.fichier || o.titre) part.push(`<span${o.titre ? ` title="${esc(o.titre)}"` : ""}>📁 ${esc(o.fichier || o.titre)}</span>`);
-      if (o.version) part.push(o.alerteVersion ? `<span class="werb-alerte" title="${esc(o.alerteVersion)}">v${esc(o.version)} ⚠</span>` : `v${esc(o.version)}`);
-      if (o.utilisateur) part.push(`👤 ${esc(o.utilisateur)}${o.role ? ` (${esc(o.role)})` : ""}`);
-      if (n) part.push(`<b class="dirty"${o.detailNonEnregistre ? ` title="${esc(o.detailNonEnregistre)}"` : ""}>● Non enregistré${typeof n === "number" ? ` (${n})` : ""}</b>`);
-      else if (o.enregistre !== false) part.push(`<span class="ok">✓ Enregistré</span>`);
-      info.innerHTML = `<span class="werb-info">${part.join(" · ")}${o.extra || ""}</span>`;
+      const n = o.ouvert ? o.nonEnregistre : false;
+      nonEnr = n ? (typeof n === "number" ? n : true) : false;
+      const version = o.version || (o.ouvert ? versions.courante() : "");
+      const bulle = o.ouvert ? [site ? (o.site ? `Site ${o.site}` : "Base du groupe") : "", o.titre || "", o.fichier ? `📁 ${o.fichier}` : "📁 pas encore enregistré",
+        version ? `Version v${version}${o.alerteVersion ? ` ⚠ ${o.alerteVersion}` : ""}` : "", n ? `● Non enregistré${typeof n === "number" ? ` (${n})` : ""}` : (o.enregistre !== false ? "✓ Enregistré" : "")].filter(Boolean).join("\n") : "";
+      if (puce) { puce.textContent = site || (o.ouvert && o.titre ? `📁 ${o.titre}` : ""); puce.title = bulle; puce.classList.remove("werb-vide"); puce.dataset.werbEtat = "1"; }
+      if (us) { us.textContent = o.utilisateur ? `👤 ${o.utilisateur}${o.role ? ` (${o.role})` : ""}` : ""; us.title = o.utilisateur ? "Utilisateur connecté : il signe le journal" : ""; }
+      if (info) info.innerHTML = o.extra ? `<span class="werb-info">${o.extra}</span>` : "";
     }
-    return Object.freeze({ ACTIONS, boutons, menuBouton, icone, etat });
+    return Object.freeze({ ACTIONS, DANS_BANDEAU, boutons, menuBouton, icone, etat, structure, pageFichier, style });
   })();
 
   /* ---------- Tables d'inventaire (charte §7.7, socle 1.9.0) ---------- */
@@ -2042,12 +2406,13 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
     const poser = () => {
       theme.afficher(); bandeau.menuBouton(); bandeau.icone();
       const puce = document.getElementById("tb-base");   // nom du site tronqué : texte complet en infobulle
-      if (puce && typeof MutationObserver !== "undefined") { const maj = () => { puce.title = puce.textContent; puce.classList.toggle("werb-vide", /^aucun/i.test(puce.textContent.trim())); }; maj(); new MutationObserver(maj).observe(puce, { childList: true, characterData: true, subtree: true }); }
+      if (puce && typeof MutationObserver !== "undefined") { const maj = () => { if (!puce.dataset.werbEtat) puce.title = puce.textContent; puce.classList.toggle("werb-vide", /^aucun/i.test(puce.textContent.trim())); }; maj(); new MutationObserver(maj).observe(puce, { childList: true, characterData: true, subtree: true }); }
+      bandeau.structure();
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poser); else { bandeau.menuBouton(); bandeau.icone(); }
   }
 
-  return Object.freeze({ VERSION, FAMILLE, LOGO, afficherLogo, purger, preference, activerPurgeAutomatique, esc, enveloppe, lireEnveloppe, qualifier, decomposer, sha256, accesDirect, ouvrir, enregistrer, telecharger, espace, lien, nommage, menu, bandeau, tables, TEINTES, teinteCss, verrou, listes, theme, comptes, ia });
+  return Object.freeze({ VERSION, FAMILLE, LOGO, afficherLogo, purger, preference, activerPurgeAutomatique, esc, enveloppe, lireEnveloppe, qualifier, decomposer, sha256, accesDirect, ouvrir, enregistrer, telecharger, espace, lien, nommage, menu, bandeau, tables, TEINTES, teinteCss, verrou, listes, theme, comptes, ia, audit, versions, journal });
 })());
 window.WerbSocle = WerbSocle;
 

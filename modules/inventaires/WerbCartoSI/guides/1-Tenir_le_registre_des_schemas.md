@@ -27,7 +27,7 @@ Les catégories d'exigence et les types sont des **listes de choix du groupe** :
 
 ## 2. Mettre en place
 
-1. **Ouvrir l'espace et rattacher la base au site** (*⚙️ Base › Intégration WerbSMSI*). Ranger la base dans `sites/<CODE>/inventaires/`.
+1. **Ouvrir l'espace et rattacher la base au site** (*⚙️ Administration › Intégration WerbSMSI*). Ranger la base dans `sites/<CODE>/inventaires/`.
 2. **Créer le dossier des schémas** (bouton 📁 de la même page) : `sites/<CODE>/inventaires/schemas/`. Il hérite des droits du dossier du site : seule l'équipe du site y accède.
 3. **Déclarer la racine de l'espace** (*Référentiels et paramètres*), par exemple `S:\SMSI_GROUPE` ou `\\serveur\partage\SMSI_GROUPE`. Le navigateur ne connaît pas l'emplacement du dossier sur le disque : cette racine permet au module de reconstituer le chemin complet de chaque fichier.
 4. **Fixer la fréquence de revue** par défaut (12 mois proposés).

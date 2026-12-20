@@ -268,6 +268,7 @@ def main() -> int:
         lignes = page.locator("#main .card:has(h2:has-text('Sites'))").first.locator("tbody tr").all_inner_texts()
         acces = page.locator("#main [data-acces-groupe]")
         check(acces.count() == 1 and acces.evaluate("e => e.getBoundingClientRect().top") < 300 and acces.locator("a.mt-lien").count() >= 1 and acces.locator(".rg").count() >= 2, "page du groupe : accès rapide aux bases du groupe en tête de page, cases regroupées par étape")
+        check(acces.locator("a.mt-lien[data-module=werbreferentiels]").count() == 1, "page du groupe : raccourci WerbReferentiels (module sans base)")
         check(any("LYON" in l and "lisible" in l for l in lignes) and any("PARIS" in l and "non accessible" in l for l in lignes), "sites lisibles et site inaccessible distingués")
         conf = page.locator(".card:has(h2:has-text('Conformité par site')) tbody tr").all_inner_texts()
         check(len(conf) == 2 and any("62.5 %" in l for l in conf) and any("41.7 %" in l for l in conf), "conformité consolidée (LYON 62,5 %, NANTES 41,7 %)")
@@ -355,7 +356,7 @@ def main() -> int:
         mod = nouvelle.value
         mod.wait_for_selector("#tb-base:has-text('Groupe')")
         check(mod.locator("#login-name").count() == 0, "WerbIEC62443 : ni écran « Votre nom » ni clic, projet du groupe ouvert directement (socle 1.11.0)")
-        check("Exigences cadre du groupe" in (mod.get_attribute("#tb-status .werb-info span[title]", "title") or ""), "WerbIEC62443 : projet du groupe ouvert depuis le portail (pastille « Groupe »)")
+        check("Exigences cadre du groupe" in (mod.get_attribute("#tb-base", "title") or ""), "WerbIEC62443 : projet du groupe ouvert depuis le portail (pastille « Groupe »)")
         mod.click("#sidebar [data-wnav=werbsmsi]")
         check(mod.is_visible("text=Rattaché au groupe") and mod.is_visible("h2:has-text('Niveau groupe')") and not mod.is_visible("text=Publier vers le site"),
               "WerbIEC62443 niveau groupe : socle affiché, pas de publication de site")
@@ -374,9 +375,9 @@ def main() -> int:
         sigle = (sg.get("data") or sg).get("sigle")
         check(nm[0] == f"{sigle}-LYON" and nm[1] == f"{sigle}-LYON_WerbExploitation_2026-11-21.xlsx" and nm[2] == nom_lyon and nm[3] == "Exploitation_LYON.werbexploitation.json",
               f"nommage des exports : préfixe {nm[0]}, nom du site « {nm[2]} » pour les titres, base inchangée (socle 1.12.0)")
-        check("Exploitation_LYON" in mod.inner_text("#tb-status") and "werbsmsi=" not in mod.url, "🔗 raccourci : base du site LYON ouverte sans sélecteur de dossier, lien retiré de l'adresse")
+        check("Exploitation_LYON" in (mod.get_attribute("#tb-base", "title") or "") and "werbsmsi=" not in mod.url, "🔗 raccourci : base du site LYON ouverte sans sélecteur de dossier, lien retiré de l'adresse")
         mod.click("#tb-actions [data-act=enregistrer]")
-        mod.fill("#versionCom", "Version de test"); mod.click("#modal-root [data-version] [data-x=oui]")   # WerbExploitation 1.13 : commentaire de version
+        mod.fill("#wverCom", "Version de test"); mod.click(".wver-box [data-wver=oui]")   # fenêtre de version commune (socle 1.20.0)
         mod.wait_for_timeout(400)
         j = json.loads(page.evaluate(LIRE, "SMSI/sites/LYON/exploitation/Exploitation_LYON.werbexploitation.json"))
         check(any(e.get("par") == "Administrateur DEMO" and e.get("action") in ("Enregistrement", "Version") for e in j["journal"]), "enregistrement à sa place dans l'espace (sans sélecteur de fichier), journal au nom saisi dans le portail")
@@ -401,7 +402,7 @@ def main() -> int:
             tuile("WerbGouvernance").locator("a.chip:has-text('Groupe')").click()
         mod = nouvelle.value
         mod.wait_for_selector("#tb-base:has-text('Groupe')")
-        check("Gouvernance_GDI" in mod.inner_text("#tb-status"), "WerbGouvernance : base du groupe ouverte depuis l'espace")
+        check("Gouvernance_GDI" in (mod.get_attribute("#tb-base", "title") or ""), "WerbGouvernance : base du groupe ouverte depuis l'espace")
         mod.close()
 
         print("— Menu de l'espace ouvert")

@@ -77,7 +77,7 @@ Le cahier de WerbPresta traite de l'**organisation et des pratiques** du prestat
 | Validé | **✔ Valider**, ou signature de l'évaluateur (date et auteur gardés) |
 | En révision | une réponse a changé depuis la validation, ou l'évaluation a été **↺ Rouverte** : validez de nouveau |
 
-**Signaler l'envoi du questionnaire.** Après avoir remis le questionnaire au prestataire (*📝 Questionnaire à remettre (Word)*, envoyé par courriel ou remis en main propre) : fiche du prestataire › carte **Évaluation** › encadré **Avancement** › saisissez la date dans **« Questionnaire envoyé le »**. La **« Réponse attendue le »** se remplit à 30 jours ; ajustez-la si vous avez convenu d'un autre délai. Passé cette date sans réponse, l'évaluation passe « à relancer ».
+**Signaler l'envoi du questionnaire.** Après avoir remis le questionnaire au prestataire (*📝 Questionnaire à remettre (Word)*, envoyé par courriel ou remis en main propre) : fiche du prestataire › carte **Évaluation** › encadré **Avancement** › **📤 Marquer envoyé aujourd'hui** (ou saisissez une autre date dans **« Questionnaire envoyé le »**). La **« Réponse attendue le »** se remplit à 30 jours ; ajustez-la si vous avez convenu d'un autre délai. Passé cette date sans réponse, l'évaluation passe « à relancer ».
 
 L'**adresse e-mail** du prestataire se saisit dans l'identité de sa fiche (lien ✉ pour lui écrire). Elle sert à l'envoi et aux relances : elle n'apparaît ni dans les documents Word ni dans ce qui est publié.
 
@@ -113,7 +113,7 @@ Le tableau de bord signale : un prestataire critique jamais évalué, une évalu
 
 ## 6. Partager avec les autres modules
 
-*⚙️ Base › Intégration WerbSMSI › 📤 Publier* (base enregistrée) met à disposition du site la **synthèse** de chaque prestataire : périmètre, criticité, accès à distance, niveau d'exigence, score par domaine, nombre d'écarts. **Ni contact, ni compte, ni commentaire, ni réponse détaillée** : les détails restent dans WerbPresta.
+*⚙️ Administration › Intégration WerbSMSI › 📤 Publier* (base enregistrée) met à disposition du site la **synthèse** de chaque prestataire : périmètre, criticité, accès à distance, niveau d'exigence, score par domaine, nombre d'écarts. **Ni contact, ni compte, ni commentaire, ni réponse détaillée** : les détails restent dans WerbPresta.
 
 - **WerbEBIOS** (atelier 3) propose la **maturité cyber** et la **confiance** de la partie prenante correspondante, à partir du score et des écarts : vous validez ou non.
 - **WerbMap** affiche, dans la fiche de chaque système d'information, les **prestataires qui y interviennent**.

@@ -209,10 +209,12 @@
   const teinteEtape = e => { if (!e) return ""; const [f, c] = WerbSocle.teinteCss(e.teinte); return ` style="--tf:${f};--tt:${c}"`; };
   const teinteModule = id => teinteEtape(etapeDuModule(id));
   const iconeModule = id => MOD_SITE[id] ? MOD_SITE[id] + " " : "";
+  // Lien d'ouverture d'un module seul (sans base) : thème (§7.5), nom (§5.5), nommage des exports (§7.8)
+  const lienOuvrir = m => lienModule(m) && WerbSocle.lien.avecContexte(lienModule(m), { theme: WerbSocle.theme.mode, niveau: niveauLecture(), utilisateur: P.utilisateur, ticket: connecte() ? P.ticket : "",
+    sigle: E.ouvert && P.groupe ? P.groupe.sigle || "" : "", organisation: E.ouvert && P.groupe ? P.groupe.organisation || "" : "" });
   function tuileModule(m, niveau) {
     const man = m.manifeste;
-    const lien = lienModule(m) && WerbSocle.lien.avecContexte(lienModule(m), { theme: WerbSocle.theme.mode, niveau: niveauLecture(), utilisateur: P.utilisateur, ticket: connecte() ? P.ticket : "",
-      sigle: E.ouvert && P.groupe ? P.groupe.sigle || "" : "", organisation: E.ouvert && P.groupe ? P.groupe.organisation || "" : "" });   // thème (§7.5), nom (§5.5), nommage des exports (§7.8)
+    const lien = lienOuvrir(m);
     const etat = { publie: ["publié", "b-ok"], "a-integrer": ["à intégrer", "b-warn"], "a-creer": ["à créer", ""] }[m.etat] || [m.etat, ""];
     const mt = (niveau === "site" || niveau === "groupe") && etapeDuModule(m.id);
     return `<div class="tile${mt ? " mt" : ""}"${mt ? teinteModule(m.id) : ""} data-module="${esc(m.id)}"><h3${mt ? ` data-ico="${esc(iconeModule(m.id).trim())}"` : ""}>${esc(man ? man.produit : libelleModule(m.id))}</h3>
@@ -644,13 +646,16 @@
   /* Raccourcis vers les modules du site (1.33.0) : tableau horizontal (une case par base présente du site, couleur du module, icône, module et
      base), juste au-dessus du tableau des bases, pour basculer vite vers un module (nouvel onglet, sur la base du site, comme « Ouvrir »). */
   function raccourcisSite(bases, site) {
-    const mq = masques(), l = bases.filter(b => b.present && !mq.has(b.module)).map(b => { const mod = moduleParId(b.module); return { b, href: mod ? lienBase(mod, b, site) : null }; }).filter(x => x.href);
+    const mq = masques(), l = bases.filter(b => b.present && !mq.has(b.module)).map(b => { const mod = moduleParId(b.module); return { b, href: mod ? lienBase(mod, b, site) : null }; }).filter(x => x.href)
+      // Modules sans base (WerbReferentiels…) : un raccourci aussi, au groupe comme sur chaque site, ouvert en lecture seule (1.33.0)
+      .concat(REG.modules.filter(m => m.etat === "publie" && m.manifeste && !m.manifeste.donnees && !mq.has(m.id))
+        .map(m => ({ b: { module: m.id, libelle: "Consultation, sans base", fichier: "" }, href: lienOuvrir(m), seul: true })).filter(x => x.href));
     if (!l.length) return "";
     // Regroupés par étape du parcours, dans l'ordre des étapes ; chaque groupe porte la couleur de son étape
     const groupes = etapesAffichees().map(e => ({ e, l: l.filter(x => { const g = etapeDuModule(x.b.module); return g && g.id === e.id; }) })).filter(g => g.l.length);
     return `<div class="raccourcis-wrap"><div class="raccourcis-site" data-raccourcis-site aria-label="Raccourcis vers les modules du site, par étape du parcours">${groupes.map(({ e, l: lg }) =>
       `<div class="rg" data-etape="${esc(e.id || "autres")}"${teinteEtape(e)}><div class="rg-t">${e.id ? `<span class="pc-num">${e.ordre}</span> ` : ""}${esc(e.libelle)}</div><div class="rg-cases" role="list">${lg.map(({ b, href }) =>
-      `<div class="mt-case" role="listitem"><a class="mt-lien" href="${esc(href)}" target="_blank" rel="noopener" data-module="${esc(b.module)}" title="${esc(`Ouvrir ${libelleModule(b.module)} sur « ${b.libelle || b.fichier} » (nouvel onglet)`)}">
+      `<div class="mt-case" role="listitem"><a class="mt-lien" href="${esc(href)}" target="_blank" rel="noopener" data-module="${esc(b.module)}" title="${esc(b.fichier ? `Ouvrir ${libelleModule(b.module)} sur « ${b.libelle || b.fichier} » (nouvel onglet)` : `Ouvrir ${libelleModule(b.module)} (nouvel onglet, lecture seule, sans base)`)}">
         <span class="mt-ico">${iconeModule(b.module).trim() || "🧩"}</span><span class="mt-nom">${esc(libelleModule(b.module))}</span><span class="mt-sous">${esc((b.libelle || b.fichier.split("/").pop()).slice(0, 40))}</span></a></div>`).join("")}</div></div>`).join("")}</div></div>`;
   }
   function basesHtml(bases, site = "") {
@@ -769,7 +774,7 @@
     defaut: { gauche: `${P.groupe.organisation || ""} — ${titreDoc}`, droite: `Réf. ${refDoc} · v${AUD.version} · ${frDate(AUD.date)}` } });
   const audInfos = refDoc => [["Audit", A.profil(AUD.profil).libelle + (AUD.profil === "nis2" ? ` — entité ${AUD.entite === "ei" ? "importante" : "essentielle"}` : "")], ["Organisation", P.groupe.organisation || ""],
     ["Référence", refDoc], ["Version", `${AUD.version} du ${frDate(AUD.date)}`], ["Commanditaire", AUD.moa || "—"], ["Destinataire", AUD.destinataire || "—"],
-    ["Périmètre", audPerimetre().map(audLibNiveau).join(" ; ")], ["Classification", AUD.classification], ["Produit par", `${WERB.produit} v${WERB.version}, le ${frDate(new Date().toISOString())}${P.utilisateur ? ` par ${P.utilisateur}` : ""}`]];
+    ["Périmètre", audPerimetre().map(audLibNiveau).join(" ; ")], ["Classification", AUD.classification]];
   const audMention = () => `${AUD.classification} : document réservé aux personnes désignées pour cet audit (commanditaire, auditeurs). Ne pas diffuser ni recopier hors de ce cercle ; le ranger avec des droits d'accès restreints.`;
 
   // PDF d'une famille : pour chaque niveau du périmètre, chaque objet publié en tableau (champs sensibles exclus)

@@ -10,7 +10,7 @@ Le **PRI** répond à une seule question : **quand un système d'information est
 
 **Où commence le PRI ?** Quand l'incident survient, le PCI agit d'abord : alerte, confinement, bascule, mode dégradé (rubrique g de la fiche PCI). Le PRI prend le relais quand la mesure « Déclenchement du PRI » de cette rubrique est atteinte, et va jusqu'au retour à la normale : restaurer, reconstruire, redémarrer dans l'ordre, vérifier. Le tableau *PCI ou PRI : qui fait quoi* du [guide du Plan PCI](1-Etablir_le_plan.md) détaille le partage.
 
-Le PRI s'appuie sur ce que publient les autres modules : les **systèmes d'information** de WerbMap, le **registre des sauvegardes** de WerbExploitation, les **rôles** du groupe, et les fiches PCI du plan. Ouvrez l'espace et ⟳ Actualisez avant de commencer (*⚙️ Base › Intégration WerbSMSI*).
+Le PRI s'appuie sur ce que publient les autres modules : les **systèmes d'information** de WerbMap, le **registre des sauvegardes** de WerbExploitation, les **rôles** du groupe, et les fiches PCI du plan. Ouvrez l'espace et ⟳ Actualisez avant de commencer (*⚙️ Administration › Intégration WerbSMSI*).
 
 ---
 

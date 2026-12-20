@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbNIS2 v1.20.0 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbNIS2 v1.21.0 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbNIS2</title>
 <meta name="application-name" content="WerbNIS2">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbNIS2 v1.20.0 – Développé par @WerbHat">
+<meta name="generator" content="WerbNIS2 v1.21.0 – Développé par @WerbHat">
 <meta name="description" content="Conformité NIS2 d'une entité ou d'un site selon le référentiel NIS2 : 20 objectifs, 152 mesures EI / EE, couverture, plan d'actions, rapport">
 <style>/*! WerbNIS2 – Développé par @WerbHat */
 :root {
@@ -187,7 +187,7 @@ label.chk-in input { width: auto; }
 <input type="file" id="file-input" hidden>
 <script>window.BUILD_DATE="décembre 2026";</script>
 <script>window.WERB_GUIDES = [{ fichier: "0-NIS2_en_clair.md", texte: "<!-- WerbNIS2 – Développé par @WerbHat -->\n# NIS2 en clair\n\nLa directive européenne **NIS2** (directive (UE) 2022/2555) élargit fortement le nombre d'entreprises tenues de protéger leurs systèmes d'information et de déclarer leurs incidents. Ce guide explique, sans jargon juridique, **qui est concerné**, **ce qui est demandé** et **ce que cela change pour la direction**. Le guide suivant, *Conduire un audit NIS2*, explique comment mesurer l'écart avec WerbNIS2.\n\n> **À vérifier** : la directive est transposée dans le droit de chaque pays, puis précisée par des textes d'application et les référentiels de l'autorité nationale (l'ANSSI en France). Les seuils, délais et montants ci-dessous sont ceux de la directive : vérifiez toujours les textes en vigueur pour votre entité.\n\n---\n\n:::debutant En une phrase\n\n**NIS2** est la directive européenne qui oblige de nombreuses entreprises à protéger leurs systèmes et à déclarer leurs incidents. Ce guide dit, sans jargon, si vous êtes concerné, ce qui est demandé et par où commencer.\n\n:::\n\n## 1. Pourquoi NIS2\n\nLa première directive (NIS, 2016) visait quelques centaines d'opérateurs. Depuis, les attaques par rançongiciel ont touché des hôpitaux, des collectivités, des industriels et leurs fournisseurs. NIS2 étend les obligations à **des milliers d'entités** de taille moyenne et grande, dans de nombreux secteurs, et rend la direction responsable.\n\n---\n\n## 2. Suis-je concerné ?\n\nTrois questions, dans l'ordre :\n\n1. **Mon activité figure-t-elle dans un secteur de la directive ?** Secteurs « hautement critiques » (énergie, transports, santé, eau potable et eaux usées, infrastructures numériques, administration…) et « autres secteurs critiques » (services postaux, gestion des déchets, chimie, alimentaire, **fabrication** de nombreux produits : machines, équipements électriques, véhicules, dispositifs médicaux, électronique…).\n2. **Quelle est ma taille ?** En règle générale, les **moyennes entreprises** (à partir de 50 salariés ou plus de 10 M€ de chiffre d'affaires) et les **grandes** sont concernées ; certaines entités le sont quelle que soit leur taille.\n3. **Quelle est ma catégorie ?**\n\n| Catégorie | Qui, en général | Contrôle |\n|---|---|---|\n| **Entité essentielle (EE)** | Grandes entreprises des secteurs hautement critiques, et quelques cas désignés | Contrôles possibles à tout moment |\n| **Entité importante (EI)** | Les autres entités concernées | Contrôles surtout après un incident ou un signalement |\n\nUn groupe est concerné entité par entité : une filiale de production peut l'être alors qu'une autre ne l'est pas. Même non concerné, un sous-traitant le devient souvent **indirectement** : ses clients soumis à NIS2 lui imposeront des exigences par contrat.\n\n---\n\n## 3. Ce que la directive demande\n\n### Gérer les risques\n\nL'entité prend des mesures **proportionnées à ses risques** (article 21 de la directive). Elles couvrent au minimum :\n\n- l'analyse des risques et la politique de sécurité ;\n- la gestion des incidents ;\n- la continuité d'activité : sauvegardes, reprise, gestion de crise ;\n- la sécurité de la chaîne d'approvisionnement (fournisseurs, prestataires) ;\n- la sécurité dans l'acquisition, le développement et la maintenance des systèmes, y compris le traitement des vulnérabilités ;\n- l'évaluation de l'efficacité des mesures ;\n- l'hygiène informatique et la formation ;\n- la cryptographie et le chiffrement ;\n- la sécurité des ressources humaines, le contrôle d'accès et la gestion des actifs ;\n- l'authentification multifacteur et les communications sécurisées quand c'est approprié.\n\n### Déclarer les incidents importants\n\n| Délai | Ce qu'on envoie à l'autorité |\n|---|---|\n| **24 h** après en avoir eu connaissance | Une **alerte précoce** : un incident important est en cours, est-il malveillant, peut-il toucher d'autres pays ? |\n| **72 h** | La **notification** : première évaluation, gravité, impact, indicateurs de compromission |\n| **1 mois** | Le **rapport final** : description détaillée, cause probable, mesures prises |\n\nCes délais supposent d'être **prêt avant** : savoir détecter, savoir qui décide qu'un incident est important, savoir qui déclare et comment.\n\n### Engager la direction\n\nLes organes de direction **approuvent** les mesures de gestion des risques, **supervisent** leur mise en œuvre, **suivent une formation** et peuvent être **tenus pour responsables** des manquements.\n\n---\n\n:::plus Les sanctions\n\n## 4. Les sanctions\n\n| Catégorie | Amende maximale prévue par la directive |\n|---|---|\n| Entité essentielle | 10 M€ ou 2 % du chiffre d'affaires mondial annuel (le plus élevé des deux) |\n| Entité importante | 7 M€ ou 1,4 % du chiffre d'affaires mondial annuel (le plus élevé des deux) |\n\nS'y ajoutent des injonctions, des audits imposés et, pour les entités essentielles, la possibilité d'écarter temporairement un dirigeant. Le risque le plus concret reste toutefois l'incident lui-même : arrêt de production, perte de clients, coût de la reprise.\n\n---\n\n\n:::\n\n## 5. Par où commencer\n\n1. **Vérifier le statut** de chaque entité du groupe (secteur, taille, catégorie) et s'enregistrer auprès de l'autorité si nécessaire.\n2. **Nommer un responsable** et un point de contact, informer et former la direction.\n3. **Délimiter le périmètre** : activités, services, systèmes d'information qui les supportent.\n4. **Mesurer l'écart** avec les exigences (c'est l'audit de WerbNIS2).\n5. **Préparer la déclaration des incidents** : procédure, rôles, modèles, exercice.\n6. **Planifier les actions** par priorité, et suivre leur avancement en revue de direction.\n\nUne organisation qui tient déjà un SMSI (ISO/IEC 27001) ou une démarche IEC 62443 a fait une grande partie du chemin : les mêmes preuves servent.\n\n---\n\n:::plus Les idées reçues\n\n## 6. Les idées reçues\n\n- **« Nous sommes trop petits. »** Le critère de taille ne suffit pas toujours, et les clients soumis à NIS2 répercutent leurs exigences sur leurs fournisseurs.\n- **« C'est un sujet informatique. »** NIS2 vise explicitement la direction, la continuité d'activité, les fournisseurs et les ressources humaines.\n- **« Il suffit d'acheter une solution. »** Aucun produit ne rend conforme : ce sont l'organisation, les mesures et leurs preuves qui comptent.\n- **« L'informatique industrielle n'est pas concernée. »** Les systèmes qui supportent les activités du périmètre le sont, qu'ils soient de bureau ou industriels.\n\n---\n\n\n:::\n\n## 7. Dans WerbNIS2\n\n- **Entité et site** : identification, assujettissement (statut EE ou EI, secteur, déclaration), dirigeant et point de contact, périmètre et systèmes d'information réglementés (SIR).\n- **Grille d'audit** : les 152 moyens acceptables de conformité du **référentiel NIS2**, en 28 rubriques, qui déclinent **20 objectifs de sécurité** ; chacun indique s'il est attendu d'une entité importante (EI) et d'une entité essentielle (EE), et se cote (OK, PL +, PL −, NC, N/A) avec sa preuve et sa justification. Le statut de l'entité fixe les mesures applicables : 76 pour une EI, 152 pour une EE.\n- **Couverture** par rubrique et par objectif, **plan d'actions** des écarts, **rapport** d'audit imprimable.\n- Les indicateurs de formation publiés par WerbAcademie sont rappelés en regard des mesures qui demandent une preuve de formation.\n\nLa méthode détaillée est dans le guide suivant : [Conduire un audit NIS2](1-Conduire_audit_NIS2.md).\n\n> **En résumé** : NIS2 demande de connaître ses risques, de s'en protéger de façon proportionnée, d'être prêt à déclarer un incident en 24 heures, et d'impliquer la direction. Le premier pas est de savoir où l'on en est.\n" },
-{ fichier: "1-Conduire_audit_NIS2.md", texte: "<!-- WerbNIS2 – Développé par @WerbHat -->\n# Conduire un audit NIS2 — méthode et cotation\n\nCe guide accompagne l'audit de conformité NIS2 d'une entité ou d'un site avec WerbNIS2 : préparation, cotation des moyens acceptables de conformité du **référentiel NIS2**, plan d'actions et rapport.\n\n:::debutant En une phrase\n\nUn audit NIS2 se fait en cinq temps : **préparer**, **coter** chaque moyen de conformité, **lire la couverture**, **traiter les écarts**, **restituer**.\n\n:::\n\n## 1. Préparer\n\n- **Statut de l'entité** : entité essentielle (EE) ou entité importante (EI). Il fixe le périmètre. Le référentiel NIS2 précise, pour chacun de ses 152 moyens acceptables, s'il est **attendu d'une EI** et **attendu d'une EE** : chaque mesure porte les étiquettes **EI ✓ / ✗** et **EE ✓ / ✗**.\n  - Une **entité importante** est évaluée sur les **76** mesures attendues d'une EI ; les 76 autres, réservées aux entités essentielles (dont tous les moyens des objectifs 16 à 20), sont **hors périmètre** et exclues de la couverture.\n  - Une **entité essentielle** est évaluée sur les **152** mesures.\n  - Tant que le statut est « à déterminer », toutes les mesures restent proposées.\n  - Le filtre **Applicabilité** de la grille montre les mesures applicables à l'entité, celles attendues d'une EI, celles réservées aux EE, ou celles hors périmètre.\n- **Statut juridique et niveau d'exigence** (page **Entité**) : le statut juridique dit ce qu'est l'entité ; le **niveau retenu** fixe les mesures évaluées.\n  - Entité **essentielle** ou **importante** : le niveau est le statut (EE ou EI).\n  - Entité **non assujettie** : démarche volontaire, au niveau **EI par défaut** (EE au choix).\n  - Statut **à déterminer** : niveau EE, **provisoire**, signalé au tableau de bord.\n  - Dans un espace WerbSMSI, la base du **groupe** publie son statut (`groupe:nis2` : raison sociale, statut, annexe, secteur, date) et une base de **site** en **hérite**. Un site ne garde son propre statut que s'il s'agit d'une **autre entité juridique** (raison sociale différente), avec une justification ; l'écart avec le groupe est signalé.\n- **Périmètre** : lister les activités et services de l'entité, leur responsable et les systèmes d'information qui les supportent. Les systèmes non exclus sont les **systèmes d'information réglementés (SIR)** ; une exclusion se justifie.\n- **Point de contact** : la personne qui conseille le dirigeant exécutif est le point de contact privilégié de l'ANSSI (mesure 2.A.2-EE).\n- **Documents à réunir** : PSSI et politiques associées, organisation et RACI, cartographies (SI, écosystème, flux), contrats des prestataires, procédures (MCO/MCS, incidents, crise, sauvegarde), analyses de risques, rapports d'audit antérieurs, preuves de tests et d'exercices.\n\n## 2. Coter\n\n| Cote | Signification | Compte dans la couverture |\n|---|---|---|\n| OK | Conforme : mesure en place, documentée, preuve consultée | Oui |\n| PL + | Partiellement conforme, orientation conforme : la démarche engagée permet d'atteindre l'objectif | Oui |\n| PL − | Partiellement conforme, orientation non conforme : la démarche actuelle ne permet pas d'atteindre l'objectif | Non |\n| NC | Non conforme : aucune disposition constatée | Non |\n| N/A | Non applicable, avec justification | Exclu du calcul |\n\nPour chaque mesure :\n\n1. Lire l'exigence en entier : les exemples entre parenthèses illustrent, ils ne s'imposent pas.\n2. Chercher la preuve (document, page, configuration, entretien) et la citer dans **Preuves, sources**.\n3. Justifier la cote dans **Commentaire** : ce qui est conforme, ce qui manque, l'orientation.\n4. Pour une alternative (« lorsque des raisons techniques ou opérationnelles ne permettent pas… »), vérifier les mesures de réduction du risque et leur traçabilité.\n\n> Une cote sans preuve ni justification ne tient pas en audit. Préférer PL − à PL + quand l'orientation n'est pas démontrée.\n\n:::plus Lire la couverture\n\n## 3. Lire la couverture\n\nLa couverture d'une rubrique est la part des mesures applicables cotées OK ou PL +. Elle se lit avec le nombre de mesures évaluées : une couverture élevée sur peu de mesures évaluées n'est pas un résultat.\n\nLes 28 rubriques (2.A Rôles et responsabilités, 5.B Maintien en condition opérationnelle et de sécurité…) déclinent les **20 objectifs de sécurité** : la page **Les 20 objectifs** agrège la couverture par objectif, rappelle l'objectif (son atteinte est obligatoire), son pilier (gouvernance, protection, défense, résilience), les articles de la directive et la justification, et permet de résumer l'état actuel et ce qu'il reste à faire. Les moyens acceptables ne sont pas obligatoires : ils permettent de démontrer l'atteinte de l'objectif ; une autre mesure peut convenir si elle atteint le même objectif.\n\n\n:::\n\n## 4. Traiter les écarts\n\n- Chaque écart (PL +, PL −, NC) reçoit une action au **plan d'actions**, avec un responsable et une échéance raisonnable (2.C.2-EI/EE).\n- Le bouton « Créer les actions des écarts » prépare une action par écart qui n'en a pas encore.\n- Les actions en retard apparaissent au tableau de bord.\n\n## 5. Restituer\n\nLe **rapport d'audit** reprend le contexte, la synthèse, la couverture par rubrique, les constats et le plan d'actions, signé par le module. L'imprimer, ou l'enregistrer en PDF avec « Microsoft Print to PDF ».\n\n## 6. Reconduire l'audit l'année suivante\n\n- **Campagnes d'audit** (menu Audit) : une campagne par année. Une base existante devient la campagne de son année d'évaluation.\n- **Reprendre la campagne N pour N+1** recopie cotations, commentaires, preuves et actions ouvertes ; chaque mesure reprise est marquée **à revoir**. Le filtre « À revoir » les liste ; « ✓ Confirmer la cotation » valide une cotation inchangée, une nouvelle cotation efface la marque. La nouvelle campagne garde la mention de son origine.\n- Les campagnes passées restent consultables et peuvent être rouvertes. Le **tableau de bord** montre une vignette par campagne (couverture, écarts, évolution) et la page des campagnes compare N-1 et N par rubrique.\n- **Versions** : chaque enregistrement crée une version numérotée, avec un commentaire obligatoire ; la page **Historique** liste les versions, puis le journal des modifications.\n\n:::expert Repères\n\n## 7. Échanger un audit et comparer deux campagnes\n\n- **Exporter un audit** (menu Audit › Campagnes d'audit, sur la ligne de la campagne) :\n  - **⇩ Excel** : la grille de l'audit (ID de la mesure, rubrique, mesure, attendus EI / EE, cotation, commentaire, preuves) et un mode d'emploi. C'est le fichier à confier à un **auditeur externe** : il remplit les colonnes Cotation (OK, PL+, PL-, NC, NA), Commentaire et Preuves, sans toucher à la colonne ID.\n  - **⇩ JSON** : l'audit au format WerbNIS2, pour passer des éléments d'audit d'une base de groupe à une base de site (ou l'inverse).\n- **📥 Importer un audit (Excel ou JSON)** : une grille Excel remplie (toute feuille qui a une colonne « ID » ou « Mesure » et une colonne « Cotation »), un audit JSON ou une base WerbNIS2. Les lignes dont la mesure ou la cotation n'est pas reconnue sont **ignorées et listées**. Trois choix :\n  - **Nouvelle campagne** (par défaut) : par exemple « Audit externe 2026 », à côté de votre propre campagne ;\n  - **Compléter la campagne ouverte** : seulement les mesures que vous n'avez pas encore cotées ;\n  - **Remplacer** les cotations de la campagne ouverte par celles du fichier.\n  Chaque mesure importée garde son **origine** (fichier et date), visible dans la grille. Les actions du plan ne sont pas importées.\n- **Comparer deux campagnes** : en bas de la page Campagnes d'audit, choisissez « De » et « à » (par exemple votre auto-évaluation et l'audit externe, ou 2025 et 2026). Vous obtenez la couverture par rubrique, puis mesure par mesure les **progrès**, les **régressions**, les mesures **nouvellement cotées** ou **plus cotées**, avec un filtre et 🖨 Imprimer.\n\n## Repères\n\n- La grille reprend le **référentiel NIS2 du 17/03/2026** (document de travail) : 20 objectifs de sécurité, 152 moyens acceptables de conformité avec leurs identifiants officiels (1.1-EI/EE, 5.B.1-EE…) et leurs colonnes « Attendu d'une EI / d'une EE ». Deux mesures du document ont un identifiant qui ne concorde pas avec ces colonnes (12.6-EI/EE, non attendue d'une EI ; 14.5-EE, attendue d'une EI) : la colonne fait foi, le module le signale (⚠). Les textes de référence sont la directive (UE) 2022/2555 et sa transposition nationale.\n- **Bases créées avant WerbNIS2 1.12.0** (grille 2025, 152 points en 28 thématiques) : à l'ouverture, chaque cotation est reportée sur la mesure NIS2 correspondante (146 points sur 152). Les cotations sans correspondance restent visibles dans **Base › Reprise de la grille 2025**, à reporter à la main ; enregistrer la base conserve la reprise.\n- Le module de lecture **WerbReferentiels** présente la directive (champ d'application, articles 20, 21 et 23) et ses correspondances avec ISO/IEC 27001, le NIST CSF 2.0 et IEC 62443.\n\n\n:::\n" }];
+{ fichier: "1-Conduire_audit_NIS2.md", texte: "<!-- WerbNIS2 – Développé par @WerbHat -->\n# Conduire un audit NIS2 — méthode et cotation\n\nCe guide accompagne l'audit de conformité NIS2 d'une entité ou d'un site avec WerbNIS2 : préparation, cotation des moyens acceptables de conformité du **référentiel NIS2**, plan d'actions et rapport.\n\n:::debutant En une phrase\n\nUn audit NIS2 se fait en cinq temps : **préparer**, **coter** chaque moyen de conformité, **lire la couverture**, **traiter les écarts**, **restituer**.\n\n:::\n\n## 1. Préparer\n\n- **Statut de l'entité** : entité essentielle (EE) ou entité importante (EI). Il fixe le périmètre. Le référentiel NIS2 précise, pour chacun de ses 152 moyens acceptables, s'il est **attendu d'une EI** et **attendu d'une EE** : chaque mesure porte les étiquettes **EI ✓ / ✗** et **EE ✓ / ✗**.\n  - Une **entité importante** est évaluée sur les **76** mesures attendues d'une EI ; les 76 autres, réservées aux entités essentielles (dont tous les moyens des objectifs 16 à 20), sont **hors périmètre** et exclues de la couverture.\n  - Une **entité essentielle** est évaluée sur les **152** mesures.\n  - Tant que le statut est « à déterminer », toutes les mesures restent proposées.\n  - Le filtre **Applicabilité** de la grille montre les mesures applicables à l'entité, celles attendues d'une EI, celles réservées aux EE, ou celles hors périmètre.\n- **Statut juridique et niveau d'exigence** (page **Entité**) : le statut juridique dit ce qu'est l'entité ; le **niveau retenu** fixe les mesures évaluées.\n  - Entité **essentielle** ou **importante** : le niveau est le statut (EE ou EI).\n  - Entité **non assujettie** : démarche volontaire, au niveau **EI par défaut** (EE au choix).\n  - Statut **à déterminer** : niveau EE, **provisoire**, signalé au tableau de bord.\n  - Dans un espace WerbSMSI, la base du **groupe** publie son statut (`groupe:nis2` : raison sociale, statut, annexe, secteur, date) et une base de **site** en **hérite**. Un site ne garde son propre statut que s'il s'agit d'une **autre entité juridique** (raison sociale différente), avec une justification ; l'écart avec le groupe est signalé.\n- **Périmètre** : lister les activités et services de l'entité, leur responsable et les systèmes d'information qui les supportent. Les systèmes non exclus sont les **systèmes d'information réglementés (SIR)** ; une exclusion se justifie.\n- **Point de contact** : la personne qui conseille le dirigeant exécutif est le point de contact privilégié de l'ANSSI (mesure 2.A.2-EE).\n- **Documents à réunir** : PSSI et politiques associées, organisation et RACI, cartographies (SI, écosystème, flux), contrats des prestataires, procédures (MCO/MCS, incidents, crise, sauvegarde), analyses de risques, rapports d'audit antérieurs, preuves de tests et d'exercices.\n\n## 2. Coter\n\n| Cote | Signification | Compte dans la couverture |\n|---|---|---|\n| OK | Conforme : mesure en place, documentée, preuve consultée | Oui |\n| PL + | Partiellement conforme, orientation conforme : la démarche engagée permet d'atteindre l'objectif | Oui |\n| PL − | Partiellement conforme, orientation non conforme : la démarche actuelle ne permet pas d'atteindre l'objectif | Non |\n| NC | Non conforme : aucune disposition constatée | Non |\n| N/A | Non applicable, avec justification | Exclu du calcul |\n\nPour chaque mesure :\n\n1. Lire l'exigence en entier : les exemples entre parenthèses illustrent, ils ne s'imposent pas.\n2. Chercher la preuve (document, page, configuration, entretien) et la citer dans **Preuves, sources**.\n3. Justifier la cote dans **Commentaire** : ce qui est conforme, ce qui manque, l'orientation.\n4. Pour une alternative (« lorsque des raisons techniques ou opérationnelles ne permettent pas… »), vérifier les mesures de réduction du risque et leur traçabilité.\n\n> Une cote sans preuve ni justification ne tient pas en audit. Préférer PL − à PL + quand l'orientation n'est pas démontrée.\n\n:::plus Lire la couverture\n\n## 3. Lire la couverture\n\nLa couverture d'une rubrique est la part des mesures applicables cotées OK ou PL +. Elle se lit avec le nombre de mesures évaluées : une couverture élevée sur peu de mesures évaluées n'est pas un résultat.\n\nLes 28 rubriques (2.A Rôles et responsabilités, 5.B Maintien en condition opérationnelle et de sécurité…) déclinent les **20 objectifs de sécurité** : la page **Les 20 objectifs** agrège la couverture par objectif, rappelle l'objectif (son atteinte est obligatoire), son pilier (gouvernance, protection, défense, résilience), les articles de la directive et la justification, et permet de résumer l'état actuel et ce qu'il reste à faire. Les moyens acceptables ne sont pas obligatoires : ils permettent de démontrer l'atteinte de l'objectif ; une autre mesure peut convenir si elle atteint le même objectif.\n\n\n:::\n\n## 4. Traiter les écarts\n\n- Chaque écart (PL +, PL −, NC) reçoit une action au **plan d'actions**, avec un responsable et une échéance raisonnable (2.C.2-EI/EE).\n- Le bouton « Créer les actions des écarts » prépare une action par écart qui n'en a pas encore.\n- Les actions en retard apparaissent au tableau de bord.\n\n## 5. Restituer\n\nLe **rapport d'audit** reprend le contexte, la synthèse, la couverture par rubrique, les constats et le plan d'actions, signé par le module. L'imprimer, ou l'enregistrer en PDF avec « Microsoft Print to PDF ».\n\n## 6. Reconduire l'audit l'année suivante\n\n- **Campagnes d'audit** (menu Audit) : une campagne par année. Une base existante devient la campagne de son année d'évaluation.\n- **Reprendre la campagne N pour N+1** recopie cotations, commentaires, preuves et actions ouvertes ; chaque mesure reprise est marquée **à revoir**. Le filtre « À revoir » les liste ; « ✓ Confirmer la cotation » valide une cotation inchangée, une nouvelle cotation efface la marque. La nouvelle campagne garde la mention de son origine.\n- Les campagnes passées restent consultables et peuvent être rouvertes. Le **tableau de bord** montre une vignette par campagne (couverture, écarts, évolution) et la page des campagnes compare N-1 et N par rubrique.\n- **Versions** : chaque enregistrement crée une version numérotée, avec un commentaire facultatif ; la page **Journal** liste les versions, puis le journal des modifications.\n\n:::expert Repères\n\n## 7. Échanger un audit et comparer deux campagnes\n\n- **Exporter un audit** (menu Audit › Campagnes d'audit, sur la ligne de la campagne) :\n  - **⇩ Excel** : la grille de l'audit (ID de la mesure, rubrique, mesure, attendus EI / EE, cotation, commentaire, preuves) et un mode d'emploi. C'est le fichier à confier à un **auditeur externe** : il remplit les colonnes Cotation (OK, PL+, PL-, NC, NA), Commentaire et Preuves, sans toucher à la colonne ID.\n  - **⇩ JSON** : l'audit au format WerbNIS2, pour passer des éléments d'audit d'une base de groupe à une base de site (ou l'inverse).\n- **📥 Importer un audit (Excel ou JSON)** : une grille Excel remplie (toute feuille qui a une colonne « ID » ou « Mesure » et une colonne « Cotation »), un audit JSON ou une base WerbNIS2. Les lignes dont la mesure ou la cotation n'est pas reconnue sont **ignorées et listées**. Trois choix :\n  - **Nouvelle campagne** (par défaut) : par exemple « Audit externe 2026 », à côté de votre propre campagne ;\n  - **Compléter la campagne ouverte** : seulement les mesures que vous n'avez pas encore cotées ;\n  - **Remplacer** les cotations de la campagne ouverte par celles du fichier.\n  Chaque mesure importée garde son **origine** (fichier et date), visible dans la grille. Les actions du plan ne sont pas importées.\n- **Comparer deux campagnes** : en bas de la page Campagnes d'audit, choisissez « De » et « à » (par exemple votre auto-évaluation et l'audit externe, ou 2025 et 2026). Vous obtenez la couverture par rubrique, puis mesure par mesure les **progrès**, les **régressions**, les mesures **nouvellement cotées** ou **plus cotées**, avec un filtre et 🖨 Imprimer.\n\n## Repères\n\n- La grille reprend le **référentiel NIS2 du 17/03/2026** (document de travail) : 20 objectifs de sécurité, 152 moyens acceptables de conformité avec leurs identifiants officiels (1.1-EI/EE, 5.B.1-EE…) et leurs colonnes « Attendu d'une EI / d'une EE ». Deux mesures du document ont un identifiant qui ne concorde pas avec ces colonnes (12.6-EI/EE, non attendue d'une EI ; 14.5-EE, attendue d'une EI) : la colonne fait foi, le module le signale (⚠). Les textes de référence sont la directive (UE) 2022/2555 et sa transposition nationale.\n- **Bases créées avant WerbNIS2 1.12.0** (grille 2025, 152 points en 28 thématiques) : à l'ouverture, chaque cotation est reportée sur la mesure NIS2 correspondante (146 points sur 152). Les cotations sans correspondance restent visibles dans **Administration › Reprise de la grille 2025**, à reporter à la main ; enregistrer la base conserve la reprise.\n- Le module de lecture **WerbReferentiels** présente la directive (champ d'application, articles 20, 21 et 23) et ses correspondances avec ISO/IEC 27001, le NIST CSF 2.0 et IEC 62443.\n\n\n:::\n" }];
 window.WERB_EXEMPLE = { nom: "Exemple_LYON.werbnis2.json", texte: "{\n \"format\": \"WERBNIS2\",\n \"schema\": 2,\n \"famille\": \"WERBSMSI\",\n \"meta\": {\n  \"produit\": \"WerbNIS2\",\n  \"appVersion\": \"1.12.2\",\n  \"auteur\": \"@WerbHat\",\n  \"generateur\": \"WerbNIS2 v1.12.2 – Développé par @WerbHat\",\n  \"modifieLe\": \"2026-10-24T08:00:00Z\",\n  \"modifiePar\": \"Exemple\",\n  \"creeLe\": \"2026-10-19\",\n  \"groupeId\": \"e6a47cd7-77fe-463f-b6ea-b50ff390bfc7\",\n  \"portee\": \"site\",\n  \"site\": \"LYON\"\n },\n \"verrou\": null,\n \"journal\": [\n  {\n   \"date\": \"2026-10-19T08:00:00.000Z\",\n   \"par\": \"Exemple\",\n   \"action\": \"Création\",\n   \"objet\": \"Base\",\n   \"element\": \"\",\n   \"champ\": \"\",\n   \"avant\": \"\",\n   \"apres\": \"Base d'exemple fictive\"\n  }\n ],\n \"data\": {\n  \"referentiel\": \"NIS2\",\n  \"entite\": {\n   \"raisonSociale\": \"GDI Production (fictive)\",\n   \"siren\": \"000 000 000\",\n   \"site\": \"LYON – Usine de Lyon (fictive)\",\n   \"adresse\": \"Zone industrielle fictive, 69000 Lyon\",\n   \"effectif\": \"320\",\n   \"chiffreAffaires\": \"62 M€\",\n   \"statut\": \"Entité importante\",\n   \"annexe\": \"Annexe II – autre secteur critique\",\n   \"secteur\": \"Fabrication\",\n   \"sousSecteur\": \"Fabrication de machines et équipements\",\n   \"declaration\": \"Déclaration fictive du 15/09/2026\",\n   \"justificationStatut\": \"Grande entreprise d'un secteur de l'annexe II : entité importante (exemple fictif).\",\n   \"dirigeant\": \"Directeur général (fictif)\",\n   \"conseiller\": \"Responsable SSI du groupe (fictif)\",\n   \"pointContact\": \"Correspondant cyber du site (fictif)\",\n   \"pointContactCoord\": \"cyber@exemple.invalid\",\n   \"rssi\": \"Responsable SSI du groupe (fictif)\",\n   \"organisation\": \"Comité sécurité trimestriel ; correspondant cyber sur le site ; RACI en cours de rédaction.\",\n   \"activites\": \"Usinage et assemblage (responsable : directeur de site)\\nLogistique expédition (responsable : responsable logistique)\\nMaintenance (responsable : responsable maintenance)\",\n   \"sir\": \"SI de production (supervision, automates des lignes 1 et 2)\\nSI de gestion (ERP, messagerie)\\nGTC du bâtiment\",\n   \"exclusions\": \"Réseau Wi-Fi invités : aucun lien avec les activités, isolé physiquement.\",\n   \"notes\": \"Exemple fictif destiné à la démonstration de WerbNIS2.\"\n  },\n  \"audit\": {\n   \"reference\": \"AUD-NIS2-2026-01\",\n   \"objet\": \"Audit de conformité NIS2 du site de Lyon (exemple fictif)\",\n   \"auditeur\": \"Auditeur Exemple\",\n   \"dateDebut\": \"2026-10-19\",\n   \"dateFin\": \"\",\n   \"classification\": \"Diffusion restreinte\",\n   \"perimetre\": \"SI de production et SI de gestion du site de Lyon. Objectifs 1 à 12 du référentiel NIS2 audités (mesures attendues d'une entité importante), 13 à 15 planifiés.\",\n   \"conclusion\": \"\"\n  },\n  \"regles\": {\n   \"1\": {\n    \"etat\": \"Liste des activités et des SIR établie ; un responsable par activité.\",\n    \"resteAFaire\": \"Faire valider la liste par la direction et prévoir sa revue annuelle.\"\n   },\n   \"2\": {\n    \"etat\": \"PSSI approuvée ; point de contact déclaré.\",\n    \"resteAFaire\": \"Décliner les politiques de chiffrement et de contrôle d'accès.\"\n   },\n   \"3\": {\n    \"etat\": \"\",\n    \"resteAFaire\": \"\"\n   },\n   \"4\": {\n    \"etat\": \"\",\n    \"resteAFaire\": \"\"\n   },\n   \"5\": {\n    \"etat\": \"\",\n    \"resteAFaire\": \"\"\n   },\n   \"6\": {\n    \"etat\": \"\",\n    \"resteAFaire\": \"\"\n   },\n   \"7\": {\n    \"etat\": \"\",\n    \"resteAFaire\": \"\"\n   },\n   \"8\": {\n    \"etat\": \"\",\n    \"resteAFaire\": \"\"\n   },\n   \"9\": {\n    \"etat\": \"\",\n    \"resteAFaire\": \"\"\n   },\n   \"10\": {\n    \"etat\": \"\",\n    \"resteAFaire\": \"\"\n   },\n   \"11\": {\n    \"etat\": \"\",\n    \"resteAFaire\": \"\"\n   },\n   \"12\": {\n    \"etat\": \"\",\n    \"resteAFaire\": \"\"\n   },\n   \"13\": {\n    \"etat\": \"\",\n    \"resteAFaire\": \"\"\n   },\n   \"14\": {\n    \"etat\": \"\",\n    \"resteAFaire\": \"\"\n   },\n   \"15\": {\n    \"etat\": \"\",\n    \"resteAFaire\": \"\"\n   },\n   \"16\": {\n    \"etat\": \"\",\n    \"resteAFaire\": \"\"\n   },\n   \"17\": {\n    \"etat\": \"\",\n    \"resteAFaire\": \"\"\n   },\n   \"18\": {\n    \"etat\": \"\",\n    \"resteAFaire\": \"\"\n   },\n   \"19\": {\n    \"etat\": \"\",\n    \"resteAFaire\": \"\"\n   },\n   \"20\": {\n    \"etat\": \"\",\n    \"resteAFaire\": \"\"\n   }\n  },\n  \"evaluations\": {\n   \"1.1-EI/EE\": {\n    \"statut\": \"PL+\",\n    \"commentaire\": \"Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"1.2-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"1.3-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"2.A.1-EI/EE\": {\n    \"statut\": \"PL+\",\n    \"commentaire\": \"Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"2.A.3-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"2.B.1-EI/EE\": {\n    \"statut\": \"PL-\",\n    \"commentaire\": \"Éléments partiels ; la démarche actuelle ne permet pas d'atteindre l'objectif.\",\n    \"preuves\": \"\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"2.B.2-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"2.B.3-EI/EE\": {\n    \"statut\": \"PL+\",\n    \"commentaire\": \"Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"2.B.4-EI/EE\": {\n    \"statut\": \"PL+\",\n    \"commentaire\": \"Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"2.B.5-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"2.C.1-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"2.C.2-EI/EE\": {\n    \"statut\": \"PL+\",\n    \"commentaire\": \"Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"2.C.3-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"3.A.1-EI/EE\": {\n    \"statut\": \"PL+\",\n    \"commentaire\": \"Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"3.A.2-EI/EE\": {\n    \"statut\": \"NC\",\n    \"commentaire\": \"Aucune disposition constatée.\",\n    \"preuves\": \"\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"3.B.1-EI/EE\": {\n    \"statut\": \"PL+\",\n    \"commentaire\": \"Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"3.B.2-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"4.1-EI/EE\": {\n    \"statut\": \"PL+\",\n    \"commentaire\": \"Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"4.2-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"4.4-EI/EE\": {\n    \"statut\": \"PL+\",\n    \"commentaire\": \"Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"4.5-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"5.A.1-EI/EE\": {\n    \"statut\": \"NA\",\n    \"commentaire\": \"Sans objet sur le périmètre audité.\",\n    \"preuves\": \"\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"5.B.2-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"5.B.3-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"5.B.4-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"5.B.6-EI/EE\": {\n    \"statut\": \"PL+\",\n    \"commentaire\": \"Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"5.B.7-EI/EE\": {\n    \"statut\": \"PL+\",\n    \"commentaire\": \"Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"5.B.8-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"5.B.9-EI/EE\": {\n    \"statut\": \"PL+\",\n    \"commentaire\": \"Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"6.1-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"6.4-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"7.A.1-EI/EE\": {\n    \"statut\": \"PL-\",\n    \"commentaire\": \"Éléments partiels ; la démarche actuelle ne permet pas d'atteindre l'objectif.\",\n    \"preuves\": \"\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"7.A.7-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"7.B.1-EI/EE\": {\n    \"statut\": \"NC\",\n    \"commentaire\": \"Aucune disposition constatée.\",\n    \"preuves\": \"\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"7.B.3-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"7.B.4-EI/EE\": {\n    \"statut\": \"NA\",\n    \"commentaire\": \"Sans objet sur le périmètre audité.\",\n    \"preuves\": \"\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"7.B.5-EI/EE\": {\n    \"statut\": \"NA\",\n    \"commentaire\": \"Sans objet sur le périmètre audité.\",\n    \"preuves\": \"\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"8.1-EI/EE\": {\n    \"statut\": \"NC\",\n    \"commentaire\": \"Aucune disposition constatée.\",\n    \"preuves\": \"\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"8.2-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"9.1-EI/EE\": {\n    \"statut\": \"PL-\",\n    \"commentaire\": \"Éléments partiels ; la démarche actuelle ne permet pas d'atteindre l'objectif.\",\n    \"preuves\": \"\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"9.3-EI/EE\": {\n    \"statut\": \"PL-\",\n    \"commentaire\": \"Éléments partiels ; la démarche actuelle ne permet pas d'atteindre l'objectif.\",\n    \"preuves\": \"\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"9.5-EI/EE\": {\n    \"statut\": \"NC\",\n    \"commentaire\": \"Aucune disposition constatée.\",\n    \"preuves\": \"\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"9.6-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"9.7-EI/EE\": {\n    \"statut\": \"NA\",\n    \"commentaire\": \"Sans objet sur le périmètre audité.\",\n    \"preuves\": \"\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"10.A.1-EI/EE\": {\n    \"statut\": \"PL-\",\n    \"commentaire\": \"Éléments partiels ; la démarche actuelle ne permet pas d'atteindre l'objectif.\",\n    \"preuves\": \"\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"10.A.2-EI/EE\": {\n    \"statut\": \"PL-\",\n    \"commentaire\": \"Éléments partiels ; la démarche actuelle ne permet pas d'atteindre l'objectif.\",\n    \"preuves\": \"\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"10.A.3-EI/EE\": {\n    \"statut\": \"PL-\",\n    \"commentaire\": \"Éléments partiels ; la démarche actuelle ne permet pas d'atteindre l'objectif.\",\n    \"preuves\": \"\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"10.A.4-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"10.A.5-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"10.A.6-EI/EE\": {\n    \"statut\": \"PL+\",\n    \"commentaire\": \"Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"10.B.1-EI/EE\": {\n    \"statut\": \"PL-\",\n    \"commentaire\": \"Éléments partiels ; la démarche actuelle ne permet pas d'atteindre l'objectif.\",\n    \"preuves\": \"\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"10.B.2-EI/EE\": {\n    \"statut\": \"PL+\",\n    \"commentaire\": \"Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"10.B.3-EI/EE\": {\n    \"statut\": \"NC\",\n    \"commentaire\": \"Aucune disposition constatée.\",\n    \"preuves\": \"\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"10.B.4-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"10.B.5-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"10.B.6-EI/EE\": {\n    \"statut\": \"PL+\",\n    \"commentaire\": \"Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"10.C.1-EI/EE\": {\n    \"statut\": \"PL+\",\n    \"commentaire\": \"Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"10.C.2-EI/EE\": {\n    \"statut\": \"NC\",\n    \"commentaire\": \"Aucune disposition constatée.\",\n    \"preuves\": \"\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"10.C.3-EI/EE\": {\n    \"statut\": \"PL-\",\n    \"commentaire\": \"Éléments partiels ; la démarche actuelle ne permet pas d'atteindre l'objectif.\",\n    \"preuves\": \"\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"10.C.4-EI/EE\": {\n    \"statut\": \"PL+\",\n    \"commentaire\": \"Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"11.A.1-EI/EE\": {\n    \"statut\": \"NC\",\n    \"commentaire\": \"Aucune disposition constatée.\",\n    \"preuves\": \"\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"11.A.2-EI/EE\": {\n    \"statut\": \"PL+\",\n    \"commentaire\": \"Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"11.A.3-EI/EE\": {\n    \"statut\": \"NA\",\n    \"commentaire\": \"Sans objet sur le périmètre audité.\",\n    \"preuves\": \"\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"11.A.5-EI/EE\": {\n    \"statut\": \"NC\",\n    \"commentaire\": \"Aucune disposition constatée.\",\n    \"preuves\": \"\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"11.B.1-EI/EE\": {\n    \"statut\": \"PL+\",\n    \"commentaire\": \"Mesure engagée, dans la bonne direction ; formalisation ou périmètre à compléter.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   },\n   \"12.3-EI/EE\": {\n    \"statut\": \"OK\",\n    \"commentaire\": \"Mesure en place et documentée ; preuve consultée lors de l'audit.\",\n    \"preuves\": \"PSSI v2 (fictive), entretien avec le responsable SSI\",\n    \"majLe\": \"2026-10-20T09:00:00.000Z\",\n    \"par\": \"Auditeur Exemple\"\n   }\n  },\n  \"actions\": [\n   {\n    \"id\": \"A-001\",\n    \"point\": \"2.A.3-EI/EE\",\n    \"titre\": \"Formaliser le RACI de la sécurité numérique et la comitologie\",\n    \"responsable\": \"Responsable SSI\",\n    \"echeance\": \"2026-12-15\",\n    \"statut\": \"En cours\",\n    \"commentaire\": \"\"\n   },\n   {\n    \"id\": \"A-002\",\n    \"point\": \"13.2-EI/EE\",\n    \"titre\": \"Planifier et tracer un test annuel de restauration des sauvegardes\",\n    \"responsable\": \"Responsable informatique\",\n    \"echeance\": \"2027-01-31\",\n    \"statut\": \"À lancer\",\n    \"commentaire\": \"\"\n   }\n  ]\n }\n}\n" };
 /*! WerbNIS2 – Développé par @WerbHat */
 /* Identité du module : source unique utilisée par l'interface, le fichier de données et le rapport.
@@ -196,7 +196,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbNIS2";
-  const version = "1.20.0";
+  const version = "1.21.0";
   return {
     id: "werbnis2",
     produit, version, auteur: "@WerbHat", signature,
@@ -215,13 +215,13 @@ const WERB = Object.freeze((() => {
 window.WERB = WERB;
 console.info(`%c${WERB.produit}%c v${WERB.version} — ${WERB.signature}`, "font-weight:bold;color:#1f3864", "color:#595959");
 
-/*! WerbSMSI socle 1.19.0 – Développé par @WerbHat */
+/*! WerbSMSI socle 1.20.0 – Développé par @WerbHat */
 /* Fonctions communes à tous les modules WerbSMSI (charte 1.0).
    Copier ce fichier tel quel dans sources/src/ : ne pas le modifier dans un module,
    faire évoluer la version de la charte à la place.
    Prérequis : signature.js chargé avant (objet global WERB). */
 const WerbSocle = Object.freeze((() => {
-  const VERSION = "1.19.0";
+  const VERSION = "1.20.0";
   const FAMILLE = "WERBSMSI";
   const TAILLE_MAX = 20 * 1024 * 1024;
   const prefixe = () => `werb.${WERB.id}.`;
@@ -287,7 +287,7 @@ const WerbSocle = Object.freeze((() => {
     return {
       format: WERB.format, schema: WERB.schema, famille: FAMILLE, meta,
       verrou: base && base.verrou !== undefined ? base.verrou : verrou.valeur(),   // celui de la session qui a la main (§5.7)
-      journal: base && Array.isArray(base.journal) ? base.journal : [],
+      journal: versions.suivre(base && Array.isArray(base.journal) ? base.journal : []),
       data,
     };
   }
@@ -304,7 +304,7 @@ const WerbSocle = Object.freeze((() => {
       if (!Number.isInteger(j.schema) || j.schema < 1) throw new Error("Version de schéma absente ou invalide.");
       if (j.schema > WERB.schema) throw new Error(`Fichier créé par une version plus récente de ${WERB.produit} (schéma ${j.schema}).`);
       if (!j.data || typeof j.data !== "object") throw new Error("Bloc « data » absent.");
-      return { format: fmt, schema: j.schema, meta: j.meta || {}, verrou: j.verrou ?? null, journal: Array.isArray(j.journal) ? j.journal : [], data: j.data, ancien: false };
+      return { format: fmt, schema: j.schema, meta: j.meta || {}, verrou: j.verrou ?? null, journal: versions.ouvrir(Array.isArray(j.journal) ? j.journal : []), data: j.data, ancien: false };
     }
     if (WERB.formatsLus.includes(fmt) || (fmt === undefined && WERB.formatsLus.includes(""))) {
       return { format: fmt, schema: j.schema, meta: j.meta || {}, verrou: null, journal: [], data: j, ancien: true };
@@ -347,8 +347,15 @@ const WerbSocle = Object.freeze((() => {
 
   // Enregistre. Si « modifie » est fourni et que le fichier a changé depuis, lève une erreur code CONFLIT.
   // Le verrou est contrôlé avant l'écriture (un collègue a-t-il pris la main ?) et inscrit dans l'enveloppe ; refus = AbortError.
+  // Versions (1.20.0) : le bouton 💾 Enregistrer demande « révision vN.x » ou « nouvelle version vN+1 » (+ commentaire) ; Ctrl+S et les
+  // enregistrements automatiques font une révision sans question. Les lignes du journal non marquées reçoivent la version ; annulé = AbortError.
   async function enregistrer(objet, { poignee = null, nomSuggere = `base${WERB.extension}`, modifie = null } = {}) {
     const enveloppee = objet && typeof objet === "object" && objet.famille === FAMILLE;
+    const marque = enveloppee && Array.isArray(objet.journal) && !versions.externe ? await versions.marquer(objet) : null;
+    try { const r = await ecrireBase(objet, enveloppee, { poignee, nomSuggere, modifie }); if (marque) r.version = marque.version; return r; }
+    catch (e) { if (marque) marque.annuler(); throw e; }
+  }
+  async function ecrireBase(objet, enveloppee, { poignee, nomSuggere, modifie }) {
     if (accesDirect) {
       const nouveau = !poignee;
       if (!poignee) poignee = await showSaveFilePicker({ suggestedName: nomSuggere, types: types() });
@@ -1366,7 +1373,10 @@ const WerbSocle = Object.freeze((() => {
         if (!hote && !verrouEl) return;
         b = Object.assign(document.createElement("button"), { type: "button", className: "werb-theme" });
         b.addEventListener("click", e => { e.stopPropagation(); suivant(); });
-        if (hote) hote.appendChild(b); else verrouEl.parentNode.insertBefore(b, verrouEl);
+        const tb = document.getElementById("topbar");
+        if (hote) hote.appendChild(b);
+        else if (tb && document.getElementById("tb-actions")) tb.appendChild(b);     // bandeau cible (1.20.0) : tout à droite
+        else verrouEl.parentNode.insertBefore(b, verrouEl);
       }
       const [i, l] = MODES[mode];
       b.textContent = i;
@@ -1719,6 +1729,220 @@ const WerbSocle = Object.freeze((() => {
   // Boutons d'action du bandeau avec leur icône, identiques dans tous les modules. Le module place le HTML dans sa zone d'actions
   // (#tb-actions) et traite les data-act comme avant ; 🖨 PDF est traité par le socle (impression du navigateur, en clair).
   // Le bouton ☰ (afficher / masquer le menu latéral) est posé par le socle à droite du logo dès qu'un #sidebar existe.
+  /* ---------- Versions de la base et page Journal (socle 1.20.0) ---------- */
+
+  // Une base est en version vN ou vN.x. Chaque ligne du journal porte la version de l'enregistrement qui l'a gardée (« version ») ;
+  // les lignes sans version sont « en cours » (pas encore enregistrées). Une base d'avant 1.20.0 démarre en v1 : son journal est rattaché à v1.
+  const versions = (() => {
+    let suivi = null, demande = "", ext = false;     // journal de la base ouverte ; « demander » (bouton) ou « revision » (Ctrl+S) ; ext : versions tenues par le module
+    // Version d'une ligne : « version » (socle), sinon « v » (versions propres à un module, ex. WerbExploitation)
+    const vl = j => j ? (j.version !== undefined && j.version !== null && j.version !== "" ? j.version : j.v) : undefined;
+    const lire = v => { const m = String(v ?? "").trim().replace(/^v/i, "").match(/^(\d+)(?:\.(\d+))?$/); return m ? [+m[1], +(m[2] || 0)] : null; };
+    const libelle = ([n, x]) => x ? `${n}.${x}` : `${n}`;
+    const cmp = (a, b) => a[0] - b[0] || a[1] - b[1];
+    const SAUVE = new Set(["Enregistrement", "Version"]);
+    function courante(journal = suivi) {
+      let max = null;
+      (journal || []).forEach(j => { const v = lire(vl(j)); if (v && v[0] > 0 && (!max || cmp(v, max) > 0)) max = v; });   // v0 : antérieur au suivi des versions
+      return max ? libelle(max) : "";
+    }
+    function suivantes(journal = suivi) {
+      const c = lire(courante(journal));
+      return c ? { revision: libelle([c[0], c[1] + 1]), nouvelle: `${c[0] + 1}` } : { revision: "1", nouvelle: "1", premiere: true };
+    }
+    const enCours = (journal = suivi) => (journal || []).filter(j => j && !lire(vl(j)) && !SAUVE.has(j.action) && j.action !== "Ouverture");
+    function suivre(journal) { if (Array.isArray(journal)) suivi = journal; return journal; }
+    // À l'ouverture, toute ligne est déjà enregistrée : une ligne sans version (base d'avant 1.20.0) prend celle de l'enregistrement qui l'a
+    // gardée (la ligne numérotée suivante), sinon la dernière ; une base sans aucune version démarre en v1.
+    function ouvrir(journal) {
+      if (!ext && Array.isArray(journal) && journal.length) {
+        let suivante = courante(journal) || "1";
+        for (let i = journal.length - 1; i >= 0; i--) {
+          const j = journal[i]; if (!j || typeof j !== "object") continue;
+          const v = lire(vl(j));
+          if (v) suivante = libelle(v); else j.version = suivante;
+        }
+      }
+      return suivre(journal);
+    }
+    // Choix à l'enregistrement : renvoie { version, commentaire } ou null (annulé)
+    function dialogue(s, journal = suivi, n = enCours(journal).length) {
+      if (typeof document === "undefined") return Promise.resolve({ version: s.revision, commentaire: "" });
+      style();
+      return new Promise(res => {
+        const back = document.createElement("div");
+        back.className = "wver-back";
+        back.innerHTML = `<div class="wver-box" role="dialog" aria-modal="true" aria-labelledby="wverT"><h2 id="wverT">💾 Enregistrer la base</h2>
+          ${s.premiere ? `<p>Premier enregistrement : la base passe en <b>v1</b>.</p>` : `<p class="wver-n">Version actuelle : <b>v${esc(courante(journal))}</b>${n ? ` · ${n} modification${n > 1 ? "s" : ""} en cours` : ""}</p>
+          <label class="wver-c"><input type="radio" name="wverChoix" value="revision" checked> <span><b>Révision v${esc(s.revision)}</b><small>même version, modifications faites à un autre moment</small></span></label>
+          <label class="wver-c"><input type="radio" name="wverChoix" value="nouvelle"> <span><b>Nouvelle version v${esc(s.nouvelle)}</b><small>étape marquante : revue, validation, campagne…</small></span></label>`}
+          <label class="wver-l" for="wverCom">Commentaire (facultatif)</label><input id="wverCom" type="text" maxlength="200" placeholder="ce qui a changé, pourquoi…">
+          <p class="wver-n">Ctrl+S enregistre directement une révision, sans cette fenêtre.</p>
+          <div class="wver-a"><button type="button" data-wver="non">Annuler</button><button type="button" data-wver="oui" class="p">💾 Enregistrer</button></div></div>`;
+        const fin = ok => {
+          const choix = (back.querySelector("input[name=wverChoix]:checked") || {}).value || "revision";
+          const com = (back.querySelector("#wverCom").value || "").trim();
+          back.remove(); res(ok ? { version: choix === "nouvelle" ? s.nouvelle : s.revision, commentaire: com } : null);
+        };
+        back.addEventListener("click", e => { const k = e.target.dataset && e.target.dataset.wver; if (k) fin(k === "oui"); });
+        back.addEventListener("keydown", e => { if (e.key === "Escape") fin(false); if (e.key === "Enter" && e.target.tagName !== "BUTTON") { e.preventDefault(); fin(true); } });
+        document.body.appendChild(back);
+        back.querySelector("#wverCom").focus();
+      });
+    }
+    // Choix de la version du prochain enregistrement : fenêtre si le bouton 💾 a été cliqué, révision directe sinon (Ctrl+S, automatique).
+    // Renvoie { version, commentaire } ou null (annulé). Utilisé par le socle et par les modules qui tiennent leurs versions (externe).
+    // opts.demander : forcer (true) ou éviter (false) la fenêtre ; opts.enCours : nombre de modifications en cours (si le journal ne les porte pas)
+    async function choisir(journal = suivi, { demander, enCours: n } = {}) {
+      const s = suivantes(journal), mode = demande; demande = "";
+      return (demander !== undefined ? demander : mode === "demander") ? dialogue(s, journal, n !== undefined ? n : enCours(journal).length) : { version: s.revision, commentaire: "" };
+    }
+    // Lignes « Enregistrement » (ou « Version ») : une par version enregistrée, de la plus récente à la plus ancienne
+    function liste(journal = suivi) {
+      const parV = new Map();
+      (journal || []).forEach(x => { const v = lire(vl(x)); if (!v) return; const k = libelle(v); if (!parV.has(k)) parV.set(k, { v: k, n: v, lignes: [] }); parV.get(k).lignes.push(x); });
+      return [...parV.values()].sort((a, b) => cmp(b.n, a.n)).map(({ v, lignes }) => {
+        const enr = lignes.filter(x => SAUVE.has(x.action)).pop(), der = enr || lignes[lignes.length - 1] || {};
+        const com = enr ? (enr.commentaire !== undefined ? enr.commentaire : enr.action === "Version" ? enr.apres || "" : ((/^v?[\d.]+ – (.*)$/.exec(enr.apres || "") || [])[1] || "")) : "";
+        return { v, date: der.date || der.t || "", par: der.par || der.u || "", commentaire: com, changements: lignes.filter(x => !SAUVE.has(x.action) && x.action !== "Ouverture").length, lignes };
+      });
+    }
+    // Marque les lignes « en cours » de l'enveloppe avec la version choisie ; renvoie { version, annuler() } ; refus = AbortError
+    async function marquer(objet) {
+      const j = objet.journal; suivre(j);
+      const choix = await choisir(j);
+      if (!choix) throw annule();
+      const v = choix.version, touchees = [];
+      j.forEach(x => { if (x && typeof x === "object" && !lire(vl(x))) { x.version = v; touchees.push(x); } });
+      // Ligne « Enregistrement » posée par le module juste avant (sinon ajoutée ici) : elle porte la version et le commentaire
+      let enr = j.length && j[j.length - 1] && j[j.length - 1].action === "Enregistrement" && touchees.includes(j[j.length - 1]) ? j[j.length - 1] : null, ajoutee = false;
+      if (!enr) { enr = { date: maintenant(), par: objet.meta && objet.meta.modifiePar || verrou.utilisateur || "", action: "Enregistrement", objet: "Base", element: "", champ: "", avant: "", apres: "", version: v }; j.push(enr); ajoutee = true; }
+      const sauve = { champ: enr.champ, apres: enr.apres, commentaire: enr.commentaire };
+      enr.champ = "Version"; enr.apres = `v${v}${choix.commentaire ? ` – ${choix.commentaire}` : ""}`;
+      if (choix.commentaire) enr.commentaire = choix.commentaire; else delete enr.commentaire;
+      if (objet.meta) objet.meta.version = v;
+      return { version: v, annuler() {
+        touchees.forEach(x => { delete x.version; });
+        if (ajoutee) { const i = j.indexOf(enr); if (i >= 0) j.splice(i, 1); }
+        else { enr.champ = sauve.champ; enr.apres = sauve.apres; if (sauve.commentaire === undefined) delete enr.commentaire; else enr.commentaire = sauve.commentaire; }
+        if (objet.meta) objet.meta.version = courante(j) || undefined;
+      } };
+    }
+    // Le bouton 💾 demande la version, Ctrl+S fait une révision : repéré avant le traitement du module (phase de capture)
+    if (typeof window !== "undefined" && window.addEventListener) {
+      window.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-act=enregistrer],[data-act=enregistrerSous]"); if (b) demande = "demander"; }, true);
+      window.addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && String(e.key).toLowerCase() === "s") demande = "revision"; }, true);
+    }
+    const STYLE = `
+.wver-back{position:fixed;inset:0;z-index:10000;background:rgba(16,24,40,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.wver-box{background:#fff;color:#1d2330;max-width:500px;width:100%;border-radius:10px;padding:18px 20px;box-shadow:0 12px 40px rgba(0,0,0,.3);font:14px/1.45 system-ui,"Segoe UI",Arial,sans-serif;display:flex;flex-direction:column;gap:8px}
+.wver-box h2{margin:0;font-size:17px;color:#1f3864}.wver-box p{margin:0}.wver-n{font-size:12.5px;color:#5b6474}
+.wver-c{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid #d5dae3;border-radius:8px;cursor:pointer}
+.wver-c:has(input:checked){border-color:#1f3864;background:#eef3fb}.wver-c small{display:block;color:#5b6474;font-size:12px}.wver-c input{margin-top:3px}
+.wver-l{font-size:12.5px;color:#5b6474;margin-top:4px}.wver-box input[type=text]{font:inherit;padding:6px 8px;border:1px solid #c4cad4;border-radius:6px}
+.wver-a{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.wver-box button{font:inherit;padding:7px 14px;border-radius:6px;border:1px solid #c4cad4;background:#fff;color:#1d2330;cursor:pointer}.wver-box button.p{background:#1f3864;border-color:#1f3864;color:#fff}
+/* Page Journal */
+.wj{display:flex;flex-direction:column;gap:10px}
+.wj-filtres{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px}
+.wj-filtres label{opacity:.75}.wj-filtres select,.wj-filtres input{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--line,#d5dae3);border-radius:5px;background:var(--card,#fff);color:inherit}
+#werb-journal .wj-filtres label{display:inline;margin:0;font-size:13px;font-weight:400}#werb-journal .wj-filtres select,#werb-journal .wj-filtres input{width:auto;display:inline-block;margin:0;max-width:none}
+#werb-journal .wj-filtres input{min-width:260px}.wj-esp{flex:1}#werb-journal .wj-filtres button,#werb-journal .wj-pied button{width:auto;margin:0}
+.wj h2{font-size:15px;margin:8px 0 0}.wj h2 small{font-weight:400;opacity:.7;font-size:12px}
+.wj-defile{overflow:auto;border:1px solid var(--line,#d5dae3);border-radius:6px}.wj-det{max-height:560px}
+.wj-t{font-size:12.5px;border-collapse:collapse;width:100%}
+.wj-t th{position:sticky;top:0;background:var(--card,#fff);z-index:1;font-size:12px;padding:4px 7px;border-bottom:1px solid var(--line,#d5dae3);white-space:nowrap;text-align:left}
+.wj-t td{padding:0 7px;height:24px;border-bottom:1px solid var(--line,#e6e9ef);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px;vertical-align:middle}
+.wj-t .n{text-align:right;font-variant-numeric:tabular-nums}.wj-t td.d{font-variant-numeric:tabular-nums;opacity:.75}
+.wj-v tbody tr{cursor:pointer}.wj-v tbody tr:hover td{background:rgba(37,125,224,.08)}.wj-v tbody tr.sel td{background:rgba(37,125,224,.16);font-weight:600}
+.wj-v tbody tr.encours td:first-child{color:#c27a00;font-weight:700}
+.wj-rep{display:inline-flex;gap:4px}.wj-rep span{font-size:11px;padding:0 6px;border-radius:999px;border:1px solid var(--line,#d5dae3)}
+.wj-t td.val{font-family:Consolas,"Cascadia Mono",monospace;font-size:12px}.wj-t td.vx{font-weight:600}.wj-t td.vx.encours{color:#c27a00}
+.wj-pied{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.wj-pied button,.wj-filtres button{font:inherit;font-size:13px;padding:4px 10px;border-radius:5px;border:1px solid var(--line,#c4cad4);background:var(--card,#fff);color:inherit;cursor:pointer}
+@media print{.wj-filtres,.wj-pied{display:none!important}.wj-det{max-height:none}}`;
+    function style() {
+      if (typeof document !== "undefined" && !document.getElementById("werb-versions-style"))
+        document.head.appendChild(Object.assign(document.createElement("style"), { id: "werb-versions-style", textContent: STYLE }));
+    }
+    return Object.freeze({ lire, courante, suivantes, enCours, suivre, ouvrir, marquer, choisir, liste, style, SAUVE, get journal() { return suivi; },
+      get externe() { return ext; }, tenuParLeModule(oui = true) { ext = !!oui; } });
+  })();
+
+  // Page « Journal » commune (socle 1.20.0) : filtres, versions condensées (une ligne par version, clic = filtre), puis modifications détaillées
+  // (50 lignes, « Afficher 50 lignes de plus »). journal.vue(journal, { titre, intro }) renvoie le HTML ; le socle gère ensuite ses filtres.
+  const journal = (() => {
+    const E = { v: "", act: "", q: "", max: 50 };
+    let src = [];
+    const EN_COURS = "en cours";
+    const ver = x => { const v = versions.lire(x ? (x.version !== undefined && x.version !== null && x.version !== "" ? x.version : x.v) : undefined); return v ? (v[1] ? `${v[0]}.${v[1]}` : `${v[0]}`) : EN_COURS; };
+    const p2 = n => String(n).padStart(2, "0");
+    const fr = iso => { const d = new Date(iso); return isNaN(d) ? esc(iso || "") : `${p2(d.getDate())}/${p2(d.getMonth() + 1)}/${d.getFullYear()} ${p2(d.getHours())}:${p2(d.getMinutes())}`; };
+    // Lignes { date, par, action, objet, element, champ, avant, apres } ; { t, u, detail } acceptés (WerbIEC62443)
+    const D = x => x.date || x.t || "", P = x => x.par || x.u || "", EL = x => x.element !== undefined ? x.element : x.detail || "";
+    const texte = x => [P(x), x.action, x.objet, EL(x), x.champ, x.avant, x.apres, x.commentaire].join(" ").toLowerCase();
+    const garde = x => (!E.act || x.action === E.act) && (!E.q || texte(x).includes(E.q));
+    function liste() {
+      const enc = src.filter(x => ver(x) === EN_COURS && x.action !== "Ouverture");
+      return (enc.length ? [{ v: EN_COURS, date: "", par: "", commentaire: "", lignes: enc }] : []).concat(versions.liste(src));
+    }
+    function corps() {
+      const L = liste(), det = src.filter(x => (!E.v || ver(x) === E.v) && garde(x)).slice().reverse();
+      const lignesV = L.map(V => {
+        const v = V.v, m = V.lignes.filter(x => !versions.SAUVE.has(x.action) && x.action !== "Ouverture" && garde(x));
+        const rep = Object.entries(m.reduce((a, x) => (a[x.objet || "—"] = (a[x.objet || "—"] || 0) + 1, a), {})).sort((a, b) => b[1] - a[1]).slice(0, 4);
+        const enc = v === EN_COURS, com = V.commentaire || "";
+        return `<tr data-wj-v="${esc(v)}" class="${E.v === v ? "sel " : ""}${enc ? "encours" : ""}" title="${enc ? "Modifications pas encore enregistrées" : "Cliquer pour ne voir que cette version"}"><td>${enc ? "● Non enregistré" : `v${esc(v)}`}</td><td class="d">${enc ? "—" : fr(V.date)}</td><td>${esc(enc ? "" : V.par)}</td><td title="${esc(com)}">${esc(com || "—")}</td><td class="n">${m.length}</td><td><span class="wj-rep">${rep.map(([o, n]) => `<span>${esc(o)} ${n}</span>`).join("")}</span></td></tr>`;
+      }).join("");
+      const lignesD = det.slice(0, E.max).map(x => { const v = ver(x), enc = v === EN_COURS;
+        return `<tr><td class="d">${fr(D(x))}</td><td class="vx${enc ? " encours" : ""}">${enc ? EN_COURS : `v${esc(v)}`}</td><td title="${esc(P(x))}">${esc(P(x))}</td><td>${esc(x.action)}</td><td title="${esc(x.objet)}">${esc(x.objet)}</td><td title="${esc(EL(x))}">${esc(EL(x))}</td><td title="${esc(x.champ)}">${esc(x.champ)}</td><td class="val" title="${esc(x.avant)}">${esc(x.avant)}</td><td class="val" title="${esc(x.apres)}">${esc(x.apres)}</td></tr>`; }).join("");
+      return `<h2>Versions</h2><div class="wj-defile"><table class="wj-t wj-v" aria-label="Versions"><thead><tr><th>Version</th><th>Enregistrée le</th><th>Par</th><th>Commentaire</th><th class="n">Modif.</th><th>Répartition</th></tr></thead><tbody>${lignesV || `<tr><td colspan="6">Aucune modification.</td></tr>`}</tbody></table></div>
+        <h2>Modifications détaillées <small>— ${Math.min(E.max, det.length)} sur ${det.length}${E.v ? ` (${E.v === EN_COURS ? EN_COURS : "v" + esc(E.v)})` : ""}</small></h2>
+        <div class="wj-defile wj-det"><table class="wj-t wj-d" aria-label="Modifications détaillées"><thead><tr><th>Date</th><th>Version</th><th>Par</th><th>Action</th><th>Objet</th><th>Élément</th><th>Champ</th><th>Avant</th><th>Après</th></tr></thead><tbody>${lignesD || `<tr><td colspan="9">Aucune ligne.</td></tr>`}</tbody></table></div>
+        <div class="wj-pied">${det.length > E.max ? `<button type="button" data-wj="plus">Afficher 50 lignes de plus</button>` : ""}</div>`;
+    }
+    function filtres() {
+      const acts = [...new Set(src.map(x => x.action).filter(Boolean))].sort((a, b) => a.localeCompare(b, "fr"));
+      const vs = liste().map(V => V.v);
+      if (E.v && !vs.includes(E.v)) E.v = "";
+      if (E.act && !acts.includes(E.act)) E.act = "";
+      return `<div class="wj-filtres"><label for="wjVer">Version</label><select id="wjVer" data-wj="v"><option value="">Toutes</option>${vs.map(v => `<option value="${esc(v)}"${E.v === v ? " selected" : ""}>${v === EN_COURS ? "en cours" : "v" + esc(v)}</option>`).join("")}</select>
+        <label for="wjAct">Action</label><select id="wjAct" data-wj="act"><option value="">Toutes</option>${acts.map(a => `<option${E.act === a ? " selected" : ""}>${esc(a)}</option>`).join("")}</select>
+        <label for="wjQ">Rechercher</label><input id="wjQ" type="search" data-wj="q" placeholder="objet, élément, valeur, utilisateur…" value="${esc(E.q)}">
+        <span class="wj-esp"></span><button type="button" data-wj="raz">Tout afficher</button></div>`;
+    }
+    function maj(complet) {
+      const r = typeof document !== "undefined" && document.getElementById("werb-journal"); if (!r) return;
+      if (complet) r.querySelector(".wj-filtres").outerHTML = filtres();
+      r.querySelector(".wj-corps").innerHTML = corps();
+    }
+    if (typeof document !== "undefined") {
+      document.addEventListener("click", e => {
+        const t = e.target.closest && e.target.closest("#werb-journal [data-wj-v], #werb-journal button[data-wj]"); if (!t) return;
+        if (t.dataset.wjV !== undefined) { E.v = E.v === t.dataset.wjV ? "" : t.dataset.wjV; E.max = 50; maj(true); }
+        else if (t.dataset.wj === "plus") { E.max += 50; maj(false); }
+        else if (t.dataset.wj === "raz") { Object.assign(E, { v: "", act: "", q: "", max: 50 }); maj(true); }
+      });
+      const change = e => {
+        const t = e.target; if (!t.closest || !t.closest("#werb-journal") || !t.dataset.wj) return;
+        e.stopImmediatePropagation();     // filtres de la page : pas des données du module
+        if (t.dataset.wj === "v") { E.v = t.value; E.max = 50; maj(false); }
+        else if (t.dataset.wj === "act") { E.act = t.value; E.max = 50; maj(false); }
+        else if (t.dataset.wj === "q" && e.type === "input") { E.q = t.value.trim().toLowerCase(); E.max = 50; maj(false); }
+      };
+      document.addEventListener("change", change);
+      document.addEventListener("input", change);
+    }
+    function vue(j, { titre = "Journal", intro = "" } = {}) {
+      versions.style();
+      src = Array.isArray(j) ? j : [];
+      const nv = versions.liste(src).length;
+      return `<div class="wj" id="werb-journal"><h1>🧾 ${esc(titre)}</h1><p class="sub">${src.length} ligne${src.length > 1 ? "s" : ""} · ${nv} version${nv > 1 ? "s" : ""} enregistrée${nv > 1 ? "s" : ""}${versions.courante(src) ? ` · version actuelle v${esc(versions.courante(src))}` : ""}${intro ? ` · ${intro}` : ""}</p>
+        ${filtres()}<div class="wj-corps">${corps()}</div></div>`;
+    }
+    return Object.freeze({ vue, EN_COURS });
+  })();
+
   const bandeau = (() => {
     const ACTIONS = {
       nouveau: ["✨", "Nouveau", "Créer une nouvelle base"],
@@ -1737,7 +1961,7 @@ body.werb-sans-menu #sidebar{display:none!important}
 body.werb-sans-menu #app{grid-template-columns:1fr!important}
 .werb-bt-i{margin-right:5px}
 /* Nom du site ouvert : bien lisible dans le bandeau, qui reste bleu nuit en thème clair comme en thème sombre (puce sombre cerclée, texte jaune vif gras 15 px, contraste > 8:1) ; #tb-base pour la plupart des modules, .werb-site pour WerbMap */
-#tb-base,.werb-site{display:inline-block!important;opacity:1!important;margin-top:0;padding:2px 12px;border-radius:12px;background:rgba(0,0,0,.32);box-shadow:inset 0 0 0 1px rgba(255,213,74,.55);color:#ffd54a!important;font-size:15px!important;font-weight:700;line-height:1.35;letter-spacing:.2px;max-width:min(56vw,680px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
+#tb-base,.werb-site{display:inline-block!important;opacity:1!important;margin-top:0;padding:2px 12px;border-radius:12px;background:rgba(0,0,0,.32);box-shadow:inset 0 0 0 1px rgba(255,213,74,.55);color:#ffd54a!important;font-size:17px!important;font-weight:700;line-height:1.35;letter-spacing:.2px;max-width:min(56vw,680px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
 #tb-base:empty,.werb-site:empty,.werb-site[hidden]{display:none!important}
 #tb-base.werb-vide{background:none!important;padding:0!important;font-size:12px!important;font-weight:400!important;opacity:.85!important}
 /* Bandeau standard (socle 1.18.0, modèle WerbMap) : une seule ligne — logo, ☰, icône et nom du module, puce du site, ligne d'information grise
@@ -1745,34 +1969,81 @@ body.werb-sans-menu #app{grid-template-columns:1fr!important}
 #topbar,body>header{flex-wrap:nowrap!important;align-items:center!important;gap:10px!important;min-height:62px;padding-top:6px!important;padding-bottom:6px!important;background:var(--navy-fond,#1f3864)!important;color:#fff}
 #topbar .brand{min-width:0;flex:0 1 auto}
 #topbar .brand>div{display:flex!important;flex-direction:row;align-items:center;gap:10px;min-width:0}
-#topbar .brand strong,body>header h1{font-size:15px!important;font-weight:700!important;line-height:1.2!important;margin:0}
+#topbar .brand strong,body>header h1{font-size:18px!important;font-weight:700!important;line-height:1.2!important;margin:0}
 #topbar .brand small:not(#tb-base),body>header h1 small{display:block!important;font-size:12px!important;font-weight:400!important;opacity:.85!important;margin:0}
 #topbar .brand strong{white-space:nowrap}
 .werb-info{font-size:12px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;color:#fff}
 .werb-info b{color:#ffd54a}
 .werb-info .werb-alerte{color:#ffb4a8;font-weight:700}
-#tb-base,.werb-site{max-width:min(28vw,420px)!important}
+#tb-base,.werb-site{max-width:none!important;overflow:visible!important;text-overflow:clip!important}
 .werb-site{flex:none}
+/* Bandeau cible (socle 1.20.0) : logo · ☰ · titre 18 px · puce du site 17 px entière · … · verrou au-dessus de l'utilisateur · 💾 PDF ⏏ · thème */
+#topbar[data-werb-bandeau] .brand strong{font-size:18px!important}
+#topbar[data-werb-bandeau] #tb-base{font-size:17px!important;padding:3px 14px}
+#topbar[data-werb-bandeau] .brand{flex:none}
+#topbar[data-werb-bandeau] .tb-status{flex:1 1 auto!important;min-width:0;overflow:hidden}
+.werb-etat{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:2px;min-width:0;flex:0 1 auto;color:#fff}
+.werb-etat .werb-verrou{font-size:11.5px;padding:1px 9px}
+.werb-user{font-size:12.5px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+.werb-user:empty{display:none}
+.werb-bt.werb-chaud{background:var(--hot,#c27a00)!important;border-color:var(--hot-b,#e09a20)!important;color:#fff!important;font-weight:700}
+.werb-bt .werb-nb{display:inline-block;margin-left:5px;padding:0 6px;border-radius:999px;background:rgba(0,0,0,.25);font-size:11px;font-weight:700}
+#topbar[data-werb-bandeau]>button.werb-theme{flex:none}
 @media (max-width:1700px){body>header h1 small,#topbar .brand small:not(#tb-base){display:none!important}}
 #topbar .tb-status{flex:1 1 auto!important;min-width:0;justify-content:flex-start!important;flex-wrap:nowrap!important;overflow:hidden}
 #topbar .tb-actions{flex-wrap:nowrap!important;flex:none}
 #topbar button,body>header button{font-size:13px!important;padding:4px 8px!important;white-space:nowrap}
 body>header #binfo{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
-@media (max-width:1700px){.werb-bt .werb-bt-l{display:none}.werb-bt .werb-bt-i{margin-right:0}}
+@media (max-width:1400px){.werb-bt .werb-bt-l{display:none}.werb-bt .werb-bt-i{margin-right:0}}
+/* Page « Fichier et échanges » */
+.werb-fichier{display:flex;flex-direction:column;gap:14px;max-width:900px}
+.werb-fichier dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font-size:13.5px}.werb-fichier dt{opacity:.7}.werb-fichier dd{margin:0;word-break:break-all}
+.werb-fichier .werb-fic-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.werb-fichier .werb-fic-b{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--line,#d5dae3);background:var(--card,#fff);color:inherit;cursor:pointer}
+.werb-fichier .werb-fic-b:hover:not(:disabled){border-color:var(--accent,#257de0)}.werb-fichier .werb-fic-b:disabled{opacity:.5;cursor:not-allowed}
+.werb-fichier .werb-fic-b span:first-child{font-size:20px;line-height:1}.werb-fichier .werb-fic-b b{display:block}.werb-fichier .werb-fic-b small{display:block;opacity:.75;font-size:12px}
 @media print{.werb-menu-bt{display:none!important}}`;
     function style() {
       if (typeof document !== "undefined" && !document.getElementById("werb-bandeau-style"))
         document.head.appendChild(Object.assign(document.createElement("style"), { id: "werb-bandeau-style", textContent: STYLE }));
     }
     // HTML des boutons : noms d'ACTIONS ou [action, icône, libellé, infobulle] ; opts.desactives : actions désactivées (lecture seule…)
-    function boutons(liste, { desactives = [] } = {}) {
+    // Bandeau cible (1.20.0) : seuls 💾 Enregistrer, 🖨 PDF et ⏏ Fermer restent dans le bandeau ; les autres (Ouvrir, Enregistrer sous,
+    // Import / Export Excel, actions propres au module) vont sur la page « Fichier et échanges » (pageFichier). opts.tous : tout afficher.
+    const DANS_BANDEAU = ["enregistrer", "pdf", "fermer"];
+    let reste = [], resteDesactives = [], nonEnr = false;
+    const def = x => Array.isArray(x) ? x : [x, ...(ACTIONS[x] || ["", x, x])];
+    function boutons(liste, { desactives = [], tous = false } = {}) {
       style();
-      return liste.map(x => {
-        const [act, i, l, tt] = Array.isArray(x) ? x : [x, ...(ACTIONS[x] || ["", x, x])];
+      const garder = tous ? liste : liste.filter(x => DANS_BANDEAU.includes(def(x)[0]));
+      if (!tous) { reste = liste.filter(x => !DANS_BANDEAU.includes(def(x)[0])); resteDesactives = desactives.slice(); }
+      return garder.map(x => {
+        const [act, i, l, tt] = def(x);
         const attr = act === "pdf" ? `data-werb="pdf"` : `data-act="${esc(act)}"`;
-        return `<button type="button" class="werb-bt" ${attr} title="${esc(tt || l)}"${desactives.includes(act) ? " disabled" : ""}>`
-          + `<span class="werb-bt-i" aria-hidden="true">${esc(i)}</span><span class="werb-bt-l">${esc(l)}</span></button>`;
+        const chaud = act === "enregistrer" && nonEnr && !desactives.includes(act);
+        const nb = chaud && typeof nonEnr === "number" ? `<span class="werb-nb">${nonEnr}</span>` : "";
+        return `<button type="button" class="werb-bt${chaud ? " werb-chaud" : ""}" ${attr} title="${esc(chaud ? `${tt || l} — modifications non enregistrées${typeof nonEnr === "number" ? ` (${nonEnr})` : ""}` : (tt || l))}"${desactives.includes(act) ? " disabled" : ""}>`
+          + `<span class="werb-bt-i" aria-hidden="true">${esc(i)}</span><span class="werb-bt-l">${esc(l)}</span>${nb}</button>`;
       }).join("");
+    }
+    // Page « Fichier et échanges » (menu Administration, juste sous « Intégration WerbSMSI ») : informations sur la base et actions sorties du bandeau.
+    // o : { fichier, emplacement, titre, actions (sinon celles retirées du bandeau), desactives, intro, extra (HTML déjà échappé) }
+    const AIDES = { nouveau: "Repartir d'une base vide", ouvrir: "Choisir une autre base dans l'espace ou sur le disque", enregistrerSous: "Copier la base dans un autre fichier : la base ouverte devient ce fichier",
+      importExcel: "Reprendre des données depuis un classeur Excel", exportExcel: "Toute la base dans un classeur Excel (une feuille par objet)" };
+    function pageFichier(o = {}) {
+      style();
+      const liste = o.actions || reste, des = o.desactives || resteDesactives;
+      const v = o.version !== undefined ? o.version : versions.courante(), n = o.enCours !== undefined ? o.enCours : versions.enCours().length;
+      const info = [["Fichier", o.fichier || "pas encore enregistré"], o.emplacement ? ["Emplacement", o.emplacement] : null, o.titre ? ["Base", o.titre] : null,
+        ["Version", v ? `v${v}` : "aucune (premier enregistrement = v1)"], ["Modifications en cours", n ? `${n} — enregistrer pour les garder` : "aucune"]].filter(Boolean);
+      const bts = liste.filter(x => !DANS_BANDEAU.includes(def(x)[0])).map(x => {
+        const [act, i, l, tt] = def(x);
+        return `<button type="button" class="werb-fic-b" data-act="${esc(act)}"${des.includes(act) ? " disabled" : ""}><span aria-hidden="true">${esc(i)}</span><span><b>${esc(l)}</b><small>${esc(AIDES[act] || tt || "")}</small></span></button>`;
+      }).join("");
+      return `<div class="werb-fichier"><h1>🗂️ Fichier et échanges</h1>${o.intro ? `<p class="sub">${o.intro}</p>` : ""}
+        <dl>${info.map(([k, x]) => `<dt>${esc(k)}</dt><dd>${esc(x)}</dd>`).join("")}</dl>
+        ${bts ? `<h2>Actions</h2><div class="werb-fic-g">${bts}</div>` : ""}${o.extra || ""}
+        <p class="sub">💾 Enregistrer, 🖨 PDF et ⏏ Fermer restent dans le bandeau. Le choix « révision vN.x » ou « nouvelle version vN+1 » se fait à l'enregistrement ; l'historique est dans <b>Journal</b>.</p></div>`;
     }
     // ☰ : à droite du logo ; l'état (menu masqué) ne vaut que pour l'onglet ouvert, rien n'est conservé (§1)
     function menuBouton() {
@@ -1799,23 +2070,38 @@ body>header #binfo{min-width:0;overflow:hidden;text-overflow:ellipsis;white-spac
        d'information grise (#tb-status : « 📁 fichier · v3 · 👤 utilisateur (rôle) · ● Non enregistré »). Sans base ouverte : rien.
        etat({ ouvert, site, groupe, fichier, titre (nom de la base, en infobulle), version, alerteVersion, utilisateur, role, nonEnregistre, detailNonEnregistre, enregistre, extra }) ;
        nonEnregistre : booléen ou nombre de modifications ; extra : HTML ajouté en fin de ligne (déjà échappé par le module). */
+    // Bandeau cible (1.20.0) : la colonne de droite (verrou au-dessus de l'utilisateur) est posée avant les boutons, le thème tout à droite ;
+    // la ligne d'information grise disparaît (fichier et version passent dans l'infobulle de la puce du site).
+    function structure() {
+      if (typeof document === "undefined") return;
+      const tb = document.getElementById("topbar"), act = document.getElementById("tb-actions");
+      if (!tb || !act) return;
+      if (!tb.dataset.werbBandeau) {
+        tb.dataset.werbBandeau = "1";
+        const col = Object.assign(document.createElement("div"), { className: "werb-etat" });
+        const v = document.getElementById("werb-verrou");
+        if (v) col.appendChild(v);
+        col.appendChild(Object.assign(document.createElement("span"), { className: "werb-user", id: "werb-user" }));
+        act.before(col);
+      }
+      const th = document.querySelector("button.werb-theme");
+      if (th && !document.getElementById("werb-theme") && th.parentNode === tb && tb.lastElementChild !== th) tb.appendChild(th);
+    }
     function etat(o = {}) {
       if (typeof document === "undefined") return;
-      style(); icone();
-      const puce = document.getElementById("tb-base"), info = document.getElementById("tb-status");
+      style(); icone(); structure();
+      const puce = document.getElementById("tb-base"), info = document.getElementById("tb-status"), us = document.getElementById("werb-user");
       const site = o.ouvert ? (o.site ? `🏭 ${o.site}` : o.groupe ? "🏢 Groupe" : "") : "";
-      if (puce) { puce.textContent = site; puce.title = site ? (o.site ? `Site ${o.site}` : "Base du groupe") : ""; puce.classList.remove("werb-vide"); }
-      if (!info) return;
-      if (!o.ouvert) { info.innerHTML = ""; return; }
-      const n = o.nonEnregistre, part = [];
-      if (o.fichier || o.titre) part.push(`<span${o.titre ? ` title="${esc(o.titre)}"` : ""}>📁 ${esc(o.fichier || o.titre)}</span>`);
-      if (o.version) part.push(o.alerteVersion ? `<span class="werb-alerte" title="${esc(o.alerteVersion)}">v${esc(o.version)} ⚠</span>` : `v${esc(o.version)}`);
-      if (o.utilisateur) part.push(`👤 ${esc(o.utilisateur)}${o.role ? ` (${esc(o.role)})` : ""}`);
-      if (n) part.push(`<b class="dirty"${o.detailNonEnregistre ? ` title="${esc(o.detailNonEnregistre)}"` : ""}>● Non enregistré${typeof n === "number" ? ` (${n})` : ""}</b>`);
-      else if (o.enregistre !== false) part.push(`<span class="ok">✓ Enregistré</span>`);
-      info.innerHTML = `<span class="werb-info">${part.join(" · ")}${o.extra || ""}</span>`;
+      const n = o.ouvert ? o.nonEnregistre : false;
+      nonEnr = n ? (typeof n === "number" ? n : true) : false;
+      const version = o.version || (o.ouvert ? versions.courante() : "");
+      const bulle = o.ouvert ? [site ? (o.site ? `Site ${o.site}` : "Base du groupe") : "", o.titre || "", o.fichier ? `📁 ${o.fichier}` : "📁 pas encore enregistré",
+        version ? `Version v${version}${o.alerteVersion ? ` ⚠ ${o.alerteVersion}` : ""}` : "", n ? `● Non enregistré${typeof n === "number" ? ` (${n})` : ""}` : (o.enregistre !== false ? "✓ Enregistré" : "")].filter(Boolean).join("\n") : "";
+      if (puce) { puce.textContent = site || (o.ouvert && o.titre ? `📁 ${o.titre}` : ""); puce.title = bulle; puce.classList.remove("werb-vide"); puce.dataset.werbEtat = "1"; }
+      if (us) { us.textContent = o.utilisateur ? `👤 ${o.utilisateur}${o.role ? ` (${o.role})` : ""}` : ""; us.title = o.utilisateur ? "Utilisateur connecté : il signe le journal" : ""; }
+      if (info) info.innerHTML = o.extra ? `<span class="werb-info">${o.extra}</span>` : "";
     }
-    return Object.freeze({ ACTIONS, boutons, menuBouton, icone, etat });
+    return Object.freeze({ ACTIONS, DANS_BANDEAU, boutons, menuBouton, icone, etat, structure, pageFichier, style });
   })();
 
   /* ---------- Tables d'inventaire (charte §7.7, socle 1.9.0) ---------- */
@@ -2043,12 +2329,13 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
     const poser = () => {
       theme.afficher(); bandeau.menuBouton(); bandeau.icone();
       const puce = document.getElementById("tb-base");   // nom du site tronqué : texte complet en infobulle
-      if (puce && typeof MutationObserver !== "undefined") { const maj = () => { puce.title = puce.textContent; puce.classList.toggle("werb-vide", /^aucun/i.test(puce.textContent.trim())); }; maj(); new MutationObserver(maj).observe(puce, { childList: true, characterData: true, subtree: true }); }
+      if (puce && typeof MutationObserver !== "undefined") { const maj = () => { if (!puce.dataset.werbEtat) puce.title = puce.textContent; puce.classList.toggle("werb-vide", /^aucun/i.test(puce.textContent.trim())); }; maj(); new MutationObserver(maj).observe(puce, { childList: true, characterData: true, subtree: true }); }
+      bandeau.structure();
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poser); else { bandeau.menuBouton(); bandeau.icone(); }
   }
 
-  return Object.freeze({ VERSION, FAMILLE, LOGO, afficherLogo, purger, preference, activerPurgeAutomatique, esc, enveloppe, lireEnveloppe, qualifier, decomposer, sha256, accesDirect, ouvrir, enregistrer, telecharger, espace, lien, nommage, menu, bandeau, tables, TEINTES, teinteCss, verrou, listes, theme, comptes, ia, audit });
+  return Object.freeze({ VERSION, FAMILLE, LOGO, afficherLogo, purger, preference, activerPurgeAutomatique, esc, enveloppe, lireEnveloppe, qualifier, decomposer, sha256, accesDirect, ouvrir, enregistrer, telecharger, espace, lien, nommage, menu, bandeau, tables, TEINTES, teinteCss, verrou, listes, theme, comptes, ia, audit, versions, journal });
 })());
 window.WerbSocle = WerbSocle;
 
@@ -4483,7 +4770,7 @@ const WerbXlsx = (() => {
     const gn = (d.recus && typeof d.recus === "object" ? d.recus : {}).groupeNis2;
     if (gn && typeof gn === "object" && STATUTS.includes(gn.statut)) b.recus.groupeNis2 = { raisonSociale: str(gn.raisonSociale).slice(0, 300), statut: gn.statut, annexe: str(gn.annexe).slice(0, 200),
       secteur: str(gn.secteur).slice(0, 200), date: str(gn.date).slice(0, 10), publieLe: str(gn.publieLe).slice(0, 30), majLe: str(gn.majLe).slice(0, 30) };
-    // Versions de la base (1.18.0) : une par enregistrement, numéro croissant, commentaire obligatoire
+    // Versions de la base (1.18.0) : une par enregistrement, numéro croissant, commentaire facultatif
     b.versions = (Array.isArray(d.versions) ? d.versions : []).filter(x => x && Number.isInteger(+x.v) && +x.v > 0)
       .map(x => ({ v: +x.v, date: str(x.date), par: str(x.par), commentaire: str(x.commentaire), changements: Math.max(0, parseInt(x.changements, 10) || 0) })).sort((a, c) => a.v - c.v);
     // Campagnes d'audit (1.18.0) : la campagne ouverte vit dans evaluations / actions / regles / audit ; les autres gardent une copie de leurs données
@@ -4671,28 +4958,22 @@ const WerbXlsx = (() => {
   }
   async function enregistrer(sous = false) {
     if (!S) return;
-    const v = versionCourante() + 1, commentaire = await commentaireVersion(v);
-    if (commentaire === null) return false;
     let modifie = sous ? null : fichier.modifie;
     const nomSuggere = `NIS2_${(LIAISON.site || (LIAISON.portee === "groupe" ? "Groupe" : "") || S.entite.site || S.entite.raisonSociale || "Entite").replace(/[^\w-]+/g, "_")}${WERB.extension}`;
     for (;;) {
       try {
-        const pris = nouvelles(), n = enAttente().length;
-        S.versions.push({ v, date: new Date().toISOString(), par: user, commentaire, changements: n });
-        journaliser("Enregistrement", "Base", fichier.nom || nomSuggere, "Version", "", `${v} – ${commentaire}`);
-        [...pris, ENV.journal[ENV.journal.length - 1]].forEach(j => { j.version = v; });
-        var annulerV = () => { ENV.journal.pop(); pris.forEach(j => { delete j.version; }); S.versions.pop(); };
-        const r = await WerbSocle.enregistrer(toEnvelope(), { poignee: sous ? null : fichier.poignee, modifie, nomSuggere });
+        journaliser("Enregistrement", "Base", fichier.nom || nomSuggere);
+        var r = await WerbSocle.enregistrer(toEnvelope(), { poignee: sous ? null : fichier.poignee, modifie, nomSuggere });
         fichier = { poignee: r.poignee, nom: r.poignee ? r.poignee.name : nomSuggere, modifie: r.modifie };
         break;
       } catch (e) {
-        if (typeof annulerV === "function") annulerV(); else ENV.journal.pop();
+        ENV.journal.pop();
         if (e.code === "CONFLIT" && await confirmer("Le fichier a été modifié par ailleurs depuis son ouverture. L'écraser avec votre version ?", "Écraser")) { modifie = null; continue; }
         if (e.name !== "AbortError") toast("Enregistrement impossible : " + e.message, "err");
         return false;
       }
     }
-    dirty = false; render(); toast(`Version ${v} enregistrée.`, "ok");
+    dirty = false; render(); toast(`Version v${r.version || WerbSocle.versions.courante(ENV.journal)} enregistrée.`, "ok");
     return true;
   }
   async function fermer() {
@@ -4707,7 +4988,7 @@ const WerbXlsx = (() => {
     { g: "pilot", i: "📊", l: "Pilotage", c: "bleu", t: [["tdb", "Tableau de bord"], ["couverture", "Couverture"]] },
     { g: "ent", i: "🏢", l: "Entité", c: "violet", t: [["entite", "Entité et site"], ["regles", "Les 20 objectifs"]] },
     { g: "aud", i: "✅", l: "Audit", c: "vert", t: [["campagnes", "Campagnes d'audit"], ["audit", "Grille d'audit"], ["actions", "Plan d'actions"], ["rapport", "Rapport d'audit"]] },
-    { g: "adm", i: "⚙️", l: "Base", c: "ardoise", t: [["werbsmsi", "Intégration WerbSMSI"], ["journal", "Historique"], ["apropos", "À propos"]] },
+    { g: "adm", i: "⚙️", l: "Administration", c: "ardoise", t: [["werbsmsi", "Intégration WerbSMSI"], ["fichier", "Fichier et échanges"], ["journal", "Journal"], ["apropos", "À propos"]] },
     { g: "aide", i: "❓", l: "Aide", c: "olive", t: [["aide", "Guide du module"], ...WerbGuides.entrees()] },
   ];
   const menu = WerbSocle.menu($("#sidebar"), MENU, { surNav: id => { vue = id; render(); $("#main").scrollTop = 0; } });
@@ -4917,28 +5198,6 @@ const WerbXlsx = (() => {
       ${vis.map(x => `<tr data-cmp="${esc(x.p.id)}"><td class="mono">${esc(x.p.id)}</td><td class="small">${esc(x.p.code)}</td><td>${x.a ? st(x.a) : "—"}</td><td>${x.b ? st(x.b) : "—"}</td><td>${badge(LIBK[x.k][0], LIBK[x.k][1])}</td></tr>`).join("") || `<tr><td colspan="5" class="muted">Aucun changement${f ? " de ce type" : ""}.</td></tr>`}</tbody></table></div></div>`;
   }
 
-  /* ===================================================== versions de la base (1.18.0, modèle WerbAssets) */
-  const versionCourante = () => (S.versions.length ? S.versions[S.versions.length - 1].v : 0);
-  const SANS_MODIF = new Set(["Ouverture", "Enregistrement"]);
-  const nouvelles = () => ENV.journal.slice(ENV.depart || 0).filter(j => !j.version);
-  const enAttente = () => nouvelles().filter(j => !SANS_MODIF.has(j.action));
-  function resumeModifs() {
-    const l = enAttente(), el = [...new Set(l.map(j => j.element).filter(Boolean))];
-    if (!l.length) return "Enregistrement sans modification";
-    return `${l.length} modification(s)${el.length ? " : " + el.slice(0, 6).join(", ") + (el.length > 6 ? `… (+${el.length - 6})` : "") : ""}`;
-  }
-  function commentaireVersion(v) {
-    return new Promise(res => {
-      const back = document.createElement("div"); back.className = "modal-back";
-      back.innerHTML = `<div class="modal" role="dialog" data-version><h2 style="margin-top:0">Enregistrer la version ${v}</h2><label>Commentaire de version (obligatoire) : ce qui a été fait et pourquoi</label>
-        <input id="versionCom" value="${esc(resumeModifs())}" style="width:100%"><p class="small" data-ver-err style="color:var(--ko,#a40e26)"></p>
-        <div class="actions"><button data-x="non">Annuler</button><button class="primary" data-x="oui">Enregistrer</button></div></div>`;
-      const fin = oui => { const c = back.querySelector("#versionCom").value.trim(); if (oui && !c) { back.querySelector("[data-ver-err]").textContent = "Le commentaire de version est obligatoire."; return; } back.remove(); res(oui ? c : null); };
-      back.addEventListener("click", e => { const x = e.target.dataset.x; if (x) fin(x === "oui"); });
-      back.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); fin(true); } else if (e.key === "Escape") fin(false); });
-      $("#modal-root").appendChild(back); back.querySelector("#versionCom").focus();
-    });
-  }
 
   const kpi = (v, l, alerte = false, nav = "") => `<div class="kpi${alerte ? " alerte" : ""}"${nav ? ` data-nav="${nav}" style="cursor:pointer"` : ""}><div class="v">${v}</div><div class="l">${esc(l)}</div></div>`;
   const legende = () => `<div class="legende-cot">${COTES.map(x => `<span>${st(x.c)} ${esc(x.t)}</span>`).join("")}<span>${st("")} Non évalué</span></div>`;
@@ -5135,17 +5394,9 @@ const WerbXlsx = (() => {
       ${m.nonRepris.length && !m.traiteLe ? `<button class="primary noprint" data-act="migrationTraitee">✓ Marquer comme traité</button>` : ""}`;
   };
 
-  VUES.journal = () => {
-    const vs = S.versions.slice().reverse(), n = enAttente().length;
-    const versionsHtml = `<h1>Historique</h1><p class="sub">Chaque enregistrement crée une version, avec un commentaire obligatoire. Version courante : <b>v${versionCourante()}</b>${n ? ` · ${n} modification(s) non enregistrée(s)` : ""}.</p>
-      <div class="card" data-versions><h2>Versions enregistrées (${vs.length})</h2><div class="tablewrap"><table class="t versions"><thead><tr><th>Version</th><th>Date</th><th>Auteur</th><th>Commentaire</th><th class="n">Modifications</th></tr></thead><tbody>
-      ${vs.map(x => `<tr><td><b>v${x.v}</b></td><td style="white-space:nowrap">${esc(new Date(x.date).toLocaleString("fr-FR"))}</td><td>${esc(x.par)}</td><td>${esc(x.commentaire)}</td><td class="n">${x.changements}</td></tr>`).join("")
-        || `<tr><td colspan="5" class="empty">Aucune version : la première est créée au premier enregistrement.</td></tr>`}</tbody></table></div></div>`;
-    const q = ui.jq.toLowerCase(), j = ENV.journal.filter(x => !q || Object.values(x).join(" ").toLowerCase().includes(q)).slice().reverse();
-    return versionsHtml + `<h2>Journal</h2><p class="sub">${ENV.journal.length} entrée(s), enregistrées avec la base.</p><div class="row noprint" style="margin-bottom:8px"><input id="filtreJournal" type="search" placeholder="Filtrer" value="${esc(ui.jq)}" style="max-width:320px"></div>
-      <div class="card tablewrap"><table class="t"><thead><tr><th>Date</th><th>Par</th><th>Action</th><th>Objet</th><th>Élément</th><th>Champ</th><th>Avant</th><th>Après</th></tr></thead><tbody>
-      ${j.slice(0, 500).map(x => `<tr><td class="mono">${esc(frDate(x.date))} ${esc(String(x.date).slice(11, 16))}</td><td>${esc(x.par)}</td><td>${esc(x.action)}</td><td>${esc(x.objet)}</td><td class="mono">${esc(x.element)}</td><td>${esc(x.champ)}</td><td class="small">${esc(String(x.avant).slice(0, 120))}</td><td class="small">${esc(String(x.apres).slice(0, 120))}</td></tr>`).join("") || `<tr><td colspan="8" class="empty">Journal vide.</td></tr>`}</tbody></table></div>`;
-  };
+  // Journal (socle 1.20.0) : versions condensées puis modifications détaillées ; Fichier et échanges : actions sorties du bandeau
+  VUES.journal = () => WerbSocle.journal.vue(ENV.journal);
+  VUES.fichier = () => WerbSocle.bandeau.pageFichier({ fichier: fichier.nom, titre: titreEntite() });
 
   VUES.apropos = () => `<h1>À propos</h1><p class="sub">${esc(WERB.description)}</p><div class="card"><table class="t"><tbody>
     <tr><td class="muted" style="width:220px">Produit</td><td><b>${esc(WERB.produit)}</b> v${esc(WERB.version)} (build ${esc(window.BUILD_DATE)})</td></tr>
@@ -5187,7 +5438,7 @@ const WerbXlsx = (() => {
   }
   function renderTopbar() {
     // Bandeau (socle 1.18.0, modèle WerbMap) : puce du site, ligne 📁 fichier · version · 👤 utilisateur · état
-    WerbSocle.bandeau.etat({ ouvert: !!S, site: S ? LIAISON.site || "" : "", groupe: !!S && LIAISON.portee === "groupe", fichier: fichier.nom, titre: S ? `${titreEntite()}` : "", utilisateur: user, version: (S && S.versions && S.versions.length ? S.versions[S.versions.length - 1].v : ""), nonEnregistre: dirty });
+    WerbSocle.bandeau.etat({ ouvert: !!S, site: S ? LIAISON.site || "" : "", groupe: !!S && LIAISON.portee === "groupe", fichier: fichier.nom, titre: S ? `${titreEntite()}` : "", utilisateur: user, nonEnregistre: dirty });
     // Bandeau commun (charte §7.6, socle 1.8.0) : 📊 Export Excel = toute la base, 🖨 PDF = impression (socle)
     $("#tb-actions").innerHTML = S ? WerbSocle.bandeau.boutons(["ouvrir", "enregistrer", "enregistrerSous", "exportExcel", "pdf", "fermer"]) : "";
   }
@@ -5203,7 +5454,7 @@ const WerbXlsx = (() => {
     const sig = `<footer class="sig"><b>${esc(WERB.produit)}</b><br>${esc(WERB.signature)}<br>v${esc(WERB.version)} · ${esc(window.BUILD_DATE)}</footer>`;
     if (!S) { menu.rendre({ vide: true, pied: sig }); return; }
     const adm = MENU.find(x => x.g === "adm");
-    adm.t = [["werbsmsi", "Intégration WerbSMSI"], ...(repriseUtile() ? [["migration", "Reprise de la grille 2025"]] : []), ["journal", "Historique"], ["apropos", "À propos"]];
+    adm.t = [["werbsmsi", "Intégration WerbSMSI"], ["fichier", "Fichier et échanges"], ["journal", "Journal"], ...(repriseUtile() ? [["migration", "Reprise de la grille 2025"]] : []), ["apropos", "À propos"]];
     const g = bilan(POINTS);
     menu.rendre({ vide: false, actif: vue, compteurs: { audit: g.vide, actions: ouvertes().length, couverture: g.couverture === null ? "—" : `${Math.round(g.couverture * 100)} %` }, pied: sig });
   }

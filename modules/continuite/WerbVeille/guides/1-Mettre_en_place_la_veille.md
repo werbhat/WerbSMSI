@@ -11,7 +11,7 @@ WerbVeille retient les articles qui parlent **des équipements du site**. La lec
 
 ## 1. Rattacher la veille à son site
 
-*⚙️ Base › Intégration WerbSMSI* : **Choisir l'espace…**, choisir le site, **Rattacher**. L'inventaire WerbMap du site (marques, modèles, systèmes, firmwares) est reçu. La veille se range dans `sites/<CODE>/continuite/`.
+*⚙️ Administration › Intégration WerbSMSI* : **Choisir l'espace…**, choisir le site, **Rattacher**. L'inventaire WerbMap du site (marques, modèles, systèmes, firmwares) est reçu. La veille se range dans `sites/<CODE>/continuite/`.
 
 ## 2. Choisir les sources
 

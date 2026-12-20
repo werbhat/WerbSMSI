@@ -15,7 +15,7 @@ Vos prestataires utilisent vos systèmes et les ont souvent configurés : ils fo
 
 ## 1. Créer la base et la rattacher au site
 
-1. **✨ Nouvelle base**, puis *⚙️ Base › Intégration WerbSMSI* : **Choisir l'espace…**, choisir le site, **Rattacher**.
+1. **✨ Nouvelle base**, puis *⚙️ Administration › Intégration WerbSMSI* : **Choisir l'espace…**, choisir le site, **Rattacher**.
 2. Sont copiés dans la base : les **systèmes d'information**, les **zones** et les **actifs** publiés par WerbMap, les **prestataires sous contrat cadre** du groupe (WerbGouvernance) et ceux des **projets IEC 62443** du site (WerbIEC62443).
 3. **💾 Enregistrer** dans `sites/<CODE>/conformite/` de l'espace.
 

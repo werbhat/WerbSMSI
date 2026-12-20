@@ -3,6 +3,11 @@
 Toutes les évolutions notables de WerbCyberArcade sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), numérotation [SemVer](https://semver.org/lang/fr/).
 
+## [1.12.0] — 2026-12
+
+### Modifié
+- **Bandeau (socle 1.20.0)** : titre du module en 18 px, sans sous-titre dessous, bouton du thème tout à droite, comme dans les autres modules.
+
 ## [1.11.2] — 2026-12
 
 ### Modifié

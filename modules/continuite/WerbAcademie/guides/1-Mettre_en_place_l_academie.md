@@ -16,7 +16,7 @@ WerbAcademie sert à **concevoir** les formations de sécurité du groupe et à 
 ## 1. Créer l'académie et la rattacher au groupe
 
 1. **✨ Nouvelle académie** : elle contient d'emblée les **sept formations proposées** (hygiène numérique, usage de l'IA, clés USB, QR codes, mots de passe, le rôle des dirigeants, réservée à la population « Dirigeants », et la sensibilisation « Cyber : à la maison comme à l'usine », proposée en brouillon).
-2. *⚙️ Base › Intégration WerbSMSI* : **Choisir l'espace…** (dossier `SMSI_<SIGLE>`), puis **Rattacher au groupe**. La liste des sites du groupe est copiée dans l'académie.
+2. *⚙️ Administration › Intégration WerbSMSI* : **Choisir l'espace…** (dossier `SMSI_<SIGLE>`), puis **Rattacher au groupe**. La liste des sites du groupe est copiée dans l'académie.
 3. **💾 Enregistrer** dans `groupe/continuite/` de l'espace (par exemple `Academie_<SIGLE>.werbacademie.json`). Déclarez la base dans le portail pour qu'elle apparaisse dans la liste des bases du groupe.
 
 ---
@@ -98,7 +98,7 @@ Dans la fiche d'une formation, la carte **Quiz** se modifie comme le reste : une
 4. **📄 Feuille d'émargement (Word)** : imprimez-la et faites-la signer. Conservez la feuille signée avec les preuves de formation.
 5. Après la session, cochez les **présences** d'après la feuille signée et saisissez le **nombre de bonnes réponses** de chacun : le résultat (réussi, échec) est calculé. Sans quiz, la présence suffit.
 
-Le **modèle Word** de l'entreprise (*⚙️ Base › Modèle Word*) habille l'émargement et le quiz papier de votre en-tête et de votre pied de page.
+Le **modèle Word** de l'entreprise (*⚙️ Administration › Modèle Word*) habille l'émargement et le quiz papier de votre en-tête et de votre pied de page.
 
 > Supprimer une personne ne fausse pas les comptes : ses participations restent, sans son nom (« Personne supprimée »).
 
@@ -121,7 +121,7 @@ Le **modèle Word** de l'entreprise (*⚙️ Base › Modèle Word*) habille l'�
 
 ## 8. Publier les indicateurs du groupe
 
-*⚙️ Base › Intégration WerbSMSI*, carte **Publication** : un aperçu montre, par site, les personnes, les formations exigées et leur état, et le taux de formations à jour. **📤 Publier les indicateurs** les écrit dans `publications/werbacademie.json` du groupe (`groupe:formations`).
+*⚙️ Administration › Intégration WerbSMSI*, carte **Publication** : un aperçu montre, par site, les personnes, les formations exigées et leur état, et le taux de formations à jour. **📤 Publier les indicateurs** les écrit dans `publications/werbacademie.json` du groupe (`groupe:formations`).
 
 - **Aucun nom** n'est publié : seulement des comptes et des taux, par site, par population et pour les dirigeants. Sur un petit effectif, une ligne peut toutefois correspondre à une seule personne.
 - Publier est une **action explicite** : enregistrez d'abord l'académie ; republiez après chaque campagne de sessions.
