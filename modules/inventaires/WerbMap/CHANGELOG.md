@@ -14,6 +14,10 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 - **Page « Journal »** commune : filtres (version, action, recherche), versions condensées (une ligne par version, clic = filtre), puis modifications détaillées par 50 lignes. Menu Administration dans l'ordre Intégration WerbSMSI, Fichier et échanges, référentiels, Journal.
 - Bandeau ramené au modèle commun (sous-titre « Cartographie VLAN · IP · Actifs · Flux » retiré, gardé en infobulle du titre) : Enregistrer sous, Relire la base, Import / Export Excel, Mon identité et Verrouiller la session passent sur la page Fichier et échanges. Versions vN.x avec la fenêtre commune (Ctrl+S ajouté : révision directe) ; la chaîne d'intégrité et le contrôle des enregistrements concurrents suivent les versions vN.x ; l'Historique devient la page Journal commune.
 
+### Ajouts
+- **Colonne « Fiche réflexe usager »** des points d'entrée (*Liaisons et échanges extérieurs*) : 🆘 nombre de fiches réflexes de WerbExploitation qui citent le point d'entrée (`site:reflexesPoints`), ⚠ si l'une est à revérifier, « aucune » sinon ; titres en infobulle ; un clic ouvre la fiche dans WerbExploitation.
+- **Colonne « 🛟 Dépannage »** des actifs réseau, machines physiques et machines virtuelles : nombre de fiches de dépannage technique qui citent l'actif (`site:fichesDepannage`), « aucune » sinon ; un clic ouvre la fiche. L'icône 🛟 devant le TAG est inchangée. Colonnes calculées : hors import / export Excel.
+
 ## [1.51.0] — 2026-12
 
 ### Ajouts
