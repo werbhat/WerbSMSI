@@ -1,0 +1,354 @@
+{
+ "format": "WERBSMSI-PUBLICATION",
+ "schema": 1,
+ "famille": "WERBSMSI",
+ "meta": {
+  "produit": "WerbCyberDoc",
+  "appVersion": "0.1.0",
+  "auteur": "@WerbHat",
+  "generateur": "WerbCyberDoc v0.1.0 – Développé par @WerbHat",
+  "creeLe": "2026-12-22",
+  "modifieLe": "2026-12-22T18:45:57Z",
+  "modifiePar": "Exemple",
+  "groupeId": "e6a47cd7-77fe-463f-b6ea-b50ff390bfc7",
+  "module": "werbcyberdoc",
+  "portee": "groupe",
+  "publiePar": "Exemple",
+  "publieLe": "2026-12-22T18:45:57Z"
+ },
+ "data": {
+  "documents": [
+   {
+    "id": "DOC-1-0001",
+    "niveau": 1,
+    "type": "PSSI",
+    "nom": "PSSI-GDI",
+    "libelle": "Politique de sécurité des systèmes d'information du groupe",
+    "version": "2.0",
+    "statut": "valide",
+    "porteur": "groupe",
+    "sites": [
+     "*"
+    ],
+    "rangeDans": "Politique du groupe",
+    "emplacement": "web",
+    "lien": "https://intranet.gdi.example/smsi/PSSI_GDI_v2.0.pdf",
+    "dateDoc": "2026-09-15",
+    "approuveLe": "2026-12-22",
+    "prochaineRevue": "2027-12-22",
+    "proprietaire": "RSSI groupe",
+    "source": "werbcyberdoc",
+    "majLe": "2026-12-22",
+    "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
+   },
+   {
+    "id": "DOC-1-0002",
+    "niveau": 1,
+    "type": "Annexe locale",
+    "nom": "PSSI-LYON-ANX",
+    "libelle": "Annexe locale de la PSSI : site de Lyon (zones de production)",
+    "version": "0.9",
+    "statut": "revue",
+    "porteur": "LYON",
+    "sites": [
+     "LYON"
+    ],
+    "rangeDans": "Annexes locales",
+    "emplacement": "papier",
+    "lien": "Classeur SMSI, bureau du correspondant sécurité de Lyon",
+    "dateDoc": "",
+    "approuveLe": "",
+    "prochaineRevue": "",
+    "proprietaire": "Correspondant sécurité LYON",
+    "parent": "DOC-1-0001",
+    "source": "werbcyberdoc",
+    "majLe": "2026-12-22",
+    "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
+   },
+   {
+    "id": "DOC-2-0001",
+    "niveau": 2,
+    "type": "Politique de sauvegarde",
+    "nom": "POL-SAU",
+    "libelle": "Politique de sauvegarde et de reprise",
+    "version": "1.0",
+    "statut": "valide",
+    "porteur": "groupe",
+    "sites": [
+     "*"
+    ],
+    "rangeDans": "Politiques du groupe",
+    "emplacement": "espace",
+    "lien": "",
+    "dateDoc": "",
+    "approuveLe": "2026-10-15",
+    "prochaineRevue": "2027-10-15",
+    "proprietaire": "RSSI groupe",
+    "reprisDe": [
+     "werbgouvernance:politiques:POL-001"
+    ],
+    "source": "werbcyberdoc",
+    "majLe": "2026-12-22",
+    "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
+   },
+   {
+    "id": "DOC-2-0002",
+    "niveau": 2,
+    "type": "Politique fournisseurs",
+    "nom": "POL-FOU",
+    "libelle": "Politique relative aux prestataires et à la télémaintenance",
+    "version": "1.0",
+    "statut": "valide",
+    "porteur": "groupe",
+    "sites": [
+     "*"
+    ],
+    "rangeDans": "Politiques du groupe",
+    "emplacement": "espace",
+    "lien": "",
+    "dateDoc": "",
+    "approuveLe": "2026-10-15",
+    "prochaineRevue": "2027-10-15",
+    "proprietaire": "RSSI groupe",
+    "reprisDe": [
+     "werbgouvernance:politiques:POL-002"
+    ],
+    "source": "werbcyberdoc",
+    "majLe": "2026-12-22",
+    "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
+   },
+   {
+    "id": "DOC-2-0003",
+    "niveau": 2,
+    "type": "Politique des supports amovibles",
+    "nom": "POL-SUP",
+    "libelle": "Politique des supports amovibles et des transferts de fichiers",
+    "version": "1.0",
+    "statut": "valide",
+    "porteur": "groupe",
+    "sites": [
+     "*"
+    ],
+    "rangeDans": "Politiques du groupe",
+    "emplacement": "espace",
+    "lien": "",
+    "dateDoc": "",
+    "approuveLe": "2026-12-12",
+    "prochaineRevue": "2027-12-12",
+    "proprietaire": "RSSI groupe",
+    "reprisDe": [
+     "werbgouvernance:politiques:POL-003"
+    ],
+    "source": "werbcyberdoc",
+    "majLe": "2026-12-22",
+    "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
+   },
+   {
+    "id": "DOC-2-0004",
+    "niveau": 2,
+    "type": "Dérogation",
+    "nom": "DER-NAN-001",
+    "libelle": "Dérogation : clé USB de maintenance du constructeur sur la ligne d'emballage",
+    "version": "1.0",
+    "statut": "valide",
+    "porteur": "NANTES",
+    "sites": [
+     "NANTES"
+    ],
+    "rangeDans": "Dérogations",
+    "emplacement": "papier",
+    "lien": "Registre des dérogations, site de Nantes",
+    "dateDoc": "",
+    "approuveLe": "2026-12-22",
+    "prochaineRevue": "2027-12-22",
+    "proprietaire": "Responsable de production NANTES",
+    "derogationRegle": "POL-SUP-02",
+    "source": "werbcyberdoc",
+    "majLe": "2026-12-22",
+    "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
+   },
+   {
+    "id": "DOC-3-0001",
+    "niveau": 3,
+    "type": "Gouvernance du SMSI",
+    "nom": "PRO-GOV-001",
+    "libelle": "Revue de direction du SMSI",
+    "version": "1.1",
+    "statut": "valide",
+    "porteur": "groupe",
+    "sites": [
+     "*"
+    ],
+    "rangeDans": "Gouvernance",
+    "emplacement": "espace",
+    "lien": "",
+    "dateDoc": "",
+    "approuveLe": "2026-01-20",
+    "prochaineRevue": "2027-01-20",
+    "proprietaire": "RSSI groupe",
+    "reprisDe": [
+     "werbgouvernance:procedures:PRO-GOV-001"
+    ],
+    "source": "werbcyberdoc",
+    "majLe": "2026-12-22",
+    "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
+   },
+   {
+    "id": "DOC-3-0002",
+    "niveau": 3,
+    "type": "Gestion des accès",
+    "nom": "PRO-IAM-001",
+    "libelle": "Gestion des comptes à privilège",
+    "version": "1.0",
+    "statut": "valide",
+    "porteur": "groupe",
+    "sites": [
+     "*"
+    ],
+    "rangeDans": "Identification",
+    "emplacement": "espace",
+    "lien": "",
+    "dateDoc": "",
+    "approuveLe": "2026-03-02",
+    "prochaineRevue": "2027-03-02",
+    "proprietaire": "RSSI groupe",
+    "reprisDe": [
+     "werbgouvernance:procedures:PRO-IAM-001"
+    ],
+    "source": "werbcyberdoc",
+    "majLe": "2026-12-22",
+    "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
+   },
+   {
+    "id": "DOC-3-0003",
+    "niveau": 3,
+    "type": "Sauvegarde et restauration",
+    "nom": "PRO-BCK-001",
+    "libelle": "Sauvegarde et restauration des systèmes OT",
+    "version": "0.9",
+    "statut": "revue",
+    "porteur": "groupe",
+    "sites": [
+     "*"
+    ],
+    "rangeDans": "Rétablissement",
+    "emplacement": "espace",
+    "lien": "",
+    "dateDoc": "",
+    "approuveLe": "",
+    "prochaineRevue": "2026-12-15",
+    "proprietaire": "Responsable d'exploitation OT",
+    "reprisDe": [
+     "werbgouvernance:procedures:PRO-BCK-001"
+    ],
+    "source": "werbcyberdoc",
+    "majLe": "2026-12-22",
+    "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
+   },
+   {
+    "id": "DOC-4-0001",
+    "niveau": 4,
+    "type": "Standard de durcissement",
+    "nom": "POL-CFG",
+    "libelle": "Politique de configuration des équipements réseau",
+    "version": "1.0",
+    "statut": "valide",
+    "porteur": "groupe",
+    "sites": [
+     "*"
+    ],
+    "rangeDans": "Politiques du groupe",
+    "emplacement": "espace",
+    "lien": "",
+    "dateDoc": "",
+    "approuveLe": "2026-12-14",
+    "prochaineRevue": "2028-12-14",
+    "proprietaire": "RSSI groupe",
+    "reprisDe": [
+     "werbgouvernance:politiques:POL-004"
+    ],
+    "source": "werbcyberdoc",
+    "majLe": "2026-12-22",
+    "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
+   },
+   {
+    "id": "DOC-4-0002",
+    "niveau": 4,
+    "type": "Mode opératoire",
+    "nom": "mo-lyon-1",
+    "libelle": "Restaurer un serveur depuis Veeam",
+    "version": "1.0",
+    "statut": "revue",
+    "porteur": "LYON",
+    "sites": [
+     "LYON"
+    ],
+    "rangeDans": "Sauvegarde",
+    "emplacement": "papier",
+    "lien": "SharePoint",
+    "dateDoc": "2026-09-30",
+    "approuveLe": "",
+    "prochaineRevue": "",
+    "proprietaire": "",
+    "reprisDe": [
+     "werbexploitation:documents:LYON:mo-lyon-1"
+    ],
+    "source": "werbcyberdoc",
+    "majLe": "2026-12-22",
+    "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
+   },
+   {
+    "id": "DOC-4-0003",
+    "niveau": 4,
+    "type": "Mode opératoire",
+    "nom": "mo-lyon-2",
+    "libelle": "Copie hors ligne mensuelle",
+    "version": "1.0",
+    "statut": "revue",
+    "porteur": "LYON",
+    "sites": [
+     "LYON"
+    ],
+    "rangeDans": "Sauvegarde",
+    "emplacement": "papier",
+    "lien": "Espace SMSI",
+    "dateDoc": "2026-06-01",
+    "approuveLe": "",
+    "prochaineRevue": "",
+    "proprietaire": "",
+    "reprisDe": [
+     "werbexploitation:documents:LYON:mo-lyon-2"
+    ],
+    "source": "werbcyberdoc",
+    "majLe": "2026-12-22",
+    "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
+   },
+   {
+    "id": "DOC-4-0004",
+    "niveau": 4,
+    "type": "Mode opératoire",
+    "nom": "mo-lyon-3",
+    "libelle": "Mise à jour du firmware de l'automate AUTO-1500",
+    "version": "1.0",
+    "statut": "revue",
+    "porteur": "LYON",
+    "sites": [
+     "LYON"
+    ],
+    "rangeDans": "Mises à jour",
+    "emplacement": "papier",
+    "lien": "SharePoint",
+    "dateDoc": "2026-11-05",
+    "approuveLe": "",
+    "prochaineRevue": "",
+    "proprietaire": "",
+    "reprisDe": [
+     "werbexploitation:documents:LYON:mo-lyon-3"
+    ],
+    "source": "werbcyberdoc",
+    "majLe": "2026-12-22",
+    "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
+   }
+  ]
+ }
+}

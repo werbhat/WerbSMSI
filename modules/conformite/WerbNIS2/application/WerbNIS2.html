@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbNIS2 v1.21.0 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbNIS2 v1.22.0 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbNIS2</title>
 <meta name="application-name" content="WerbNIS2">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbNIS2 v1.21.0 – Développé par @WerbHat">
+<meta name="generator" content="WerbNIS2 v1.22.0 – Développé par @WerbHat">
 <meta name="description" content="Conformité NIS2 d'une entité ou d'un site selon le référentiel NIS2 : 20 objectifs, 152 mesures EI / EE, couverture, plan d'actions, rapport">
 <style>/*! WerbNIS2 – Développé par @WerbHat */
 :root {
@@ -168,6 +168,7 @@ label.chk-in input { width: auto; }
 .camp-bandeau .camp-an{font-weight:700;padding:1px 8px;border-radius:999px;background:var(--navy);color:#fff}
 .camp-bandeau a{margin-left:auto}
 @media print{.camp-bandeau{border-color:#000}.camp-bandeau a{display:none}}
+.docs-preuve { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -196,7 +197,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbNIS2";
-  const version = "1.21.0";
+  const version = "1.22.0";
   return {
     id: "werbnis2",
     produit, version, auteur: "@WerbHat", signature,
@@ -215,13 +216,13 @@ const WERB = Object.freeze((() => {
 window.WERB = WERB;
 console.info(`%c${WERB.produit}%c v${WERB.version} — ${WERB.signature}`, "font-weight:bold;color:#1f3864", "color:#595959");
 
-/*! WerbSMSI socle 1.20.0 – Développé par @WerbHat */
+/*! WerbSMSI socle 1.21.0 – Développé par @WerbHat */
 /* Fonctions communes à tous les modules WerbSMSI (charte 1.0).
    Copier ce fichier tel quel dans sources/src/ : ne pas le modifier dans un module,
    faire évoluer la version de la charte à la place.
    Prérequis : signature.js chargé avant (objet global WERB). */
 const WerbSocle = Object.freeze((() => {
-  const VERSION = "1.20.0";
+  const VERSION = "1.21.0";
   const FAMILLE = "WERBSMSI";
   const TAILLE_MAX = 20 * 1024 * 1024;
   const prefixe = () => `werb.${WERB.id}.`;
@@ -596,6 +597,7 @@ const WerbSocle = Object.freeze((() => {
       get lectureSeule() { return etat.mode === "lecture"; },
       get lectureDroits() { return etat.mode === "lecture" ? etat.droits || "" : ""; },
       get utilisateur() { return utilisateur; },
+      get poignee() { return etat.poignee || null; },   // fichier de la base ouverte (1.21.0 : chemin de la base dans les publications)
       afficher,
     });
   })();
@@ -714,7 +716,11 @@ const WerbSocle = Object.freeze((() => {
       const actuel = await lire(chemin);
       const data = actuel && actuel.format === "WERBSMSI-PUBLICATION" && actuel.data ? actuel.data : {};
       const jour = maintenant();
-      const signe = e => Object.assign({}, e, { source: WERB.id, majLe: jour.slice(0, 10) });
+      // 1.21.0 : chaque élément porte le chemin de la base qui l'a publié (« base »), quand cette base est rangée dans l'espace ;
+      // le portail repère ainsi un élément dont la base a disparu ou a été renommée (publications orphelines, nettoyage de l'espace)
+      let base = "";
+      try { const ph = verrou.poignee; if (ph && racine.resolve) { const ch = await racine.resolve(ph); if (Array.isArray(ch) && ch.length) base = ch.join("/"); } } catch (e) { /* base hors de l'espace */ }
+      const signe = e => Object.assign({}, e, { source: WERB.id, majLe: jour.slice(0, 10) }, base ? { base } : {});
       for (const [nom, elements] of Object.entries(objets)) {
         if (!Array.isArray(elements)) { data[nom] = signe(elements); continue; }   // objet unique (ex. échelles) : remplacé en entier
         const gardes = Array.isArray(data[nom]) ? data[nom].filter(e => !remplacer(e)) : [];
@@ -792,7 +798,43 @@ const WerbSocle = Object.freeze((() => {
       } catch (err) { return false; }
     }
 
+    /* Veille des publications (1.21.0) : au changement de page (menu commun), au retour sur l'onglet et chaque minute, au plus une
+       vérification toutes les 20 s, en arrière-plan. Vérification légère : nom, date et taille des fichiers publications/ du groupe et des
+       sites, sans les lire ; le module n'est rappelé (surChangement) que si quelque chose a changé depuis la dernière vérification. */
+    const veille = (() => {
+      let rappel = null, empreinte = null, dernier = 0, enCours = false;
+      const DELAI = 20000;
+      async function calculer() {
+        const parts = [], niveaux = [["groupe", ""], ...((groupe && groupe.sites) || []).map(x => ["site", x.code])];
+        for (const [n, site] of niveaux) {
+          let rep; try { rep = await dossier(prefixeNiveau(n, site) + "publications"); } catch (e) { continue; }
+          try { for await (const [nom, h] of rep.entries()) { if (h.kind !== "file") continue; const f = await h.getFile(); parts.push(`${n}:${site}:${nom}:${f.lastModified}:${f.size}`); } } catch (e) { /* dossier illisible */ }
+        }
+        return parts.sort().join("|");
+      }
+      async function verifier(force = false) {
+        if (!rappel || !racine || enCours) return false;
+        const t = Date.now(); if (!force && t - dernier < DELAI) return false;
+        dernier = t; enCours = true;
+        try {
+          const e = await calculer();
+          if (empreinte === null) { empreinte = e; return false; }   // première lecture : référence, sans rappel
+          if (e === empreinte && !force) return false;
+          empreinte = e; await rappel(); return true;
+        } catch (x) { return false; } finally { enCours = false; }
+      }
+      // Le module redessine seulement si l'utilisateur n'est pas en train de saisir
+      const rafraichir = fn => { const a = typeof document !== "undefined" && document.activeElement; if (!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) fn(); };
+      if (typeof window !== "undefined" && window.addEventListener) {
+        window.addEventListener("focus", () => verifier());
+        if (typeof document !== "undefined") document.addEventListener("visibilitychange", () => { if (!document.hidden) verifier(); });
+        setInterval(() => verifier(), 60000);
+      }
+      return Object.freeze({ activer({ surChangement }) { rappel = typeof surChangement === "function" ? surChangement : null; empreinte = null; dernier = 0; },
+        verifier, rafraichir, reinitialiser() { empreinte = null; dernier = 0; }, get active() { return !!rappel; } });
+    })();
     return Object.freeze({
+      veille,
       get disponible() { return accesDossier; },
       memoriser, oublier, depuisRaccourci,
       get ouvert() { return !!racine; },
@@ -800,6 +842,12 @@ const WerbSocle = Object.freeze((() => {
       get groupe() { return groupe; },
       choisir, adopter, lire, lister, ecrire, ouvrirFichier, publications, publier,
       creerDossier: chemin => dossier(chemin, true).then(() => undefined),
+      // Supprime un fichier de l'espace (1.21.0) : réservé au nettoyage de l'espace par le portail (charte §5.6), après sauvegarde
+      async supprimer(chemin) {
+        if (!racine) throw new Error("Aucun espace WerbSMSI ouvert.");
+        if (!chemin || /[\\:*?"<>|\u0000-\u001f]/.test(chemin) || chemin.split("/").some(p => !p || p === "." || p === "..")) throw new Error(`Chemin invalide : ${chemin}`);
+        const [rep, nom] = decouper(chemin); await (await dossier(rep)).removeEntry(nom);
+      },
       // Fichier quelconque de l'espace (modèle Word commun, par exemple) : objet File, ou null si absent ou non autorisé
       async fichier(chemin) {
         if (!racine) throw new Error("Aucun espace WerbSMSI ouvert.");
@@ -1704,7 +1752,7 @@ const WerbSocle = Object.freeze((() => {
         return;
       }
       const b = e.target.closest("[data-wnav]");
-      if (b && conteneur.contains(b)) surNav(b.dataset.wnav);
+      if (b && conteneur.contains(b)) { surNav(b.dataset.wnav); try { espace.veille.verifier(); } catch (x) { /* sans espace */ } }   // veille des publications (1.21.0)
     });
     const teinte = (m, n) => teinteCss(TEINTES[m.c] ? m.c : ORDRE_TEINTES[n % ORDRE_TEINTES.length]);
     // opts : { actif, compteurs: {id: n}, pied: HTML déjà échappé, vide: true pour n'afficher que le pied }
@@ -2271,6 +2319,78 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
     return Object.freeze({ redimensionner, hauteur, barre, remplacer });
   })();
 
+  /* ---------- Documents du SMSI (WerbCyberDoc, socle 1.21.0) ----------
+     Un module ne crée plus de document : il cite un document du registre WerbCyberDoc par son identifiant (DOC-<niveau>-<nnnn>).
+     Le registre arrive par l'objet groupe:documents ; le module en garde une copie dans sa base (pour fonctionner sans espace) et ne garde
+     que les documents de son site. Aides communes :
+     - normaliser(x) : élément lu dans groupe:documents, réduit aux champs utiles (null s'il est invalide) ;
+     - pourSite(liste, site) : documents dont le site est porteur ou qu'il concerne (« * » = tous les sites) ; site vide = tous ;
+     - lire(site) : groupe:documents de l'espace ouvert, normalisés et filtrés (null sans espace) ;
+     - pastilles(ids, docs) : pastilles « DOC-… libellé · version · statut », lien https ouvert dans un onglet ; identifiant absent du registre signalé ;
+     - choisir({ docs, selection, niveaux, titre }) : fenêtre de choix (recherche, niveau, cases) ; résout la liste d'identifiants, ou null si annulé. */
+  const documents = (() => {
+    const RE = /^DOC-[1-4]-\d{4,}$/, NIV = { 1: "Politique", 2: "Politiques thématiques", 3: "Procédures", 4: "Documents techniques" };
+    const ST = { revue: ["en revue", "#1b4b8a", "#e8eef9"], valide: ["validé", "#2e7d32", "#e3f3e5"], obsolete: ["obsolète", "#9a6a00", "#fff4d6"] };
+    const STYLE = `.wd-p{display:inline-flex;align-items:center;gap:4px;margin:2px 4px 2px 0;padding:2px 8px;border-radius:999px;border:1px solid var(--line,#dfe3ea);background:var(--card,#fff);color:var(--ink,#1d2330);font-size:12px;max-width:100%}
+.wd-p b{font-family:Consolas,monospace;font-size:11px}.wd-p .wd-s{font-size:11px;border-radius:8px;padding:0 6px}.wd-p.wd-ko{border-color:var(--ko,#b3261e);color:var(--ko,#b3261e)}
+.wd-p a{color:inherit}.wd-voile{position:fixed;inset:0;background:rgba(10,20,40,.5);display:grid;place-items:center;z-index:60}
+.wd-fen{background:var(--card,#fff);color:var(--ink,#1d2330);border-radius:8px;padding:16px 18px;width:min(860px,94vw);max-height:88vh;display:flex;flex-direction:column;gap:8px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.wd-fen h2{margin:0;font-size:17px;color:var(--navy,#1f3864)}.wd-fen .wd-l{overflow:auto;border:1px solid var(--line,#dfe3ea);border-radius:6px;max-height:55vh}
+.wd-fen label.wd-d{display:flex;gap:8px;align-items:flex-start;padding:5px 8px;border-bottom:1px solid var(--line,#dfe3ea);cursor:pointer}.wd-fen label.wd-d:hover{background:var(--info-bg,#e8eef9)}
+.wd-fen .wd-f{display:flex;gap:8px;flex-wrap:wrap}.wd-fen .wd-f input{flex:1;min-width:200px}.wd-fen .wd-a{display:flex;justify-content:flex-end;gap:8px}
+.wd-fen button.p{background:var(--navy-fond,#1f3864);color:#fff;border-color:var(--navy-fond,#1f3864)}.wd-fen .wd-m{color:var(--muted,#5d6676);font-size:12px}`;
+    const style = () => { if (typeof document !== "undefined" && !document.getElementById("werb-documents-style")) document.head.appendChild(Object.assign(document.createElement("style"), { id: "werb-documents-style", textContent: STYLE })); };
+    const t = (v, n = 300) => (v === null || v === undefined ? "" : String(v)).slice(0, n);
+    function normaliser(x) {
+      if (!x || typeof x !== "object" || !RE.test(t(x.id, 20)) || !ST[x.statut]) return null;
+      return { id: x.id, niveau: [1, 2, 3, 4].includes(+x.niveau) ? +x.niveau : +x.id[4], type: t(x.type, 80), nom: t(x.nom, 120), libelle: t(x.libelle, 300), version: t(x.version, 20), statut: x.statut,
+        porteur: t(x.porteur, 31) || "groupe", sites: Array.isArray(x.sites) ? x.sites.map(c => t(c, 31)).slice(0, 200) : ["*"], emplacement: t(x.emplacement, 10), lien: t(x.lien, 1000),
+        prochaineRevue: t(x.prochaineRevue, 10), ...(x.parent ? { parent: t(x.parent, 20) } : {}) };
+    }
+    const pourSite = (liste, site) => (Array.isArray(liste) ? liste : []).filter(d => d && (!site || d.porteur === site || (d.porteur === "groupe" && (d.sites || []).some(c => c === "*" || c === site))));
+    async function lire(site = "") {
+      if (!espace.ouvert) return null;
+      let g; try { g = await espace.publications("groupe"); } catch (e) { return null; }
+      const l = g && g.objets && Array.isArray(g.objets.documents) ? g.objets.documents : null;
+      return l ? pourSite(l.map(normaliser).filter(Boolean), site) : null;
+    }
+    const https = u => /^https:\/\/[^\s"'<>]+$/i.test(String(u || ""));
+    function pastilles(ids, docs) {
+      style();
+      const par = new Map((docs || []).map(d => [d.id, d]));
+      return (Array.isArray(ids) ? ids : []).map(id => {
+        const d = par.get(id);
+        if (!d) return `<span class="wd-p wd-ko" data-doc="${esc(id)}" title="Absent du registre WerbCyberDoc reçu : document retiré, ou registre à relire">⚠ <b>${esc(id)}</b> introuvable</span>`;
+        const s = ST[d.statut], lib = esc(d.libelle || d.nom || d.id);
+        return `<span class="wd-p" data-doc="${esc(d.id)}" title="${esc(`${NIV[d.niveau]} · ${d.type}${d.lien ? " · " + d.lien : ""}`)}"><b>${esc(d.id)}</b> ${https(d.lien) ? `<a href="${esc(d.lien)}" target="_blank" rel="noopener noreferrer">${lib}</a>` : lib}${d.version ? ` · v${esc(d.version)}` : ""} <span class="wd-s" style="color:${s[1]};background:${s[2]}">${s[0]}</span></span>`;
+      }).join("");
+    }
+    function choisir({ docs = [], selection = [], niveaux = [1, 2, 3, 4], titre = "Choisir des documents (WerbCyberDoc)" } = {}) {
+      style();
+      return new Promise(res => {
+        const choisis = new Set(selection), v = document.createElement("div"); v.className = "wd-voile";
+        const base = docs.filter(d => niveaux.includes(d.niveau) && d.statut !== "obsolete" || choisis.has(d.id));
+        v.innerHTML = `<div class="wd-fen" role="dialog" aria-label="${esc(titre)}" data-wd-choix><h2>${esc(titre)}</h2>
+          <div class="wd-f"><input type="search" data-wd="q" placeholder="Rechercher (identifiant, libellé, type)"><select data-wd="n"><option value="">Tous les niveaux</option>${niveaux.map(n => `<option value="${n}">${n}. ${NIV[n]}</option>`).join("")}</select></div>
+          <div class="wd-l" data-wd="l"></div><p class="wd-m">${docs.length ? "Documents du registre WerbCyberDoc qui concernent ce site (reçus avec les publications du groupe)." : "Aucun document reçu : ouvrez l'espace WerbSMSI et relisez les publications du groupe (WerbCyberDoc publie groupe:documents)."}</p>
+          <div class="wd-a"><button type="button" data-wd="non">Annuler</button><button type="button" class="p" data-wd="oui">Valider</button></div></div>`;
+        const $w = k => v.querySelector(`[data-wd=${k}]`);
+        const peindre = () => {
+          const q = $w("q").value.toLowerCase(), n = $w("n").value;
+          const l = base.filter(d => (!n || String(d.niveau) === n) && (!q || `${d.id} ${d.libelle} ${d.nom} ${d.type}`.toLowerCase().includes(q)));
+          $w("l").innerHTML = l.map(d => `<label class="wd-d"><input type="checkbox" data-wd-id="${esc(d.id)}"${choisis.has(d.id) ? " checked" : ""}><span><b>${esc(d.id)}</b> ${esc(d.libelle || d.nom)}<br><span class="wd-m">${d.niveau}. ${esc(NIV[d.niveau])} · ${esc(d.type)} · v${esc(d.version || "—")} · ${ST[d.statut][0]}${d.porteur !== "groupe" ? " · " + esc(d.porteur) : ""}</span></span></label>`).join("")
+            || `<p class="wd-m" style="padding:8px">Aucun document.</p>`;
+        };
+        v.addEventListener("input", e => { if (e.target.dataset.wd === "q") peindre(); });
+        v.addEventListener("change", e => { const id = e.target.dataset.wdId; if (id) { if (e.target.checked) choisis.add(id); else choisis.delete(id); } if (e.target.dataset.wd === "n") peindre(); });
+        v.addEventListener("click", e => { const k = e.target.dataset && e.target.dataset.wd; if (k === "non" || e.target === v) { v.remove(); res(null); } if (k === "oui") { v.remove(); res([...choisis]); } });
+        v.addEventListener("keydown", e => { if (e.key === "Escape") { v.remove(); res(null); } });
+        document.body.appendChild(v); peindre(); $w("q").focus();
+      });
+    }
+    return Object.freeze({ normaliser, pourSite, lire, pastilles, choisir, NIVEAUX: NIV });
+  })();
+
   /* ---------- Saisie d'une date au clavier (socle 1.16.0) ---------- */
   // Un champ date (<input type="date">) émet « change » dès que la date est valide, même au milieu de la frappe (année 0002 après le premier chiffre) :
   // les modules qui réaffichent la page à chaque changement faisaient perdre le focus et l'on retombait en l'an 2. Pendant la frappe au clavier, le
@@ -2335,7 +2455,7 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poser); else { bandeau.menuBouton(); bandeau.icone(); }
   }
 
-  return Object.freeze({ VERSION, FAMILLE, LOGO, afficherLogo, purger, preference, activerPurgeAutomatique, esc, enveloppe, lireEnveloppe, qualifier, decomposer, sha256, accesDirect, ouvrir, enregistrer, telecharger, espace, lien, nommage, menu, bandeau, tables, TEINTES, teinteCss, verrou, listes, theme, comptes, ia, audit, versions, journal });
+  return Object.freeze({ VERSION, FAMILLE, LOGO, afficherLogo, purger, preference, activerPurgeAutomatique, esc, enveloppe, lireEnveloppe, qualifier, decomposer, sha256, accesDirect, ouvrir, enregistrer, telecharger, espace, lien, nommage, menu, bandeau, tables, TEINTES, teinteCss, verrou, listes, theme, comptes, ia, audit, versions, journal, documents });
 })());
 window.WerbSocle = WerbSocle;
 
@@ -4744,6 +4864,7 @@ const WerbXlsx = (() => {
     for (const [id, x] of Object.entries(d.evaluations || {})) {
       if (!POINT[id] || !x || typeof x !== "object") continue;           // mesure inconnue du référentiel : ignorée
       b.evaluations[id] = { statut: COTE[x.statut] ? x.statut : "", commentaire: str(x.commentaire), preuves: str(x.preuves), majLe: str(x.majLe), par: str(x.par) };
+      if (Array.isArray(x.docs)) { const l = x.docs.map(v => str(v)).filter(v => /^DOC-[1-4]-\d{4,}$/.test(v)); if (l.length) b.evaluations[id].docs = [...new Set(l)].slice(0, 50); }   // preuves : documents WerbCyberDoc (lot 5)
       if (x.aRevoir) { b.evaluations[id].aRevoir = true; b.evaluations[id].repris = str(x.repris).slice(0, 10); }
       if (x.origine) b.evaluations[id].origine = str(x.origine).slice(0, 200);
     }
@@ -4767,6 +4888,8 @@ const WerbXlsx = (() => {
     // Niveau d'exigence (1.18.0) : niveau volontaire d'une entité non assujettie (EI par défaut), statut propre d'une autre entité juridique
     const nv = d.niveau && typeof d.niveau === "object" ? d.niveau : {};
     b.niveau = { volontaire: nv.volontaire === "EE" ? "EE" : "EI", propre: nv.propre === true, justification: str(nv.justification).slice(0, 2000) };
+    const rd = (d.recus && typeof d.recus === "object" ? d.recus : {}).documents;   // copie de groupe:documents (WerbCyberDoc, lot 5)
+    if (rd && typeof rd === "object" && Array.isArray(rd.items)) b.recus.documents = { items: rd.items.map(WerbSocle.documents.normaliser).filter(Boolean), publieLe: str(rd.publieLe).slice(0, 30), majLe: str(rd.majLe).slice(0, 30) };
     const gn = (d.recus && typeof d.recus === "object" ? d.recus : {}).groupeNis2;
     if (gn && typeof gn === "object" && STATUTS.includes(gn.statut)) b.recus.groupeNis2 = { raisonSociale: str(gn.raisonSociale).slice(0, 300), statut: gn.statut, annexe: str(gn.annexe).slice(0, 200),
       secteur: str(gn.secteur).slice(0, 200), date: str(gn.date).slice(0, 10), publieLe: str(gn.publieLe).slice(0, 30), majLe: str(gn.majLe).slice(0, 30) };
@@ -4885,7 +5008,7 @@ const WerbXlsx = (() => {
   function syntheseNis2() {
     const g = bilan(POINTS), pc = v => v === null ? null : Math.round(v * 100), dates = Object.values(S.evaluations).map(e => (e.majLe || "").slice(0, 10)).filter(Boolean).sort();
     const ech = ouvertes().map(a => a.echeance).filter(Boolean).sort();
-    return { id: `NIS2/${LIAISON.site}`, referentiel: "NIS2 (ANSSI)", statut: statutCourt(), couverture: pc(g.couverture),
+    return { id: `NIS2/${LIAISON.portee === "groupe" ? "GROUPE" : LIAISON.site}`, referentiel: "NIS2 (ANSSI)", statut: statutCourt(), couverture: pc(g.couverture),
       mesures: g.total - g.hors, applicables: g.applicables, evaluees: g.evalues, ok: g.OK, plPlus: g["PL+"], plMoins: g["PL-"], nc: g.NC, na: g.NA, nonEvaluees: g.vide,
       objectifs: NIS2_REGLES.filter(r => !(r.ee && statutCourt() === "EI")).map(r => { const b = bilan(pointsRegle(r)); return { n: r.n, titre: r.titre, couverture: pc(b.couverture), nc: b.NC, nonEvaluees: b.vide }; }),
       actionsOuvertes: ouvertes().length, actionsEnRetard: enRetard().length, prochaineEcheance: ech.find(d => d >= auj()) || "", derniereEvaluation: dates.pop() || "" };
@@ -5303,7 +5426,8 @@ const WerbXlsx = (() => {
       <div class="eval">${h ? `<div class="small muted">Hors périmètre : mesure non attendue d'une ${statutCourt() === "EI" ? "entité importante (« Attendu d'une EI : Non »)" : "entité essentielle"} ; l'entité est déclarée ${statutCourt() === "EI" ? "importante" : "essentielle"}.</div>` : `<div class="row"><span class="cot" role="group" aria-label="Cotation ${esc(p.id)}">${COTES.map(x => `<button type="button" class="${x.cl}${e.statut === x.c ? " on" : ""}" data-act="coter" data-p="${esc(p.id)}" data-s="${x.c}" title="${esc(x.t)}" aria-pressed="${e.statut === x.c}">${esc(x.l)}</button>`).join("")}</span>
         ${e.aRevoir ? `<span data-arevoir>${badge(`repris de ${e.repris || "la campagne précédente"} · à revoir`, "b-warn")} <button class="small noprint" data-act="revuConfirmer" data-p="${esc(p.id)}"${WerbSocle.verrou.lectureSeule ? " disabled" : ""} title="La cotation reprise reste valable cette année">✓ Confirmer la cotation</button></span>` : ""}
         ${e.majLe ? `<span class="small muted">coté le ${esc(frDate(e.majLe))}${e.par ? " par " + esc(e.par) : ""}</span>` : ""}${e.origine ? ` <span class="small muted" data-origine>· importé de ${esc(e.origine)}</span>` : ""}<span class="spacer"></span>${["PL+", "PL-", "NC"].includes(e.statut) ? `<button class="small" data-act="actionPoint" data-p="${esc(p.id)}">${S.actions.some(a => a.point === p.id) ? "✓ Action au plan" : "➕ Action"}</button>` : ""}</div>
-        <div class="row"><div style="flex:1"><label>Commentaire, justification</label><textarea data-p="${esc(p.id)}" data-pf="commentaire" rows="2">${esc(e.commentaire)}</textarea></div><div style="flex:1"><label>Preuves, sources</label><textarea data-p="${esc(p.id)}" data-pf="preuves" rows="2">${esc(e.preuves)}</textarea></div></div>`}</div></div>`;
+        <div class="row"><div style="flex:1"><label>Commentaire, justification</label><textarea data-p="${esc(p.id)}" data-pf="commentaire" rows="2">${esc(e.commentaire)}</textarea></div><div style="flex:1"><label>Preuves, sources</label><textarea data-p="${esc(p.id)}" data-pf="preuves" rows="2">${esc(e.preuves)}</textarea>
+          <div class="docs-preuve" data-docs-preuve="${esc(p.id)}">${WerbSocle.documents.pastilles(e.docs || [], DOCS())}<button type="button" class="small noprint" data-act="preuveDocs" data-p="${esc(p.id)}"${WerbSocle.verrou.lectureSeule ? " disabled" : ""} title="Politique, procédure ou document technique du registre WerbCyberDoc qui prouve la mesure">📚 Documents du registre…</button></div></div></div>`}</div></div>`;
   };
   VUES.audit = () => {
     const themes = NIS2_THEMES.filter(t => !ui.theme || String(t.n) === String(ui.theme));
@@ -5374,7 +5498,7 @@ const WerbXlsx = (() => {
         <tr data-recus-sauv><td><code>site:sauvegardes</code></td><td>${LIAISON.portee === "groupe" ? "non lu au niveau du groupe (base de site seulement)" : S.recus.sauvegardes ? (s => `WerbExploitation, site ${esc(s.site)}, publié le ${esc(frDate(s.publieLe))} : ${sauvActives().length} sauvegarde(s) active(s), ${sauvActives().filter(horsLigne).length} copie(s) hors ligne, ${sauvActives().filter(x => statutTest(x) === "a-jour").length} testée(s) depuis moins d'un an. Reçu le ${esc(frDate(s.majLe))}.`)(S.recus.sauvegardes)
           : "non reçu (WerbExploitation du site › Intégration WerbSMSI › Publier)"}</td></tr></tbody></table>
         <p class="small muted">Copiés dans la base. Formation : preuves des mesures ${esc(Object.keys(POINTS_FORMATION).join(", "))}. Schémas d'architecture : preuves des mesures ${esc(Object.keys(POINTS_CARTO).join(", "))}. Registre des sauvegardes : preuves des mesures ${esc(Object.keys(POINTS_SAUV).join(", "))}. Bouton « Citer dans les preuves » sous chaque mesure : la cotation reste celle de l'auditeur.</p>${ok ? `<button data-act="recevoir">⟳ Actualiser</button>` : ""}</div>
-      <div class="card" data-publication><h2>Publication</h2>${LIAISON.portee === "groupe" ? `<p data-pub-groupe>Publie <code>groupe:nis2</code> : statut NIS2 du groupe (<b>${esc(S.entite.statut)}</b>), raison sociale, annexe, secteur et date ; rien d'autre. Les bases NIS2 des sites reprennent ce statut, sauf une autre entité juridique justifiée.</p>
+      <div class="card" data-publication><h2>Publication</h2>${LIAISON.portee === "groupe" ? `<p data-pub-groupe>Publie <code>groupe:nis2</code> : statut NIS2 du groupe (<b>${esc(S.entite.statut)}</b>), raison sociale, annexe, secteur et date. Les bases NIS2 des sites reprennent ce statut, sauf une autre entité juridique justifiée. Publie aussi <code>groupe:syntheseNis2</code> : synthèse de l'audit du groupe (couverture ${(y => y.couverture === null ? "—" : y.couverture + " %")(syntheseNis2())}, compteurs par cotation et par objectif, actions — ni commentaire, ni preuve), lue par le tableau de bord GRC du portail (colonne Groupe).</p>
           ${dirty ? `<div class="warnbox">Des modifications ne sont pas enregistrées : enregistrez la base avant de publier.</div>` : ""}<button class="primary" data-act="publierGroupe"${ok && !dirty ? "" : " disabled"}>📤 Publier le statut</button>`
         : LIAISON.portee !== "site" ? `<p class="muted">Rattachez la base au groupe ou à un site pour publier.</p>`
         : (y => `<p>Publie <code>site:syntheseNis2</code> dans <code>sites/${esc(LIAISON.site)}/publications/werbnis2.json</code> : couverture <b>${y.couverture === null ? "—" : y.couverture + " %"}</b>, ${y.evaluees} / ${y.mesures} mesure(s) évaluée(s), ${y.nc} non conforme(s), couverture par objectif, ${y.actionsOuvertes} action(s) ouverte(s) dont ${y.actionsEnRetard} en retard. Lue par le tableau de bord GRC du portail.</p>
@@ -5500,6 +5624,15 @@ const WerbXlsx = (() => {
   }
 
   const ACTIONS = {
+    async preuveDocs(el) {
+      const id = el.dataset.p; if (!S || !POINT[id] || WerbSocle.verrou.lectureSeule) return;
+      const e = S.evaluations[id] || (S.evaluations[id] = { statut: "", commentaire: "", preuves: "", majLe: "", par: "" });
+      const ids = await WerbSocle.documents.choisir({ docs: DOCS(), selection: e.docs || [], titre: `Preuves de la mesure ${POINT[id].code || id} : documents du registre` });
+      if (!ids) return;
+      const av = (e.docs || []).join(", "); if (av === ids.join(", ")) return;
+      if (ids.length) e.docs = ids; else delete e.docs;
+      journaliser("Modification", "Point", id, "Preuves (WerbCyberDoc)", av, ids.join(", ")); marquer(); render();
+    },
     campXl(el) { const c = S.campagnes.find(x => x.id === el.dataset.id); if (c) exporterAuditXl(c); },
     campJson(el) { const c = S.campagnes.find(x => x.id === el.dataset.id); if (c) exporterAuditJson(c); },
     impAuditChoisir() { if (WerbSocle.verrou.lectureSeule) return; const i = $("#impAudit"); if (i) i.click(); },
@@ -5521,8 +5654,9 @@ const WerbXlsx = (() => {
     async publierGroupe() {
       const o = { id: "nis2", raisonSociale: S.entite.raisonSociale, statut: S.entite.statut, annexe: S.entite.annexe, secteur: S.entite.secteur, date: new Date().toISOString().slice(0, 10) };
       if (!(await confirmer(`Publier pour les sites le statut NIS2 du groupe : <b>${esc(o.statut)}</b>${o.raisonSociale ? " (" + esc(o.raisonSociale) + ")" : ""} ? Les bases NIS2 des sites le reprendront (sauf autre entité juridique justifiée).`, "Publier"))) return;
-      try { const ch = await E.publier({ niveau: "groupe", objets: { nis2: [o] }, utilisateur: user });
-        journaliser("Publication", "WerbSMSI", ch, "groupe:nis2", "", `${o.statut}${o.raisonSociale ? " · " + o.raisonSociale : ""}`); toast("Statut NIS2 publié pour les sites.", "ok"); render(); }
+      const y = syntheseNis2();   // 1.22.0 : synthèse de l'audit mené au niveau du groupe (groupe:syntheseNis2), lue par le tableau de bord GRC (colonne Groupe)
+      try { const ch = await E.publier({ niveau: "groupe", objets: { nis2: [o], syntheseNis2: [y] }, utilisateur: user });
+        journaliser("Publication", "WerbSMSI", ch, "groupe:nis2, groupe:syntheseNis2", "", `${o.statut}${o.raisonSociale ? " · " + o.raisonSociale : ""} · couverture ${y.couverture === null ? "—" : y.couverture + " %"}`); toast("Statut et synthèse NIS2 du groupe publiés.", "ok"); render(); }
       catch (e) { SMSI.err = "Publication impossible : " + e.message; render(); }
     },
     exportExcel() {   // bandeau commun : toute la base
@@ -5633,7 +5767,21 @@ const WerbXlsx = (() => {
     async smsiUnlink() { if (!(await confirmer("Détacher la base de l'espace WerbSMSI ?", "Détacher"))) return; journaliser("Détachement", "WerbSMSI"); LIAISON = {}; marquer(); render(); },
   };
 
-  async function recevoir() { const a = await recevoirFormations(), b = await recevoirCarto(), c = await recevoirSauv(), d = await recevoirGroupeNis2(); return a || b || c || d; }
+  async function recevoir() { const a = await recevoirFormations(), b = await recevoirCarto(), c = await recevoirSauv(), d = await recevoirGroupeNis2(), e = await recevoirDocuments(); return a || b || c || d || e; }
+  // Réception de groupe:documents (WerbCyberDoc, lot 5) : documents du site (base de site) ou tous (base du groupe), cités comme preuves
+  const DOCS = () => (S && S.recus.documents ? S.recus.documents.items : []);
+  async function recevoirDocuments() {
+    if (!S || !E.ouvert || LIAISON.groupeId !== (E.groupe || {}).groupeId) return false;
+    let g; try { g = await E.publications("groupe"); } catch (e) { return false; }
+    const l = (g.objets || {}).documents; if (!Array.isArray(l)) return false;
+    const items = WerbSocle.documents.pourSite(l.map(WerbSocle.documents.normaliser).filter(Boolean), LIAISON.portee === "site" ? LIAISON.site : "");
+    const av = S.recus.documents; if (av && JSON.stringify(av.items) === JSON.stringify(items)) return false;
+    const f = (g.fichiers || []).find(y => y.module === "werbcyberdoc") || {};
+    S.recus.documents = { items, publieLe: str(f.publieLe).slice(0, 30), majLe: new Date().toISOString() };
+    journaliser("Réception", "WerbSMSI", "groupe:documents", "Documents", av ? av.items.length : "", items.length);
+    if (!WerbSocle.verrou.lectureSeule) marquer();
+    return true;
+  }
   // Réception de groupe:nis2 (base NIS2 du groupe, 1.18.0) : statut juridique du groupe, repris par les bases de site
   async function recevoirGroupeNis2() {
     if (!S || !E.ouvert || LIAISON.portee !== "site" || LIAISON.groupeId !== (E.groupe || {}).groupeId) return false;
@@ -5775,6 +5923,8 @@ const WerbXlsx = (() => {
     { id: "base", libelle: "Base NIS2 complète : entité, évaluation, plan d'actions (Excel)", faire: async () => { auditBase(); await ACTIONS.exportExcel(); } },
   ]);
   WerbSocle.lien.ouvrirSansClic(user, () => ACTIONS.ouvrirLien());   // base demandée par le portail : ouverte sans clic si l'espace est accessible (socle 1.11.0)
+  // Veille commune des publications (socle 1.21.0) : relecture quand une publication de l'espace change (changement de page, retour sur l'onglet, chaque minute)
+  { const V = WerbSocle.espace.veille; V.activer({ surChangement: async () => { try { if (!S) return; const ch = await recevoir(); if (ch) { V.rafraichir(render); toast("Publications de l'espace relues : données reçues mises à jour. Enregistrez la base.", "ok"); } } catch (e) { /* espace ou base indisponible */ } } }); }
 })();
 </script>
 </body>

@@ -1,0 +1,1596 @@
+{
+ "format": "WERBCYBERDOC",
+ "schema": 1,
+ "famille": "WERBSMSI",
+ "meta": {
+  "produit": "WerbCyberDoc",
+  "appVersion": "0.1.0",
+  "auteur": "@WerbHat",
+  "generateur": "WerbCyberDoc v0.1.0 – Développé par @WerbHat",
+  "modifieLe": "2026-12-22T18:45:57Z",
+  "modifiePar": "Exemple",
+  "creeLe": "2026-12-22",
+  "groupeId": "e6a47cd7-77fe-463f-b6ea-b50ff390bfc7",
+  "portee": "groupe",
+  "version": "1"
+ },
+ "verrou": {
+  "par": "Exemple",
+  "depuis": "2026-12-22T18:45:57Z",
+  "vu": "2026-12-22T18:45:57Z",
+  "session": "ir2gnj4jmxz20ybt"
+ },
+ "journal": [
+  {
+   "date": "2026-12-22T18:45:47.499Z",
+   "par": "Exemple",
+   "action": "Création",
+   "objet": "Base",
+   "element": "",
+   "champ": "",
+   "avant": "",
+   "apres": "",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:48.400Z",
+   "par": "Exemple",
+   "action": "Rattachement",
+   "objet": "WerbSMSI",
+   "element": "Groupe Démo Industrie (fictif)",
+   "champ": "",
+   "avant": "",
+   "apres": "groupe",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:48.401Z",
+   "par": "Exemple",
+   "action": "Actualisation",
+   "objet": "Sites",
+   "element": "Groupe Démo Industrie (fictif)",
+   "champ": "",
+   "avant": "",
+   "apres": "LYON, NANTES",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:49.100Z",
+   "par": "Exemple",
+   "action": "Reprise",
+   "objet": "Document",
+   "element": "DOC-2-0001",
+   "champ": "",
+   "avant": "",
+   "apres": "WerbGouvernance · politique thématique · Politique de sauvegarde et de reprise",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:49.100Z",
+   "par": "Exemple",
+   "action": "Reprise",
+   "objet": "Document",
+   "element": "DOC-2-0002",
+   "champ": "",
+   "avant": "",
+   "apres": "WerbGouvernance · politique thématique · Politique relative aux prestataires et à la télémaintenance",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:49.100Z",
+   "par": "Exemple",
+   "action": "Reprise",
+   "objet": "Document",
+   "element": "DOC-2-0003",
+   "champ": "",
+   "avant": "",
+   "apres": "WerbGouvernance · politique thématique · Politique des supports amovibles et des transferts de fichiers",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:49.100Z",
+   "par": "Exemple",
+   "action": "Reprise",
+   "objet": "Document",
+   "element": "DOC-4-0001",
+   "champ": "",
+   "avant": "",
+   "apres": "WerbGouvernance · politique thématique · Politique de configuration des équipements réseau",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:49.100Z",
+   "par": "Exemple",
+   "action": "Reprise",
+   "objet": "Document",
+   "element": "DOC-3-0001",
+   "champ": "",
+   "avant": "",
+   "apres": "WerbGouvernance · procédure · Revue de direction du SMSI",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:49.100Z",
+   "par": "Exemple",
+   "action": "Reprise",
+   "objet": "Document",
+   "element": "DOC-3-0002",
+   "champ": "",
+   "avant": "",
+   "apres": "WerbGouvernance · procédure · Gestion des comptes à privilège",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:49.100Z",
+   "par": "Exemple",
+   "action": "Reprise",
+   "objet": "Document",
+   "element": "DOC-3-0003",
+   "champ": "",
+   "avant": "",
+   "apres": "WerbGouvernance · procédure · Sauvegarde et restauration des systèmes OT",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:49.101Z",
+   "par": "Exemple",
+   "action": "Reprise",
+   "objet": "Document",
+   "element": "DOC-3-0004",
+   "champ": "",
+   "avant": "",
+   "apres": "WerbGouvernance · procédure · Intervention d'un prestataire sur le SI industriel",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:49.101Z",
+   "par": "Exemple",
+   "action": "Reprise",
+   "objet": "Document",
+   "element": "DOC-3-0005",
+   "champ": "",
+   "avant": "",
+   "apres": "WerbGouvernance · procédure · Cycle de vie des équipements (PLM)",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:49.101Z",
+   "par": "Exemple",
+   "action": "Reprise",
+   "objet": "Document",
+   "element": "DOC-4-0002",
+   "champ": "",
+   "avant": "",
+   "apres": "WerbExploitation · mode opératoire (LYON) · Restaurer un serveur depuis Veeam",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:49.101Z",
+   "par": "Exemple",
+   "action": "Reprise",
+   "objet": "Document",
+   "element": "DOC-4-0003",
+   "champ": "",
+   "avant": "",
+   "apres": "WerbExploitation · mode opératoire (LYON) · Copie hors ligne mensuelle",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:49.101Z",
+   "par": "Exemple",
+   "action": "Reprise",
+   "objet": "Document",
+   "element": "DOC-4-0004",
+   "champ": "",
+   "avant": "",
+   "apres": "WerbExploitation · mode opératoire (LYON) · Mise à jour du firmware de l'automate AUTO-1500",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:49.606Z",
+   "par": "Exemple",
+   "action": "Création",
+   "objet": "Document",
+   "element": "DOC-1-0001",
+   "champ": "",
+   "avant": "",
+   "apres": "1. Politique · PSSI · groupe",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:49.856Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-1-0001",
+   "champ": "Nom",
+   "avant": "",
+   "apres": "PSSI-GDI",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:50.009Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-1-0001",
+   "champ": "Libellé",
+   "avant": "",
+   "apres": "Politique de sécurité des systèmes d'information du groupe",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:50.173Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-1-0001",
+   "champ": "Rangé dans",
+   "avant": "",
+   "apres": "Politique du groupe",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:50.328Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-1-0001",
+   "champ": "Emplacement",
+   "avant": "espace",
+   "apres": "web",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:50.494Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-1-0001",
+   "champ": "Lien",
+   "avant": "",
+   "apres": "https://intranet.gdi.example/smsi/PSSI_GDI_v2.0.pdf",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:50.660Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-1-0001",
+   "champ": "Version",
+   "avant": "1.0",
+   "apres": "2.0",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:50.802Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-1-0001",
+   "champ": "Date du document",
+   "avant": "",
+   "apres": "2026-09-15",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:50.963Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-1-0001",
+   "champ": "Propriétaire",
+   "avant": "",
+   "apres": "RSSI groupe",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:51.125Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-1-0001",
+   "champ": "Approbateur",
+   "avant": "",
+   "apres": "Direction générale (exemple)",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:51.318Z",
+   "par": "Exemple",
+   "action": "Approbation",
+   "objet": "Document",
+   "element": "DOC-1-0001",
+   "champ": "Statut",
+   "avant": "Brouillon",
+   "apres": "Validé (version 2.0)",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:51.817Z",
+   "par": "Exemple",
+   "action": "Création",
+   "objet": "Document",
+   "element": "DOC-1-0002",
+   "champ": "",
+   "avant": "",
+   "apres": "1. Politique · Annexe locale · LYON",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:52.059Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-1-0002",
+   "champ": "Nom",
+   "avant": "",
+   "apres": "PSSI-LYON-ANX",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:52.209Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-1-0002",
+   "champ": "Libellé",
+   "avant": "",
+   "apres": "Annexe locale de la PSSI : site de Lyon (zones de production)",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:52.360Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-1-0002",
+   "champ": "Rangé dans",
+   "avant": "",
+   "apres": "Annexes locales",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:52.517Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-1-0002",
+   "champ": "Emplacement",
+   "avant": "espace",
+   "apres": "papier",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:52.676Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-1-0002",
+   "champ": "Lien",
+   "avant": "",
+   "apres": "Classeur SMSI, bureau du correspondant sécurité de Lyon",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:52.833Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-1-0002",
+   "champ": "Version",
+   "avant": "1.0",
+   "apres": "0.9",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:52.982Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-1-0002",
+   "champ": "Propriétaire",
+   "avant": "",
+   "apres": "Correspondant sécurité LYON",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:53.133Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-1-0002",
+   "champ": "Document parent",
+   "avant": "",
+   "apres": "DOC-1-0001",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:53.285Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-1-0002",
+   "champ": "Statut",
+   "avant": "Brouillon",
+   "apres": "En revue",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:53.838Z",
+   "par": "Exemple",
+   "action": "Création",
+   "objet": "Document",
+   "element": "DOC-2-0004",
+   "champ": "",
+   "avant": "",
+   "apres": "2. Politiques thématiques · Dérogation · NANTES",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:54.075Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-2-0004",
+   "champ": "Nom",
+   "avant": "",
+   "apres": "DER-NAN-001",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:54.223Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-2-0004",
+   "champ": "Libellé",
+   "avant": "",
+   "apres": "Dérogation : clé USB de maintenance du constructeur sur la ligne d'emballage",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:54.371Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-2-0004",
+   "champ": "Rangé dans",
+   "avant": "",
+   "apres": "Dérogations",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:54.514Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-2-0004",
+   "champ": "Emplacement",
+   "avant": "espace",
+   "apres": "papier",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:54.659Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-2-0004",
+   "champ": "Lien",
+   "avant": "",
+   "apres": "Registre des dérogations, site de Nantes",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:54.816Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-2-0004",
+   "champ": "Propriétaire",
+   "avant": "",
+   "apres": "Responsable de production NANTES",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:54.975Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-2-0004",
+   "champ": "Approbateur",
+   "avant": "",
+   "apres": "RSSI groupe (exemple)",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:55.134Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-2-0004",
+   "champ": "Règle dérogée",
+   "avant": "",
+   "apres": "POL-SUP-02",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:55.285Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-2-0004",
+   "champ": "Justification",
+   "avant": "",
+   "apres": "Le constructeur n'accepte la mise à jour que par clé USB : clé dédiée, analysée sur la station blanche avant chaque usage, gardée sous clé.",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:55.470Z",
+   "par": "Exemple",
+   "action": "Approbation",
+   "objet": "Document",
+   "element": "DOC-2-0004",
+   "champ": "Statut",
+   "avant": "Brouillon",
+   "apres": "Validé (version 1.0)",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:56.117Z",
+   "par": "Exemple",
+   "action": "Création",
+   "objet": "Document",
+   "element": "DOC-3-0006",
+   "champ": "",
+   "avant": "",
+   "apres": "3. Procédures · Arrivées et départs · LYON",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:56.357Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-3-0006",
+   "champ": "Nom",
+   "avant": "",
+   "apres": "PRO-LYON-ARR",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:56.516Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-3-0006",
+   "champ": "Libellé",
+   "avant": "",
+   "apres": "Arrivées et départs : badges et comptes des intérimaires de Lyon",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:56.671Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-3-0006",
+   "champ": "Rangé dans",
+   "avant": "",
+   "apres": "Ressources humaines",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:56.817Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-3-0006",
+   "champ": "Emplacement",
+   "avant": "espace",
+   "apres": "web",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:56.964Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-3-0006",
+   "champ": "Lien",
+   "avant": "",
+   "apres": "https://intranet.gdi.example/lyon/procedures/arrivees_departs.pdf",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:57.120Z",
+   "par": "Exemple",
+   "action": "Modification",
+   "objet": "Document",
+   "element": "DOC-3-0006",
+   "champ": "Propriétaire",
+   "avant": "",
+   "apres": "Correspondant sécurité LYON",
+   "version": "1"
+  },
+  {
+   "date": "2026-12-22T18:45:57Z",
+   "par": "Exemple",
+   "action": "Enregistrement",
+   "objet": "Base",
+   "element": "",
+   "champ": "Version",
+   "avant": "",
+   "apres": "v1 – Base de démonstration",
+   "version": "1",
+   "commentaire": "Base de démonstration"
+  }
+ ],
+ "data": {
+  "parametres": {
+   "types": {
+    "1": [
+     "PSSI",
+     "Politique de gouvernance",
+     "Charte d'utilisation",
+     "Annexe locale"
+    ],
+    "2": [
+     "Politique d'accès",
+     "Politique de classification",
+     "Politique de sauvegarde",
+     "Politique de cryptographie",
+     "Politique fournisseurs",
+     "Politique des supports amovibles",
+     "Autre politique thématique",
+     "Norme",
+     "Dérogation"
+    ],
+    "3": [
+     "Gestion des incidents",
+     "Arrivées et départs",
+     "Gestion des accès",
+     "Gestion des vulnérabilités",
+     "Accès physique",
+     "Gestion des changements",
+     "Sauvegarde et restauration",
+     "Intervention des prestataires",
+     "Gouvernance du SMSI",
+     "Autre procédure"
+    ],
+    "4": [
+     "Standard de durcissement",
+     "Architecture de référence",
+     "Configuration",
+     "Mode opératoire"
+    ]
+   },
+   "revue": {
+    "1": 12,
+    "2": 12,
+    "3": 12,
+    "4": 24
+   },
+   "publicationAuto": true
+  },
+  "compteurs": {
+   "1": 2,
+   "2": 4,
+   "3": 6,
+   "4": 4
+  },
+  "sites": [
+   {
+    "code": "LYON",
+    "nom": "Usine de Lyon (fictive)"
+   },
+   {
+    "code": "NANTES",
+    "nom": "Usine de Nantes (fictive)"
+   }
+  ],
+  "documents": [
+   {
+    "id": "DOC-2-0001",
+    "niveau": 2,
+    "type": "Politique de sauvegarde",
+    "nom": "POL-SAU",
+    "libelle": "Politique de sauvegarde et de reprise",
+    "porteur": "groupe",
+    "sites": [
+     "*"
+    ],
+    "rangeDans": "Politiques du groupe",
+    "emplacement": "espace",
+    "lien": "",
+    "version": "1.0",
+    "dateDoc": "",
+    "statut": "valide",
+    "proprietaire": "RSSI groupe",
+    "approbateur": "",
+    "approuveLe": "2026-10-15",
+    "empreinte": null,
+    "prochaineRevue": "2027-10-15",
+    "parent": "",
+    "derogation": {
+     "regle": "",
+     "justification": ""
+    },
+    "commentaire": "",
+    "publie": false,
+    "historique": [
+     {
+      "le": "2026-12-22T18:45:49.100Z",
+      "par": "Exemple",
+      "version": "1.0",
+      "evenement": "Reprise",
+      "commentaire": "repris de WerbGouvernance · politique thématique (werbgouvernance:politiques:POL-001)"
+     }
+    ],
+    "creeLe": "2026-12-22T18:45:49.100Z",
+    "creePar": "Exemple",
+    "modifieLe": "2026-12-22T18:45:49.100Z",
+    "origine": {
+     "source": "WerbGouvernance · politique thématique",
+     "cle": "werbgouvernance:politiques:POL-001"
+    }
+   },
+   {
+    "id": "DOC-2-0002",
+    "niveau": 2,
+    "type": "Politique fournisseurs",
+    "nom": "POL-FOU",
+    "libelle": "Politique relative aux prestataires et à la télémaintenance",
+    "porteur": "groupe",
+    "sites": [
+     "*"
+    ],
+    "rangeDans": "Politiques du groupe",
+    "emplacement": "espace",
+    "lien": "",
+    "version": "1.0",
+    "dateDoc": "",
+    "statut": "valide",
+    "proprietaire": "RSSI groupe",
+    "approbateur": "",
+    "approuveLe": "2026-10-15",
+    "empreinte": null,
+    "prochaineRevue": "2027-10-15",
+    "parent": "",
+    "derogation": {
+     "regle": "",
+     "justification": ""
+    },
+    "commentaire": "",
+    "publie": false,
+    "historique": [
+     {
+      "le": "2026-12-22T18:45:49.100Z",
+      "par": "Exemple",
+      "version": "1.0",
+      "evenement": "Reprise",
+      "commentaire": "repris de WerbGouvernance · politique thématique (werbgouvernance:politiques:POL-002)"
+     }
+    ],
+    "creeLe": "2026-12-22T18:45:49.100Z",
+    "creePar": "Exemple",
+    "modifieLe": "2026-12-22T18:45:49.100Z",
+    "origine": {
+     "source": "WerbGouvernance · politique thématique",
+     "cle": "werbgouvernance:politiques:POL-002"
+    }
+   },
+   {
+    "id": "DOC-2-0003",
+    "niveau": 2,
+    "type": "Politique des supports amovibles",
+    "nom": "POL-SUP",
+    "libelle": "Politique des supports amovibles et des transferts de fichiers",
+    "porteur": "groupe",
+    "sites": [
+     "*"
+    ],
+    "rangeDans": "Politiques du groupe",
+    "emplacement": "espace",
+    "lien": "",
+    "version": "1.0",
+    "dateDoc": "",
+    "statut": "valide",
+    "proprietaire": "RSSI groupe",
+    "approbateur": "",
+    "approuveLe": "2026-12-12",
+    "empreinte": null,
+    "prochaineRevue": "2027-12-12",
+    "parent": "",
+    "derogation": {
+     "regle": "",
+     "justification": ""
+    },
+    "commentaire": "",
+    "publie": false,
+    "historique": [
+     {
+      "le": "2026-12-22T18:45:49.100Z",
+      "par": "Exemple",
+      "version": "1.0",
+      "evenement": "Reprise",
+      "commentaire": "repris de WerbGouvernance · politique thématique (werbgouvernance:politiques:POL-003)"
+     }
+    ],
+    "creeLe": "2026-12-22T18:45:49.100Z",
+    "creePar": "Exemple",
+    "modifieLe": "2026-12-22T18:45:49.100Z",
+    "origine": {
+     "source": "WerbGouvernance · politique thématique",
+     "cle": "werbgouvernance:politiques:POL-003"
+    }
+   },
+   {
+    "id": "DOC-4-0001",
+    "niveau": 4,
+    "type": "Standard de durcissement",
+    "nom": "POL-CFG",
+    "libelle": "Politique de configuration des équipements réseau",
+    "porteur": "groupe",
+    "sites": [
+     "*"
+    ],
+    "rangeDans": "Politiques du groupe",
+    "emplacement": "espace",
+    "lien": "",
+    "version": "1.0",
+    "dateDoc": "",
+    "statut": "valide",
+    "proprietaire": "RSSI groupe",
+    "approbateur": "",
+    "approuveLe": "2026-12-14",
+    "empreinte": null,
+    "prochaineRevue": "2028-12-14",
+    "parent": "",
+    "derogation": {
+     "regle": "",
+     "justification": ""
+    },
+    "commentaire": "",
+    "publie": false,
+    "historique": [
+     {
+      "le": "2026-12-22T18:45:49.100Z",
+      "par": "Exemple",
+      "version": "1.0",
+      "evenement": "Reprise",
+      "commentaire": "repris de WerbGouvernance · politique thématique (werbgouvernance:politiques:POL-004)"
+     }
+    ],
+    "creeLe": "2026-12-22T18:45:49.100Z",
+    "creePar": "Exemple",
+    "modifieLe": "2026-12-22T18:45:49.100Z",
+    "origine": {
+     "source": "WerbGouvernance · politique thématique",
+     "cle": "werbgouvernance:politiques:POL-004"
+    }
+   },
+   {
+    "id": "DOC-3-0001",
+    "niveau": 3,
+    "type": "Gouvernance du SMSI",
+    "nom": "PRO-GOV-001",
+    "libelle": "Revue de direction du SMSI",
+    "porteur": "groupe",
+    "sites": [
+     "*"
+    ],
+    "rangeDans": "Gouvernance",
+    "emplacement": "espace",
+    "lien": "",
+    "version": "1.1",
+    "dateDoc": "",
+    "statut": "valide",
+    "proprietaire": "RSSI groupe",
+    "approbateur": "",
+    "approuveLe": "2026-01-20",
+    "empreinte": null,
+    "prochaineRevue": "2027-01-20",
+    "parent": "",
+    "derogation": {
+     "regle": "",
+     "justification": ""
+    },
+    "commentaire": "",
+    "publie": false,
+    "historique": [
+     {
+      "le": "2026-12-22T18:45:49.100Z",
+      "par": "Exemple",
+      "version": "1.1",
+      "evenement": "Reprise",
+      "commentaire": "repris de WerbGouvernance · procédure (werbgouvernance:procedures:PRO-GOV-001)"
+     }
+    ],
+    "creeLe": "2026-12-22T18:45:49.100Z",
+    "creePar": "Exemple",
+    "modifieLe": "2026-12-22T18:45:49.100Z",
+    "origine": {
+     "source": "WerbGouvernance · procédure",
+     "cle": "werbgouvernance:procedures:PRO-GOV-001"
+    }
+   },
+   {
+    "id": "DOC-3-0002",
+    "niveau": 3,
+    "type": "Gestion des accès",
+    "nom": "PRO-IAM-001",
+    "libelle": "Gestion des comptes à privilège",
+    "porteur": "groupe",
+    "sites": [
+     "*"
+    ],
+    "rangeDans": "Identification",
+    "emplacement": "espace",
+    "lien": "",
+    "version": "1.0",
+    "dateDoc": "",
+    "statut": "valide",
+    "proprietaire": "RSSI groupe",
+    "approbateur": "",
+    "approuveLe": "2026-03-02",
+    "empreinte": null,
+    "prochaineRevue": "2027-03-02",
+    "parent": "",
+    "derogation": {
+     "regle": "",
+     "justification": ""
+    },
+    "commentaire": "",
+    "publie": false,
+    "historique": [
+     {
+      "le": "2026-12-22T18:45:49.100Z",
+      "par": "Exemple",
+      "version": "1.0",
+      "evenement": "Reprise",
+      "commentaire": "repris de WerbGouvernance · procédure (werbgouvernance:procedures:PRO-IAM-001)"
+     }
+    ],
+    "creeLe": "2026-12-22T18:45:49.100Z",
+    "creePar": "Exemple",
+    "modifieLe": "2026-12-22T18:45:49.100Z",
+    "origine": {
+     "source": "WerbGouvernance · procédure",
+     "cle": "werbgouvernance:procedures:PRO-IAM-001"
+    }
+   },
+   {
+    "id": "DOC-3-0003",
+    "niveau": 3,
+    "type": "Sauvegarde et restauration",
+    "nom": "PRO-BCK-001",
+    "libelle": "Sauvegarde et restauration des systèmes OT",
+    "porteur": "groupe",
+    "sites": [
+     "*"
+    ],
+    "rangeDans": "Rétablissement",
+    "emplacement": "espace",
+    "lien": "",
+    "version": "0.9",
+    "dateDoc": "",
+    "statut": "revue",
+    "proprietaire": "Responsable d'exploitation OT",
+    "approbateur": "",
+    "approuveLe": "",
+    "empreinte": null,
+    "prochaineRevue": "2026-12-15",
+    "parent": "",
+    "derogation": {
+     "regle": "",
+     "justification": ""
+    },
+    "commentaire": "",
+    "publie": false,
+    "historique": [
+     {
+      "le": "2026-12-22T18:45:49.100Z",
+      "par": "Exemple",
+      "version": "0.9",
+      "evenement": "Reprise",
+      "commentaire": "repris de WerbGouvernance · procédure (werbgouvernance:procedures:PRO-BCK-001)"
+     }
+    ],
+    "creeLe": "2026-12-22T18:45:49.100Z",
+    "creePar": "Exemple",
+    "modifieLe": "2026-12-22T18:45:49.100Z",
+    "origine": {
+     "source": "WerbGouvernance · procédure",
+     "cle": "werbgouvernance:procedures:PRO-BCK-001"
+    }
+   },
+   {
+    "id": "DOC-3-0004",
+    "niveau": 3,
+    "type": "Intervention des prestataires",
+    "nom": "PRO-PRE-001",
+    "libelle": "Intervention d'un prestataire sur le SI industriel",
+    "porteur": "groupe",
+    "sites": [
+     "*"
+    ],
+    "rangeDans": "Fournisseurs",
+    "emplacement": "espace",
+    "lien": "",
+    "version": "0.3",
+    "dateDoc": "",
+    "statut": "brouillon",
+    "proprietaire": "Acheteur référent prestataires",
+    "approbateur": "",
+    "approuveLe": "",
+    "empreinte": null,
+    "prochaineRevue": "2026-11-30",
+    "parent": "",
+    "derogation": {
+     "regle": "",
+     "justification": ""
+    },
+    "commentaire": "",
+    "publie": false,
+    "historique": [
+     {
+      "le": "2026-12-22T18:45:49.101Z",
+      "par": "Exemple",
+      "version": "0.3",
+      "evenement": "Reprise",
+      "commentaire": "repris de WerbGouvernance · procédure (werbgouvernance:procedures:PRO-PRE-001)"
+     }
+    ],
+    "creeLe": "2026-12-22T18:45:49.101Z",
+    "creePar": "Exemple",
+    "modifieLe": "2026-12-22T18:45:49.101Z",
+    "origine": {
+     "source": "WerbGouvernance · procédure",
+     "cle": "werbgouvernance:procedures:PRO-PRE-001"
+    }
+   },
+   {
+    "id": "DOC-3-0005",
+    "niveau": 3,
+    "type": "Gestion des changements",
+    "nom": "PRO-PLM-001",
+    "libelle": "Cycle de vie des équipements (PLM)",
+    "porteur": "groupe",
+    "sites": [
+     "*"
+    ],
+    "rangeDans": "PLM – Cycle de vie",
+    "emplacement": "espace",
+    "lien": "",
+    "version": "1.0",
+    "dateDoc": "",
+    "statut": "brouillon",
+    "proprietaire": "",
+    "approbateur": "",
+    "approuveLe": "",
+    "empreinte": null,
+    "prochaineRevue": "",
+    "parent": "",
+    "derogation": {
+     "regle": "",
+     "justification": ""
+    },
+    "commentaire": "",
+    "publie": false,
+    "historique": [
+     {
+      "le": "2026-12-22T18:45:49.101Z",
+      "par": "Exemple",
+      "version": "1.0",
+      "evenement": "Reprise",
+      "commentaire": "repris de WerbGouvernance · procédure (werbgouvernance:procedures:PRO-PLM-001)"
+     }
+    ],
+    "creeLe": "2026-12-22T18:45:49.101Z",
+    "creePar": "Exemple",
+    "modifieLe": "2026-12-22T18:45:49.101Z",
+    "origine": {
+     "source": "WerbGouvernance · procédure",
+     "cle": "werbgouvernance:procedures:PRO-PLM-001"
+    }
+   },
+   {
+    "id": "DOC-4-0002",
+    "niveau": 4,
+    "type": "Mode opératoire",
+    "nom": "mo-lyon-1",
+    "libelle": "Restaurer un serveur depuis Veeam",
+    "porteur": "LYON",
+    "sites": [
+     "LYON"
+    ],
+    "rangeDans": "Sauvegarde",
+    "emplacement": "papier",
+    "lien": "SharePoint",
+    "version": "1.0",
+    "dateDoc": "2026-09-30",
+    "statut": "revue",
+    "proprietaire": "",
+    "approbateur": "",
+    "approuveLe": "",
+    "empreinte": null,
+    "prochaineRevue": "",
+    "parent": "",
+    "derogation": {
+     "regle": "",
+     "justification": ""
+    },
+    "commentaire": "",
+    "publie": false,
+    "historique": [
+     {
+      "le": "2026-12-22T18:45:49.101Z",
+      "par": "Exemple",
+      "version": "1.0",
+      "evenement": "Reprise",
+      "commentaire": "repris de WerbExploitation · mode opératoire (LYON) (werbexploitation:documents:LYON:mo-lyon-1)"
+     }
+    ],
+    "creeLe": "2026-12-22T18:45:49.101Z",
+    "creePar": "Exemple",
+    "modifieLe": "2026-12-22T18:45:49.101Z",
+    "origine": {
+     "source": "WerbExploitation · mode opératoire (LYON)",
+     "cle": "werbexploitation:documents:LYON:mo-lyon-1"
+    }
+   },
+   {
+    "id": "DOC-4-0003",
+    "niveau": 4,
+    "type": "Mode opératoire",
+    "nom": "mo-lyon-2",
+    "libelle": "Copie hors ligne mensuelle",
+    "porteur": "LYON",
+    "sites": [
+     "LYON"
+    ],
+    "rangeDans": "Sauvegarde",
+    "emplacement": "papier",
+    "lien": "Espace SMSI",
+    "version": "1.0",
+    "dateDoc": "2026-06-01",
+    "statut": "revue",
+    "proprietaire": "",
+    "approbateur": "",
+    "approuveLe": "",
+    "empreinte": null,
+    "prochaineRevue": "",
+    "parent": "",
+    "derogation": {
+     "regle": "",
+     "justification": ""
+    },
+    "commentaire": "",
+    "publie": false,
+    "historique": [
+     {
+      "le": "2026-12-22T18:45:49.101Z",
+      "par": "Exemple",
+      "version": "1.0",
+      "evenement": "Reprise",
+      "commentaire": "repris de WerbExploitation · mode opératoire (LYON) (werbexploitation:documents:LYON:mo-lyon-2)"
+     }
+    ],
+    "creeLe": "2026-12-22T18:45:49.101Z",
+    "creePar": "Exemple",
+    "modifieLe": "2026-12-22T18:45:49.101Z",
+    "origine": {
+     "source": "WerbExploitation · mode opératoire (LYON)",
+     "cle": "werbexploitation:documents:LYON:mo-lyon-2"
+    }
+   },
+   {
+    "id": "DOC-4-0004",
+    "niveau": 4,
+    "type": "Mode opératoire",
+    "nom": "mo-lyon-3",
+    "libelle": "Mise à jour du firmware de l'automate AUTO-1500",
+    "porteur": "LYON",
+    "sites": [
+     "LYON"
+    ],
+    "rangeDans": "Mises à jour",
+    "emplacement": "papier",
+    "lien": "SharePoint",
+    "version": "1.0",
+    "dateDoc": "2026-11-05",
+    "statut": "revue",
+    "proprietaire": "",
+    "approbateur": "",
+    "approuveLe": "",
+    "empreinte": null,
+    "prochaineRevue": "",
+    "parent": "",
+    "derogation": {
+     "regle": "",
+     "justification": ""
+    },
+    "commentaire": "",
+    "publie": false,
+    "historique": [
+     {
+      "le": "2026-12-22T18:45:49.101Z",
+      "par": "Exemple",
+      "version": "1.0",
+      "evenement": "Reprise",
+      "commentaire": "repris de WerbExploitation · mode opératoire (LYON) (werbexploitation:documents:LYON:mo-lyon-3)"
+     }
+    ],
+    "creeLe": "2026-12-22T18:45:49.101Z",
+    "creePar": "Exemple",
+    "modifieLe": "2026-12-22T18:45:49.101Z",
+    "origine": {
+     "source": "WerbExploitation · mode opératoire (LYON)",
+     "cle": "werbexploitation:documents:LYON:mo-lyon-3"
+    }
+   },
+   {
+    "id": "DOC-1-0001",
+    "niveau": 1,
+    "type": "PSSI",
+    "nom": "PSSI-GDI",
+    "libelle": "Politique de sécurité des systèmes d'information du groupe",
+    "porteur": "groupe",
+    "sites": [
+     "*"
+    ],
+    "rangeDans": "Politique du groupe",
+    "emplacement": "web",
+    "lien": "https://intranet.gdi.example/smsi/PSSI_GDI_v2.0.pdf",
+    "version": "2.0",
+    "dateDoc": "2026-09-15",
+    "statut": "valide",
+    "proprietaire": "RSSI groupe",
+    "approbateur": "Direction générale (exemple)",
+    "approuveLe": "2026-12-22",
+    "empreinte": null,
+    "prochaineRevue": "2027-12-22",
+    "parent": "",
+    "derogation": {
+     "regle": "",
+     "justification": ""
+    },
+    "commentaire": "",
+    "publie": false,
+    "historique": [
+     {
+      "le": "2026-12-22T18:45:49.606Z",
+      "par": "Exemple",
+      "version": "1.0",
+      "evenement": "Création",
+      "commentaire": ""
+     },
+     {
+      "le": "2026-12-22T18:45:50.328Z",
+      "par": "Exemple",
+      "version": "1.0",
+      "evenement": "Emplacement",
+      "commentaire": "espace → web"
+     },
+     {
+      "le": "2026-12-22T18:45:50.494Z",
+      "par": "Exemple",
+      "version": "1.0",
+      "evenement": "Fichier lié",
+      "commentaire": "— → https://intranet.gdi.example/smsi/PSSI_GDI_v2.0.pdf"
+     },
+     {
+      "le": "2026-12-22T18:45:50.660Z",
+      "par": "Exemple",
+      "version": "2.0",
+      "evenement": "Version modifiée",
+      "commentaire": "1.0 → 2.0"
+     },
+     {
+      "le": "2026-12-22T18:45:51.318Z",
+      "par": "Exemple",
+      "version": "2.0",
+      "evenement": "Approbation",
+      "commentaire": "approuvé par Direction générale (exemple)"
+     }
+    ],
+    "creeLe": "2026-12-22T18:45:49.606Z",
+    "creePar": "Exemple",
+    "modifieLe": "2026-12-22T18:45:51.318Z",
+    "origine": null
+   },
+   {
+    "id": "DOC-1-0002",
+    "niveau": 1,
+    "type": "Annexe locale",
+    "nom": "PSSI-LYON-ANX",
+    "libelle": "Annexe locale de la PSSI : site de Lyon (zones de production)",
+    "porteur": "LYON",
+    "sites": [
+     "LYON"
+    ],
+    "rangeDans": "Annexes locales",
+    "emplacement": "papier",
+    "lien": "Classeur SMSI, bureau du correspondant sécurité de Lyon",
+    "version": "0.9",
+    "dateDoc": "",
+    "statut": "revue",
+    "proprietaire": "Correspondant sécurité LYON",
+    "approbateur": "",
+    "approuveLe": "",
+    "empreinte": null,
+    "prochaineRevue": "",
+    "parent": "DOC-1-0001",
+    "derogation": {
+     "regle": "",
+     "justification": ""
+    },
+    "commentaire": "",
+    "publie": false,
+    "historique": [
+     {
+      "le": "2026-12-22T18:45:51.817Z",
+      "par": "Exemple",
+      "version": "1.0",
+      "evenement": "Création",
+      "commentaire": ""
+     },
+     {
+      "le": "2026-12-22T18:45:52.517Z",
+      "par": "Exemple",
+      "version": "1.0",
+      "evenement": "Emplacement",
+      "commentaire": "espace → papier"
+     },
+     {
+      "le": "2026-12-22T18:45:52.676Z",
+      "par": "Exemple",
+      "version": "1.0",
+      "evenement": "Fichier lié",
+      "commentaire": "— → Classeur SMSI, bureau du correspondant sécurité de Lyon"
+     },
+     {
+      "le": "2026-12-22T18:45:52.833Z",
+      "par": "Exemple",
+      "version": "0.9",
+      "evenement": "Version modifiée",
+      "commentaire": "1.0 → 0.9"
+     },
+     {
+      "le": "2026-12-22T18:45:53.285Z",
+      "par": "Exemple",
+      "version": "0.9",
+      "evenement": "Statut : En revue",
+      "commentaire": "auparavant : Brouillon"
+     }
+    ],
+    "creeLe": "2026-12-22T18:45:51.817Z",
+    "creePar": "Exemple",
+    "modifieLe": "2026-12-22T18:45:53.285Z",
+    "origine": null
+   },
+   {
+    "id": "DOC-2-0004",
+    "niveau": 2,
+    "type": "Dérogation",
+    "nom": "DER-NAN-001",
+    "libelle": "Dérogation : clé USB de maintenance du constructeur sur la ligne d'emballage",
+    "porteur": "NANTES",
+    "sites": [
+     "NANTES"
+    ],
+    "rangeDans": "Dérogations",
+    "emplacement": "papier",
+    "lien": "Registre des dérogations, site de Nantes",
+    "version": "1.0",
+    "dateDoc": "",
+    "statut": "valide",
+    "proprietaire": "Responsable de production NANTES",
+    "approbateur": "RSSI groupe (exemple)",
+    "approuveLe": "2026-12-22",
+    "empreinte": null,
+    "prochaineRevue": "2027-12-22",
+    "parent": "",
+    "derogation": {
+     "regle": "POL-SUP-02",
+     "justification": "Le constructeur n'accepte la mise à jour que par clé USB : clé dédiée, analysée sur la station blanche avant chaque usage, gardée sous clé."
+    },
+    "commentaire": "",
+    "publie": false,
+    "historique": [
+     {
+      "le": "2026-12-22T18:45:53.838Z",
+      "par": "Exemple",
+      "version": "1.0",
+      "evenement": "Création",
+      "commentaire": ""
+     },
+     {
+      "le": "2026-12-22T18:45:54.514Z",
+      "par": "Exemple",
+      "version": "1.0",
+      "evenement": "Emplacement",
+      "commentaire": "espace → papier"
+     },
+     {
+      "le": "2026-12-22T18:45:54.659Z",
+      "par": "Exemple",
+      "version": "1.0",
+      "evenement": "Fichier lié",
+      "commentaire": "— → Registre des dérogations, site de Nantes"
+     },
+     {
+      "le": "2026-12-22T18:45:55.470Z",
+      "par": "Exemple",
+      "version": "1.0",
+      "evenement": "Approbation",
+      "commentaire": "approuvé par RSSI groupe (exemple)"
+     }
+    ],
+    "creeLe": "2026-12-22T18:45:53.838Z",
+    "creePar": "Exemple",
+    "modifieLe": "2026-12-22T18:45:55.470Z",
+    "origine": null
+   },
+   {
+    "id": "DOC-3-0006",
+    "niveau": 3,
+    "type": "Arrivées et départs",
+    "nom": "PRO-LYON-ARR",
+    "libelle": "Arrivées et départs : badges et comptes des intérimaires de Lyon",
+    "porteur": "LYON",
+    "sites": [
+     "LYON"
+    ],
+    "rangeDans": "Ressources humaines",
+    "emplacement": "web",
+    "lien": "https://intranet.gdi.example/lyon/procedures/arrivees_departs.pdf",
+    "version": "1.0",
+    "dateDoc": "",
+    "statut": "brouillon",
+    "proprietaire": "Correspondant sécurité LYON",
+    "approbateur": "",
+    "approuveLe": "",
+    "empreinte": null,
+    "prochaineRevue": "",
+    "parent": "",
+    "derogation": {
+     "regle": "",
+     "justification": ""
+    },
+    "commentaire": "",
+    "publie": false,
+    "historique": [
+     {
+      "le": "2026-12-22T18:45:56.117Z",
+      "par": "Exemple",
+      "version": "1.0",
+      "evenement": "Création",
+      "commentaire": ""
+     },
+     {
+      "le": "2026-12-22T18:45:56.817Z",
+      "par": "Exemple",
+      "version": "1.0",
+      "evenement": "Emplacement",
+      "commentaire": "espace → web"
+     },
+     {
+      "le": "2026-12-22T18:45:56.964Z",
+      "par": "Exemple",
+      "version": "1.0",
+      "evenement": "Fichier lié",
+      "commentaire": "— → https://intranet.gdi.example/lyon/procedures/arrivees_departs.pdf"
+     }
+    ],
+    "creeLe": "2026-12-22T18:45:56.117Z",
+    "creePar": "Exemple",
+    "modifieLe": "2026-12-22T18:45:57.120Z",
+    "origine": null
+   }
+  ],
+  "correspondances": [
+   {
+    "cle": "werbgouvernance:politiques:POL-001",
+    "source": "WerbGouvernance · politique thématique",
+    "id": "DOC-2-0001",
+    "mode": "cree",
+    "le": "2026-12-22T18:45:49.100Z",
+    "par": "Exemple"
+   },
+   {
+    "cle": "werbgouvernance:politiques:POL-002",
+    "source": "WerbGouvernance · politique thématique",
+    "id": "DOC-2-0002",
+    "mode": "cree",
+    "le": "2026-12-22T18:45:49.100Z",
+    "par": "Exemple"
+   },
+   {
+    "cle": "werbgouvernance:politiques:POL-003",
+    "source": "WerbGouvernance · politique thématique",
+    "id": "DOC-2-0003",
+    "mode": "cree",
+    "le": "2026-12-22T18:45:49.100Z",
+    "par": "Exemple"
+   },
+   {
+    "cle": "werbgouvernance:politiques:POL-004",
+    "source": "WerbGouvernance · politique thématique",
+    "id": "DOC-4-0001",
+    "mode": "cree",
+    "le": "2026-12-22T18:45:49.100Z",
+    "par": "Exemple"
+   },
+   {
+    "cle": "werbgouvernance:procedures:PRO-GOV-001",
+    "source": "WerbGouvernance · procédure",
+    "id": "DOC-3-0001",
+    "mode": "cree",
+    "le": "2026-12-22T18:45:49.100Z",
+    "par": "Exemple"
+   },
+   {
+    "cle": "werbgouvernance:procedures:PRO-IAM-001",
+    "source": "WerbGouvernance · procédure",
+    "id": "DOC-3-0002",
+    "mode": "cree",
+    "le": "2026-12-22T18:45:49.100Z",
+    "par": "Exemple"
+   },
+   {
+    "cle": "werbgouvernance:procedures:PRO-BCK-001",
+    "source": "WerbGouvernance · procédure",
+    "id": "DOC-3-0003",
+    "mode": "cree",
+    "le": "2026-12-22T18:45:49.101Z",
+    "par": "Exemple"
+   },
+   {
+    "cle": "werbgouvernance:procedures:PRO-PRE-001",
+    "source": "WerbGouvernance · procédure",
+    "id": "DOC-3-0004",
+    "mode": "cree",
+    "le": "2026-12-22T18:45:49.101Z",
+    "par": "Exemple"
+   },
+   {
+    "cle": "werbgouvernance:procedures:PRO-PLM-001",
+    "source": "WerbGouvernance · procédure",
+    "id": "DOC-3-0005",
+    "mode": "cree",
+    "le": "2026-12-22T18:45:49.101Z",
+    "par": "Exemple"
+   },
+   {
+    "cle": "werbexploitation:documents:LYON:mo-lyon-1",
+    "source": "WerbExploitation · mode opératoire (LYON)",
+    "id": "DOC-4-0002",
+    "mode": "cree",
+    "le": "2026-12-22T18:45:49.101Z",
+    "par": "Exemple"
+   },
+   {
+    "cle": "werbexploitation:documents:LYON:mo-lyon-2",
+    "source": "WerbExploitation · mode opératoire (LYON)",
+    "id": "DOC-4-0003",
+    "mode": "cree",
+    "le": "2026-12-22T18:45:49.101Z",
+    "par": "Exemple"
+   },
+   {
+    "cle": "werbexploitation:documents:LYON:mo-lyon-3",
+    "source": "WerbExploitation · mode opératoire (LYON)",
+    "id": "DOC-4-0004",
+    "mode": "cree",
+    "le": "2026-12-22T18:45:49.101Z",
+    "par": "Exemple"
+   }
+  ],
+  "publication": null,
+  "largeurs": {}
+ }
+}

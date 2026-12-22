@@ -8,6 +8,18 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.33.0] — 2026-12
+
+### Modifié
+- **Socle 1.21.0 — base d'origine des publications** : chaque élément publié porte `base`, le chemin dans l'espace de la base qui l'a publié ; le portail écarte un élément dont la base a disparu ou a été renommée, et son outil « Nettoyage de l'espace » le retire après sauvegarde.
+- **Veille des publications (socle 1.21.0)** : au changement de page, au retour sur l'onglet et chaque minute (au plus toutes les 20 s), le module vérifie, sans les lire, si les publications de l'espace ont changé ; si oui, il relit ce qu'il reçoit et redessine la page (pas pendant une saisie). Plus besoin de rouvrir la base pour voir une publication d'un autre module.
+
+### Ajouts
+- **Fiche de revue en quatre blocs** : *Préparation* (date, ordre du jour — ordre du jour type proposé —, participants avec fonction et présence), *Entrées* (éléments a à g, **pièces jointes** : type, libellé, lien vers l'espace, https ou chemin réseau), *Sorties* (**décisions typées** : amélioration, changement du SMSI, ressources ; actions décidées), *Clôture* (**prochaine revue**, compte rendu, approbation). Les anciens textes « participants » et « décisions » deviennent des lignes de liste, sans perte ; ils restent tenus à jour pour la liste des revues et les exports.
+- **📄 Word préparatoire** au modèle de l'entreprise (support de séance à compléter pendant la réunion) et **📥 Réimporter le Word complété** : les données (présences, éléments d'entrée, décisions, actions, prochaine revue) sont proposées ligne par ligne, puis appliquées ; le document signé reste le compte rendu lié. Réimport tracé au journal et à l'historique de la revue ; un document qui n'est pas un Word préparatoire est refusé.
+- **Lien avec le registre WerbCyberDoc** (lot 5, `groupe:documents`) : carte « Registre WerbCyberDoc » sous le catalogue des procédures et colonne *WerbCyberDoc* des politiques thématiques — identifiant, version et statut du document qui a repris chaque ligne (champ `reprisDe`) ; WerbGouvernance garde les aides à la rédaction.
+- **Revue de direction** : pièce jointe « Document du SMSI (WerbCyberDoc) » choisie dans le registre (identifiant gardé, lien repris).
+
 ## [1.32.0] — 2026-12
 
 ### Modifié

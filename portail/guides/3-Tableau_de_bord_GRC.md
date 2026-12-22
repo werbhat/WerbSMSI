@@ -93,4 +93,6 @@ Une ligne en retard (échéance passée) affiche son échéance en rouge.
 
 ## 5. Pour que le tableau soit complet
 
-Chaque site publie depuis ses modules (*Intégration WerbSMSI › Publier*) : WerbEBIOS, WerbIEC62443, WerbNIS2, WerbExploitation, WerbMap, WerbVeille, WerbPentest, WerbPresta. Le groupe publie ses échelles (WerbEBIOS), son socle (WerbGouvernance) et les indicateurs de formation (WerbAcademie). Republier après chaque revue garde la colonne *Fraîcheur* au vert.
+Chaque site publie depuis ses modules (*Intégration WerbSMSI › Publier*) : WerbEBIOS, WerbIEC62443, WerbNIS2, WerbExploitation, WerbMap, WerbVeille, WerbPentest, WerbPresta. Le groupe publie ses échelles (WerbEBIOS), son socle (WerbGouvernance) et les indicateurs de formation (WerbAcademie). Republier après chaque revue garde la colonne *Fraîcheur* au vert. La colonne **🏢 Groupe** de *Conformité par référentiel* montre l'évaluation propre du groupe quand il la publie (pour NIS2 : base WerbNIS2 du groupe, *Publier le statut et la synthèse*), sinon la moyenne des sites.
+
+Une publication dont la base n'existe plus (base supprimée, déplacée, renommée ou reprise au groupe) n'est pas comptée : un encadré la signale, et l'administrateur la retire avec *⚙️ Administration › Nettoyage de l'espace* (simulation, sauvegarde, puis application).

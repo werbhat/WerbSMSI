@@ -87,6 +87,17 @@ La **revue de direction** (ISO/IEC 27001 § 9.3) est le rendez-vous où la direc
 
 Elle produit des **décisions** : moyens, priorités, risques acceptés. Chaque décision devient une **action** du plan, avec un responsable et une échéance. Une action en retard est relancée, replanifiée ou abandonnée **explicitement** : jamais oubliée.
 
+### Dans WerbGouvernance : une revue en quatre temps
+
+La fiche d'une revue (**Pilotage › Revues de direction › 📋 Fiche**) suit le déroulé de la réunion :
+
+1. **🗓 Préparation** : date, **ordre du jour** (un ordre du jour type est proposé), **participants** avec leur fonction et leur présence.
+2. **📥 Entrées** : les éléments a) à g) de la norme, proposés à partir du plan d'actions et des publications des sites, et les **pièces jointes** (rapport d'audit, tableau de bord, analyse de risques… : un lien vers le fichier).
+3. **📤 Sorties** : les **décisions**, chacune typée *amélioration*, *changement du SMSI* ou *ressources*, et les **actions décidées**, rattachées au plan d'actions.
+4. **✅ Clôture** : date de la **prochaine revue**, compte rendu lié, approbation par la direction.
+
+**📄 Word préparatoire** produit le support de séance, au modèle de l'entreprise : on le complète **pendant la réunion** (présences, éléments, décisions, actions, prochaine revue). **📥 Réimporter le Word complété** relit ces données et les propose ligne par ligne : on coche ce qui doit être repris, puis *Appliquer*. Le document lui-même n'est pas réimporté : une fois mis au propre et **signé**, il devient le **compte rendu lié** de la revue, et son empreinte garantit en audit que le document montré est bien celui qui a été approuvé.
+
 ---
 
 

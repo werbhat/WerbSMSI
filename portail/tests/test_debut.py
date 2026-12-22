@@ -100,7 +100,7 @@ def main() -> int:
             pg.wait_for_timeout(200)
             return pg.inner_text(".dbt-p h1")
 
-        for rep, nom, stations, affiches in [([0] * 8, "Néophyte", 5, 7), ([1] * 8, "Quelques bases", 6, 13), ([2] * 8, "Expérimenté", 7, 17)]:
+        for rep, nom, stations, affiches in [([0] * 8, "Néophyte", 5, 7), ([1] * 8, "Quelques bases", 6, 14), ([2] * 8, "Expérimenté", 7, 17)]:
             h = parcourir(rep)
             check(nom in h, f"réponses {sum(rep)} point(s) : parcours « {nom} »")
             check(pg.locator("ol.route .st").count() == stations, f"feuille de route : {stations} stations")
@@ -148,7 +148,7 @@ def main() -> int:
         check(visible("#caLogin"), "après la création : création du compte administrateur")
         base_json = json.loads(pg.evaluate(LIRE, "SMSI/SMSI_GID/werbsmsi.groupe.json"))
         par = base_json["data"].get("parametres", {})
-        check(par.get("profil") == "neophyte" and len(par.get("modulesMasques", [])) == 12 and "werbexploitad" in par["modulesMasques"] and "werbdoctech" in par["modulesMasques"] and "werbmap" not in par["modulesMasques"] and "werbpentest" in par["modulesMasques"],
+        check(par.get("profil") == "neophyte" and len(par.get("modulesMasques", [])) == 13 and "werbcyberdoc" in par["modulesMasques"] and "werbexploitad" in par["modulesMasques"] and "werbdoctech" in par["modulesMasques"] and "werbmap" not in par["modulesMasques"] and "werbpentest" in par["modulesMasques"],
               f"werbsmsi.groupe.json : profil {par.get('profil')}, {len(par.get('modulesMasques', []))} modules masqués")
         check(base_json["data"]["sites"][0]["code"] == "LYON", "premier site LYON créé")
         lan = par.get("lancement", {})
@@ -163,7 +163,7 @@ def main() -> int:
         pg.click("#sidebar [data-wnav=accueil]"); pg.wait_for_timeout(300)
         check(pg.locator("#main .tile").count() == 7 and pg.locator("[data-parcours-espace]").count() == 1, "accueil : 7 modules affichés et rappel du parcours")
         pg.click("#sidebar [data-wnav=parametres]"); pg.wait_for_timeout(300)
-        check(pg.locator("input.pmod:not(:checked)").count() == 12, "Paramètres : 12 modules décochés, réaffichables")
+        check(pg.locator("input.pmod:not(:checked)").count() == 13, "Paramètres : 13 modules décochés, réaffichables")
 
         print("Fermeture de l'espace et accès complet")
         pg.click("[data-act=fermer]"); pg.wait_for_timeout(500)

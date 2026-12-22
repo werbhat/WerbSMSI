@@ -81,6 +81,11 @@
     "module": "werbpresta",
     "fichier": "groupe/conformite/Prestataires_Groupe.werbpresta.json",
     "libelle": "Prestataires du groupe et modèle de questionnaire"
+   },
+   {
+    "module": "werbcyberdoc",
+    "fichier": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json",
+    "libelle": "Registre des documents du SMSI"
    }
   ]
  }

@@ -91,6 +91,7 @@
       PA.brouillon = null;                                   // paramètres : brouillon repris de werbsmsi.groupe.json
       P.manquants = [];
       P.basesGroupe = await chargerBases("groupe", "", P.groupe.bases || []);
+      retirerOrphelins(P.pubGroupe, P.basesGroupe);
       P.sites = {};
       for (const s of P.groupe.sites || []) P.sites[s.code] = await chargerSite(s.code);
       P.modeles = await chargerModeles();
@@ -103,22 +104,68 @@
   async function chargerSite(code) {
     const info = await E.site(code);
     if (!info) return { accessible: false };
-    return { accessible: true, info, pub: await E.publications("site", code), bases: await chargerBases("site", `sites/${code}/`, info.bases || []) };
+    const pub = await E.publications("site", code), bases = await chargerBases("site", `sites/${code}/`, info.bases || []);
+    retirerOrphelins(pub, bases);
+    return { accessible: true, info, pub, bases };
   }
+  /* Publications orphelines (1.34.0, lot 1a) : un module qui n'a plus aucune base présente sur le site (ou au groupe) — base supprimée,
+     déplacée ou traitée au groupe — laisse sa publication dans publications/<module>.json. Ses éléments ne sont plus lus (tableau de bord GRC,
+     page du site, référentiel documentaire, dossier d'audit) et la publication est signalée « à nettoyer ». Prudence : seulement si le dossier
+     de rubrique du module est lisible (sinon on ne sait pas si la base existe). Chaque élément publié porte son module d'origine (source). */
+  const rubriqueModule = id => { const m = moduleParId(id); return m && m.chemin ? m.chemin.split("/")[1] || "" : ""; };
+  const rubriqueDeChemin = c => { const p = String(c || "").split("/"); return p[0] === "sites" ? p[2] || "" : p[1] || ""; };   // sites/<SITE>/<rubrique>/… ou groupe/<rubrique>/…
+  function retirerOrphelins(pub, bases) {
+    if (!pub || !Array.isArray(pub.fichiers)) return pub;
+    const presents = new Set((bases || []).filter(b => b.present).map(b => idActuel(b.module)));
+    const lisibles = (bases && bases.lisibles) || new Set();
+    const orph = new Set(pub.fichiers.map(f => idActuel(f.module)).filter(m => moduleParId(m) && !presents.has(m) && lisibles.has(rubriqueModule(m))));
+    pub.orphelins = pub.fichiers.filter(f => orph.has(idActuel(f.module)));
+    // Élément publié par une base précise (« base », socle 1.21.0) qui n'existe plus : écarté aussi (modules à plusieurs bases par site)
+    const chemins = new Set((bases || []).filter(b => b.present).map(b => b.chemin));
+    const mort = e => e && typeof e === "object" && e.base && !chemins.has(e.base) && lisibles.has(rubriqueDeChemin(e.base));
+    pub.elementsOrphelins = 0;
+    for (const [nom, val] of Object.entries(pub.objets || {})) if (Array.isArray(val) && val.some(mort)) { const g = val.filter(e => !mort(e)); pub.elementsOrphelins += val.length - g.length; if (g.length) pub.objets[nom] = g; else delete pub.objets[nom]; }
+    if (!orph.size) return pub;
+    pub.fichiers = pub.fichiers.filter(f => !orph.has(idActuel(f.module)));
+    const deQui = e => idActuel(e && typeof e === "object" ? e.source || "" : "");
+    pub.orphelins.forEach(f => { f.objets = []; });
+    for (const [nom, val] of Object.entries(pub.objets || {})) {
+      if (Array.isArray(val)) {
+        const garde = val.filter(e => !orph.has(deQui(e)));
+        if (garde.length !== val.length) { const f = pub.orphelins.find(x => orph.has(deQui(val.find(e => orph.has(deQui(e)))))); if (f) f.objets.push(nom); }
+        if (garde.length) pub.objets[nom] = garde; else delete pub.objets[nom];
+      } else if (val && typeof val === "object" && orph.has(deQui(val))) {
+        const f = pub.orphelins.find(x => idActuel(x.module) === deQui(val)); if (f) f.objets.push(nom);
+        delete pub.objets[nom];
+      }
+    }
+    return pub;
+  }
+  // Publications orphelines de tout l'espace (groupe et sites lisibles) : [{ ou, chemin, module, publieLe, objets }]
+  const orphelinsEspace = () => [
+    ...((P.pubGroupe || {}).orphelins || []).map(f => ({ ou: "Groupe", chemin: `publications/${f.module}.json`, ...f })),
+    ...sitesAccessibles().flatMap(s => (((P.sites[s.code] || {}).pub || {}).orphelins || []).map(f => ({ ou: s.code, chemin: `sites/${s.code}/publications/${f.module}.json`, ...f })))];
+  const elementsOrphelinsEspace = () => ((P.pubGroupe || {}).elementsOrphelins || 0) + sitesAccessibles().reduce((n, s) => n + ((((P.sites[s.code] || {}).pub) || {}).elementsOrphelins || 0), 0);
+  const orphelinsHtml = l => l.length ? `<div class="warnbox small" data-pub-orphelines><b>${l.length} publication(s) sans base, ignorée(s)</b> : le module n'a plus de base à cet endroit (base supprimée, déplacée ou traitée au groupe) ; ses anciennes valeurs ne sont plus affichées.
+      <ul>${l.map(f => `<li><b>${esc(f.ou)}</b> › ${esc(libelleModule(idActuel(f.module)))}${f.publieLe ? `, publiée le ${esc(frDate(f.publieLe))}` : ""}${f.objets && f.objets.length ? ` (${esc(f.objets.join(", "))})` : ""} — <code>${esc(f.chemin)}</code></li>`).join("")}</ul>
+      À retirer de l'espace : ${adminEspace() ? `<a href="#" data-nav="nettoyage">🧹 Nettoyage de l'espace</a> (simulation, sauvegarde, puis application)` : "un administrateur de l'espace les retire avec « Nettoyage de l'espace » (Administration)"}.</div>` : "";
 
   // Bases déclarées (avec métadonnées et verrou) et bases présentes non déclarées.
   async function chargerBases(niveau, prefixe, declarees) {
-    const presentes = new Map();
+    const presentes = new Map(), presentesLu = {};
     // Dossier de rubrique absent (rubrique ajoutée au registre après la création de l'espace) : signalé, à créer par l'utilisateur.
     // Seulement si son dossier parent est lisible : un site n'a pas accès à groupe/.
     const parentLisible = (await E.lister(niveau === "groupe" ? "groupe" : prefixe.replace(/\/$/, ""))) !== null;
     for (const d of NIVEAU_DOSSIERS[niveau]) {
       const dossier = niveau === "groupe" ? `groupe/${d}` : `${prefixe}${d}`;
       const l = await E.lister(dossier);
+      if (l !== null) presentesLu[d] = true;
       if (l === null && parentLisible) P.manquants.push(dossier);
       for (const f of l || []) if (f.type === "file" && f.nom.endsWith(".json")) presentes.set(`${dossier}/${f.nom}`, f);
     }
     const res = [];
+    res.lisibles = new Set();   // rubriques dont le dossier a pu être lu (publications orphelines, 1.34.0)
+    for (const d of NIVEAU_DOSSIERS[niveau]) if (presentesLu[d]) res.lisibles.add(d);
     for (const b of declarees) {
       const chemin = prefixe + b.fichier;
       const fic = presentes.get(chemin);
@@ -396,6 +443,9 @@
   function grcConformite(sites = sitesAccessibles()) {
     const socle = ((P.pubGroupe || {}).objets || {}).mesuresSocle || [];
     const moy = l => l.length ? Math.round(l.reduce((a, b) => a + b, 0) / l.length) : null;
+    const pg = (P.pubGroupe || {}).objets || {};
+    const nis2G = moy((Array.isArray(pg.syntheseNis2) ? pg.syntheseNis2 : []).map(y => y.couverture).filter(x => x !== null && x !== undefined).map(Number));
+    const avecGroupe = (r, groupe = null) => { const l = Object.values(r.v).filter(x => x !== null && x !== undefined); return Object.assign(r, { groupe, moyenne: moy(l), nb: l.length }); };
     return [
       { ref: "Socle de mesures du groupe", src: "WerbGouvernance · WerbIEC62443", v: Object.fromEntries(sites.map(s => { const sy = grcListe(s.code, "syntheseConformite");
         if (!socle.length || !sy.length) return [s.code, null];
@@ -403,7 +453,7 @@
         return [s.code, Math.round(100 * socle.filter(m => !ko.has(m.id)).length / socle.length)]; })) },
       { ref: "NIS2 (ANSSI)", src: "WerbNIS2", v: Object.fromEntries(sites.map(s => [s.code, moy(grcListe(s.code, "syntheseNis2").map(y => y.couverture).filter(x => x !== null && x !== undefined).map(Number))])) },
       { ref: "IEC 62443-3-3", src: "WerbIEC62443", v: Object.fromEntries(sites.map(s => [s.code, moy(grcListe(s.code, "syntheseConformite").filter(c => /62443/.test(c.referentiel || "")).map(c => Math.round(+c.taux)).filter(Number.isFinite))])) }
-    ];
+    ].map(r => avecGroupe(r, r.ref === "NIS2 (ANSSI)" ? nis2G : null));
   }
   // Actifs critiques (WerbMap) dont la difficulté de mise à jour est N4 ou N5 (WerbExploitation) ; null : rien de publié
   function grcDifficiles(c, liste = false) {
@@ -469,7 +519,8 @@
   /* Documents du SMSI rangés par fonction (prescriptif, descriptif, externe) : pour chaque type, les éléments principaux déjà publiés
      par les modules et un raccourci vers le module qui les tient (ouvert sur la bonne base, sur le document quand le module le sait).
      Lecture seule : rien n'est écrit, rien n'est recopié. Les preuves (suivis, PV, rapports) restent dans chaque module. */
-  const DOC = { site: "" };
+  const DOC = { site: "", cyber: false };
+  const DOC_CYBER = ["politiques", "procedures", "modesop", "standards"];   // types de documents tenus par WerbCyberDoc dès qu'il publie groupe:documents
   const docAuj = () => new Date().toISOString().slice(0, 10);
   const docBaseSite = (code, mod) => ((P.sites[code] || {}).bases || []).find(b => b.module === mod && b.present) || null;
   const docBaseGroupe = mod => (P.basesGroupe || []).find(b => b.module === mod && b.present) || null;
@@ -484,6 +535,7 @@
   const docEchu = d => /^\d{4}-\d{2}-\d{2}$/.test(d || "") && d < docAuj();
   // Bloc d'un type de document : titre, d'où vient l'information, tableau des éléments, raccourci vers le module
   function docType({ id, icone, type, lie, source, mod, base, site = "", entete, lignes, vide }) {
+    if (DOC.cyber && DOC_CYBER.includes(id)) return "";   // tenu par le registre WerbCyberDoc (lot 5) : plus repris ici
     const href = docLien(mod, base, site), m = moduleParId(mod);
     return `<div class="doc-type" data-doc-type="${esc(id)}"><div class="row doc-type-t"><h3>${icone} ${esc(type)}</h3><span class="small muted">se lie à : ${esc(lie)} · source : ${esc(source)}</span><span class="spacer"></span>
       ${href ? `<a class="btn small primary" href="${esc(href)}" target="_blank" rel="noopener" data-doc-module="${esc(mod)}" title="${esc(`Ouvrir ${m ? m.manifeste.produit : mod} sur ${base.libelle || base.chemin}`)}">Ouvrir ${esc(m ? m.manifeste.produit : mod)} ↗</a>` : `<span class="small muted">${m ? "aucune base accessible" : "module absent du portail"}</span>`}</div>
@@ -517,9 +569,21 @@
     const schemas = code ? [...objetsSite(code, "cartographies").flatMap(c => c.schemas || []).reduce((m, s) => { if (s && s.id && !m.has(s.id)) m.set(s.id, s); return m; }, new Map()).values()] : [];
     const dur = code ? objetsSite(code, "durcissement")[0] : null;
     const cadres = Array.isArray(g.prestataires) ? g.prestataires : [], evals = code ? objetsSite(code, "evaluationsPrestataires") : [];
+    // Registre WerbCyberDoc (1.34.0, lot 4) : documents des niveaux 1 à 4 publiés par le groupe (groupe:documents), filtrés sur le site choisi
+    const regDocs = Array.isArray(g.documents) ? g.documents : [], bCyber = docBaseGroupe("werbcyberdoc"), mCyber = moduleParId("werbcyberdoc");
+    DOC.cyber = !!mCyber && regDocs.length > 0;
+    const pourSite = d => !code || d.porteur === code || (d.porteur === "groupe" && Array.isArray(d.sites) && (d.sites.includes("*") || d.sites.includes(code)));
+    const NIV_DOC = [[1, "🏛️", "Politique"], [2, "📜", "Politiques thématiques et normes"], [3, "📘", "Procédures"], [4, "🛠️", "Documents techniques"]];
+    const carteCyber = mCyber ? `<div class="card doc-cyber" data-doc-cyber>${titre("🔺", "Registre des documents du SMSI (WerbCyberDoc)", "violet")}
+      <p class="small">Politique, politiques thématiques et normes, procédures, documents techniques : tout document se crée, se versionne et s'approuve dans <b>WerbCyberDoc</b>, au groupe, même s'il ne concerne qu'un site.${code ? ` Documents qui concernent <b>${esc(code)}</b> :` : ""}</p>
+      ${regDocs.length ? `<div class="doc-cyber-n">${NIV_DOC.map(([n, ico, t]) => { const l = regDocs.filter(d => d.niveau === n && pourSite(d)), v = l.filter(d => d.statut === "valide").length, g2 = l.filter(d => d.porteur === "groupe").length;
+        return `<div class="kpi" data-doc-niveau="${n}"><div class="v">${l.length}</div><div class="l">${ico} ${n}. ${esc(t)}<br>${v} validé(s) · ${g2} du groupe, ${l.length - g2} du site${l.some(d => docEchu(d.prochaineRevue) && d.statut === "valide") ? ` · ${badge("revue échue", "b-warn")}` : ""}</div></div>`; }).join("")}</div>`
+        : `<p class="small muted">${bCyber ? "Rien de publié pour l'instant : enregistrez la base WerbCyberDoc du groupe (la publication part à l'enregistrement)." : "Aucune base WerbCyberDoc au groupe : créez-la (🏠 Accueil › Créer les bases), puis reprenez-y les documents existants."}</p>`}
+      <div class="row">${bCyber ? `<a class="btn primary" href="${esc(docLien("werbcyberdoc", bCyber))}" target="_blank" rel="noopener" data-doc-module="werbcyberdoc">Ouvrir WerbCyberDoc ↗</a>` : ""}<span class="small muted">${DOC.cyber ? "Plus bas : ce qui reste tenu par les modules (fiches opérationnelles, schémas, contrats, documentation constructeur)." : "Plus bas, tant que WerbCyberDoc n'a rien publié : les documents publiés par chaque module."}</span></div></div>` : "";
     const choix = `<div class="grc-chips doc-sites" role="group" aria-label="Site">${tous.map(s => `<button type="button" data-act="docSite" data-p="${esc(s.code)}" aria-pressed="${s.code === code}">📍 ${esc(s.code)}</button>`).join("")}</div>`;
     return `<h1>📚 Référentiel documentaire</h1><p class="sub">Les documents du SMSI rangés par fonction — ce qui dit quoi faire, ce qui décrit comment c'est, ce qui vient de l'extérieur — avec, pour chaque type, ce que les modules ont publié et un raccourci vers le module qui le tient. Lecture seule.</p>
       <div class="row" style="margin-bottom:10px"><span class="small muted">Documents du groupe et du site :</span>${choix || `<span class="small muted">aucun site accessible</span>`}</div>
+      ${carteCyber}
       ${docFamille("🧭", "Prescriptif", "Dit quoi faire. Revue : politiques en revue de direction annuelle ; procédures à leur date de revue ; modes opératoires à chaque changement de version ou de modèle ; fiches réflexes testées au moins une fois par an et après chaque incident.", "violet",
         docType({ id: "politiques", icone: "📜", type: "Politiques et charte", lie: "domaine", source: "WerbGouvernance (groupe:politiques)", mod: "werbgouvernance", base: bGouv,
           entete: ["Code", "Politique", "Version", "Approuvée le", "Propriétaire", "Règles", code ? `Application sur ${code}` : "Application"], lignes: pols.filter(p => !estCfg(p)).map(ligPol), vide: "Aucune politique publiée par WerbGouvernance." })
@@ -570,9 +634,15 @@
     const etatCmp = v => v >= GRC_CIBLE ? "ok" : v >= 60 ? "warn" : "ko";
     const kpi = (e, l, v, d) => `<div class="grc-kpi" data-etat="${e}"><span class="l">${l}</span><span class="v">${v}</span><span class="d">${d}</span></div>`;
     const thSites = `<thead><tr><th></th>${tous.map(s => `<th class="n${GRC.perimetre === s.code ? " on" : ""}">${esc(s.code)}</th>`).join("")}</tr></thead>`;
+    // Colonne « Groupe » (1.34.0) : évaluation propre du groupe quand il la publie, sinon moyenne des sites (signalée)
+    const thConf = `<thead><tr><th></th><th class="n grc-groupe" title="Évaluation du groupe ; à défaut, moyenne des sites">🏢 Groupe</th>${tous.map(s => `<th class="n${GRC.perimetre === s.code ? " on" : ""}">${esc(s.code)}</th>`).join("")}</tr></thead>`;
+    const jauge = v => `<div class="grc-jauge" data-etat="${etatCmp(v)}"><span class="rail"><i style="width:${Math.max(0, Math.min(100, v))}%"></i></span><b>${v} %</b></div>`;
+    const celGroupe = c => c.groupe !== null && c.groupe !== undefined ? `<td class="grc-groupe" data-groupe="propre" title="Évaluation publiée par le groupe">${jauge(c.groupe)}</td>`
+      : c.moyenne !== null ? `<td class="grc-groupe" data-groupe="moyenne" title="Le groupe ne publie pas sa propre évaluation : moyenne de ${c.nb} site(s)">${jauge(c.moyenne)}<div class="small muted">moy. des sites</div></td>`
+      : `<td class="grc-groupe" data-groupe="vide"><span class="small muted">non publié</span></td>`;
     let h = `<div class="grc-entete"><div><h1>📊 Tableau de bord GRC</h1><p class="sub">Gouvernance, risques et conformité de ${esc(P.groupe.organisation)}, consolidés à partir des publications des modules. Seules les synthèses remontent des sites : niveaux, taux et compteurs.</p></div>
       <div class="grc-filtres"><div class="grc-chips" role="group" aria-label="Périmètre">${[["tous", "Groupe"], ...tous.map(s => [s.code, s.code])].map(([k, t]) => `<button type="button" data-act="grcPerimetre" data-p="${esc(k)}" aria-pressed="${GRC.perimetre === k}"${k === "tous" ? ` title="Tous les sites lisibles"` : ` title="${esc((tous.find(s => s.code === k) || {}).nom || "")}"`}>${esc(t)}</button>`).join("")}</div>
-      <span class="small muted">Publications lues le ${esc(frDate(P.luLe || Date.now()))} · <a href="#" data-act="grcRelire">⟳ Relire</a></span></div></div>`;
+      <span class="small muted">Publications lues le ${esc(frDate(P.luLe || Date.now()))} · <a href="#" data-act="grcRelire">⟳ Relire</a></span></div></div>${orphelinsHtml(orphelinsEspace())}`;
     const nonLus = (P.groupe.sites || []).filter(s => !(P.sites[s.code] || {}).accessible);
     if (nonLus.length) h += `<div class="warnbox">Site(s) non lisible(s), absent(s) du tableau : ${nonLus.map(s => esc(s.code)).join(", ")} (dossier absent ou fermé par les droits du drive).</div>`;
     h += `<section class="grc-kpis" aria-label="Chiffres clés">
@@ -587,9 +657,9 @@
         : `<p class="muted">Rien à traiter sur ce périmètre d'après les publications lues.</p>`}</section>
       <div class="grc-pile">
       <section class="card" data-grc-conformite>${titre("✅", "Conformité par référentiel", "cyan")}
-        <div class="tablewrap"><table class="t grc-cmp">${thSites}<tbody>
-        ${conf.map(c => `<tr><td>${esc(c.ref)}<div class="small muted">${esc(c.src)}</div></td>${tous.map(s => { const v = c.v[s.code];
-          return `<td class="${GRC.perimetre === s.code ? "on" : ""}">${v === null || v === undefined ? `<span class="small muted">non publié</span>` : `<div class="grc-jauge" data-etat="${etatCmp(v)}"><span class="rail"><i style="width:${Math.max(0, Math.min(100, v))}%"></i></span><b>${v} %</b></div>`}</td>`; }).join("")}</tr>`).join("")}
+        <div class="tablewrap"><table class="t grc-cmp">${thConf}<tbody>
+        ${conf.map(c => `<tr><td>${esc(c.ref)}<div class="small muted">${esc(c.src)}</div></td>${celGroupe(c)}${tous.map(s => { const v = c.v[s.code];
+          return `<td class="${GRC.perimetre === s.code ? "on" : ""}">${v === null || v === undefined ? `<span class="small muted">non publié</span>` : jauge(v)}</td>`; }).join("")}</tr>`).join("")}
         </tbody></table></div><p class="small muted">Cible du groupe : ${GRC_CIBLE} %. Socle : mesures du groupe appliquées d'après les synthèses IEC 62443 ; NIS2 : (OK + PL +) / mesures applicables.</p></section>
       <section class="card" data-grc-hygiene>${titre("🛠️", "Hygiène et exploitation", "orange")}
         <div class="tablewrap"><table class="t grc-cmp">${thSites}<tbody>
@@ -786,9 +856,9 @@
       const c = audCellule(f, niv); if (!c.applicable) continue;
       d.h2(audLibNiveau(niv));
       for (const x of c.objets) {
-        if (!x.n) { d.p(`${A.libObjet(x.k)} : rien de publié.`, { f: "I", c: A.couleurs.GRIS }); continue; }
+        if (!x.n) { d.p(`${A.libObjet(x.k, niv === "groupe")} : rien de publié.`, { f: "I", c: A.couleurs.GRIS }); continue; }
         vide = false;
-        d.h3(`${A.libObjet(x.k)} — ${x.n} élément(s)${x.maj ? `, mis à jour le ${frDate(x.maj)}` : ""}`);
+        d.h3(`${A.libObjet(x.k, niv === "groupe")} — ${x.n} élément(s)${x.maj ? `, mis à jour le ${frDate(x.maj)}` : ""}`);
         if (Array.isArray(x.v)) {
           const t = A.tableObjet(x.v);
           if (t.colonnes.length) d.table(t.colonnes, t.lignes);
@@ -1127,7 +1197,7 @@
       <div><div class="small muted">Risques publiés</div><strong>${rq.length}</strong></div>
       <div><div class="small muted">Exigences couvertes par des schémas</div><strong>${ca.length ? `${ca.filter(x => x.etat === "couverte").length} / ${ca.length}` : "—"}</strong></div>
       <div><div class="small muted">Conformité</div>${conf.length ? conf.map(c => `<div class="small">${esc(c.referentiel)} – ${esc(c.perimetre || "")} : <strong>${esc(c.taux)} %</strong></div>`).join("") : "<strong>—</strong>"}</div></div></div>`;
-    h += `<div class="card">${titre("🗂️", "Bases du site", "ardoise")}${raccourcisSite(d.bases, s.code)}${basesHtml(d.bases, s.code)}
+    h += `<div class="card">${titre("🗂️", "Bases du site", "ardoise")}${orphelinsHtml(((d.pub || {}).orphelins || []).map(f => ({ ou: s.code, chemin: `sites/${s.code}/publications/${f.module}.json`, ...f })))}${raccourcisSite(d.bases, s.code)}${basesHtml(d.bases, s.code)}
       <p class="small muted">Une base « non déclarée » est présente dans le dossier du site mais absente de <code>werbsmsi.site.json</code> : le bouton <b>Déclarer</b> l'y ajoute ; une base « absente » (fichier supprimé ou déplacé) se retire de la déclaration par <b>Retirer</b>. <b>Ouvrir</b> lance le module sur la base.</p></div>`;
     const fo = formationsGroupe(), fs = fo ? (fo.parSite || []).find(x => x.site === s.code) : null;
     if (fs) h += `<div class="card" data-formations-site>${titre("🎓", "Formation et sensibilisation", "olive")}<div class="tablewrap"><table class="t">${enteteFormation}<tbody>
@@ -1286,7 +1356,7 @@ ${sites.map(s => `    ├── ${s.code || "?"}/  (werbsmsi.site.json, ${DOSSIE
   function cbAideFenetre(id) {
     const m = moduleParId(id); if (!m || !m.manifeste || $("#cb-aide")) return;
     const x = m.manifeste, e = etapesAffichees().find(et => modulesEtape(et).includes(m)) || {};
-    const obj = l => [...new Set((l || []).map(o => { const [n, k] = o.split(":"); return `${n === "groupe" ? "groupe" : "site"} : ${A.libObjet(k)}`; }))];
+    const obj = l => [...new Set((l || []).map(o => { const [n, k] = o.split(":"); return `${n === "groupe" ? "groupe" : "site"} : ${A.libObjet(k, n === "groupe")}`; }))];
     const pub = obj((x.echanges || {}).publie), con = obj((x.echanges || {}).consomme);
     const niveaux = (x.portees || []).map(n => n === "groupe" ? "🏢 groupe" : "📍 chaque site").join(" et ");
     const v = document.createElement("div"); v.id = "cb-aide"; v.className = "fen-back";
@@ -1680,7 +1750,7 @@ Le fichier est absent de l'espace : seule sa déclaration est retirée, rien n'e
        qui consolident les publications (tableau de bord, référentiel documentaire, dossier d'audit). Identifiants de page inchangés. */
     const tGroupe = [...(voitGroupe() ? [["groupe", `Vue d'ensemble du groupe${P.groupe.sigle ? ` (${P.groupe.sigle})` : ""}`]] : []), ...sitesVus.map(s => ["site:" + s.code, `Site ${s.code}`])];
     const tPilotage = [...(voitGroupe() || sitesVus.length ? [["grc", "Tableau de bord GRC"], ["documents", "Référentiel documentaire"]] : []), ...(voitGroupe() ? [["audit", "Préparer un audit"]] : [])];
-    const tAdmin = E.ouvert ? (adminEspace() ? [["comptes", "Comptes et droits"], ["sauvegarde", "Sauvegarde et restauration"], ["listes", "Listes de choix du groupe"], ["sources", "Sources publiques"], ["parametres", "Paramètres"], ...(window.WerbAssistant ? [["ia", "Assistant IA"]] : [])] : [])
+    const tAdmin = E.ouvert ? (adminEspace() ? [["comptes", "Comptes et droits"], ["sauvegarde", "Sauvegarde et restauration"], ["nettoyage", "Nettoyage de l'espace"], ["listes", "Listes de choix du groupe"], ["sources", "Sources publiques"], ["parametres", "Paramètres"], ...(window.WerbAssistant ? [["ia", "Assistant IA"]] : [])] : [])
       : [["sauvegarde", "Sauvegarde et restauration"], ["listes", "Listes de choix du groupe"], ["sources", "Sources publiques"], ["parametres", "Paramètres"]];
     MENU.splice(0, MENU.length, { g: "accueil", i: "🏠", l: "Accueil", c: "bleu", t: [...(!E.ouvert ? [["assistant", "Créer mon espace"]] : []), ...(E.ouvert && adminEspace() ? [["bases", "Créer les bases"]] : []),
       ["accueil", "Rubriques et modules"], ...(profilEspace() ? [["route", "Ma feuille de route"]] : [])] },
@@ -1972,6 +2042,79 @@ Le fichier est absent de l'espace : seule sa déclaration est retirée, rien n'e
     const w = await p.createWritable(); await w.write(data); await w.close();
   }
 
+  /* ===================================================== nettoyage de l'espace (1.34.0, charte §5.6)
+     Après les évolutions de l'application, des publications restent sans base, des éléments viennent de bases disparues ou renommées, des
+     objets ne figurent plus dans la charte. Simulation d'abord (rien n'est écrit), puis sauvegarde datée des fichiers touchés dans
+     _sauvegardes/nettoyage/<horodatage>/ et application des seules lignes cochées ; rapport gardé avec la sauvegarde. Administrateur seulement. */
+  const NT = { lignes: null, le: "", dernier: null, enCours: false };
+  const NT_CAT = { orpheline: ["📦", "Publication sans base"], elements: ["🧩", "Éléments d'une base disparue"], hors: ["📜", "Objet hors charte"], module: ["❓", "Module inconnu"] };
+  async function ntSimuler() {
+    const L = [], objets = window.WERB_OBJETS || {};
+    const niveaux = [["groupe", "", P.basesGroupe || []], ...sitesAccessibles().map(s => ["site", s.code, ((P.sites[s.code] || {}).bases) || []])];
+    for (const [niv, code, bases] of niveaux) {
+      const dos = niv === "groupe" ? "publications" : `sites/${code}/publications`, ou = niv === "groupe" ? "Groupe" : code;
+      const presents = new Set(bases.filter(b => b.present).map(b => idActuel(b.module))), chemins = new Set(bases.filter(b => b.present).map(b => b.chemin)), lisibles = bases.lisibles || new Set();
+      for (const f of ((await E.lister(dos)) || []).filter(x => x.type === "file" && x.nom.endsWith(".json"))) {
+        const chemin = `${dos}/${f.nom}`, module = idActuel(f.nom.slice(0, -5));
+        if (module === "werbsmsi") continue;   // publications du portail (listes, sources publiques)
+        const j = await E.lire(chemin); if (!j || j.format !== "WERBSMSI-PUBLICATION" || !j.data) continue;
+        if (!moduleParId(module)) { L.push({ cat: "module", ou, chemin, detail: `« ${module} » n'est pas dans le registre des modules`, action: "supprimer" }); continue; }
+        if (!presents.has(module) && lisibles.has(rubriqueModule(module))) { L.push({ cat: "orpheline", ou, chemin, detail: `${libelleModule(module)} n'a plus de base ${niv === "groupe" ? "au groupe" : "sur le site"} ; objets : ${Object.keys(j.data).join(", ") || "aucun"}`, action: "supprimer" }); continue; }
+        for (const [nom, val] of Object.entries(j.data)) {
+          if (objets[niv] && !objets[niv].includes(nom)) { L.push({ cat: "hors", ou, chemin, objet: nom, detail: `« ${niv}:${nom} » ne figure plus dans la charte`, action: "retirer l'objet" }); continue; }
+          if (!Array.isArray(val)) continue;
+          const morts = val.filter(e => e && e.base && !chemins.has(e.base) && lisibles.has(rubriqueDeChemin(e.base)));
+          if (morts.length) L.push({ cat: "elements", ou, chemin, objet: nom, ids: morts.map(e => e.id), bases: [...new Set(morts.map(e => e.base))], detail: `${morts.length} élément(s) de « ${nom} » publiés par ${[...new Set(morts.map(e => e.base))].join(", ")} (base absente)`, action: "retirer les éléments" });
+        }
+      }
+    }
+    NT.lignes = L.map((x, k) => Object.assign(x, { k, coche: true })); NT.le = new Date().toISOString();
+  }
+  async function ntAppliquer() {
+    const pris = (NT.lignes || []).filter(x => x.coche); if (!pris.length) { toast("Rien de coché.", "err"); return; }
+    if (!confirm(`Appliquer ${pris.length} ligne(s) de nettoyage ?
+
+Chaque fichier touché est d'abord sauvegardé dans _sauvegardes/nettoyage/ de l'espace.`)) return;
+    NT.enCours = true; render();
+    const d0 = new Date(), z = n => String(n).padStart(2, "0"), horo = `${d0.getFullYear()}-${z(d0.getMonth() + 1)}-${z(d0.getDate())}-${z(d0.getHours())}-${z(d0.getMinutes())}-${z(d0.getSeconds())}`,   // heure locale, comme la ligne de commande
+      sauv = `_sauvegardes/nettoyage/${horo}`, faits = [], erreurs = [];
+    const parFichier = new Map(); pris.forEach(x => { if (!parFichier.has(x.chemin)) parFichier.set(x.chemin, []); parFichier.get(x.chemin).push(x); });
+    for (const [chemin, lignes] of parFichier) {
+      try {
+        const j = await E.lire(chemin); if (!j) continue;
+        await E.ecrire(`${sauv}/${chemin}`, j);   // sauvegarde avant toute écriture
+        if (lignes.some(x => x.action === "supprimer")) { await E.supprimer(chemin); faits.push(...lignes); continue; }
+        for (const x of lignes) {
+          if (x.cat === "hors") delete j.data[x.objet];
+          else if (x.cat === "elements" && Array.isArray(j.data[x.objet])) { const g = j.data[x.objet].filter(e => !(e && x.ids.includes(e.id) && x.bases.includes(e.base))); if (g.length) j.data[x.objet] = g; else delete j.data[x.objet]; }
+          faits.push(x);
+        }
+        j.meta = Object.assign({}, j.meta, { nettoyeLe: new Date().toISOString(), nettoyePar: P.compte ? P.compte.nom : "Portail WerbSMSI" });
+        await E.ecrire(chemin, j);
+      } catch (e) { erreurs.push(`${chemin} : ${e.message}`); }
+    }
+    const rapport = { format: "WERBSMSI-NETTOYAGE", le: new Date().toISOString(), par: P.compte ? P.compte.nom : "", sauvegarde: sauv, lignes: faits.map(x => ({ categorie: NT_CAT[x.cat][1], ou: x.ou, fichier: x.chemin, objet: x.objet || "", detail: x.detail, action: x.action })), erreurs };
+    try { await E.ecrire(`${sauv}/rapport_nettoyage.json`, rapport); } catch (e) { erreurs.push("rapport : " + e.message); }
+    NT.dernier = rapport; NT.lignes = null; NT.enCours = false;
+    await chargerEspace();
+    toast(erreurs.length ? `Nettoyage partiel : ${faits.length} ligne(s) appliquée(s), ${erreurs.length} erreur(s).` : `Nettoyage fait : ${faits.length} ligne(s) ; sauvegarde dans ${sauv}.`, erreurs.length ? "err" : "ok");
+    render();
+  }
+  VUES.nettoyage = () => {
+    let h = `<h1>🧹 Nettoyage de l'espace</h1><p class="sub">Après les évolutions de l'application, il peut rester des <b>publications sans base</b> (base supprimée, déplacée ou traitée au groupe), des <b>éléments publiés par une base disparue</b> ou renommée, ou des <b>objets qui ne figurent plus dans la charte</b>. Le nettoyage les retire, en trois temps : simulation, sauvegarde, application.</p>`;
+    if (!E.ouvert) return h + `<div class="infobox">Ouvrez d'abord l'espace du groupe.</div>`;
+    if (!adminEspace()) return h + `<div class="warnbox">Réservé à l'administrateur de l'espace.</div>`;
+    const L = NT.lignes;
+    h += `<div class="card"><div class="row"><button class="primary" data-act="ntSimuler"${NT.enCours ? " disabled" : ""}>🔎 Simuler le nettoyage</button><span class="small muted">La simulation lit l'espace et n'écrit rien.</span></div></div>`;
+    if (L) h += `<div class="card" data-nettoyage-simulation><h2>Simulation du ${esc(frDate(NT.le))} : ${L.length ? `${L.length} ligne(s)` : "rien à nettoyer"}</h2>
+      ${L.length ? `<div class="tablewrap"><table class="t"><thead><tr><th style="width:34px"></th><th>Catégorie</th><th>Où</th><th>Fichier</th><th>Détail</th><th>Action</th></tr></thead><tbody>
+        ${L.map(x => `<tr data-nt="${x.k}" data-nt-cat="${x.cat}"><td><input type="checkbox" data-ntc="${x.k}"${x.coche ? " checked" : ""}></td><td>${NT_CAT[x.cat][0]} ${esc(NT_CAT[x.cat][1])}</td><td><b>${esc(x.ou)}</b></td><td class="mono small">${esc(x.chemin)}</td><td class="small">${esc(x.detail)}</td><td class="small">${esc(x.action)}</td></tr>`).join("")}</tbody></table></div>
+        <div class="row" style="margin-top:8px"><button class="primary" data-act="ntAppliquer"${NT.enCours ? " disabled" : ""}>🧹 Sauvegarder puis appliquer la sélection</button><span class="small muted">Sauvegarde : <code>_sauvegardes/nettoyage/&lt;date-heure&gt;/</code> (fichiers d'origine et rapport).</span></div>` : `<p class="muted">L'espace est propre.</p>`}</div>`;
+    if (NT.dernier) h += `<div class="card" data-nettoyage-rapport><h2>Dernier nettoyage</h2><p>${NT.dernier.lignes.length} ligne(s) appliquée(s) le ${esc(frDate(NT.dernier.le))}${NT.dernier.erreurs.length ? `, <b>${NT.dernier.erreurs.length} erreur(s)</b>` : ""}. Sauvegarde et rapport : <code>${esc(NT.dernier.sauvegarde)}/</code>.</p>
+      <button class="small" data-act="ntRapportCsv">⬇ Rapport (CSV)</button></div>`;
+    return h + `<div class="infobox small">Ce qui n'est jamais touché : les <b>bases</b> des modules, les déclarations de bases (page du site), les publications du portail. Pour restaurer un fichier : le recopier depuis la sauvegarde à sa place d'origine.</div>`;
+  };
+
   /* ===================================================== paramètres (⚙️ Administration) */
   // Brouillon des modules masqués : rien n'est écrit avant « Enregistrer » (le portail n'écrit que sur action explicite)
   const PA = { brouillon: null };
@@ -2262,6 +2405,12 @@ Le fichier est absent de l'espace : seule sa déclaration est retirée, rien n'e
   };
 
   Object.assign(ACTIONS, ACTIONS_SAUVEGARDE, ACTIONS_PARAMETRES);
+  Object.assign(ACTIONS, {
+    async ntSimuler() { NT.enCours = true; render(); try { await chargerEspace(); await ntSimuler(); } catch (e) { toast("Simulation impossible : " + e.message, "err"); } NT.enCours = false; render(); },
+    ntAppliquer() { return ntAppliquer(); },
+    ntRapportCsv() { const r = NT.dernier; if (!r) return; const c = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      WerbSocle.telecharger("\ufeff" + [["Catégorie", "Où", "Fichier", "Objet", "Détail", "Action"], ...r.lignes.map(x => [x.categorie, x.ou, x.fichier, x.objet, x.detail, x.action])].map(l => l.map(c).join(";")).join("\r\n"), `Nettoyage_espace_${r.le.slice(0, 10)}.csv`, "text/csv;charset=utf-8"); },
+  });
 
   /* Dossier d'audit : actions et saisies (voir VUES.audit) */
   Object.assign(ACTIONS, {
@@ -2507,7 +2656,7 @@ Le fichier est absent de l'espace : seule sa déclaration est retirée, rien n'e
       const elements = [...ecarts.map(([d, e]) => elementListe(d, e)), ...Object.keys(pub).filter(id => !decl.some(d => d.cle === id)).map(id => pub[id])];
       try {
         await E.publier({ niveau: "groupe", objets: { listes: elements }, utilisateur: LG.auteur });
-        P.pubGroupe = await E.publications("groupe");
+        P.pubGroupe = retirerOrphelins(await E.publications("groupe"), P.basesGroupe);   // publications orphelines toujours écartées (1.34.0)
         initListes(true); LG.derniere = Date.now();
         toast(`Listes publiées (${modifiees.length} modifiée(s)).`, "ok");
       } catch (e) {
@@ -2712,7 +2861,7 @@ Le fichier est absent de l'espace : seule sa déclaration est retirée, rien n'e
       if (!confirm(`Publier ${SP.brouillon.length} source(s) pour tout le groupe ?${e.pub ? `\n\n${e.ajoutees} ajoutée(s), ${e.modifiees} modifiée(s).` : ""}`)) return;
       try {
         await E.publier({ niveau: "groupe", objets: { sourcesPubliques: SP.brouillon.map(spNorm) }, utilisateur: SP.auteur });
-        P.pubGroupe = await E.publications("groupe");
+        P.pubGroupe = retirerOrphelins(await E.publications("groupe"), P.basesGroupe);   // publications orphelines toujours écartées (1.34.0)
         initSources(true); SP.derniere = Date.now();
         toast(`${SP.brouillon.length} source(s) publiée(s).`, "ok");
       } catch (x) {
@@ -2760,6 +2909,7 @@ Le fichier est absent de l'espace : seule sa déclaration est retirée, rien n'e
   document.addEventListener("mousedown", e => { clicBouton = !!e.target.closest("button"); }, true);
   document.addEventListener("mouseup", () => { setTimeout(() => { clicBouton = false; }, 0); }, true);
   // Sauvegarde : case « Chiffrer l'archive » ; Entrée dans le mot de passe d'une archive lance le déchiffrement
+  document.addEventListener("change", e => { const k = e.target.dataset && e.target.dataset.ntc; if (k !== undefined && NT.lignes && NT.lignes[+k]) NT.lignes[+k].coche = e.target.checked; });   // nettoyage : lignes cochées
   document.addEventListener("change", e => { if (e.target.id === "svChiffrer") { SV.chiffrer = e.target.checked; render(); } });
   document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "svMdpLecture") { e.preventDefault(); ACTIONS_SAUVEGARDE.svDechiffrer(); } });
   document.addEventListener("change", e => {
@@ -3180,7 +3330,7 @@ Le fichier est absent de l'espace : seule sa déclaration est retirée, rien n'e
       ] },
     intermediaire: { id: "intermediaire", emoji: "🧭", nom: "Quelques bases", accroche: "J'ai déjà des notions et une première organisation", teinte: "bleu",
       resume: "Vous avez des repères : l'objectif est de structurer, relier les informations entre elles et de couvrir vos obligations.",
-      modules: ["werbgouvernance", "werbreferentiels", "werbmap", "werbassets", "werbcartosi", "werbebios", "werbnis2", "werbrgpd", "werbpresta", "werbexploitation", "werbpcr", "werbveille", "werbacademie"],
+      modules: ["werbgouvernance", "werbreferentiels", "werbcyberdoc", "werbmap", "werbassets", "werbcartosi", "werbebios", "werbnis2", "werbrgpd", "werbpresta", "werbexploitation", "werbpcr", "werbveille", "werbacademie"],
       etapes: [
         { n: 1, titre: "Cadrer", objectif: "Rôles, responsabilités, politique de sécurité, socle de mesures du groupe.", modules: ["werbgouvernance", "werbreferentiels"],
           livrable: "Un cadre écrit et des responsables identifiés." },

@@ -2,7 +2,7 @@
   "charte": "1.0",
   "id": "werbnis2",
   "produit": "WerbNIS2",
-  "version": "1.21.0",
+  "version": "1.22.0",
   "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
@@ -15,7 +15,7 @@
   "entree": "application/WerbNIS2.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "a0d50abd40c418efb12b9b003a236343027dbbd930b0fcdae6176d5ef0833797"
+    "valeur": "219e1849fe44aacf9ef0ae29e4ba80ad682aa912d7f0383f9327a076500ade5f"
   },
   "donnees": {
     "format": "WERBNIS2",
@@ -25,14 +25,17 @@
   },
   "echanges": {
     "publie": [
-      "site:syntheseNis2"
+      "site:syntheseNis2",
+      "groupe:nis2",
+      "groupe:syntheseNis2"
     ],
     "consomme": [
       "groupe:organisation",
       "groupe:sites",
       "groupe:formations",
       "site:cartographies",
-      "site:sauvegardes"
+      "site:sauvegardes",
+      "groupe:documents"
     ]
   },
   "compatPortail": ">=1.1.1",

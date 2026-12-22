@@ -1,7 +1,7 @@
 # WerbAssets
 
 > Fiches de configuration des assets réseau d'un site : pare-feu, switch, brassage des baies et autres équipements
-> Version **1.32.0** — Développé par **@WerbHat**
+> Version **1.33.0** — Développé par **@WerbHat**
 
 ---
 
@@ -264,7 +264,7 @@ python <WerbSMSI>\charte\outils\werb_charte.py publier .
 
 ## Historique des versions
 
-Version courante : **1.32.0** de décembre 2026 — bandeau allégé, page Fichier et échanges, versions vN.x et page Journal commune (socle 1.20.0). Précédente : **1.31.2** de décembre 2026.
+Version courante : **1.33.0** de décembre 2026 — chaque élément publié porte sa base d'origine et veille des publications de l'espace (socle 1.21.0). Précédente : **1.32.0** de décembre 2026 — bandeau allégé, page Fichier et échanges, versions vN.x et page Journal commune (socle 1.20.0).
 
 ---
 

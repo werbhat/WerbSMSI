@@ -1,0 +1,52 @@
+{
+  "charte": "1.0",
+  "id": "werbcyberdoc",
+  "produit": "WerbCyberDoc",
+  "version": "0.1.0",
+  "dateVersion": "2026-12",
+  "auteur": "@WerbHat",
+  "signature": "Développé par @WerbHat",
+  "description": "Registre et cycle de vie des documents du SMSI : pyramide documentaire, versions, approbation, diffusion aux sites",
+  "rubrique": "gouvernance",
+  "portees": [
+    "groupe"
+  ],
+  "entree": "application/WerbCyberDoc.html",
+  "empreinte": {
+    "algo": "SHA-256",
+    "valeur": "f69e8500f5c8e2b23373b236219fb797633c9e1deb73c4b77679f8d4617e3cf1"
+  },
+  "donnees": {
+    "format": "WERBCYBERDOC",
+    "schema": 1,
+    "extension": ".werbcyberdoc.json",
+    "formatsLus": []
+  },
+  "echanges": {
+    "publie": [
+      "groupe:documents"
+    ],
+    "consomme": [
+      "groupe:sites",
+      "groupe:politiques",
+      "groupe:procedures",
+      "site:documents"
+    ]
+  },
+  "compatPortail": ">=1.0.0",
+  "licence": "MIT",
+  "navigateurs": [
+    "edge",
+    "chrome",
+    "firefox"
+  ],
+  "sources": [
+    "signature.js",
+    "socle.js",
+    "guides.js",
+    "xlsx.js",
+    "app.js"
+  ],
+  "ouvertureParLien": true,
+  "exemple": "exemples/Exemple.werbcyberdoc.json"
+}

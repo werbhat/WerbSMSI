@@ -16,7 +16,7 @@ const WerbAudit = (() => {
   /* ===================================================== familles de preuves
      Chaque famille regroupe des objets publiés (charte §5.4) ; le numéro fixe le rang du dossier (01_…, 02_…). */
   const FAMILLES = Object.freeze([
-    { code: "gouvernance", n: 1, titre: "Gouvernance, politiques et procédures", dossier: "Gouvernance", objets: { groupe: ["roles", "politiques", "procedures", "mesuresSocle"], site: ["deploiementPolitiques"] } },
+    { code: "gouvernance", n: 1, titre: "Gouvernance, politiques et procédures", dossier: "Gouvernance", objets: { groupe: ["roles", "documents", "politiques", "procedures", "mesuresSocle"], site: ["deploiementPolitiques"] } },
     { code: "cartographie", n: 2, titre: "Cartographie et inventaires", dossier: "Cartographie", objets: { groupe: [], site: ["si", "actifs", "zones", "conduits", "vlans", "flux", "echanges", "pointsEntree", "coffrets", "cartographies", "inventaires"] } },
     { code: "risques", n: 3, titre: "Analyse de risques", dossier: "Risques", objets: { groupe: ["echelles", "valeursMetier", "evenementsRedoutes", "sourcesRisque"], site: ["valeursMetier", "biensSupports", "evenementsRedoutes", "syntheseRisques"] } },
     { code: "conformite", n: 4, titre: "Conformité et durcissement", dossier: "Conformite", objets: { groupe: ["nis2"], site: ["syntheseNis2", "syntheseConformite", "durcissement"] } },
@@ -38,7 +38,9 @@ const WerbAudit = (() => {
     prestataires: "Prestataires", modeleQuestionnaire: "Questionnaire prestataires", evaluationsPrestataires: "Évaluations des prestataires", sourcesPubliques: "Sources publiques",
     remediations: "Remédiations", veille: "Veille et vulnérabilités", formations: "Formations", defisCyber: "Défis cyber",
   };
-  const libObjet = k => LIB_OBJETS[k] || humain(k);
+  // Même nom à deux niveaux : groupe:documents (registre WerbCyberDoc, portail 1.34.0) et site:documents (documents d'exploitation)
+  const LIB_GROUPE = { documents: "Registre des documents du SMSI (WerbCyberDoc)" };
+  const libObjet = (k, groupe = false) => (groupe && LIB_GROUPE[k]) || LIB_OBJETS[k] || humain(k);
   function humain(k) { const t = String(k).replace(/_/g, " ").replace(/([a-zà-ÿ0-9])([A-Z])/g, "$1 $2").toLowerCase().trim(); return t.charAt(0).toUpperCase() + t.slice(1); }
 
   /* ===================================================== profils d'audit */

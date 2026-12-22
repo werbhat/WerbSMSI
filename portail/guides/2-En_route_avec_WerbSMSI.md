@@ -235,6 +235,7 @@ Dossiers et fins de nom, module par module :
 | Module | Base du groupe | Base de site | Fin du nom de fichier |
 |---|---|---|---|
 | WerbGouvernance | `groupe/gouvernance/` | — | `.werbgouvernance.json` |
+| WerbCyberDoc | `groupe/gouvernance/` | — | `.werbcyberdoc.json` |
 | WerbMap | — | `sites/<CODE>/inventaires/` | `.werbmap.json` |
 | WerbAssets | — | `sites/<CODE>/inventaires/` | `.werbassets.json` |
 | WerbCartoSI | — | `sites/<CODE>/inventaires/` | `.werbcartosi.json` |
@@ -330,6 +331,7 @@ Vous voilà arrivé : l'espace est bâti, les badges distribués, les bases pos�
 - **republier** après chaque revue : le tableau de bord signale une publication de plus de 90 jours ;
 - **revoir les droits** chaque trimestre : export de la matrice, désactivation des comptes qui partent, journal des comptes ;
 - **sauvegarder l'espace** (bouton du bandeau, *Administration › Sauvegarde et restauration*) avant toute grosse opération ;
+- **nettoyer l'espace** après une réorganisation (base supprimée, déplacée ou renommée, base de site reprise au groupe) : *⚙️ Administration › Nettoyage de l'espace* simule d'abord, sans rien écrire, puis sauvegarde chaque fichier touché dans `_sauvegardes/nettoyage/` avant de retirer les lignes cochées ;
 - **préparer les audits** depuis *📊 Pilotage et audit › Préparer un audit*, après avoir fait republier les modules concernés ;
 - suivre la feuille de route sur douze mois du guide [Démarrer avec WerbSMSI](1-Demarrer_avec_WerbSMSI.md).
 
@@ -349,6 +351,8 @@ Vous voilà arrivé : l'espace est bâti, les badges distribués, les bases pos�
 | « Écriture impossible à la racine de l'espace » | Créer ou modifier les comptes demande le droit d'écriture sur la racine (équipe SMSI du groupe) |
 | « … pas celui de la base demandée » | Un autre espace a été choisi dans la fenêtre : choisissez l'espace d'origine |
 | « Le dossier … ne mène pas à … » | Dossier choisi hors du chemin de la base : choisissez l'espace, le site ou le dossier du module |
+| « Publications sans base à cet endroit » au-dessus des bases ou du tableau de bord | Base supprimée, déplacée ou reprise au groupe : ses anciennes publications sont ignorées ; un administrateur les retire avec *⚙️ Administration › Nettoyage de l'espace* |
+| Une publication d'un autre module n'apparaît pas | Le module relit les publications au changement de page, au retour sur l'onglet et chaque minute : changez de page, ou attendez une minute |
 | Mot de passe oublié | Un administrateur du groupe en donne un nouveau (🔑 dans *Comptes et droits*) |
 
 
@@ -359,7 +363,7 @@ Vous voilà arrivé : l'espace est bâti, les badges distribués, les bases pos�
 ### 🔐 Bon à savoir
 
 - Aucune donnée n'est conservée dans le navigateur. Seule exception, l'option **🔗 Raccourcis** : le portail y garde la **référence** au dossier de l'espace (pas son contenu), effacée à la fermeture du portail ou de l'espace.
-- Le portail n'écrit que sur action explicite : création d'un espace ou d'un site, **création de bases vides** et déclaration d'une base, comptes, paramètres, et le **dossier d'audit**, écrit hors de l'espace après votre autorisation. Il ne modifie jamais une base existante.
+- Le portail n'écrit que sur action explicite : création d'un espace ou d'un site, **création de bases vides** et déclaration d'une base, comptes, paramètres, le **dossier d'audit**, écrit hors de l'espace après votre autorisation, et le **nettoyage de l'espace**, qui ne touche que des fichiers de publication, après sauvegarde. Il ne modifie jamais une base existante.
 - Les comptes tracent et guident ; la confidentialité reste celle des droits du drive.
 
 Bonne route ! 🛣️

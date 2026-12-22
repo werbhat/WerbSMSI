@@ -1,7 +1,7 @@
 # WerbIEC62443
 
 > Gestion des exigences de cybersécurité **IEC 62443** pour les projets OT / systèmes industriels
-> Version **1.23.0** — Développé par **@WerbHat**
+> Version **1.24.0** — Développé par **@WerbHat**
 
 ---
 
@@ -297,7 +297,7 @@ Empreintes et provenance : voir [SECURITY.md](SECURITY.md).
 
 ## Historique des versions
 
-Version courante : **1.23.0** de décembre 2026 — bandeau allégé, page Fichier et échanges, versions vN.x et page Journal commune (socle 1.20.0). Précédente : **1.22.2** de décembre 2026.
+Version courante : **1.24.0** de décembre 2026 — documents du registre WerbCyberDoc cités dans la fiche d'une exigence ; chaque élément publié porte sa base d'origine et veille des publications de l'espace (socle 1.21.0). Précédente : **1.23.0** de décembre 2026 — bandeau allégé, page Fichier et échanges, versions vN.x et page Journal commune (socle 1.20.0).
 
 ---
 

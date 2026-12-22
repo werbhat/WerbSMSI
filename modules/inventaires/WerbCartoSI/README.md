@@ -1,7 +1,7 @@
 # WerbCartoSI
 
 > Registre des schémas d'architecture d'un site : exigences couvertes, versions, revues, approbation, liens vers les fichiers
-> Version **1.19.0** — Développé par **@WerbHat**
+> Version **1.20.0** — Développé par **@WerbHat**
 
 ---
 
@@ -185,7 +185,7 @@ Puis relisez le modèle dans Visio et republiez le module (nouvelle version). Le
 
 ## Historique des versions
 
-Version courante : **1.19.0** de décembre 2026 — bandeau allégé, page Fichier et échanges, versions vN.x et page Journal commune (socle 1.20.0). Précédente : **1.18.2** de décembre 2026.
+Version courante : **1.20.0** de décembre 2026 — chaque élément publié porte sa base d'origine et veille des publications de l'espace (socle 1.21.0). Précédente : **1.19.0** de décembre 2026 — bandeau allégé, page Fichier et échanges, versions vN.x et page Journal commune (socle 1.20.0).
 
 ---
 

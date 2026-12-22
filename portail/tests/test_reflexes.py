@@ -149,19 +149,21 @@ def main() -> int:
         fam = pg.eval_on_selector_all("[data-doc-famille]", "l => l.map(e => e.dataset.docFamille)")
         types = pg.eval_on_selector_all("[data-doc-type]", "l => l.map(e => e.dataset.docType)")
         ok(fam == ["Prescriptif", "Descriptif", "Externe"], f"trois familles : prescriptif, descriptif, externe ({fam})")
-        ok(all(t in types for t in ("politiques", "procedures", "reflexes", "depannage", "sauvegarde", "modesop", "standards", "schemas", "prestataires", "constructeur")), f"types publiés repris ({types})")
-        ok("PRO-PLM-001" in pg.inner_text("[data-doc-type=procedures]") and "PRO-GOV-001" in pg.inner_text("[data-doc-type=procedures]"), "procédures du groupe (groupe:procedures), dont la procédure migrée de WerbMap")
-        mo = pg.inner_text("[data-doc-type=modesop]")
-        ok("Mise à jour du firmware de l'automate AUTO-1500" in mo and "Mises à jour" in mo and "API_L2_01" in mo and "Restaurer un serveur depuis Veeam" in mo, "modes opératoires de tous domaines, avec leur rattachement (modèle, TAG)")
+        # Registre WerbCyberDoc (portail 1.34.0, lot 4) : carte en tête, documents de groupe:documents qui concernent le site choisi, par niveau
+        reg = json.loads((DEMO / "publications" / "werbcyberdoc.json").read_text(encoding="utf-8"))["data"]["documents"]
+        attendu = [sum(1 for d in reg if d["niveau"] == n and (d["porteur"] == "LYON" or (d["porteur"] == "groupe" and ("*" in d["sites"] or "LYON" in d["sites"])))) for n in (1, 2, 3, 4)]
+        vus = [int(pg.inner_text(f"[data-doc-cyber] [data-doc-niveau='{n}'] .v")) for n in (1, 2, 3, 4)] if pg.locator("[data-doc-cyber]").count() else []
+        ok(vus == attendu and sum(attendu) > 0, f"registre WerbCyberDoc : documents qui concernent LYON par niveau ({vus}, attendu {attendu})")
+        ok(pg.locator("[data-doc-cyber] a[data-doc-module=werbcyberdoc]").count() == 1 and "#werbsmsi=" in (pg.get_attribute("[data-doc-cyber] a[data-doc-module=werbcyberdoc]", "href") or ""), "« Ouvrir WerbCyberDoc » sur la base du groupe")
+        ok(all(t in types for t in ("reflexes", "depannage", "sauvegarde", "schemas", "prestataires", "constructeur")), f"types tenus par les modules repris ({types})")
+        ok(not any(t in types for t in ("politiques", "procedures", "modesop", "standards")), "politiques, procédures, modes opératoires et standards : tenus par WerbCyberDoc, plus repris dans le portail (lot 5)")
         ok(pg.locator("[data-doc-type=constructeur] a[href*='notice.pdf']").count() >= 1 and "AUTO-1500" in pg.inner_text("[data-doc-type=constructeur]"), "documentation constructeur : notice et mises à jour par modèle")
-        pol = pg.inner_text("[data-doc-type=politiques]"); std = pg.inner_text("[data-doc-type=standards]")
-        ok("Politique de sauvegarde" in pol and "CFG" not in pol and "CFG" in std, "politiques et standards de configuration (règles CFG) séparés")
         h = pg.eval_on_selector_all("[data-doc-type] a", "l => l.map(a => a.getAttribute('href') || '')")
         ok(any("vue=fichesTech&fiche=ft-lyon-scada" in x and "#werbsmsi=" in x for x in h), "raccourci vers une fiche de dépannage précise (WerbExploitation, base du site)")
-        ok(any("vue=catalogueBck&fiche=mo-lyon-1" in x for x in h) and any("vue=reflexes&fiche=rfx001" in x for x in h), "raccourcis vers un mode opératoire de sauvegarde et une fiche réflexe")
-        ok(pg.locator("[data-doc-module=werbgouvernance]").count() >= 1 and pg.locator("[data-doc-module=werbcartosi]").count() == 1 and pg.locator("[data-doc-module=werbpresta]").count() == 1, "« Ouvrir le module » : WerbGouvernance, WerbCartoSI, WerbPresta")
+        ok(any("vue=catalogueBck&fiche=fb-lyon-1" in x for x in h) and any("vue=reflexes&fiche=rfx001" in x for x in h), "raccourcis vers une fiche réflexe de sauvegarde et une fiche réflexe")
+        ok(pg.locator("[data-doc-module=werbcartosi]").count() == 1 and pg.locator("[data-doc-module=werbpresta]").count() == 1, "« Ouvrir le module » : WerbCartoSI, WerbPresta")
         pg.click("[data-act=docSite][data-p=NANTES]"); pg.wait_for_timeout(300)
-        ok("NANTES" in pg.inner_text("[data-doc-type=politiques] thead") and "Panne du serveur de supervision" not in pg.inner_text("[data-doc-type=depannage]"), "autre site : documents de NANTES")
+        ok("Panne du serveur de supervision" not in pg.inner_text("[data-doc-type=depannage]"), "autre site : documents de NANTES")
         pg.screenshot(path=str(SORTIE / "referentiel_documentaire.png"), full_page=True)
         site(pg, "LYON")
 
