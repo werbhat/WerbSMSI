@@ -15,7 +15,7 @@
   "entree": "application/WerbEBIOS.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "8e46c20b400cdde2970a949fb426bbf2e1e4006842667cac02654ce959276e2c"
+    "valeur": "b4bd196579223b2c2c067dba427288ce92f8d23cbe837e7cb6fbfa7a9269f0c3"
   },
   "donnees": {
     "format": "WERBEBIOS",

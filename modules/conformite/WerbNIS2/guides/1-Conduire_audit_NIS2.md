@@ -1,7 +1,7 @@
 <!-- WerbNIS2 – Développé par @WerbHat -->
 # Conduire un audit NIS2 — méthode et cotation
 
-Ce guide accompagne l'audit de conformité NIS2 d'une entité ou d'un site avec WerbNIS2 : préparation, cotation des moyens acceptables de conformité du **référentiel NIS2**, plan d'actions et rapport.
+Ce guide accompagne l'audit de conformité NIS2 d'une entité ou d'un site avec WerbNIS2 : préparation, cotation des moyens acceptables de conformité du **référentiel NIS2**, plan d'actions et rapport (formats Complet et Direction).
 
 :::debutant En une phrase
 
@@ -63,7 +63,13 @@ Les 28 rubriques (2.A Rôles et responsabilités, 5.B Maintien en condition opé
 
 ## 5. Restituer
 
-Le **rapport d'audit** reprend le contexte, la synthèse, la couverture par rubrique, les constats et le plan d'actions, signé par le module. L'imprimer, ou l'enregistrer en PDF avec « Microsoft Print to PDF ».
+Avant de restituer, complétez dans **Entité et site** les cartes de la campagne : **Périmètre audité et méthode** (lieux et sites visités, systèmes et activités audités, méthode, personnes rencontrées par fonction, documents examinés, limites et réserves) et **Visa du rapport** (rédigé, relu, approuvé, avec les dates). Ces champs sont propres à chaque campagne.
+
+Le **rapport d'audit** existe en deux formats :
+- **Complet** : page de garde, synthèse et légende de la cotation, entité et assujettissement, gouvernance et contacts, périmètre réglementé et périmètre audité côte à côte, objet, méthode et limites de l'audit, les 20 objectifs, couverture par rubrique (colorée : rouge sous 50 %, orange de 50 à 80 %, vert au-delà), évolution depuis la campagne précédente, constats triés par gravité (chacun avec son action, ou « sans action » en rouge), plan d'actions (échéances dépassées en rouge), preuves reçues des autres modules, visa et annexes (méthode, glossaire, grille complète en option) ;
+- **Direction** : page de garde, synthèse, entité, les 20 objectifs, écarts prioritaires (les NC, puis les mesures réservées aux entités essentielles à orientation non conforme) et visa, en quelques pages.
+
+À l'impression, les couleurs sont gardées sans réglage, la **classification** est répétée en tête de chaque page et le pied porte la signature du module et « Page n / N ». Imprimez, ou enregistrez en PDF avec « Microsoft Print to PDF ».
 
 ## 6. Reconduire l'audit l'année suivante
 

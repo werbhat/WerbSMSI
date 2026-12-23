@@ -38683,7 +38683,7 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
       let f = null; try { f = await espace.fichier(d.lien); } catch (e) { f = null; }
       if (!f) { fen(`<p class="wd-m" style="padding:10px">Fichier introuvable dans l'espace : <code>${esc(d.lien)}</code>.</p>`); return; }
       const ext = (d.lien.split(".").pop() || "").toLowerCase();
-      if (ext === "md") { const t = await f.text(); fen(typeof WerbGuides !== "undefined" && WerbGuides.rendre ? `<div class="wg-doc" style="border:0;max-width:none">${WerbGuides.rendre(t).html}</div>` : `<pre style="white-space:pre-wrap">${esc(t)}</pre>`); return; }
+      if (ext === "md") { const t = await f.text(); fen(typeof WerbGuides !== "undefined" && WerbGuides.rendre ? `<div class="wg"><div class="wg-doc" style="border:0;max-width:none">${WerbGuides.rendre(t).html}</div></div>` : `<pre style="white-space:pre-wrap">${esc(t)}</pre>`); return; }
       if (ext === "pdf" || ext === "txt") { const u = URL.createObjectURL(new Blob([await f.arrayBuffer()], { type: ext === "pdf" ? "application/pdf" : "text/plain;charset=utf-8" })); window.open(u, "_blank", "noopener"); setTimeout(() => URL.revokeObjectURL(u), 60000); return; }
       telecharger(f, d.lien.split("/").pop(), "application/octet-stream", { brut: true });
     }

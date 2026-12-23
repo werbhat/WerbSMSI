@@ -1,7 +1,7 @@
 # WerbNIS2
 
 > Conformité NIS2 d'une entité ou d'un site selon le référentiel NIS2 : 20 objectifs, 152 mesures EI / EE, couverture, plan d'actions, rapport
-> Version **1.23.0** — Développé par **@WerbHat**
+> Version **1.24.0** — Développé par **@WerbHat**
 
 ---
 
@@ -175,7 +175,7 @@ L'extraction ne reprend que le référentiel (objectifs, rubriques, mesures, col
 
 ## Historique des versions
 
-Version courante : **1.23.0** de décembre 2026 — rangement et déclaration automatiques de la base au premier enregistrement dans l'espace (socle 1.23.0). Précédente : **1.22.0** de décembre 2026 — preuves tirées du registre WerbCyberDoc ; synthèse NIS2 du groupe publiée (groupe:syntheseNis2, colonne Groupe du tableau de bord GRC) ; chaque élément publié porte sa base d'origine et veille des publications de l'espace (socle 1.21.0).
+Version courante : **1.24.0** de décembre 2026 — rapport d'audit refondu (page de garde, gouvernance et contacts, périmètres réglementé et audité, 20 objectifs, évolution, preuves, visa, annexes ; formats Complet et Direction ; couleurs gardées à l'impression) et périmètre audité, méthode et visa par campagne. Précédente : **1.23.0** de décembre 2026 — rangement et déclaration automatiques de la base au premier enregistrement dans l'espace (socle 1.23.0). Avant : **1.22.0** de décembre 2026 — preuves tirées du registre WerbCyberDoc ; synthèse NIS2 du groupe publiée (groupe:syntheseNis2, colonne Groupe du tableau de bord GRC) ; chaque élément publié porte sa base d'origine et veille des publications de l'espace (socle 1.21.0).
 
 ---
 

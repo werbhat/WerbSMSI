@@ -3,6 +3,18 @@
 Toutes les évolutions notables de WerbCyberDoc sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), numérotation [SemVer](https://semver.org/lang/fr/).
 
+## [0.4.0] — 2026-12
+
+### Ajouts
+- **Propositions reçues** (menu **📝 Fiches Markdown**, compteur des fiches en attente) : fiches techniques rédigées par une IA dans WerbDocTech à partir de la documentation officielle, validées techniquement par un éditeur du groupe (`groupe:propositionsDocs`, lu à chaque connexion de l'espace). **👁 Lire** ; **✅ Accepter** : document de niveau 4 créé en **brouillon** (type selon la fiche, groupe, origine « WerbDocTech · fiche générée », validation et sources dans le commentaire et l'historique), texte rangé dans `groupe/documents/4-documents-techniques/DOC-4-<nnnn>.md` sans l'en-tête de provenance, fichier proposé retiré de `_a_valider/` ; une fiche reprise pour une version plus récente devient une **nouvelle version** du même document ; acceptation refusée si le fichier a changé depuis sa validation (empreinte). **✖ Refuser** avec un motif : la fiche reste proposée et revient en correction dans WerbDocTech.
+- Décisions publiées à chaque décision et à chaque enregistrement : `groupe:propositionsDocsRetours` (acceptée avec l'identifiant du document, ou refusée avec le motif).
+- Guide « Recevoir les fiches de WerbDocTech ».
+
+### Modifié
+- **Socle 1.24.0** : l'éditeur des fiches (texte brut et aperçu), leur rendu et leur conversion PDF passent au socle (`WerbSocle.markdown`), partagés avec WerbDocTech ; suppression limitée aux fiches `.md` de `groupe/documents/_a_valider/`.
+- Choix du fichier d'un document dans l'espace : le dossier `groupe/documents/_a_valider/` n'est pas proposé.
+- Aperçu de l'éditeur : titres des sections et encadrés affichés avec les couleurs des guides.
+
 ## [0.3.0] — 2026-12
 
 ### Ajouts

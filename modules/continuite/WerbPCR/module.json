@@ -14,7 +14,7 @@
   "entree": "application/WerbPCR.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "51fe2f07f8d5783da18dbd36b9338c0d2c8c61d7cc147ac80d2e790850107d7f"
+    "valeur": "0a8dd8d736cfd7616a8297277e570b185de4565c4bc81bc6882772677df61283"
   },
   "donnees": {
     "format": "WERBPCR",

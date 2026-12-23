@@ -9,7 +9,20 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
-## [1.23.0] — 2026-12
+## [1.24.0] — 2026-12
+
+### Ajouts
+- **Rapport d'audit refondu** : page de garde (titre, entité, référence, version du rapport, campagne, période, auditeurs, bandeau de classification) ; synthèse avec légende de l'échelle de cotation ; entité et assujettissement ; **gouvernance et contacts** (dirigeant exécutif et personne qui le conseille, point de contact ANSSI et ses coordonnées, responsable de la sécurité numérique, organisation de la sécurité) ; **périmètre réglementé (entité) et périmètre audité (campagne) côte à côte** ; objet, méthode et limites de l'audit ; synthèse par les **20 objectifs** (couverture, état actuel, reste à faire) ; couverture par rubrique colorée avec barre de répartition ; **évolution** depuis la campagne précédente (couverture par rubrique, cotes améliorées et dégradées) ; constats triés par gravité avec un liseré de la couleur de leur cote et leur action, ou « sans action » ; plan d'actions avec statut coloré et échéances dépassées en rouge ; **preuves reçues** (formations, cartographies, sauvegardes, documents WerbCyberDoc cités) ; **visa** ; annexes (méthode et échelle de cotation, glossaire, grille complète en option).
+- **Deux formats** : *Complet* et *Direction* (garde, synthèse, entité, objectifs, écarts prioritaires — NC puis mesures réservées aux entités essentielles —, visa).
+- **Audit de la campagne** (Entité et site) : nouvelles cartes *Périmètre audité et méthode* (lieux et sites visités, systèmes et activités audités, méthode, personnes rencontrées, documents examinés, limites et réserves) et *Visa du rapport* (rédigé, relu, approuvé, avec dates), version du rapport ; champs internes au module, gardés par campagne, anciennes bases compatibles.
+
+### Modifié
+- **Socle 1.24.0** (éditeur Markdown commun, suppression limitée aux fiches proposées de `groupe/documents/_a_valider/`).
+
+### Corrigé
+- **Couleurs perdues à l'impression** : pastilles de cotation et barres sortaient blanc sur blanc (fonds supprimés par le navigateur) ; impression en couleur forcée (`print-color-adjust: exact`), palette claire à l'impression même en thème sombre.
+- Impression : classification en tête de chaque page, signature du module et « Page n / N » en pied ; bandeau de campagne de l'écran non imprimé.
+
 
 ### Ajouts
 - **Rangement automatique de la base (socle 1.23.0)** : au premier enregistrement d'une base rattachée à l'espace WerbSMSI, le module propose de la ranger à sa place — dossier de sa rubrique au groupe ou sur le site, nom normalisé comme « Créer les bases » du portail, jamais d'écrasement (suffixe _2, _3…) — puis la déclare dans `werbsmsi.site.json` ou `werbsmsi.groupe.json` (relu juste avant l'écriture). « Choisir un autre emplacement » ouvre le sélecteur dans le bon dossier.

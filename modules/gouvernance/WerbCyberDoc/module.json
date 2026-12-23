@@ -2,7 +2,7 @@
   "charte": "1.0",
   "id": "werbcyberdoc",
   "produit": "WerbCyberDoc",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
@@ -14,7 +14,7 @@
   "entree": "application/WerbCyberDoc.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "761c934e3c040e014bb423840f4d5cbc72111b284c3294dcdabca6d11f156b06"
+    "valeur": "f9647714e44afb11ea71e87dd9318f40edbf1ef922b5b18f30fbaf945ca81fd3"
   },
   "donnees": {
     "format": "WERBCYBERDOC",
@@ -24,13 +24,15 @@
   },
   "echanges": {
     "publie": [
-      "groupe:documents"
+      "groupe:documents",
+      "groupe:propositionsDocsRetours"
     ],
     "consomme": [
       "groupe:sites",
       "groupe:politiques",
       "groupe:procedures",
-      "site:documents"
+      "site:documents",
+      "groupe:propositionsDocs"
     ]
   },
   "compatPortail": ">=1.0.0",

@@ -1,7 +1,7 @@
 # WerbCyberDoc
 
 > Registre et cycle de vie des documents du SMSI : pyramide documentaire, versions, approbation, diffusion aux sites
-> Version **0.3.0** — Développé par **@WerbHat**
+> Version **0.4.0** — Développé par **@WerbHat**
 
 ---
 
@@ -51,6 +51,7 @@ WerbCyberDoc/
 - **Registre** : colonnes triables et redimensionnables, filtres (texte, niveau, statut, applicables à un site), export Excel.
 - **Tableau de bord** : pyramide cliquable, chiffres clés, « À traiter » (revue échue, lien ou empreinte manquant, dérogation non justifiée, parent introuvable), vérification des fichiers de l'espace (présence et empreinte).
 - **Reprise des documents existants** : lecture des publications (`groupe:politiques`, `groupe:procedures`, `site:documents`), table de correspondance source → identifiant, doublons probables à rattacher, validation ligne par ligne ; rien n'est modifié dans les modules sources.
+- **Propositions reçues** (0.4.0) : fiches techniques proposées par WerbDocTech (`groupe:propositionsDocs`) ; accepter crée un document de niveau 4 en brouillon (ou une nouvelle version) et range le texte dans `groupe/documents/4-documents-techniques/` ; refuser publie un motif (`groupe:propositionsDocsRetours`).
 
 ---
 
@@ -114,7 +115,7 @@ python <WerbSMSI>\charte\outils\werb_charte.py audit .
 
 ## Historique des versions
 
-Version courante : **0.3.0** de décembre 2026 — rangement et déclaration automatiques de la base au premier enregistrement dans l'espace (socle 1.23.0). Précédente : **0.2.0** de décembre 2026 — fiches Markdown rédigées dans le module (éditeur avec aperçu, export PDF), rangées dans groupe/documents/ ; reconnexion automatique de l'espace.
+Version courante : **0.4.0** de décembre 2026 — propositions reçues de WerbDocTech (fiches techniques rédigées par une IA, validées par un éditeur du groupe) : acceptées comme documents de niveau 4 en brouillon ou nouvelles versions, ou refusées avec un motif ; éditeur Markdown du socle 1.24.0. Précédente : **0.3.0** de décembre 2026 — rangement et déclaration automatiques de la base au premier enregistrement dans l'espace (socle 1.23.0).
 
 ---
 

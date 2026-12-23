@@ -19,7 +19,7 @@ Menu **📝 Fiches Markdown** :
 Depuis la fiche d'un document dont l'emplacement est « 📝 Fiche Markdown », **✏️ Rédiger la fiche** ouvre le même éditeur.
 
 ## Où est rangé le fichier ?
-Dans `groupe/documents/`, un sous-dossier par niveau (`1-politique`, `2-politiques-thematiques`, `3-procedures`, `4-documents-techniques`), sous le nom de l'identifiant : `groupe/documents/3-procedures/DOC-3-0007.md`. Les dossiers sont créés automatiquement dès que l'espace est connecté à la base rattachée au groupe (état affiché dans *Intégration WerbSMSI*). Le module n'écrit nulle part ailleurs.
+Dans `groupe/documents/`, un sous-dossier par niveau (`1-politique`, `2-politiques-thematiques`, `3-procedures`, `4-documents-techniques`), sous le nom de l'identifiant : `groupe/documents/3-procedures/DOC-3-0007.md`. Les dossiers sont créés automatiquement dès que l'espace est connecté à la base rattachée au groupe (état affiché dans *Intégration WerbSMSI*). Le module n'écrit nulle part ailleurs, sauf pour retirer une fiche proposée par WerbDocTech de `groupe/documents/_a_valider/` une fois acceptée (guide « Recevoir les fiches de WerbDocTech »).
 
 ## L'éditeur
 - **Texte brut** à gauche, **aperçu** à droite, mis à jour à chaque frappe (même rendu que les guides).

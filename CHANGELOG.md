@@ -4,6 +4,15 @@ Toutes les évolutions notables de l'environnement WerbSMSI (charte, portail, ou
 Les modules ont chacun leur propre CHANGELOG.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), numérotation [SemVer](https://semver.org/lang/fr/).
 
+## [0.49.0] — 2026-12
+
+### Ajouts
+- **Fiches techniques rédigées par une IA, validées puis versées au registre (WerbDocTech 0.6.0, WerbCyberDoc 0.4.0, socle 1.24.0, portail 1.37.0 ; analyse `docs_build/conception/Analyse_WerbDocTech_fiches_md.md`, décisions du 2026-12-23)** : WerbDocTech fait rédiger, par l'IA choisie par l'utilisateur, des fiches Markdown **à partir des seuls documents officiels de sa bibliothèque**, selon cinq trames (`SAUV-CONF`, `MAJ-FW`, `DURCISSEMENT`, `PRODUIT`, `DEPANNAGE`, niveau 4) ; prompt sans information de site ; contrat de réponse `WERB-FICHES-DOC` v1 contrôlé à l'import (sections, renvois `[Sn]` vers une source déclarée, domaines officiels, secrets masqués, information de site, Markdown sûr) ; texte rangé dans `groupe/documents/_a_valider/werbdoctech/`, jamais dans une base ; relecture avec comparaison à la source, validation technique par un éditeur du groupe ; suppression définitive sans trace, rejet avec motif, régénération, reprise pour une version plus récente. Envoi par `groupe:propositionsDocs` ; WerbCyberDoc (« Propositions reçues ») accepte — document de niveau 4 en brouillon, ou nouvelle version du document issu de la fiche précédente, texte rangé dans `4-documents-techniques/` — ou refuse avec un motif (`groupe:propositionsDocsRetours`).
+- **Socle 1.24.0** (WerbDocTech, WerbCyberDoc, WerbNIS2 et portail ; les autres modules à leur prochaine version) : `WerbSocle.markdown` (rendu, éditeur texte brut et aperçu, conversion PDF), extrait de WerbCyberDoc ; `WerbSocle.espace.supprimerTexte`, seule suppression permise à un module hors portail, limitée aux fiches `.md` de `groupe/documents/_a_valider/`.
+- **Charte** : objets `groupe:propositionsDocs` et `groupe:propositionsDocsRetours` (§5.4, schéma `publication_groupe`), dossier des fiches proposées et suppression limitée (§5.6), éditeur Markdown commun.
+- **Fiche Markdown imprimée dans sa rubrique, rendu conservé** (maquette `docs_build/conception/maquette_fiche_markdown_imprimee.html`, variante A validée) : WerbExploitation (impression, PDF, écran) et WerbPCR (Word, écran) ; **👁 Aperçu de la fiche imprimée** dans la liste et dans la fiche (WerbExploitation).
+- **Rapport d'audit NIS2 refondu (WerbNIS2 1.24.0)** : couleurs gardées à l'impression, page de garde et classification sur chaque page, gouvernance et contacts, périmètre réglementé et périmètre audité côte à côte, méthode et limites, 20 objectifs, évolution depuis la campagne précédente, constats liés à leur action, preuves reçues, visa, annexes ; formats Complet et Direction ; signature du module gardée en bas de page.
+
 ## [0.48.0] — 2026-12
 
 ### Ajouts
