@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbPCR v1.16.0 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbPCR v1.17.0 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbPCR</title>
 <meta name="application-name" content="WerbPCR">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbPCR v1.16.0 – Développé par @WerbHat">
+<meta name="generator" content="WerbPCR v1.17.0 – Développé par @WerbHat">
 <meta name="description" content="Plan de cybersécurité et de reprise d'un site : PCI (périmètre métier EBIOS, approche systémique, SI, fiches par SI, plan d'actions), puis PRI">
 <style>/*! WerbPCR – Développé par @WerbHat */
 :root {
@@ -135,6 +135,7 @@ tr.archivee td.c { opacity: 1; }
 .outils-t { margin: 4px 0 8px; gap: 8px; flex-wrap: wrap; }
 label.chk-in { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; }
 label.chk-in input { width: auto; }
+.docs-rub { margin-top: 4px; font-size: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
 </style>
 </head>
 <body>
@@ -36411,7 +36412,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbPCR";
-  const version = "1.16.0";
+  const version = "1.17.0";
   return {
     id: "werbpcr",
     produit, version, auteur: "@WerbHat", signature,
@@ -36430,13 +36431,13 @@ const WERB = Object.freeze((() => {
 window.WERB = WERB;
 console.info(`%c${WERB.produit}%c v${WERB.version} — ${WERB.signature}`, "font-weight:bold;color:#1f3864", "color:#595959");
 
-/*! WerbSMSI socle 1.21.0 – Développé par @WerbHat */
+/*! WerbSMSI socle 1.22.0 – Développé par @WerbHat */
 /* Fonctions communes à tous les modules WerbSMSI (charte 1.0).
    Copier ce fichier tel quel dans sources/src/ : ne pas le modifier dans un module,
    faire évoluer la version de la charte à la place.
    Prérequis : signature.js chargé avant (objet global WERB). */
 const WerbSocle = Object.freeze((() => {
-  const VERSION = "1.21.0";
+  const VERSION = "1.22.0";
   const FAMILLE = "WERBSMSI";
   const TAILLE_MAX = 20 * 1024 * 1024;
   const prefixe = () => `werb.${WERB.id}.`;
@@ -36867,6 +36868,17 @@ const WerbSocle = Object.freeze((() => {
       await w.write(JSON.stringify(objet, null, 1));
       await w.close();
     }
+    // Fiche Markdown du registre des documents (1.22.0, charte §5.6) : texte brut, seulement sous groupe/documents/ et en .md (dossiers créés au besoin)
+    const DOSSIER_DOCUMENTS = "groupe/documents";
+    async function ecrireTexte(chemin, texte) {
+      if (!racine) throw new Error("Aucun espace WerbSMSI ouvert.");
+      const p = String(chemin || "").split("/");
+      if (!String(chemin).startsWith(DOSSIER_DOCUMENTS + "/") || !/\.md$/i.test(chemin) || p.some(x => !x || x === "." || x === ".." || /[\\:*?"<>|\u0000-\u001f]/.test(x)))
+        throw new Error(`Écriture refusée : seules les fiches .md de ${DOSSIER_DOCUMENTS}/ s'écrivent ainsi (${chemin}).`);
+      const [rep, nom] = decouper(chemin);
+      const w = await (await (await dossier(rep, true)).getFileHandle(nom, { create: true })).createWritable();
+      await w.write(String(texte ?? "")); await w.close();
+    }
 
     // L'identifiant « werbsmsi-espace » permet à Edge de rouvrir le sélecteur sur le dernier espace choisi lorsque la page a une
     // origine (http) ; en file://, Edge ne le retient pas d'une page à l'autre.
@@ -37056,6 +37068,7 @@ const WerbSocle = Object.freeze((() => {
       get groupe() { return groupe; },
       choisir, adopter, lire, lister, ecrire, ouvrirFichier, publications, publier,
       creerDossier: chemin => dossier(chemin, true).then(() => undefined),
+      ecrireTexte, DOSSIER_DOCUMENTS,
       // Supprime un fichier de l'espace (1.21.0) : réservé au nettoyage de l'espace par le portail (charte §5.6), après sauvegarde
       async supprimer(chemin) {
         if (!racine) throw new Error("Aucun espace WerbSMSI ouvert.");
@@ -38569,14 +38582,38 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
       return l ? pourSite(l.map(normaliser).filter(Boolean), site) : null;
     }
     const https = u => /^https:\/\/[^\s"'<>]+$/i.test(String(u || ""));
+    // Ouverture d'un document cité (1.22.0) : fiche Markdown rendue comme un guide, PDF ou texte dans un onglet, autre fichier téléchargé, lien https ouvert
+    const connus = new Map();
+    const ouvrable = d => https(d.lien) || (d.lien && (d.emplacement === "fiche" || d.emplacement === "espace"));
+    async function ouvrir(d) {
+      if (!d || !d.lien) return;
+      if (https(d.lien)) { window.open(d.lien, "_blank", "noopener,noreferrer"); return; }
+      const fen = contenu => { style(); const v = document.createElement("div"); v.className = "wd-voile";
+        v.innerHTML = `<div class="wd-fen" role="dialog" data-wd-lecture style="width:min(980px,96vw)"><h2>${esc(d.id)} · ${esc(d.libelle || d.nom)} <span class="wd-m">v${esc(d.version || "—")}</span></h2><div class="wd-l" style="max-height:72vh;padding:0 4px">${contenu}</div><div class="wd-a"><button type="button" class="p" data-wd="fermer">Fermer</button></div></div>`;
+        v.addEventListener("click", e => { if (e.target === v || (e.target.dataset && e.target.dataset.wd === "fermer")) v.remove(); });
+        v.addEventListener("keydown", e => { if (e.key === "Escape") v.remove(); });
+        document.body.appendChild(v); v.querySelector("[data-wd=fermer]").focus(); };
+      if (!espace.ouvert) { fen(`<p class="wd-m" style="padding:10px">Ouvrez l'espace WerbSMSI (Intégration WerbSMSI) pour lire ce document : <code>${esc(d.lien)}</code>.</p>`); return; }
+      let f = null; try { f = await espace.fichier(d.lien); } catch (e) { f = null; }
+      if (!f) { fen(`<p class="wd-m" style="padding:10px">Fichier introuvable dans l'espace : <code>${esc(d.lien)}</code>.</p>`); return; }
+      const ext = (d.lien.split(".").pop() || "").toLowerCase();
+      if (ext === "md") { const t = await f.text(); fen(typeof WerbGuides !== "undefined" && WerbGuides.rendre ? `<div class="wg-doc" style="border:0;max-width:none">${WerbGuides.rendre(t).html}</div>` : `<pre style="white-space:pre-wrap">${esc(t)}</pre>`); return; }
+      if (ext === "pdf" || ext === "txt") { const u = URL.createObjectURL(new Blob([await f.arrayBuffer()], { type: ext === "pdf" ? "application/pdf" : "text/plain;charset=utf-8" })); window.open(u, "_blank", "noopener"); setTimeout(() => URL.revokeObjectURL(u), 60000); return; }
+      telecharger(f, d.lien.split("/").pop(), "application/octet-stream", { brut: true });
+    }
+    if (typeof document !== "undefined") document.addEventListener("click", e => {
+      const b = e.target.closest && e.target.closest("[data-doc-ouvrir]"); if (!b) return;
+      e.preventDefault(); e.stopPropagation(); ouvrir(connus.get(b.dataset.docOuvrir));
+    }, true);
     function pastilles(ids, docs) {
       style();
       const par = new Map((docs || []).map(d => [d.id, d]));
+      (docs || []).forEach(d => connus.set(d.id, d));
       return (Array.isArray(ids) ? ids : []).map(id => {
         const d = par.get(id);
         if (!d) return `<span class="wd-p wd-ko" data-doc="${esc(id)}" title="Absent du registre WerbCyberDoc reçu : document retiré, ou registre à relire">⚠ <b>${esc(id)}</b> introuvable</span>`;
         const s = ST[d.statut], lib = esc(d.libelle || d.nom || d.id);
-        return `<span class="wd-p" data-doc="${esc(d.id)}" title="${esc(`${NIV[d.niveau]} · ${d.type}${d.lien ? " · " + d.lien : ""}`)}"><b>${esc(d.id)}</b> ${https(d.lien) ? `<a href="${esc(d.lien)}" target="_blank" rel="noopener noreferrer">${lib}</a>` : lib}${d.version ? ` · v${esc(d.version)}` : ""} <span class="wd-s" style="color:${s[1]};background:${s[2]}">${s[0]}</span></span>`;
+        return `<span class="wd-p" data-doc="${esc(d.id)}" title="${esc(`${NIV[d.niveau]} · ${d.type}${d.lien ? " · " + d.lien : ""}`)}"><b>${esc(d.id)}</b> ${ouvrable(d) ? `<a href="#" data-doc-ouvrir="${esc(d.id)}" title="${d.emplacement === "fiche" ? "Lire la fiche" : "Ouvrir le document"}">${d.emplacement === "fiche" ? "📝 " : ""}${lib}</a>` : lib}${d.version ? ` · v${esc(d.version)}` : ""} <span class="wd-s" style="color:${s[1]};background:${s[2]}">${s[0]}</span></span>`;
       }).join("");
     }
     function choisir({ docs = [], selection = [], niveaux = [1, 2, 3, 4], titre = "Choisir des documents (WerbCyberDoc)" } = {}) {
@@ -38602,7 +38639,7 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
         document.body.appendChild(v); peindre(); $w("q").focus();
       });
     }
-    return Object.freeze({ normaliser, pourSite, lire, pastilles, choisir, NIVEAUX: NIV });
+    return Object.freeze({ normaliser, pourSite, lire, pastilles, choisir, ouvrir, NIVEAUX: NIV });
   })();
 
   /* ---------- Saisie d'une date au clavier (socle 1.16.0) ---------- */
@@ -39780,7 +39817,10 @@ Les fiches qui suivent appliquent cette structure à chaque système d'informati
   const objectifsDefaut = () => OBJECTIFS_DEF.map(([code, titre, rubs]) => ({ id: uid(), code, titre, rubriques: rubs.map(r => ({ id: uid(), titre: r, idAction: "", description: "", lien: "" })) }));
   const ficheVide = () => ({ description: "", responsables: [], vms: [], vmLibres: [], ers: [], risques: [], mitigation: [], remediation: [] });
   // PRI d'un SI : RTO et RPO en heures (null : non défini), impact, mode dégradé, SI amont, dépendances externes, procédure
-  const priVide = () => ({ rto: null, rpo: null, impact: "", degrade: "", amont: [], externes: [], declenchement: "", etapes: [], retour: "" });
+  const priVide = () => ({ rto: null, rpo: null, impact: "", degrade: "", amont: [], externes: [], declenchement: "", etapes: [], retour: "", docsLies: [] });
+  // Documents de WerbCyberDoc rattachés aux rubriques d'une procédure de reprise (1.17.0) : la zone de texte reste, le document la complète
+  const RUB_PRI = [["declenchement", "Déclenchement"], ["etapes", "Étapes de reprise"], ["retour", "Retour à la normale"]];
+  const DOCS = () => (recus("documents") || {}).items || [];
   const LISTES_PRI = { externes: { l: "Dépendance externe", cols: ["type", "nom", "commentaire"] }, etapes: { l: "Étape de reprise", cols: ["action", "responsable", "duree", "verification"] } };
   const ligneVide = k => Object.assign({ id: uid() }, Object.fromEntries(COLS[k].cols.map(([f]) => [f, ""])));
   // Copie des données reçues : seuls les champs connus, typés
@@ -39830,6 +39870,7 @@ Les fiches qui suivent appliquent cette structure à chaque système d'informati
       const q = priVide(); q.rto = hNull(p.rto); q.rpo = hNull(p.rpo);
       ["impact", "degrade", "declenchement", "retour"].forEach(k => { q[k] = str(p[k]); });
       q.amont = [...new Set((Array.isArray(p.amont) ? p.amont : []).map(str).filter(x => x && x !== str(id)))];
+      q.docsLies = (Array.isArray(p.docsLies) ? p.docsLies : []).filter(x => x && /^DOC-[1-4]-\d{4,}$/.test(str(x.doc)) && RUB_PRI.some(r => r[0] === x.rub)).slice(0, 50).map(x => ({ doc: str(x.doc), rub: x.rub }));
       Object.entries(LISTES_PRI).forEach(([k, { cols }]) => { q[k] = liste(p[k]).map(x => Object.assign({ id: str(x.id) || uid() }, Object.fromEntries(cols.map(c => [c, str(x[c])])))); });
       b.pri.sis[str(id)] = q;
     });
@@ -39840,6 +39881,7 @@ Les fiches qui suivent appliquent cette structure à chaque système d'informati
       if (r[k] && Array.isArray(r[k].items)) b.recus[k] = { items: r[k].items.filter(x => x && typeof x === "object" && x.id).map(f), majLe: str(r[k].majLe), source: str(r[k].source) };
     });
     if (r.formations && typeof r.formations === "object") b.recus.formations = normFormations(r.formations);
+    if (r.documents && Array.isArray(r.documents.items)) b.recus.documents = { items: r.documents.items.map(WerbSocle.documents.normaliser).filter(Boolean), majLe: str(r.documents.majLe), source: "groupe:documents" };
     if (r.echelles && typeof r.echelles === "object") b.recus.echelles = { gravite: normEchelle(r.echelles.gravite), besoins: normEchelle(r.echelles.besoins), majLe: str(r.echelles.majLe) };
     Object.entries(d.largeurs && typeof d.largeurs === "object" ? d.largeurs : {}).forEach(([k, o]) => {
       const l = Object.fromEntries(Object.entries(o && typeof o === "object" ? o : {}).filter(([, w]) => +w >= 40 && +w <= 2000).map(([c, w]) => [c, Math.round(+w)]));
@@ -40018,6 +40060,10 @@ Les fiches qui suivent appliquent cette structure à chaque système d'informati
       S.recus[k] = { items, majLe: maj, source: src }; ch = true;
       journaliser("Réception", "WerbSMSI", src, "", `${avant.length} ${quoi}`, `${items.length} ${quoi}`);
     });
+    if (Array.isArray(pg.documents)) {   // registre WerbCyberDoc : documents du site et du groupe qui le concernent (1.17.0)
+      const items = WerbSocle.documents.pourSite(pg.documents.map(WerbSocle.documents.normaliser).filter(Boolean), LIAISON.site), avant = DOCS();
+      if (!recus("documents") || JSON.stringify(avant) !== JSON.stringify(items)) { S.recus.documents = { items, majLe: maj, source: "groupe:documents" }; ch = true; journaliser("Réception", "WerbSMSI", "groupe:documents", "", `${avant.length} document(s)`, `${items.length} document(s)`); }
+    }
     const fo = pg.formations;
     if (fo && typeof fo === "object" && !Array.isArray(fo) && fo.global) {
       const e = normFormations({ site: (fo.parSite || []).find(x => x && x.site === LIAISON.site) || null, populations: (fo.indicateurs || []).filter(x => x && x.site === LIAISON.site),
@@ -40326,15 +40372,24 @@ Les fiches qui suivent appliquent cette structure à chaque système d'informati
         <td>${pts.length ? pts.map(p => `<div class="small"><a href="#" data-nav="${p.nav}">⚠ ${esc(p.msg)}</a></div>`).join("") : `<span class="badge b-ok">ok</span>`}</td></tr>`; }).join("")
         || `<tr><td colspan="9" class="empty">Aucun système d'information reçu.</td></tr>`}</tbody></table></div></div>`;
   };
+  const docsRub = (q, rub) => { const ids = (q.docsLies || []).filter(x => x.rub === rub).map(x => x.doc); return ids.length ? `<div class="docs-rub" data-docs-rub="${rub}">📚 ${WerbSocle.documents.pastilles(ids, DOCS())}</div>` : ""; };
+  function blocDocsPri(s, q) {
+    const ro = WerbSocle.verrou.lectureSeule ? " disabled" : "", L = q.docsLies || [];
+    return `<div class="card" data-docs-lies><h2>📚 Documents WerbCyberDoc liés</h2>
+      <p class="small muted">Enregistrez d'abord le document dans <b>WerbCyberDoc</b> (fiche Markdown, procédure technique, mode opératoire) : il est proposé ici une fois publié. Rattachez-le à la rubrique qu'il complète ; les zones de texte restent disponibles.</p>
+      ${L.length ? `<table class="t"><tbody>${L.map((x, k) => `<tr data-doc-lie="${k}"><td>${WerbSocle.documents.pastilles([x.doc], DOCS())}</td><td style="width:240px"><select data-pcrrub="${esc(s.id)}|${k}"${ro}>${RUB_PRI.map(([v, l]) => `<option value="${v}"${v === x.rub ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></td><td style="width:40px"><button class="small danger" data-act="pcrDelier" data-s="${esc(s.id)}" data-k="${k}"${ro} title="Retirer le lien (le document reste dans WerbCyberDoc)">✕</button></td></tr>`).join("")}</tbody></table>` : `<p class="small muted">Aucun document lié.</p>`}
+      <div class="row" style="margin-top:6px"><button class="small" data-act="pcrLier" data-s="${esc(s.id)}"${ro}>➕ Lier des documents de WerbCyberDoc…</button>${DOCS().length ? "" : `<span class="small muted">Registre pas encore reçu : Intégration WerbSMSI, espace ouvert.</span>`}</div></div>`;
+  }
   function fichePri(s) {
     const q = priLu(s.id), rem = ((S.fiches[s.id] || {}).remediation || []).slice().sort((a, b) => (+a.ordre || 99) - (+b.ordre || 99)), rg = ordreReprise().find(r => r.s.id === s.id);
     return `<div class="row noprint" style="margin-bottom:8px"><button data-act="fermerPri">← Procédures de reprise</button></div>
       <h1>4. ${esc(s.nom)}</h1><p class="sub"><b>Plan PRI, volet 4.</b> Procédure de reprise · rang ${rg ? rg.rang : "—"} dans l'ordre de reprise · RTO ${esc(duree(q.rto) || "non défini")} · RPO ${esc(duree(q.rpo) || "non défini")}${rg && rg.amont.length ? ` · après ${esc(rg.amont.map(nomSI).join(", "))}` : ""}</p>
       ${pointsHtml(pointsDe(s, "procedures"))}
       <datalist id="dl-roles">${items("roles").map(r => `<option value="${esc(r.nom)}">`).join("")}</datalist>
-      <div class="card"><h2>Déclenchement</h2><textarea data-pri="${esc(s.id)}" data-pf="declenchement" rows="2" placeholder="Qui décide de lancer la reprise, à partir de quelle situation">${esc(q.declenchement)}</textarea></div>
-      <div class="card"><h2>Étapes de reprise</h2><p class="small muted">Durée estimée totale : <b>${esc(duree(dureeProc(q)) || "0 h")}</b>${q.etapes.some(e => e.duree && heures(e.duree) === null) ? ` <span style="color:var(--ko)">(durée illisible sur une étape)</span>` : ""}. Rôles proposés : ${items("roles").length ? esc(items("roles").map(r => r.nom).join(", ")) : "aucun rôle reçu du groupe"}.</p>${listePri(s.id, "etapes")}</div>
-      <div class="card"><h2>Retour à la normale</h2><textarea data-pri="${esc(s.id)}" data-pf="retour" rows="2" placeholder="Critères pour déclarer le système rétabli, qui le prononce, sortie du mode dégradé">${esc(q.retour)}</textarea></div>
+      <div class="card"><h2>Déclenchement</h2><textarea data-pri="${esc(s.id)}" data-pf="declenchement" rows="2" placeholder="Qui décide de lancer la reprise, à partir de quelle situation">${esc(q.declenchement)}</textarea>${docsRub(q, "declenchement")}</div>
+      <div class="card"><h2>Étapes de reprise</h2>${docsRub(q, "etapes")}<p class="small muted">Durée estimée totale : <b>${esc(duree(dureeProc(q)) || "0 h")}</b>${q.etapes.some(e => e.duree && heures(e.duree) === null) ? ` <span style="color:var(--ko)">(durée illisible sur une étape)</span>` : ""}. Rôles proposés : ${items("roles").length ? esc(items("roles").map(r => r.nom).join(", ")) : "aucun rôle reçu du groupe"}.</p>${listePri(s.id, "etapes")}</div>
+      <div class="card"><h2>Retour à la normale</h2><textarea data-pri="${esc(s.id)}" data-pf="retour" rows="2" placeholder="Critères pour déclarer le système rétabli, qui le prononce, sortie du mode dégradé">${esc(q.retour)}</textarea>${docsRub(q, "retour")}</div>
+      ${blocDocsPri(s, q)}
       <div class="card"><h2>Rappels</h2><h3>Mesures de continuité de la fiche PCI (rubrique g)</h3><p class="small muted">Ce qui est fait avant la reprise : confinement, secours, mode dégradé. La procédure part de là.</p><table class="t"><thead><tr><th>Ordre</th><th>Type</th><th>Mesure de continuité</th><th>Délai de mise en œuvre</th><th>Responsable</th></tr></thead><tbody>
         ${rem.map(r => `<tr><td>${esc(r.ordre)}</td><td>${esc(r.type)}</td><td>${esc(r.action)}</td><td>${esc(r.delai)}</td><td>${esc(r.responsable)}</td></tr>`).join("") || `<tr><td colspan="5" class="empty">${S.fiches[s.id] ? "Aucune mesure de continuité dans la fiche PCI." : "Pas de fiche PCI pour ce SI."}</td></tr>`}</tbody></table>
         <h3>Sauvegardes du système ${recuTag("sauvegardes", "WerbExploitation")}</h3><table class="t"><thead><tr><th>Réf.</th><th>Données</th><th>Source</th><th>Destination</th><th>Périodicité</th><th>Dernier test</th></tr></thead><tbody>
@@ -40529,6 +40584,19 @@ Les fiches qui suivent appliquent cette structure à chaque système d'informati
     if (ch) toast("Données reçues mises à jour : enregistrez le plan.", "ok");
   }
   const ACTIONS = {
+    async pcrLier(a) {
+      if (WerbSocle.verrou.lectureSeule) return;
+      const sid = a.dataset.s, q = priLu(sid);
+      const ids = await WerbSocle.documents.choisir({ docs: DOCS(), selection: [], titre: `Procédure de reprise ${sid} : documents à lier` });
+      if (!ids || !ids.length) return;
+      q.docsLies = (q.docsLies || []).concat(ids.filter(id => !(q.docsLies || []).some(x => x.doc === id)).map(id => ({ doc: id, rub: "etapes" })));
+      S.pri.sis[sid] = q; journaliser("Modification", "Procédure de reprise", sid, "Documents WerbCyberDoc liés", "", ids.join(", ")); marquer(); render();
+    },
+    pcrDelier(a) {
+      if (WerbSocle.verrou.lectureSeule) return;
+      const sid = a.dataset.s, q = priLu(sid), [x] = (q.docsLies || []).splice(+a.dataset.k, 1); if (!x) return;
+      S.pri.sis[sid] = q; journaliser("Modification", "Procédure de reprise", sid, "Documents WerbCyberDoc liés", x.doc, ""); marquer(); render();
+    },
     entrer() { const v = $("#nomUtil").value.trim(); if (!v) { toast("Saisissez votre nom.", "err"); return; } user = v; WerbSocle.verrou.identifier(v); render(); WerbSocle.lien.ouvrirSansClic(v, () => ACTIONS.ouvrirLien(), { demander: true }); },
     nouveau() { S = vide(); LIAISON = {}; ENV = { creeLe: "", journal: [] }; fichier = { poignee: null, nom: "", modifie: null }; journaliser("Création", "Plan"); vue = "werbsmsi"; dirty = true; render(); },
     async exemple() {
@@ -40700,6 +40768,10 @@ Les fiches qui suivent appliquent cette structure à chaque système d'informati
 
   // Modification d'un champ
   function appliquer(el) {
+    if (el.dataset.pcrrub) {
+      const [sid, k] = el.dataset.pcrrub.split("|"), q = priLu(sid), x = (q.docsLies || [])[+k]; if (!x || !RUB_PRI.some(r => r[0] === el.value)) return;
+      const av = x.rub; x.rub = el.value; S.pri.sis[sid] = q; journaliser("Modification", "Procédure de reprise", sid, `Document ${x.doc}`, av, el.value); marquer(); render(); return;
+    }
     if (el.id === "chkModele") { ui.modele = el.checked; return; }
     if (el.dataset.fer) {   // événement redouté coché dans une fiche SI
       const f = S.fiches[el.dataset.fer], id = el.value, s = sis().find(x => x.id === el.dataset.fer);

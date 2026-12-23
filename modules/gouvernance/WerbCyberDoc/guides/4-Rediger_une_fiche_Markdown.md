@@ -1,0 +1,45 @@
+<!-- WerbCyberDoc – Développé par @WerbHat -->
+# Rédiger une fiche Markdown
+
+## Pourquoi une fiche Markdown ?
+Une procédure technique, une méthode, une fiche de dépannage détaillée ou une demande de détails techniques se rédige **une seule fois**, dans WerbCyberDoc, et se cite ensuite **partout** par son identifiant : plusieurs sites peuvent appeler la même fiche. Le texte est rangé dans un fichier `.md` de l'espace WerbSMSI, **jamais dans les bases** des modules : elles restent légères.
+
+:::debutant En termes simples
+1. Créez le document dans la pyramide (➕ dans la sous-section voulue) : il est d'office une **fiche Markdown**.
+2. **✏️ Rédiger la fiche** : à gauche le texte, à droite l'aperçu.
+3. **💾 Enregistrer la fiche**, puis approuvez le document quand il est prêt.
+4. Dans les fiches réflexes, de dépannage, de sauvegarde ou les procédures de reprise, le site rattache la fiche à la rubrique qu'elle complète.
+:::
+
+## Où trouver l'éditeur ?
+Menu **📝 Fiches Markdown** :
+- **Éditeur** : ouvrez une fiche existante, ou créez-en une (niveau, groupe ou site, type, libellé) ; elle s'ouvre aussitôt dans l'éditeur.
+- **Catalogue des fiches** : toutes les fiches, avec filtres (niveau, statut, groupe ou site) ; **👁 Lire**, **✏️ Éditer**, **📄 PDF** sur chaque ligne. **🔎 Chercher aussi dans le texte** lit les fichiers de l'espace pour que la recherche porte aussi sur leur contenu (un extrait est affiché).
+
+Depuis la fiche d'un document dont l'emplacement est « 📝 Fiche Markdown », **✏️ Rédiger la fiche** ouvre le même éditeur.
+
+## Où est rangé le fichier ?
+Dans `groupe/documents/`, un sous-dossier par niveau (`1-politique`, `2-politiques-thematiques`, `3-procedures`, `4-documents-techniques`), sous le nom de l'identifiant : `groupe/documents/3-procedures/DOC-3-0007.md`. Les dossiers sont créés automatiquement dès que l'espace est connecté à la base rattachée au groupe (état affiché dans *Intégration WerbSMSI*). Le module n'écrit nulle part ailleurs.
+
+## L'éditeur
+- **Texte brut** à gauche, **aperçu** à droite, mis à jour à chaque frappe (même rendu que les guides).
+- Un document neuf part d'un **modèle** : objet, quand l'utiliser, étapes, contacts.
+- **💾 Enregistrer la fiche** (ou Ctrl+S) écrit le fichier dans l'espace et l'inscrit à l'historique du document ; enregistrez aussi la base.
+- **📄 Exporter en PDF** produit une page A4 : identifiant, version, statut, propriétaire, puis le texte.
+- Un document **validé** est figé : **🆕 Nouvelle version** pour le modifier. Le fichier est réécrit ; l'historique du registre et l'empreinte relevée à l'approbation gardent la trace de chaque version approuvée.
+
+:::plus Syntaxe utile
+| Écrire | Pour obtenir |
+|---|---|
+| `# Titre`, `## Section` | titres |
+| `- élément` | liste à puces |
+| `1. étape` | liste numérotée |
+| `**gras**`, `*italique*` | mise en valeur |
+| `[texte](https://…)` | lien |
+| `\| A \| B \|` puis `\|---\|---\|` | tableau |
+| `> remarque` | encadré |
+:::
+
+:::expert Reconnexion de l'espace
+À l'ouverture d'une base rattachée au groupe, le module rouvre l'espace sans question quand l'autorisation a déjà été donnée (base ouverte depuis le portail). Sinon, un bandeau propose **Reconnecter l'espace** : un seul clic, le navigateur demandant une action de l'utilisateur avant d'accéder à un dossier.
+:::

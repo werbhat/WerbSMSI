@@ -3,6 +3,19 @@
 Toutes les évolutions notables de WerbCyberDoc sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), numérotation [SemVer](https://semver.org/lang/fr/).
 
+## [0.2.0] — 2026-12
+
+### Ajouts
+- **Fiches Markdown** : nouvel emplacement « 📝 Fiche Markdown (rédigée ici) » (par défaut pour un nouveau document). Le texte est un fichier `.md` de l'espace, nommé par l'identifiant (`groupe/documents/<niveau>/DOC-3-0007.md`, dossier et sous-dossiers de niveau créés dès la connexion à l'espace, état affiché dans Intégration WerbSMSI), jamais dans la base : les bases restent légères. Un fichier par document, réécrit à chaque enregistrement ; l'historique du registre et l'empreinte SHA-256 relevée à l'approbation gardent la trace.
+- **Éditeur Markdown brut avec aperçu** côte à côte (rendu des guides WerbSMSI), modèle de départ, enregistrement (💾 ou Ctrl+S), rappel des modifications non enregistrées ; fiche figée une fois le document validé (nouvelle version pour la modifier).
+- **Section de menu « 📝 Fiches Markdown »** : *Éditeur* (ouvrir une fiche ou en créer une : niveau, groupe ou site, type, libellé) et *Catalogue des fiches* (filtres niveau, statut, groupe ou site ; lire, éditer, PDF ; recherche dans le texte des fichiers, avec extrait).
+- **Export PDF** d'une fiche (A4, produit dans la page, sans fenêtre d'impression) : identifiant, version, statut, propriétaire, puis le texte.
+- **Reconnexion automatique de l'espace** à l'ouverture d'une base rattachée au groupe (raccourci du portail) ; sinon un bandeau « Reconnecter l'espace » en un clic.
+- Les sites lisent la fiche depuis leurs modules (pastille du document : fenêtre de lecture).
+
+### Modifié
+- **Socle 1.22.0** : ouverture d'un document cité (fiche Markdown rendue comme un guide, PDF ou texte dans un onglet) depuis sa pastille ; écriture des fiches `.md` réservée à `groupe/documents/` (WerbCyberDoc).
+
 ## [0.1.0] — 2026-12
 
 ### Ajouts

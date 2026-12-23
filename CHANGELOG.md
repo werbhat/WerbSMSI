@@ -4,6 +4,11 @@ Toutes les évolutions notables de l'environnement WerbSMSI (charte, portail, ou
 Les modules ont chacun leur propre CHANGELOG.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), numérotation [SemVer](https://semver.org/lang/fr/).
 
+## [0.47.0] — 2026-12
+
+### Ajouts
+- **Fiches Markdown du registre des documents** — **WerbCyberDoc 0.2.0** : nouvel emplacement « 📝 Fiche Markdown » (par défaut), texte rangé dans `groupe/documents/<niveau>/<identifiant>.md` (dossiers créés dès la connexion à l'espace), jamais dans les bases ; section de menu « 📝 Fiches Markdown » (Éditeur, Catalogue des fiches avec recherche dans le texte), éditeur brut avec aperçu (rendu des guides), export PDF A4, fiche figée une fois validée, empreinte relevée à l'approbation ; reconnexion automatique de l'espace (raccourci du portail) ou en un clic. **Socle 1.22.0** (WerbCyberDoc, WerbExploitation, WerbPCR et portail ; les autres modules restent en 1.21.0 jusqu'à leur prochaine version) : `WerbSocle.espace.ecrireTexte`, réservé aux `.md` de `groupe/documents/`, et ouverture d'un document depuis sa pastille (fiche Markdown lue comme un guide). **WerbExploitation 1.62.0** : documents WerbCyberDoc rattachés aux rubriques des fiches réflexes usagers, de dépannage technique et de sauvegarde (la zone de texte reste) ; compteur du menu Modes opératoires corrigé. **WerbPCR 1.17.0** : documents rattachés aux rubriques d'une procédure de reprise (déclenchement, étapes, retour). **Portail 1.35.0** (socle 1.22.0). Charte §5.6 : écriture des fiches Markdown par WerbCyberDoc, valeur `fiche` de l'emplacement de `groupe:documents`. Démonstration : fiche `groupe/documents/4-documents-techniques/DOC-4-0005.md`.
+
 ## [0.46.0] — 2026-12
 
 ### Ajouts

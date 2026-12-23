@@ -4,17 +4,17 @@
  "famille": "WERBSMSI",
  "meta": {
   "produit": "WerbCyberDoc",
-  "appVersion": "0.1.0",
+  "appVersion": "0.2.0",
   "auteur": "@WerbHat",
-  "generateur": "WerbCyberDoc v0.1.0 – Développé par @WerbHat",
-  "creeLe": "2026-12-22",
-  "modifieLe": "2026-12-22T18:45:57Z",
+  "generateur": "WerbCyberDoc v0.2.0 – Développé par @WerbHat",
+  "creeLe": "2026-12-23",
+  "modifieLe": "2026-12-23T11:53:52Z",
   "modifiePar": "Exemple",
   "groupeId": "e6a47cd7-77fe-463f-b6ea-b50ff390bfc7",
   "module": "werbcyberdoc",
   "portee": "groupe",
   "publiePar": "Exemple",
-  "publieLe": "2026-12-22T18:45:57Z"
+  "publieLe": "2026-12-23T11:53:52Z"
  },
  "data": {
   "documents": [
@@ -34,11 +34,11 @@
     "emplacement": "web",
     "lien": "https://intranet.gdi.example/smsi/PSSI_GDI_v2.0.pdf",
     "dateDoc": "2026-09-15",
-    "approuveLe": "2026-12-22",
-    "prochaineRevue": "2027-12-22",
+    "approuveLe": "2026-12-23",
+    "prochaineRevue": "2027-12-23",
     "proprietaire": "RSSI groupe",
     "source": "werbcyberdoc",
-    "majLe": "2026-12-22",
+    "majLe": "2026-12-23",
     "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
    },
    {
@@ -62,7 +62,7 @@
     "proprietaire": "Correspondant sécurité LYON",
     "parent": "DOC-1-0001",
     "source": "werbcyberdoc",
-    "majLe": "2026-12-22",
+    "majLe": "2026-12-23",
     "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
    },
    {
@@ -88,7 +88,7 @@
      "werbgouvernance:politiques:POL-001"
     ],
     "source": "werbcyberdoc",
-    "majLe": "2026-12-22",
+    "majLe": "2026-12-23",
     "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
    },
    {
@@ -114,7 +114,7 @@
      "werbgouvernance:politiques:POL-002"
     ],
     "source": "werbcyberdoc",
-    "majLe": "2026-12-22",
+    "majLe": "2026-12-23",
     "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
    },
    {
@@ -140,7 +140,7 @@
      "werbgouvernance:politiques:POL-003"
     ],
     "source": "werbcyberdoc",
-    "majLe": "2026-12-22",
+    "majLe": "2026-12-23",
     "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
    },
    {
@@ -159,12 +159,12 @@
     "emplacement": "papier",
     "lien": "Registre des dérogations, site de Nantes",
     "dateDoc": "",
-    "approuveLe": "2026-12-22",
-    "prochaineRevue": "2027-12-22",
+    "approuveLe": "2026-12-23",
+    "prochaineRevue": "2027-12-23",
     "proprietaire": "Responsable de production NANTES",
     "derogationRegle": "POL-SUP-02",
     "source": "werbcyberdoc",
-    "majLe": "2026-12-22",
+    "majLe": "2026-12-23",
     "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
    },
    {
@@ -190,7 +190,7 @@
      "werbgouvernance:procedures:PRO-GOV-001"
     ],
     "source": "werbcyberdoc",
-    "majLe": "2026-12-22",
+    "majLe": "2026-12-23",
     "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
    },
    {
@@ -216,7 +216,7 @@
      "werbgouvernance:procedures:PRO-IAM-001"
     ],
     "source": "werbcyberdoc",
-    "majLe": "2026-12-22",
+    "majLe": "2026-12-23",
     "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
    },
    {
@@ -242,7 +242,7 @@
      "werbgouvernance:procedures:PRO-BCK-001"
     ],
     "source": "werbcyberdoc",
-    "majLe": "2026-12-22",
+    "majLe": "2026-12-23",
     "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
    },
    {
@@ -268,7 +268,7 @@
      "werbgouvernance:politiques:POL-004"
     ],
     "source": "werbcyberdoc",
-    "majLe": "2026-12-22",
+    "majLe": "2026-12-23",
     "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
    },
    {
@@ -294,7 +294,7 @@
      "werbexploitation:documents:LYON:mo-lyon-1"
     ],
     "source": "werbcyberdoc",
-    "majLe": "2026-12-22",
+    "majLe": "2026-12-23",
     "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
    },
    {
@@ -320,7 +320,7 @@
      "werbexploitation:documents:LYON:mo-lyon-2"
     ],
     "source": "werbcyberdoc",
-    "majLe": "2026-12-22",
+    "majLe": "2026-12-23",
     "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
    },
    {
@@ -346,7 +346,30 @@
      "werbexploitation:documents:LYON:mo-lyon-3"
     ],
     "source": "werbcyberdoc",
-    "majLe": "2026-12-22",
+    "majLe": "2026-12-23",
+    "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
+   },
+   {
+    "id": "DOC-4-0005",
+    "niveau": 4,
+    "type": "Mode opératoire",
+    "nom": "MO-SW-CORE",
+    "libelle": "Redémarrer un switch cœur sans couper la production",
+    "version": "1.0",
+    "statut": "valide",
+    "porteur": "groupe",
+    "sites": [
+     "*"
+    ],
+    "rangeDans": "Réseau industriel",
+    "emplacement": "fiche",
+    "lien": "groupe/documents/4-documents-techniques/DOC-4-0005.md",
+    "dateDoc": "",
+    "approuveLe": "2026-12-23",
+    "prochaineRevue": "2028-12-23",
+    "proprietaire": "Responsable réseau groupe",
+    "source": "werbcyberdoc",
+    "majLe": "2026-12-23",
     "base": "groupe/gouvernance/Documents_SMSI_GDI.werbcyberdoc.json"
    }
   ]

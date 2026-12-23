@@ -1,7 +1,7 @@
 # WerbPCR
 
 > Plan de cybersécurité et de reprise d'un site : PCI (périmètre métier EBIOS, approche systémique, SI, fiches par SI, plan d'actions) et PRI (bilan d'impact, RTO / RPO, dépendances, ordre et procédures de reprise, contrôle des sauvegardes)
-> Version **1.16.0** — Développé par **@WerbHat**
+> Version **1.17.0** — Développé par **@WerbHat**
 
 ---
 
@@ -172,7 +172,7 @@ python <WerbSMSI>\charte\outils\werb_charte.py publier .
 
 ## Historique des versions
 
-Version courante : **1.16.0** de décembre 2026 — chaque élément publié porte sa base d'origine et veille des publications de l'espace (socle 1.21.0). Précédente : **1.15.0** de décembre 2026 — ligne « Rédigé avec » retirée du tableau de garde du document Word ; bandeau allégé, page Fichier et échanges, versions vN.x et page Journal commune (socle 1.20.0).
+Version courante : **1.17.0** de décembre 2026 — documents WerbCyberDoc rattachés aux rubriques des procédures de reprise. Précédente : **1.16.0** de décembre 2026 — chaque élément publié porte sa base d'origine et veille des publications de l'espace (socle 1.21.0).
 
 ---
 

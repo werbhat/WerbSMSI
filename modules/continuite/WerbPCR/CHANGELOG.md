@@ -6,6 +6,14 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.17.0] — 2026-12
+
+### Ajouts
+- **Documents WerbCyberDoc rattachés à une procédure de reprise** (`groupe:documents`, copie gardée dans la base) : bloc « 📚 Documents WerbCyberDoc liés », chaque document rattaché à une rubrique (déclenchement, étapes de reprise, retour à la normale) et affiché sous elle, à côté de la zone de texte qui reste ; fiche Markdown lisible depuis sa pastille.
+
+### Modifié
+- **Socle 1.22.0** : ouverture d'un document cité (fiche Markdown rendue comme un guide, PDF ou texte dans un onglet) depuis sa pastille ; écriture des fiches `.md` réservée à `groupe/documents/` (WerbCyberDoc).
+
 ## [1.16.0] — 2026-12
 
 ### Modifié
