@@ -1,7 +1,7 @@
 # WerbAcademie
 
 > Formation et sensibilisation des collaborateurs du groupe : catalogue de formations, slides, liens, quiz, suivi des sessions et des renouvellements
-> Version **1.15.0** — Développé par **@WerbHat**
+> Version **1.16.0** — Développé par **@WerbHat**
 
 ---
 
@@ -185,7 +185,7 @@ python <WerbSMSI>\charte\outils\werb_charte.py publier .
 
 ## Historique des versions
 
-Version courante : **1.15.0** de décembre 2026 — chaque élément publié porte sa base d'origine (socle 1.21.0). Précédente : **1.14.0** de décembre 2026 — bandeau allégé, page Fichier et échanges, versions vN.x et page Journal commune (socle 1.20.0).
+Version courante : **1.16.0** de décembre 2026 — rangement et déclaration automatiques de la base au premier enregistrement dans l'espace (socle 1.23.0). Précédente : **1.15.0** de décembre 2026 — chaque élément publié porte sa base d'origine (socle 1.21.0).
 
 ---
 

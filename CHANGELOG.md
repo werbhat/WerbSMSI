@@ -4,6 +4,13 @@ Toutes les évolutions notables de l'environnement WerbSMSI (charte, portail, ou
 Les modules ont chacun leur propre CHANGELOG.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), numérotation [SemVer](https://semver.org/lang/fr/).
 
+## [0.48.0] — 2026-12
+
+### Ajouts
+- **Rangement et déclaration automatiques des bases (socle 1.23.0, les 20 modules, portail 1.36.0)** : au premier enregistrement d'une base rattachée à l'espace, le module propose de la ranger à sa place (dossier de sa rubrique au groupe ou sur le site, nom normalisé comme « Créer les bases », jamais d'écrasement), puis la déclare dans `werbsmsi.site.json` ou `werbsmsi.groupe.json` ; « Choisir un autre emplacement » ouvre le sélecteur dans le bon dossier. Charte §5.6. Une version mineure par module.
+- **Fiches imprimées avec leurs fiches Markdown** : WerbExploitation (impression et PDF des fiches réflexes, de dépannage et de sauvegarde) et WerbPCR (document Word du plan) intègrent le contenu des fiches Markdown de WerbCyberDoc liées, rubrique par rubrique. WerbCyberDoc : case « Rangé dans » retirée du formulaire.
+- **Fiches Markdown liées lues en clair à l'écran** : dans les fiches de WerbExploitation et les procédures de reprise de WerbPCR, le contenu complet de chaque fiche Markdown liée s'affiche sous sa rubrique (relu à l'ouverture). Socle 1.23.0 : fenêtre de lecture d'une fiche avec les couleurs des guides.
+
 ## [0.47.0] — 2026-12
 
 ### Ajouts

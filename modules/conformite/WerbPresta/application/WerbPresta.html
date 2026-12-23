@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbPresta v1.19.0 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbPresta v1.20.0 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbPresta</title>
 <meta name="application-name" content="WerbPresta">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbPresta v1.19.0 – Développé par @WerbHat">
+<meta name="generator" content="WerbPresta v1.20.0 – Développé par @WerbHat">
 <meta name="description" content="Prestataires du site et du groupe : périmètre et actifs, accès, criticité, cahier d'exigences cyber (IEC 62443-2-4, NIS2), évaluation, consolidation">
 <style>/*! WerbPresta – Développé par @WerbHat */
 :root {
@@ -36436,7 +36436,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbPresta";
-  const version = "1.19.0";
+  const version = "1.20.0";
   return {
     id: "werbpresta",
     produit, version, auteur: "@WerbHat", signature,
@@ -36455,13 +36455,13 @@ const WERB = Object.freeze((() => {
 window.WERB = WERB;
 console.info(`%c${WERB.produit}%c v${WERB.version} — ${WERB.signature}`, "font-weight:bold;color:#1f3864", "color:#595959");
 
-/*! WerbSMSI socle 1.21.0 – Développé par @WerbHat */
+/*! WerbSMSI socle 1.23.0 – Développé par @WerbHat */
 /* Fonctions communes à tous les modules WerbSMSI (charte 1.0).
    Copier ce fichier tel quel dans sources/src/ : ne pas le modifier dans un module,
    faire évoluer la version de la charte à la place.
    Prérequis : signature.js chargé avant (objet global WERB). */
 const WerbSocle = Object.freeze((() => {
-  const VERSION = "1.21.0";
+  const VERSION = "1.23.0";
   const FAMILLE = "WERBSMSI";
   const TAILLE_MAX = 20 * 1024 * 1024;
   const prefixe = () => `werb.${WERB.id}.`;
@@ -36595,9 +36595,35 @@ const WerbSocle = Object.freeze((() => {
     try { const r = await ecrireBase(objet, enveloppee, { poignee, nomSuggere, modifie }); if (marque) r.version = marque.version; return r; }
     catch (e) { if (marque) marque.annuler(); throw e; }
   }
+  // Fenêtre du rangement proposé (1.23.0) : « Enregistrer ici », « Choisir un autre emplacement » ou « Annuler »
+  function proposerRangement(r) {
+    return new Promise(res => {
+      const v = document.createElement("div");
+      v.style.cssText = "position:fixed;inset:0;background:rgba(10,20,40,.5);display:grid;place-items:center;z-index:10002";
+      v.innerHTML = `<div role="dialog" aria-modal="true" data-werb-rangement style="background:var(--card,#fff);color:var(--ink,#1d2330);border-radius:8px;padding:16px 20px;width:min(640px,94vw);box-shadow:0 12px 40px rgba(0,0,0,.35);font:14px/1.45 system-ui,'Segoe UI',sans-serif">
+        <h2 style="margin:0 0 8px;font-size:17px;color:var(--navy,#1f3864)">Ranger la base dans l'espace WerbSMSI</h2>
+        <p style="margin:0 0 6px">Premier enregistrement de cette base ${r.portee === "site" ? `du site <b>${esc(r.site)}</b>` : "du <b>groupe</b>"} : elle sera rangée et déclarée à sa place.</p>
+        <p style="margin:0 0 4px;font-family:Consolas,monospace;font-size:13px;background:var(--info-bg,#e8eef9);padding:6px 8px;border-radius:5px;word-break:break-all">${esc(r.chemin)}</p>
+        <p style="margin:0 0 12px;font-size:12px;color:var(--muted,#5d6676)">Déclarée dans ${r.portee === "site" ? `<code>sites/${esc(r.site)}/werbsmsi.site.json</code>` : "<code>werbsmsi.groupe.json</code>"} sous le libellé « ${esc(r.libelle)} » : le portail l'affiche aussitôt. Aucun fichier existant n'est remplacé.</p>
+        <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap"><button type="button" data-wr="non">Annuler</button><button type="button" data-wr="autre">Choisir un autre emplacement…</button><button type="button" data-wr="oui" style="background:var(--navy-fond,#1f3864);color:#fff;border-color:var(--navy-fond,#1f3864)">💾 Enregistrer ici</button></div></div>`;
+      v.addEventListener("click", e => { const k = e.target.dataset && e.target.dataset.wr; if (k) { v.remove(); res(k); } });
+      v.addEventListener("keydown", e => { if (e.key === "Escape") { v.remove(); res("non"); } });
+      document.body.appendChild(v); v.querySelector("[data-wr=oui]").focus();
+    });
+  }
   async function ecrireBase(objet, enveloppee, { poignee, nomSuggere, modifie }) {
     if (accesDirect) {
       const nouveau = !poignee;
+      let range = null;   // rangement proposé au premier enregistrement d'une base rattachée à l'espace (1.23.0)
+      if (!poignee && enveloppee && espace.ouvert) {
+        const r0 = espace.rangementBase(objet.meta);
+        if (r0) {
+          const r = await espace.nomLibre(r0), choix = await proposerRangement(r);
+          if (choix === "non") throw annule();
+          if (choix === "oui") { poignee = await espace.poigneeNouvelle(r.chemin); range = r; }
+          else { const dep = await espace.dossierPoignee(r.dossier); poignee = await showSaveFilePicker(Object.assign({ suggestedName: nomSuggere, types: types() }, dep ? { startIn: dep } : {})); }   // autre emplacement : nom habituel du module, sélecteur ouvert dans le bon dossier
+        }
+      }
       if (!poignee) poignee = await showSaveFilePicker({ suggestedName: nomSuggere, types: types() });
       const acces = await verrou.avantEcriture(poignee, { nouveau });
       if (!acces) throw annule();
@@ -36608,7 +36634,11 @@ const WerbSocle = Object.freeze((() => {
       }
       const fin = await ecrireTexte(poignee, JSON.stringify(objet, null, 1));
       verrou.apresEcriture(poignee, fin);
-      return { poignee, modifie: fin };
+      if (range) {   // déclaration de la base rangée ; un échec n'annule pas l'enregistrement (le portail proposera de la déclarer)
+        try { range.declaree = await espace.declarerBase(range, verrou.utilisateur || ""); }
+        catch (e) { range.declaree = false; range.erreur = e.message; console.warn("Déclaration de la base impossible :", e.message); }
+      }
+      return { poignee, modifie: fin, ...(range ? { range } : {}) };
     }
     if (enveloppee) objet.verrou = null;                     // copie téléchargée : aucun verrou
     telecharger(JSON.stringify(objet, null, 1), nomSuggere, "application/json");
@@ -36892,6 +36922,49 @@ const WerbSocle = Object.freeze((() => {
       await w.write(JSON.stringify(objet, null, 1));
       await w.close();
     }
+    /* Rangement d'une base au premier enregistrement (1.23.0, charte §5.6) : base rattachée à l'espace ouvert (meta.groupeId, portée, site).
+       Emplacement : dossier de la rubrique du module (groupe/<rubrique>/ ou sites/<SITE>/<rubrique>/), nom comme « Créer les bases » du portail
+       (<Produit sans « Werb »>_<SITE ou SIGLE><extension>), suffixe _2, _3… si le nom existe : jamais d'écrasement. */
+    function rangementBase(meta) {
+      const m = meta || {}, rub = typeof WERB !== "undefined" ? WERB.rubrique : "", ext = typeof WERB !== "undefined" ? WERB.extension : "";
+      if (!racine || !groupe || !rub || !ext || m.groupeId !== groupe.groupeId || !["groupe", "site"].includes(m.portee)) return null;
+      if (m.portee === "site" && !(groupe.sites || []).some(x => x.code === m.site)) return null;
+      const pre = WERB.produit.replace(/^Werb/, "").length >= 4 ? WERB.produit.replace(/^Werb/, "") : WERB.produit, code = m.portee === "site" ? m.site : (groupe.sigle || "GROUPE");
+      const siteNom = m.portee === "site" ? (((groupe.sites || []).find(x => x.code === m.site) || {}).nom || m.site) : (groupe.organisation || "Groupe");
+      return { portee: m.portee, site: m.portee === "site" ? m.site : "", dossier: m.portee === "site" ? `sites/${m.site}/${rub}` : `groupe/${rub}`, nom: `${pre}_${code}${ext}`, libelle: `${WERB.produit} — ${siteNom}` };
+    }
+    async function nomLibre(r) {
+      let l = []; try { l = (await lister(r.dossier)).map(x => x.nom.toLowerCase()); } catch (e) { /* dossier absent : créé à l'écriture */ }
+      const ext = WERB.extension, base = r.nom.slice(0, -ext.length);
+      let nom = r.nom, k = 2; while (l.includes(nom.toLowerCase())) nom = `${base}_${k++}${ext}`;
+      return Object.assign({}, r, { nom, chemin: `${r.dossier}/${nom}` });
+    }
+    const poigneeNouvelle = async chemin => { const [rep, nom] = decouper(chemin); return (await dossier(rep, true)).getFileHandle(nom, { create: true }); };
+    const dossierPoignee = async chemin => { try { return await dossier(chemin, true); } catch (e) { return null; } };
+    // Déclaration de la base rangée : relue juste avant l'écriture, ajoutée si absente (les autres déclarations sont gardées telles quelles)
+    async function declarerBase(r, par = "") {
+      const f = r.portee === "site" ? `sites/${r.site}/werbsmsi.site.json` : "werbsmsi.groupe.json";
+      const j = await lire(f); if (!j || !j.data || typeof j.data !== "object") throw new Error(`${f} illisible`);
+      const fichierDecl = r.portee === "site" ? r.chemin.slice(`sites/${r.site}/`.length) : r.chemin;
+      j.data.bases = Array.isArray(j.data.bases) ? j.data.bases : [];
+      if (j.data.bases.some(b => b && b.fichier === fichierDecl)) return false;
+      j.data.bases.push({ module: WERB.id, fichier: fichierDecl, libelle: r.libelle });
+      j.meta = Object.assign({}, j.meta, { modifieLe: maintenant(), modifiePar: par || (j.meta || {}).modifiePar || WERB.produit });
+      await ecrire(f, j);
+      if (r.portee === "groupe") groupe = j.data;
+      return true;
+    }
+    // Fiche Markdown du registre des documents (1.22.0, charte §5.6) : texte brut, seulement sous groupe/documents/ et en .md (dossiers créés au besoin)
+    const DOSSIER_DOCUMENTS = "groupe/documents";
+    async function ecrireTexte(chemin, texte) {
+      if (!racine) throw new Error("Aucun espace WerbSMSI ouvert.");
+      const p = String(chemin || "").split("/");
+      if (!String(chemin).startsWith(DOSSIER_DOCUMENTS + "/") || !/\.md$/i.test(chemin) || p.some(x => !x || x === "." || x === ".." || /[\\:*?"<>|\u0000-\u001f]/.test(x)))
+        throw new Error(`Écriture refusée : seules les fiches .md de ${DOSSIER_DOCUMENTS}/ s'écrivent ainsi (${chemin}).`);
+      const [rep, nom] = decouper(chemin);
+      const w = await (await (await dossier(rep, true)).getFileHandle(nom, { create: true })).createWritable();
+      await w.write(String(texte ?? "")); await w.close();
+    }
 
     // L'identifiant « werbsmsi-espace » permet à Edge de rouvrir le sélecteur sur le dernier espace choisi lorsque la page a une
     // origine (http) ; en file://, Edge ne le retient pas d'une page à l'autre.
@@ -37081,6 +37154,7 @@ const WerbSocle = Object.freeze((() => {
       get groupe() { return groupe; },
       choisir, adopter, lire, lister, ecrire, ouvrirFichier, publications, publier,
       creerDossier: chemin => dossier(chemin, true).then(() => undefined),
+      ecrireTexte, DOSSIER_DOCUMENTS, rangementBase, nomLibre, poigneeNouvelle, dossierPoignee, declarerBase,
       // Supprime un fichier de l'espace (1.21.0) : réservé au nettoyage de l'espace par le portail (charte §5.6), après sauvegarde
       async supprimer(chemin) {
         if (!racine) throw new Error("Aucun espace WerbSMSI ouvert.");
@@ -38594,14 +38668,38 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
       return l ? pourSite(l.map(normaliser).filter(Boolean), site) : null;
     }
     const https = u => /^https:\/\/[^\s"'<>]+$/i.test(String(u || ""));
+    // Ouverture d'un document cité (1.22.0) : fiche Markdown rendue comme un guide, PDF ou texte dans un onglet, autre fichier téléchargé, lien https ouvert
+    const connus = new Map();
+    const ouvrable = d => https(d.lien) || (d.lien && (d.emplacement === "fiche" || d.emplacement === "espace"));
+    async function ouvrir(d) {
+      if (!d || !d.lien) return;
+      if (https(d.lien)) { window.open(d.lien, "_blank", "noopener,noreferrer"); return; }
+      const fen = contenu => { style(); const v = document.createElement("div"); v.className = "wd-voile";
+        v.innerHTML = `<div class="wd-fen" role="dialog" data-wd-lecture style="width:min(980px,96vw)"><h2>${esc(d.id)} · ${esc(d.libelle || d.nom)} <span class="wd-m">v${esc(d.version || "—")}</span></h2><div class="wd-l" style="max-height:72vh;padding:0 4px">${contenu}</div><div class="wd-a"><button type="button" class="p" data-wd="fermer">Fermer</button></div></div>`;
+        v.addEventListener("click", e => { if (e.target === v || (e.target.dataset && e.target.dataset.wd === "fermer")) v.remove(); });
+        v.addEventListener("keydown", e => { if (e.key === "Escape") v.remove(); });
+        document.body.appendChild(v); v.querySelector("[data-wd=fermer]").focus(); };
+      if (!espace.ouvert) { fen(`<p class="wd-m" style="padding:10px">Ouvrez l'espace WerbSMSI (Intégration WerbSMSI) pour lire ce document : <code>${esc(d.lien)}</code>.</p>`); return; }
+      let f = null; try { f = await espace.fichier(d.lien); } catch (e) { f = null; }
+      if (!f) { fen(`<p class="wd-m" style="padding:10px">Fichier introuvable dans l'espace : <code>${esc(d.lien)}</code>.</p>`); return; }
+      const ext = (d.lien.split(".").pop() || "").toLowerCase();
+      if (ext === "md") { const t = await f.text(); fen(typeof WerbGuides !== "undefined" && WerbGuides.rendre ? `<div class="wg-doc" style="border:0;max-width:none">${WerbGuides.rendre(t).html}</div>` : `<pre style="white-space:pre-wrap">${esc(t)}</pre>`); return; }
+      if (ext === "pdf" || ext === "txt") { const u = URL.createObjectURL(new Blob([await f.arrayBuffer()], { type: ext === "pdf" ? "application/pdf" : "text/plain;charset=utf-8" })); window.open(u, "_blank", "noopener"); setTimeout(() => URL.revokeObjectURL(u), 60000); return; }
+      telecharger(f, d.lien.split("/").pop(), "application/octet-stream", { brut: true });
+    }
+    if (typeof document !== "undefined") document.addEventListener("click", e => {
+      const b = e.target.closest && e.target.closest("[data-doc-ouvrir]"); if (!b) return;
+      e.preventDefault(); e.stopPropagation(); ouvrir(connus.get(b.dataset.docOuvrir));
+    }, true);
     function pastilles(ids, docs) {
       style();
       const par = new Map((docs || []).map(d => [d.id, d]));
+      (docs || []).forEach(d => connus.set(d.id, d));
       return (Array.isArray(ids) ? ids : []).map(id => {
         const d = par.get(id);
         if (!d) return `<span class="wd-p wd-ko" data-doc="${esc(id)}" title="Absent du registre WerbCyberDoc reçu : document retiré, ou registre à relire">⚠ <b>${esc(id)}</b> introuvable</span>`;
         const s = ST[d.statut], lib = esc(d.libelle || d.nom || d.id);
-        return `<span class="wd-p" data-doc="${esc(d.id)}" title="${esc(`${NIV[d.niveau]} · ${d.type}${d.lien ? " · " + d.lien : ""}`)}"><b>${esc(d.id)}</b> ${https(d.lien) ? `<a href="${esc(d.lien)}" target="_blank" rel="noopener noreferrer">${lib}</a>` : lib}${d.version ? ` · v${esc(d.version)}` : ""} <span class="wd-s" style="color:${s[1]};background:${s[2]}">${s[0]}</span></span>`;
+        return `<span class="wd-p" data-doc="${esc(d.id)}" title="${esc(`${NIV[d.niveau]} · ${d.type}${d.lien ? " · " + d.lien : ""}`)}"><b>${esc(d.id)}</b> ${ouvrable(d) ? `<a href="#" data-doc-ouvrir="${esc(d.id)}" title="${d.emplacement === "fiche" ? "Lire la fiche" : "Ouvrir le document"}">${d.emplacement === "fiche" ? "📝 " : ""}${lib}</a>` : lib}${d.version ? ` · v${esc(d.version)}` : ""} <span class="wd-s" style="color:${s[1]};background:${s[2]}">${s[0]}</span></span>`;
       }).join("");
     }
     function choisir({ docs = [], selection = [], niveaux = [1, 2, 3, 4], titre = "Choisir des documents (WerbCyberDoc)" } = {}) {
@@ -38627,7 +38725,7 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
         document.body.appendChild(v); peindre(); $w("q").focus();
       });
     }
-    return Object.freeze({ normaliser, pourSite, lire, pastilles, choisir, NIVEAUX: NIV });
+    return Object.freeze({ normaliser, pourSite, lire, pastilles, choisir, ouvrir, NIVEAUX: NIV });
   })();
 
   /* ---------- Saisie d'une date au clavier (socle 1.16.0) ---------- */

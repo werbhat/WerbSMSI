@@ -3,6 +3,12 @@
 Toutes les évolutions notables de WerbCyberDoc sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), numérotation [SemVer](https://semver.org/lang/fr/).
 
+## [0.3.0] — 2026-12
+
+### Ajouts
+- **Rangement automatique de la base (socle 1.23.0)** : au premier enregistrement d'une base rattachée à l'espace WerbSMSI, le module propose de la ranger à sa place — dossier de sa rubrique au groupe ou sur le site, nom normalisé comme « Créer les bases » du portail, jamais d'écrasement (suffixe _2, _3…) — puis la déclare dans `werbsmsi.site.json` ou `werbsmsi.groupe.json` (relu juste avant l'écriture). « Choisir un autre emplacement » ouvre le sélecteur dans le bon dossier.
+- Formulaire d'un document : case « Rangé dans » retirée (et sa colonne du registre) ; la valeur des bases existantes est gardée.
+
 ## [0.2.0] — 2026-12
 
 ### Ajouts

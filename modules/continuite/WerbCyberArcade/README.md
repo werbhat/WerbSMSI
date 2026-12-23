@@ -1,7 +1,7 @@
 # WerbCyberArcade
 
 > Jeu de quiz de sensibilisation cyber, maison et travail (guides ANSSI, Cybermalveillance.gouv.fr) ; défis de l'entreprise publiés par l'équipe SMSI
-> Version **1.13.0** — Développé par **@WerbHat**
+> Version **1.14.0** — Développé par **@WerbHat**
 
 ---
 
@@ -144,7 +144,7 @@ python <WerbSMSI>\charte\outils\werb_charte.py publier .
 
 ## Historique des versions
 
-Version courante : **1.13.0** de décembre 2026 — chaque élément publié porte sa base d'origine (socle 1.21.0). Précédente : **1.12.0** de décembre 2026 — bandeau : titre 18 px, thème tout à droite (socle 1.20.0).
+Version courante : **1.14.0** de décembre 2026 — rangement et déclaration automatiques de la base au premier enregistrement dans l'espace (socle 1.23.0). Précédente : **1.13.0** de décembre 2026 — chaque élément publié porte sa base d'origine (socle 1.21.0).
 
 ---
 

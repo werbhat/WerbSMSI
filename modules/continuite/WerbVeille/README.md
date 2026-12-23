@@ -1,7 +1,7 @@
 # WerbVeille
 
 > Veille sur les menaces et vulnérabilités d'un site : sources RSS, mots-clés tirés de l'inventaire WerbMap, kit de collecte, tri des alertes
-> Version **1.18.0** — Développé par **@WerbHat**
+> Version **1.19.0** — Développé par **@WerbHat**
 
 ---
 
@@ -185,7 +185,7 @@ python <WerbSMSI>\charte\outils\werb_charte.py publier .
 
 ## Historique des versions
 
-Version courante : **1.18.0** de décembre 2026 — chaque élément publié porte sa base d'origine et veille des publications de l'espace (socle 1.21.0). Précédente : **1.17.0** de décembre 2026 — bandeau allégé, page Fichier et échanges, versions vN.x et page Journal commune (socle 1.20.0).
+Version courante : **1.19.0** de décembre 2026 — rangement et déclaration automatiques de la base au premier enregistrement dans l'espace (socle 1.23.0). Précédente : **1.18.0** de décembre 2026 — chaque élément publié porte sa base d'origine et veille des publications de l'espace (socle 1.21.0).
 
 ---
 

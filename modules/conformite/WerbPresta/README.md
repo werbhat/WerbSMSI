@@ -1,7 +1,7 @@
 # WerbPresta
 
 > Prestataires d'un site : fiche, périmètre et actifs où ils interviennent, accès, criticité, questionnaire et cahier d'exigences cyber (IEC 62443-2-4, NIS2)
-> Version **1.19.0** — Développé par **@WerbHat**
+> Version **1.20.0** — Développé par **@WerbHat**
 
 ---
 
@@ -158,7 +158,7 @@ python <WerbSMSI>\charte\outils\werb_charte.py publier .
 
 ## Historique des versions
 
-Version courante : **1.19.0** de décembre 2026 — chaque élément publié porte sa base d'origine et veille des publications de l'espace (socle 1.21.0). Précédente : **1.18.0** de décembre 2026 — avancement de l'évaluation (à préparer, envoyé, à relancer, répondu, validé, en révision), adresse e-mail du prestataire, signature électronique simple de l'évaluation (évaluateur et prestataire, tracé ou document signé, empreinte du contenu), section Signatures du rapport Word ; bandeau allégé, page Fichier et échanges, versions vN.x et page Journal commune (socle 1.20.0).
+Version courante : **1.20.0** de décembre 2026 — rangement et déclaration automatiques de la base au premier enregistrement dans l'espace (socle 1.23.0). Précédente : **1.19.0** de décembre 2026 — chaque élément publié porte sa base d'origine et veille des publications de l'espace (socle 1.21.0).
 
 ---
 

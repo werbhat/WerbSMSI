@@ -2,7 +2,7 @@
   "charte": "1.0",
   "id": "werbrgpd",
   "produit": "WerbRGPD",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
@@ -14,7 +14,7 @@
   "entree": "application/WerbRGPD.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "ef410e827069fc70f92de8bbf8d53d6a67728f014f9012db6ad5bd7c531ac8ff"
+    "valeur": "a25a3ccae421a5ff7109f0eda07119c508d8f13ed3ca037360a1a7d034a306d0"
   },
   "donnees": {
     "format": "WERBRGPD",

@@ -4,17 +4,17 @@
  "famille": "WERBSMSI",
  "meta": {
   "produit": "WerbCyberDoc",
-  "appVersion": "0.2.0",
+  "appVersion": "0.3.0",
   "auteur": "@WerbHat",
-  "generateur": "WerbCyberDoc v0.2.0 – Développé par @WerbHat",
+  "generateur": "WerbCyberDoc v0.3.0 – Développé par @WerbHat",
   "creeLe": "2026-12-23",
-  "modifieLe": "2026-12-23T11:53:52Z",
+  "modifieLe": "2026-12-23T13:03:09Z",
   "modifiePar": "Exemple",
   "groupeId": "e6a47cd7-77fe-463f-b6ea-b50ff390bfc7",
   "module": "werbcyberdoc",
   "portee": "groupe",
   "publiePar": "Exemple",
-  "publieLe": "2026-12-23T11:53:52Z"
+  "publieLe": "2026-12-23T13:03:09Z"
  },
  "data": {
   "documents": [
@@ -30,7 +30,7 @@
     "sites": [
      "*"
     ],
-    "rangeDans": "Politique du groupe",
+    "rangeDans": "",
     "emplacement": "web",
     "lien": "https://intranet.gdi.example/smsi/PSSI_GDI_v2.0.pdf",
     "dateDoc": "2026-09-15",
@@ -53,7 +53,7 @@
     "sites": [
      "LYON"
     ],
-    "rangeDans": "Annexes locales",
+    "rangeDans": "",
     "emplacement": "papier",
     "lien": "Classeur SMSI, bureau du correspondant sécurité de Lyon",
     "dateDoc": "",
@@ -155,7 +155,7 @@
     "sites": [
      "NANTES"
     ],
-    "rangeDans": "Dérogations",
+    "rangeDans": "",
     "emplacement": "papier",
     "lien": "Registre des dérogations, site de Nantes",
     "dateDoc": "",
@@ -361,7 +361,7 @@
     "sites": [
      "*"
     ],
-    "rangeDans": "Réseau industriel",
+    "rangeDans": "",
     "emplacement": "fiche",
     "lien": "groupe/documents/4-documents-techniques/DOC-4-0005.md",
     "dateDoc": "",

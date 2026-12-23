@@ -20,7 +20,6 @@ Chaque niveau a sa page dans le menu **Pyramide documentaire**. En haut : le rô
 ## Le formulaire d'un document
 Le même pour tous les documents :
 - **Type de document**, **Nom** (référence courte, par exemple `PSSI-GDI`) et **Libellé** (le titre complet) ;
-- **Rangé dans** : le classement (« Politiques du groupe », « Ressources humaines »…), proposé d'après les valeurs déjà saisies ;
 - **Emplacement du document** et **lien vers le fichier**, qui s'adapte à l'emplacement :
   - *Espace WerbSMSI* : **📁 Choisir dans l'espace…** parcourt les dossiers de l'espace ; le chemin est vérifié ;
   - *Partage réseau* : `\\serveur\partage\…` ou `X:\…` ;

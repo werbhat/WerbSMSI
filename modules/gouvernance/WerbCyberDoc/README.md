@@ -1,7 +1,7 @@
 # WerbCyberDoc
 
 > Registre et cycle de vie des documents du SMSI : pyramide documentaire, versions, approbation, diffusion aux sites
-> Version **0.2.0** — Développé par **@WerbHat**
+> Version **0.3.0** — Développé par **@WerbHat**
 
 ---
 
@@ -46,7 +46,7 @@ WerbCyberDoc/
 ## Fonctionnalités
 
 - **Pyramide documentaire** : une page par niveau (1. Politique, 2. Politiques thématiques et normes, 3. Procédures, 4. Documents techniques), avec le rôle du groupe et des sites, un onglet **Groupe** et un onglet par **site**, des sous-sections par type de document ; l'onglet d'un site rappelle les documents du groupe qui s'y appliquent.
-- **Formulaire unique** : type, nom, libellé, rangé dans, emplacement (espace WerbSMSI, partage réseau, lien https, papier) et lien dynamique (choix du fichier dans l'espace, chemins vérifiés), version, date, propriétaire, approbateur, prochaine revue, sites concernés, document parent du groupe, dérogation (règle et justification).
+- **Formulaire unique** : type, nom, libellé, emplacement (espace WerbSMSI, partage réseau, lien https, papier) et lien dynamique (choix du fichier dans l'espace, chemins vérifiés), version, date, propriétaire, approbateur, prochaine revue, sites concernés, document parent du groupe, dérogation (règle et justification).
 - **Cycle de vie** : brouillon, en revue, validé, obsolète ; approbation avec empreinte SHA-256 du fichier rangé dans l'espace, prochaine revue calculée par niveau ; révision ou nouvelle version (document validé figé) ; historique par document et journal de la base.
 - **Registre** : colonnes triables et redimensionnables, filtres (texte, niveau, statut, applicables à un site), export Excel.
 - **Tableau de bord** : pyramide cliquable, chiffres clés, « À traiter » (revue échue, lien ou empreinte manquant, dérogation non justifiée, parent introuvable), vérification des fichiers de l'espace (présence et empreinte).
@@ -114,7 +114,7 @@ python <WerbSMSI>\charte\outils\werb_charte.py audit .
 
 ## Historique des versions
 
-Version courante : **0.2.0** de décembre 2026 — fiches Markdown rédigées dans le module (éditeur avec aperçu, export PDF), rangées dans groupe/documents/ ; reconnexion automatique de l'espace. Précédente : **0.1.0** de décembre 2026 — création du module : pyramide documentaire, registre, cycle de vie, publication groupe:documents, reprise des documents existants. Détail dans [CHANGELOG.md](CHANGELOG.md).
+Version courante : **0.3.0** de décembre 2026 — rangement et déclaration automatiques de la base au premier enregistrement dans l'espace (socle 1.23.0). Précédente : **0.2.0** de décembre 2026 — fiches Markdown rédigées dans le module (éditeur avec aperçu, export PDF), rangées dans groupe/documents/ ; reconnexion automatique de l'espace.
 
 ---
 
