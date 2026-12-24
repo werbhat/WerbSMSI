@@ -43,3 +43,16 @@ Dans `groupe/documents/`, un sous-dossier par niveau (`1-politique`, `2-politiqu
 :::expert Reconnexion de l'espace
 À l'ouverture d'une base rattachée au groupe, le module rouvre l'espace sans question quand l'autorisation a déjà été donnée (base ouverte depuis le portail). Sinon, un bandeau propose **Reconnecter l'espace** : un seul clic, le navigateur demandant une action de l'utilisateur avant d'accéder à un dossier.
 :::
+
+## Des images dans la fiche
+- **🖼 Image** au-dessus du texte, ou **coller** une capture d'écran (Ctrl+V), ou **glisser** un fichier dans la zone de texte : l'image est insérée à l'endroit du curseur, avec son nom pour légende.
+- Elle est **réduite** à 1 600 px de large et recompressée (PNG pour les captures et schémas, JPEG pour les photos) ; 2 Mo par image et 10 Mo par fiche au plus.
+- Elle est écrite **dans la fiche** en Base64 : le fichier `.md` reste autonome (il se copie et s'archive avec ses images). Dans la zone de saisie, la longue donnée est remplacée par un **jeton court** `«ab12cd»` pour garder le texte lisible ; **⟷ Base64 complet** montre les données réelles. Pour déplacer une image vers une autre fiche, copiez-la en Base64 complet.
+- L'image s'affiche partout où la fiche est lue (aperçu, pastille 📝, fiches liées), dans le **PDF** et dans le **Word**. Une image web (`https://…`) n'est jamais chargée : elle devient un lien.
+
+:::plus Une capture peut en dire trop
+Une capture d'écran peut montrer une adresse IP, un nom de compte ou un schéma réseau : recadrez-la avant de l'insérer. La fiche suit la diffusion de son document (registre).
+:::
+
+## Exporter en Word, au modèle de l'entreprise
+**📝 Exporter en Word** (éditeur, ou ligne du catalogue) produit un document avec un cartouche (identifiant, version, statut, type, propriétaire), le texte et les images. Si un **modèle de l'entreprise** est chargé (*Intégration WerbSMSI › Modèle de l'entreprise* : le modèle commun de l'espace, ou un fichier), le document en prend l'en-tête, le pied de page, les marges et les styles, et ses balises sont remplies : titre, référence, version, date, organisation, site, niveau, propriétaire.

@@ -9,6 +9,20 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.26.0] — 2026-12
+
+### Ajouts
+- **Rapport d'audit en Word** (bouton 📄 Word à côté de « Imprimer / PDF ») pour le format affiché, Complet ou Direction : mêmes sections dans le même ordre, titres en styles Titre 1 / Titre 2 (sommaire Word possible), tableaux Word réels aux largeurs du rapport, couleurs du rapport imprimé (pastilles de cotation, couverture colorée, barres de répartition, liseré des constats, badges, échéances dépassées en rouge), page de garde suivie d'un saut de page. Sans modèle : classification en tête de chaque page ; ligne de confidentialité, signature du module et « Page n / N » en pied.
+- **Modèle Word de l'entreprise** (Intégration WerbSMSI › Modèle de l'entreprise, charte §7.2) : modèle commun de l'espace (`modeles/Modele_entete.docx`, déposé par le portail) ou fichier .docx / .dotx, gardé dans la base. Il fournit l'en-tête (logo compris), le pied, les marges et les styles ; balises remplies : TITRE (Rapport d'audit NIS2), REFERENCE (référence de l'audit), VERSION (version du rapport), DATE (édition), CLASSIFICATION, ORGANISATION (raison sociale), SITE, PROJET (campagne), MOA (dirigeant exécutif), PRESTATAIRE (auditeurs), MODULE (WerbNIS2 et sa version). La ligne de confidentialité est ajoutée en tête du pied de page du modèle.
+- **Mention de confidentialité légale** : encadré sur la page de garde (texte par défaut : document confidentiel, secret des affaires, articles L. 151-1 et suivants du Code de commerce) et ligne en pied de chaque page (impression, PDF et Word). Les deux textes sont modifiables par campagne dans la carte Audit, avec « ↺ Texte par défaut ». Le texte n'est pas un avis juridique : à faire relire si le rapport sort de l'entreprise.
+
+### Modifié
+- **Classification** : liste fermée, la même que le dossier d'audit du portail (Diffusion restreinte, Confidentiel, Usage interne) ; une ancienne valeur libre reste proposée.
+- Socle 1.26.0 et guides 1.5.0 (images en Base64 dans les textes Markdown) ; bibliothèques JSZip et docx embarquées.
+
+### Corrigé
+- **Format Direction** : sections numérotées 1 à 5 (elles reprenaient les numéros du format Complet : 1, 2, 6, 7, 13).
+
 ## [1.25.0] — 2026-12
 
 ### Ajouts

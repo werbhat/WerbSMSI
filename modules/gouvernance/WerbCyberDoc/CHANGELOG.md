@@ -3,6 +3,17 @@
 Toutes les évolutions notables de WerbCyberDoc sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), numérotation [SemVer](https://semver.org/lang/fr/).
 
+## [0.6.0] — 2026-12
+
+### Ajouts
+- **Images dans l'éditeur de fiches** (analyse `docs_build/conception/Analyse_images_markdown.md`, décisions du 2026-12-24) : bouton **🖼 Image**, **coller** une capture, **glisser** un fichier ; image réduite à 1 600 px de large et recompressée (PNG pour les captures et schémas, JPEG pour les photos), 2 Mo par image et 10 Mo par fiche au plus ; écrite dans la fiche en Base64. Dans la zone de saisie, la donnée est remplacée par un **jeton court** (`«ab12cd»`) ; **⟷ Base64 complet** montre les données réelles. La fiche enregistrée contient toujours les données complètes.
+- **Export Word d'une fiche** (éditeur et catalogue) : cartouche (identifiant, version, statut, type, propriétaire), texte et images, habillé du **modèle de l'entreprise** (Intégration WerbSMSI › Modèle de l'entreprise : modèle commun de l'espace ou fichier, gardé dans la base ; balises TITRE, REFERENCE, VERSION, DATE, ORGANISATION, SITE, PROJET, MOA). Bibliothèques Word embarquées.
+- **Export PDF** : images de la fiche intégrées (converties en JPEG).
+- **Socle 1.26.0 et guides 1.5.0** : les images en Base64 d'une fiche Markdown (`![légende](data:image/png;base64,…)`) s'affichent, en figure légendée agrandie au clic ou dans une phrase ; une image web n'est jamais chargée et devient un lien « image externe non affichée ».
+
+### Corrigé
+- Éditeur : un document validé ou obsolète dont le fichier est introuvable n'affiche plus le modèle de départ comme une « modification non enregistrée » : message « Fichier introuvable », fiche figée.
+
 ## [0.5.0] — 2026-12
 
 ### Ajouts

@@ -1,7 +1,7 @@
 # WerbCartoSI
 
 > Registre des schémas d'architecture d'un site : exigences couvertes, versions, revues, approbation, liens vers les fichiers
-> Version **1.22.0** — Développé par **@WerbHat**
+> Version **1.22.1** — Développé par **@WerbHat**
 
 ---
 
@@ -185,7 +185,7 @@ Puis relisez le modèle dans Visio et republiez le module (nouvelle version). Le
 
 ## Historique des versions
 
-Version courante : **1.22.0** de décembre 2026 — repères dans les tables : ligne courante en surbrillance (teinte et liseré), flèches ↑ ↓, en-tête et colonnes d'identification figés au défilement (socle 1.25.0). Précédente : **1.21.0** de décembre 2026 — rangement et déclaration automatiques de la base au premier enregistrement dans l'espace (socle 1.23.0).
+Version courante : **1.22.1** de décembre 2026 — socle 1.26.0 et guides 1.5.0 (images en Base64 dans les guides et les textes Markdown). Précédente : **1.22.0** de décembre 2026 — repères dans les tables : ligne courante en surbrillance (teinte et liseré), flèches ↑ ↓, en-tête et colonnes d'identification figés au défilement (socle 1.25.0).
 
 ---
 

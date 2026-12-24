@@ -69,7 +69,11 @@ Le **rapport d'audit** existe en deux formats :
 - **Complet** : page de garde, synthèse et légende de la cotation, entité et assujettissement, gouvernance et contacts, périmètre réglementé et périmètre audité côte à côte, objet, méthode et limites de l'audit, les 20 objectifs, couverture par rubrique (colorée : rouge sous 50 %, orange de 50 à 80 %, vert au-delà), évolution depuis la campagne précédente, constats triés par gravité (chacun avec son action, ou « sans action » en rouge), plan d'actions (échéances dépassées en rouge), preuves reçues des autres modules, visa et annexes (méthode, glossaire, grille complète en option) ;
 - **Direction** : page de garde, synthèse, entité, les 20 objectifs, écarts prioritaires (les NC, puis les mesures réservées aux entités essentielles à orientation non conforme) et visa, en quelques pages.
 
-À l'impression, les couleurs sont gardées sans réglage, la **classification** est répétée en tête de chaque page et le pied porte la signature du module et « Page n / N ». Imprimez, ou enregistrez en PDF avec « Microsoft Print to PDF ».
+À l'impression, les couleurs sont gardées sans réglage, la **classification** est répétée en tête de chaque page et le pied porte la ligne de confidentialité, la signature du module et « Page n / N ». Imprimez, ou enregistrez en PDF avec « Microsoft Print to PDF ».
+
+**📄 Word** produit le même rapport (format affiché) en document Word : titres en styles (sommaire possible), vrais tableaux, mêmes couleurs. Avec le **modèle de l'entreprise** (Intégration WerbSMSI › Modèle de l'entreprise : modèle commun de l'espace ou fichier), le document prend son en-tête, son logo, son pied et ses marges ; les balises (titre, référence, version, date, classification, organisation, site, campagne, dirigeant, auditeurs) sont remplies.
+
+**Confidentialité** : la **classification** se choisit dans la même liste que le dossier d'audit du portail (Diffusion restreinte, Confidentiel, Usage interne). La **mention de confidentialité** (encadré de la page de garde) et la **ligne de confidentialité** (pied de chaque page) ont un texte par défaut qui rappelle le secret des affaires ; vous pouvez les adapter pour la campagne, puis revenir au texte par défaut (↺). Faites relire la mention par le service juridique si le rapport sort de l'entreprise.
 
 ## 6. Reconduire l'audit l'année suivante
 

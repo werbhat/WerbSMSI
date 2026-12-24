@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbPCR v1.19.0 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbPCR v1.20.0 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbPCR</title>
 <meta name="application-name" content="WerbPCR">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbPCR v1.19.0 – Développé par @WerbHat">
+<meta name="generator" content="WerbPCR v1.20.0 – Développé par @WerbHat">
 <meta name="description" content="Plan de cybersécurité et de reprise d'un site : PCI (périmètre métier EBIOS, approche systémique, SI, fiches par SI, plan d'actions), puis PRI">
 <style>/*! WerbPCR – Développé par @WerbHat */
 :root {
@@ -36422,7 +36422,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbPCR";
-  const version = "1.19.0";
+  const version = "1.20.0";
   return {
     id: "werbpcr",
     produit, version, auteur: "@WerbHat", signature,
@@ -36441,13 +36441,13 @@ const WERB = Object.freeze((() => {
 window.WERB = WERB;
 console.info(`%c${WERB.produit}%c v${WERB.version} — ${WERB.signature}`, "font-weight:bold;color:#1f3864", "color:#595959");
 
-/*! WerbSMSI socle 1.25.0 – Développé par @WerbHat */
+/*! WerbSMSI socle 1.26.0 – Développé par @WerbHat */
 /* Fonctions communes à tous les modules WerbSMSI (charte 1.0).
    Copier ce fichier tel quel dans sources/src/ : ne pas le modifier dans un module,
    faire évoluer la version de la charte à la place.
    Prérequis : signature.js chargé avant (objet global WERB). */
 const WerbSocle = Object.freeze((() => {
-  const VERSION = "1.25.0";
+  const VERSION = "1.26.0";
   const FAMILLE = "WERBSMSI";
   const TAILLE_MAX = 20 * 1024 * 1024;
   const prefixe = () => `werb.${WERB.id}.`;
@@ -38868,29 +38868,111 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
     return Object.freeze({ normaliser, pourSite, lire, pastilles, choisir, ouvrir, NIVEAUX: NIV });
   })();
 
-  /* ---------- Fiches Markdown : éditeur brut avec aperçu, rendu et export PDF (socle 1.24.0) ---------- */
-  // - rendre(texte) : HTML du rendu (moteur des guides) ; apercu(texte) : même rendu dans un conteneur .wg (titres lisibles).
-  // - editeur({ texte, lectureSeule, id, idApercu, aide }) : HTML de l'éditeur (texte brut à gauche, aperçu à droite) ; l'aperçu suit la frappe.
-  //   Le module lit la valeur dans son propre écouteur « input » (id du champ, mdTexte par défaut).
-  // - pourPdf(html) : rendu ramené aux éléments de WerbPdf ; pdf({ titre, entete, droite, pied, tete, texte, nom }) : PDF téléchargé (module avec WerbPdf).
+  /* ---------- Fiches Markdown : éditeur brut avec aperçu, rendu et export PDF (socle 1.24.0) ; images en Base64 et jetons (1.25.0) ----------
+     - rendre(texte) : HTML du rendu (moteur des guides) ; apercu(texte) : même rendu dans un conteneur .wg (titres lisibles).
+     - editeur({ texte, lectureSeule, id, idApercu, aide }) : HTML de l'éditeur (texte brut à gauche, aperçu à droite) ; l'aperçu suit la frappe.
+       Images (analyse docs_build/conception/Analyse_images_markdown.md, décisions du 2026-12-24) : bouton 🖼 Image, coller une capture,
+       glisser un fichier ; image réduite à 1 600 px de large et recompressée (PNG pour les captures et schémas, JPEG pour les photos),
+       2 Mo par image et 10 Mo par fiche au plus ; écrite dans le texte en Base64. Dans la zone de saisie, la donnée Base64 est remplacée par
+       un jeton court « «ab12cd» » ; ⟷ Base64 complet montre les données réelles.
+     - texte(id) : texte complet de l'éditeur (jetons remplacés) — les modules le lisent au lieu de textarea.value.
+     - pourPdf(html) : rendu ramené aux éléments de WerbPdf ; pdf({ titre, entete, droite, pied, tete, texte, nom }) : PDF téléchargé (module avec WerbPdf). */
   const markdown = (() => {
     const STYLE = `.wm-ed{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}.wm-col{display:flex;flex-direction:column;gap:4px;min-width:0}
-.wm-texte{font:13px/1.5 Consolas,monospace;min-height:62vh;resize:vertical;width:100%;box-sizing:border-box}.wm-apercu{min-height:62vh;max-height:75vh;overflow:auto;padding:14px 18px!important;font-size:14px!important}
-.wm-aide{font-size:12px;color:var(--muted,#5d6676)}@media (max-width:1100px){.wm-ed{grid-template-columns:1fr}}`;
+.wm-texte{font:13px/1.5 Consolas,monospace;min-height:62vh;resize:vertical;width:100%;box-sizing:border-box}.wm-texte.wm-survol{outline:2px dashed var(--navy-2,#2e5090)}
+.wm-apercu{min-height:62vh;max-height:75vh;overflow:auto;padding:14px 18px!important;font-size:14px!important}
+.wm-aide{font-size:12px;color:var(--muted,#5d6676)}.wm-barre{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.wm-barre button{font-size:12px;padding:2px 8px}
+.wm-barre button[aria-pressed=true]{background:var(--info-bg,#e8eef9);border-color:var(--navy-2,#2e5090)}.wm-msg{font-size:12px;color:var(--muted,#5d6676)}
+@media (max-width:1100px){.wm-ed{grid-template-columns:1fr}}`;
     const style = () => { if (typeof document !== "undefined" && !document.getElementById("werb-markdown-style")) document.head.appendChild(Object.assign(document.createElement("style"), { id: "werb-markdown-style", textContent: STYLE })); };
-    const rendre = t => typeof WerbGuides !== "undefined" && WerbGuides.rendre ? WerbGuides.rendre(String(t ?? "")).html : `<pre style="white-space:pre-wrap">${esc(t)}</pre>`;
+    const LARGEUR_MAX = 1600, IMAGE_MAX = 2 * 1024 * 1024, FICHE_MAX = 10 * 1024 * 1024;
+    const RE_B64 = /(data:image\/[\w.+-]+;base64,)([A-Za-z0-9+/=]{200,})/g, RE_JETON = /(data:image\/[\w.+-]+;base64,)«([a-z0-9]{4,12})»/g;
+    const JETONS = new Map(), PAR_DONNEE = new Map(), COMPLET = new Set();   // jeton → donnée Base64 ; donnée → jeton (même image, même jeton) ; éditeurs en Base64 complet
+    const reduire = t => String(t ?? "").replace(RE_B64, (m, pre, d) => {
+      let id = PAR_DONNEE.get(d);
+      if (!id) { do { id = Math.random().toString(36).slice(2, 8); } while (JETONS.has(id)); JETONS.set(id, d); PAR_DONNEE.set(d, id); }
+      return `${pre}«${id}»`;
+    });
+    const etendre = t => String(t ?? "").replace(RE_JETON, (m, pre, id) => (JETONS.has(id) ? pre + JETONS.get(id) : m));
+    const rendre = t => typeof WerbGuides !== "undefined" && WerbGuides.rendre ? WerbGuides.rendre(etendre(t)).html : `<pre style="white-space:pre-wrap">${esc(t)}</pre>`;
     const apercu = t => `<div class="wg"><div class="wg-doc" style="border:0;max-width:none">${rendre(t)}</div></div>`;
-    const AIDE = "Texte brut (Markdown) — <code># Titre</code>, <code>## Section</code>, <code>- liste</code>, <code>1. étape</code>, <code>**gras**</code>, <code>| tableau |</code>, <code>[lien](https://…)</code>";
+    const AIDE = "Texte brut (Markdown) — <code># Titre</code>, <code>## Section</code>, <code>- liste</code>, <code>1. étape</code>, <code>**gras**</code>, <code>| tableau |</code>, <code>[lien](https://…)</code>, <code>![image](…)</code>";
     function editeur({ texte = "", lectureSeule = false, id = "mdTexte", idApercu = "mdApercu", aide = AIDE, charge = true } = {}) {
       style();
+      const ro = lectureSeule || !charge ? " disabled" : "", plein = COMPLET.has(id);
       return `<div class="wm-ed md-ed" data-werb-md="${esc(idApercu)}" data-editeur><div class="wm-col md-col"><div class="wm-aide small muted">${aide}</div>
-        <textarea id="${esc(id)}" class="wm-texte" spellcheck="true"${lectureSeule || !charge ? " readonly" : ""}>${esc(texte)}</textarea></div>
+        <div class="wm-barre noprint"><button type="button" data-wm-image="${esc(id)}"${ro} title="Insérer une image (aussi : coller une capture, glisser un fichier dans le texte). Réduite à 1 600 px, 2 Mo au plus, écrite en Base64 dans la fiche">🖼 Image</button>
+          <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" multiple hidden data-wm-fichier="${esc(id)}">
+          <button type="button" data-wm-complet="${esc(id)}" aria-pressed="${plein}" title="Afficher les données Base64 réelles des images à la place des jetons courts">⟷ Base64 complet</button><span class="wm-msg" data-wm-msg="${esc(id)}"></span></div>
+        <textarea id="${esc(id)}" class="wm-texte" spellcheck="true"${lectureSeule || !charge ? " readonly" : ""}>${esc(plein ? texte : reduire(texte))}</textarea></div>
         <div class="wm-col md-col"><div class="wm-aide small muted">Aperçu</div><div class="wg"><div id="${esc(idApercu)}" class="wg-doc wm-apercu md-apercu">${charge ? rendre(texte) : "Chargement…"}</div></div></div></div>`;
     }
-    if (typeof document !== "undefined") document.addEventListener("input", e => {
-      const t = e.target, ed = t && t.closest && t.closest("[data-werb-md]"); if (!ed || t.tagName !== "TEXTAREA") return;
-      const a = document.getElementById(ed.dataset.werbMd); if (a) a.innerHTML = rendre(t.value);
-    }, true);
+    const zone = id => (typeof document !== "undefined" ? document.getElementById(id) : null);
+    const texte = id => { const el = zone(id); return el ? etendre(el.value) : ""; };
+    const message = (id, t) => { const m = document.querySelector(`[data-wm-msg="${CSS.escape(id)}"]`); if (m) m.textContent = t; };
+    const taille = d => Math.floor(d.length * 3 / 4);   // octets d'une donnée Base64
+    const lireUrl = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsDataURL(f); });
+    // Réduction : 1 600 px de large au plus ; PNG pour les captures et schémas (PNG, GIF), JPEG 85 % pour les photos ; SVG gardé tel quel
+    async function preparer(f) {
+      const url = await lireUrl(f);
+      if (f.type === "image/svg+xml") return url;
+      const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error("image illisible")); i.src = url; });
+      const k = Math.min(1, LARGEUR_MAX / (img.naturalWidth || LARGEUR_MAX)), c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+      const g = c.getContext("2d"), photo = f.type === "image/jpeg" || f.type === "image/webp";
+      if (photo) { g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); }
+      g.drawImage(img, 0, 0, c.width, c.height);
+      let r = c.toDataURL(photo ? "image/jpeg" : "image/png", .85);
+      if (!photo && taille(r.split(",")[1]) > IMAGE_MAX) { g.globalCompositeOperation = "destination-over"; g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); r = c.toDataURL("image/jpeg", .85); }   // grande capture : JPEG
+      return r;
+    }
+    async function inserer(id, fichiers) {
+      const el = zone(id); if (!el || el.readOnly) return;
+      const l = [...fichiers].filter(f => /^image\/(png|jpeg|webp|gif|svg\+xml)$/.test(f.type));
+      if (!l.length) { message(id, "Aucune image reconnue (PNG, JPEG, WebP, GIF, SVG)."); return; }
+      let n = 0, refus = [];
+      for (const f of l) {
+        let url; try { url = await preparer(f); } catch (e) { refus.push(`${f.name || "image"} : ${e.message}`); continue; }
+        const d = url.split(",")[1] || "";
+        if (taille(d) > IMAGE_MAX) { refus.push(`${f.name || "image"} : plus de 2 Mo même réduite`); continue; }
+        if (etendre(el.value).length + url.length > FICHE_MAX) { refus.push(`${f.name || "image"} : la fiche dépasserait 10 Mo`); continue; }
+        const alt = (f.name || "image").replace(/\.[^.]+$/, "").replace(/[[\]]/g, "") || "image", brut = `![${alt}](${url})`;
+        el.setRangeText(`${el.selectionStart > 0 && el.value[el.selectionStart - 1] !== "\n" ? "\n" : ""}${COMPLET.has(id) ? brut : reduire(brut)}\n`, el.selectionStart, el.selectionEnd, "end");
+        n++;
+      }
+      if (n) el.dispatchEvent(new Event("input", { bubbles: true }));
+      message(id, `${n ? `${n} image(s) insérée(s) en Base64.` : ""}${refus.length ? ` Refusée(s) : ${refus.join(" ; ")}.` : ""}`.trim());
+    }
+    if (typeof document !== "undefined") {
+      document.addEventListener("input", e => {
+        const t = e.target, ed = t && t.closest && t.closest("[data-werb-md]"); if (!ed || t.tagName !== "TEXTAREA") return;
+        const a = document.getElementById(ed.dataset.werbMd); if (a) a.innerHTML = rendre(t.value);
+      }, true);
+      document.addEventListener("click", e => {
+        const b = e.target.closest && e.target.closest("[data-wm-image], [data-wm-complet]"); if (!b) return;
+        e.preventDefault();
+        if (b.dataset.wmImage !== undefined) { const i = document.querySelector(`[data-wm-fichier="${CSS.escape(b.dataset.wmImage)}"]`); if (i) i.click(); return; }
+        const id = b.dataset.wmComplet, el = zone(id); if (!el) return;
+        const plein = !COMPLET.has(id), v = etendre(el.value);
+        if (plein) COMPLET.add(id); else COMPLET.delete(id);
+        el.value = plein ? v : reduire(v); b.setAttribute("aria-pressed", String(plein));
+        message(id, plein ? "Données Base64 affichées en entier (saisie plus lente avec de grosses images)." : "");
+      });
+      document.addEventListener("change", e => { const i = e.target; if (i.dataset && i.dataset.wmFichier !== undefined) { e.stopImmediatePropagation(); inserer(i.dataset.wmFichier, i.files); i.value = ""; } }, true);
+      document.addEventListener("paste", e => {
+        const t = e.target; if (!t.classList || !t.classList.contains("wm-texte") || t.readOnly) return;
+        const f = [...(e.clipboardData ? e.clipboardData.files : [])].filter(x => x.type.startsWith("image/"));
+        if (f.length) { e.preventDefault(); inserer(t.id, f); }
+      });
+      document.addEventListener("dragover", e => { const t = e.target; if (t.classList && t.classList.contains("wm-texte") && !t.readOnly) { e.preventDefault(); t.classList.add("wm-survol"); } });
+      document.addEventListener("dragleave", e => { const t = e.target; if (t.classList && t.classList.contains("wm-texte")) t.classList.remove("wm-survol"); });
+      document.addEventListener("drop", e => {
+        const t = e.target; if (!t.classList || !t.classList.contains("wm-texte") || t.readOnly) return;
+        t.classList.remove("wm-survol");
+        const f = [...(e.dataTransfer ? e.dataTransfer.files : [])].filter(x => x.type.startsWith("image/"));
+        if (f.length) { e.preventDefault(); inserer(t.id, f); }
+      });
+    }
     function pourPdf(html) {
       const r = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html").body.firstElementChild, out = [], t = x => esc(x.textContent.replace(/\s+/g, " ").trim());
       const bloc = el => {
@@ -38901,20 +38983,35 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
         else if (g === "PRE") el.textContent.split("\n").filter(l => l.trim()).forEach(l => out.push(`<p>${esc(l)}</p>`));
         else if (g === "BLOCKQUOTE") out.push(`<div class="alerte">${t(el)}</div>`);
         else if (g === "TABLE") { const rows = [...el.querySelectorAll("tr")]; if (rows.every(tr => tr.cells.length === 2)) out.push(`<table>${rows.map(tr => `<tr><td>${t(tr.cells[0])}</td><td>${t(tr.cells[1])}</td></tr>`).join("")}</table>`); else rows.forEach(tr => out.push(`<p>${[...tr.cells].map(t).join(" · ")}</p>`)); }
-        else if (["DIV", "SECTION", "DETAILS", "FIGURE"].includes(g)) [...el.children].forEach(bloc);
-        else if (g === "HR" || g === "IMG" || g === "SUMMARY") return;
+        else if (g === "FIGURE") { const im = el.querySelector("img"); if (im && /^data:image\//.test(im.getAttribute("src") || "")) out.push(`<img src="${im.getAttribute("src")}" alt="${esc(im.alt)}">`); const c = el.querySelector("figcaption"); if (c) out.push(`<p><i>${t(c)}</i></p>`); }
+        else if (["DIV", "SECTION", "DETAILS"].includes(g)) [...el.children].forEach(bloc);
+        else if (g === "HR" || g === "SUMMARY") return;
+        else if (g === "IMG") { if (/^data:image\//.test(el.getAttribute("src") || "")) out.push(`<img src="${el.getAttribute("src")}" alt="${esc(el.alt)}">`); }
         else if (t(el)) out.push(`<p>${t(el)}</p>`);
       };
       [...r.children].forEach(bloc);
       return out.join("");
     }
-    function pdf({ titre = "", entete = "", droite = "", pied = "", tete = "", texte = "", nom = "fiche.pdf" } = {}) {
+    // Images PNG, WebP, GIF et SVG en Base64 d'un texte (Markdown ou HTML) converties en JPEG sur fond blanc, pour les PDF (WerbPdf n'intègre que du JPEG)
+    async function enJpeg(t) {
+      const RE = /data:image\/(?:png|webp|gif|svg\+xml);base64,[A-Za-z0-9+/=]+/g, l = [...new Set(String(t ?? "").match(RE) || [])], conv = new Map();
+      for (const u of l) {
+        try {
+          const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error("image illisible")); i.src = u; });
+          const c = document.createElement("canvas"); c.width = Math.max(1, img.naturalWidth || 800); c.height = Math.max(1, img.naturalHeight || 600);
+          const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+          conv.set(u, c.toDataURL("image/jpeg", .9));
+        } catch (e) { /* image laissée telle quelle : le PDF affiche sa légende */ }
+      }
+      return String(t ?? "").replace(RE, u => conv.get(u) || u);
+    }
+    async function pdf({ titre = "", entete = "", droite = "", pied = "", tete = "", texte: tx = "", nom = "fiche.pdf" } = {}) {
       if (typeof WerbPdf === "undefined") throw new Error("Générateur PDF indisponible dans ce module.");
       const d = WerbPdf.creer({ titre, entete, droite, pied });
-      d.page(); d.html(tete + pourPdf(rendre(texte)));
+      d.page(); d.html(tete + pourPdf(rendre(await enJpeg(etendre(tx)))));
       telecharger(d.blob(), nom, "application/pdf");
     }
-    return Object.freeze({ rendre, apercu, editeur, pourPdf, pdf, AIDE });
+    return Object.freeze({ rendre, apercu, editeur, texte, etendre, reduire, pourPdf, pdf, enJpeg, AIDE, LARGEUR_MAX, IMAGE_MAX, FICHE_MAX });
   })();
 
   /* ---------- Saisie d'une date au clavier (socle 1.16.0) ---------- */
@@ -39160,7 +39257,7 @@ const WerbXlsx = (() => {
   return Object.freeze({ TYPE, STYLE, classeur, lire, lettre, date, isoDe, zip });
 })();
 
-/*! WerbSMSI guides 1.4.0 – Développé par @WerbHat */
+/*! WerbSMSI guides 1.5.0 – Développé par @WerbHat */
 /* Guides d'accompagnement des modules WerbSMSI (charte §7.4) : documents Markdown rangés dans le dossier guides/ du module,
    intégrés au livrable par le build (window.WERB_GUIDES = [{ fichier, texte }]) et affichés en mode lecture dans le menu ❓ Aide.
    Un fichier peut être rangé dans un sous-dossier (« 1-ANSSI/0-carte.md ») : les guides sont alors regroupés par dossier
@@ -39178,6 +39275,9 @@ const WerbXlsx = (() => {
    (window.WERB_GUIDES_IMAGES = { "images/schema.svg": "data:image/svg+xml;base64,…" }) : rien n'est chargé hors de la page
    (CSP img-src data:). Seuls les formats SVG, PNG, JPEG et WebP sont acceptés ; une image absente est signalée à sa place.
    L'image porte son propre fond (opaque) : le lecteur n'en ajoute pas, et l'atténue légèrement en thème sombre.
+   Images en Base64 dans le texte (1.5.0, fiches Markdown) : « ![légende](data:image/png;base64,…) » seule sur sa ligne (figure) ou dans
+   une phrase (image en ligne) ; seuls les types image PNG, JPEG, WebP, GIF et SVG sont acceptés. Une image web (https) n'est jamais
+   chargée (CSP) : elle devient un lien « image externe non affichée ».
    Niveaux de lecture (1.4.0) : un guide s'adapte à son lecteur sans fichier séparé. Le texte de base est lisible par tous ; des zones
    repliables, écrites « :::debutant Titre », « :::plus Titre » ou « :::expert Titre » et fermées par « ::: », s'ouvrent selon le niveau
    choisi en haut du guide : 🌱 Découverte (zones « En termes simples » ouvertes), 🧭 Pratique (zones « Aller plus loin » ouvertes),
@@ -39201,14 +39301,16 @@ const WerbGuides = Object.freeze((() => {
     return parts.join("/");
   }
   // Image d'un guide, intégrée par le build : data: URI d'une image (SVG, PNG, JPEG, WebP), sinon null
-  const RE_IMAGE = /^data:image\/(?:svg\+xml|png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/;
+  const RE_IMAGE = /^data:image\/(?:svg\+xml|png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+=*$/;
   function image(url) {
+    if (RE_IMAGE.test(url)) return url;   // 1.5.0 : image en Base64 écrite dans le texte
     const imgs = globalThis.WERB_GUIDES_IMAGES && typeof globalThis.WERB_GUIDES_IMAGES === "object" ? globalThis.WERB_GUIDES_IMAGES : {};
     const v = Object.prototype.hasOwnProperty.call(imgs, cheminRelatif(url)) ? imgs[cheminRelatif(url)] : null;
     return typeof v === "string" && RE_IMAGE.test(v) ? v : null;
   }
   function figure(lib, url) {
     const src = image(url);
+    if (!src && /^https?:\/\//i.test(url)) return `<p class="wg-absent-img">🖼 <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(lib || url)}</a> (image externe non affichée)</p>`;
     if (!src) return `<p class="wg-absent-img" title="Image absente : ${esc(cheminRelatif(url))}">🖼 ${esc(lib || cheminRelatif(url))} (image absente)</p>`;
     return `<figure class="wg-fig"><img src="${src}" alt="${esc(lib)}" data-werb-zoom title="Cliquer pour agrandir">${lib ? `<figcaption>${enLigne(lib)}</figcaption>` : ""}</figure>`;
   }
@@ -39216,6 +39318,9 @@ const WerbGuides = Object.freeze((() => {
     const gardes = [];
     const garder = h => `\u0000${gardes.push(h) - 1}\u0000`;
     s = s.replace(/`([^`]+)`/g, (_, c) => garder(`<code>${esc(c)}</code>`));
+    // Image dans une phrase (1.5.0) : Base64 affichée en petit, agrandie au clic ; image web remplacée par un lien
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (t, lib, url) => RE_IMAGE.test(url) ? garder(`<img class="wg-img-ligne" src="${url}" alt="${esc(lib)}" data-werb-zoom title="${esc(lib || "Cliquer pour agrandir")}">`)
+      : /^https?:\/\//i.test(url) ? garder(`🖼 <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(lib || "image")}</a> (image externe non affichée)`) : t);
     s = s.replace(/\[([^\]]+)\]\((?:<([^>]+)>|([^)\s]+))\)/g, (t, lib, url1, url2) => {
       const url = url1 || url2;
       if (/^(https?:|mailto:)/i.test(url)) return garder(`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${enLigne(lib, false)}</a>`);
@@ -39509,6 +39614,7 @@ const WerbGuides = Object.freeze((() => {
 .wg-fig img{max-width:100%;height:auto;border:1px solid var(--wg-l);border-radius:8px;cursor:zoom-in}
 @media screen{:root[data-theme=sombre] .wg-fig img{filter:brightness(.88)}}
 .wg-fig figcaption{font-size:13px;color:var(--wg-m);margin-top:6px;font-style:italic}
+.wg-img-ligne{max-height:1.6em;vertical-align:middle;border-radius:3px;cursor:zoom-in}
 .wg-absent-img{color:var(--wg-m);border:1px dashed var(--wg-l);border-radius:6px;padding:8px 10px}
 .wg-zoom{position:fixed;inset:0;z-index:10000;background:rgba(10,14,20,.86);display:flex;align-items:center;justify-content:center;padding:2vh 2vw;cursor:zoom-out}
 .wg-zoom img{max-width:100%;max-height:100%;background:#fff;border-radius:6px;box-shadow:0 8px 40px rgba(0,0,0,.5)}
@@ -39797,6 +39903,17 @@ const RapportWord = (() => {
     }
     const kv = paires => table(["Élément", "Valeur"], paires.filter(([, v]) => v), [3, 9]);
     // Fiche Markdown de WerbCyberDoc ramenée aux éléments du document : titres, puces, étapes numérotées, encadrés, lignes de tableau
+    // Image d'une fiche liée (socle 1.26.0) : JPEG en Base64 (converti à la lecture), à la largeur de la page (600 px au plus), légende en italique
+    const dimsJpeg = u => { let i = 2; if (u[0] !== 0xFF || u[1] !== 0xD8) return null;
+      while (i + 9 < u.length) { if (u[i] !== 0xFF) { i++; continue; } const mk = u[i + 1], lg = (u[i + 2] << 8) + u[i + 3];
+        if (mk >= 0xC0 && mk <= 0xCF && ![0xC4, 0xC8, 0xCC].includes(mk)) return { h: (u[i + 5] << 8) + u[i + 6], w: (u[i + 7] << 8) + u[i + 8] }; i += 2 + lg; } return null; };
+    const imageWord = (alt, b64) => {
+      try { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+        const dm = dimsJpeg(u); if (!dm) throw new Error("JPEG illisible"); const k = Math.min(1, 600 / dm.w);
+        return [new d.Paragraph({ children: [new d.ImageRun({ type: "jpg", data: u, transformation: { width: Math.round(dm.w * k), height: Math.round(dm.h * k) } })], spacing: { before: 60, after: 20 } }),
+          ...(alt ? [p(alt, { italic: true, color: GREY })] : [])];
+      } catch (e) { return [p(`[Image : ${alt || "image"}]`, { italic: true, color: GREY })]; }
+    };
     const mdWord = t => {
       const out = [], L = String(t || "").split(/\r?\n/); let tab = [];
       const finTab = () => { if (tab.length) { const n = Math.max(...tab.map(r => r.length)); out.push(table(tab[0].concat(Array(n - tab[0].length).fill("")), tab.slice(1).map(r => r.concat(Array(n - r.length).fill(""))), Array(n).fill(1))); tab = []; } };
@@ -39804,6 +39921,7 @@ const RapportWord = (() => {
         const s = l.trim(); let m;
         if (/^\|.*\|$/.test(s)) { if (!/^\|?\s*:?-{2,}/.test(s)) tab.push(s.replace(/^\||\|$/g, "").split("|").map(c => c.trim())); continue; }
         finTab(); if (!s) continue;
+        { const im = /^!\[([^\]]*)\]\(data:image\/jpeg;base64,([A-Za-z0-9+/=]+)\)$/.exec(s); if (im) { out.push(...imageWord(im[1], im[2])); continue; } }
         if ((m = /^#{1,2}\s+(.*)$/.exec(s))) out.push(p(m[1], { bold: true, color: NAVY, before: 100, size: 22 }));
         else if ((m = /^#{3,6}\s+(.*)$/.exec(s))) out.push(p(m[1], { bold: true, color: NAVY, before: 80 }));
         else if ((m = /^[-*+]\s+(.*)$/.exec(s))) out.push(puce(m[1]));
@@ -41019,7 +41137,7 @@ Les fiches qui suivent appliquent cette structure à chaque système d'informati
       const mdTxt = {};
       if (E.ouvert) for (const s of sis()) for (const x of (priLu(s.id).docsLies || [])) {
         const d = DOCS().find(y => y.id === x.doc); if (!d || d.emplacement !== "fiche" || !d.lien || mdTxt[d.id] !== undefined) continue;
-        try { const f = await E.fichier(d.lien); mdTxt[d.id] = f ? await f.text() : null; } catch (e) { mdTxt[d.id] = null; }
+        try { const f = await E.fichier(d.lien); mdTxt[d.id] = f ? await WerbSocle.markdown.enJpeg(await f.text()) : null; } catch (e) { mdTxt[d.id] = null; }   // images en JPEG pour le Word (socle 1.26.0)
       }
       const docsLies = sid => (priLu(sid).docsLies || []).map(x => { const d = DOCS().find(y => y.id === x.doc) || null;
         return { id: x.doc, rub: x.rub, rubrique: (RUB_PRI.find(r => r[0] === x.rub) || [0, x.rub])[1], titre: d ? (d.libelle || d.nom) : "document absent du registre reçu", version: d ? d.version : "", statut: d ? (ST_DOC[d.statut] || d.statut) : "",

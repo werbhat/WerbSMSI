@@ -1,7 +1,7 @@
 # WerbMap
 
 > Cartographie VLAN, adressage IP, actifs et flux d'un site, alignée sur le classeur **Base_Inventaires_actifs**
-> Version **1.55.0** — Développé par **@WerbHat**
+> Version **1.55.1** — Développé par **@WerbHat**
 
 ---
 
@@ -653,7 +653,7 @@ python <WerbSMSI>\charte\outils\werb_charte.py publier .
 
 ## Historique des versions
 
-Version courante : **1.55.0** de décembre 2026 — repères dans les tables : ligne courante en surbrillance (teinte et liseré), flèches ↑ ↓, en-tête et colonnes d'identification figés au défilement (socle 1.25.0). Précédente : **1.54.0** de décembre 2026 — rangement et déclaration automatiques de la base au premier enregistrement dans l'espace (socle 1.23.0).
+Version courante : **1.55.1** de décembre 2026 — socle 1.26.0 et guides 1.5.0 (images en Base64 dans les guides et les textes Markdown). Précédente : **1.55.0** de décembre 2026 — repères dans les tables : ligne courante en surbrillance (teinte et liseré), flèches ↑ ↓, en-tête et colonnes d'identification figés au défilement (socle 1.25.0).
 
 ---
 

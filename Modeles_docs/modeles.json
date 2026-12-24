@@ -9,7 +9,7 @@
    "titre": "Modèle d'en-tête de l'entreprise",
    "role": "En-tête (logo, devise), pied de page, marges et styles des documents produits par les modules (charte §7.2). Version réelle de l'entreprise, à déposer dans l'espace de production.",
    "espace": "modeles/Modele_entete.docx",
-   "modules": ["WerbGouvernance", "WerbEBIOS", "WerbIEC62443", "WerbPresta", "WerbPCR", "WerbAcademie", "WerbMap", "WerbExploitation"],
+   "modules": ["WerbGouvernance", "WerbEBIOS", "WerbIEC62443", "WerbPresta", "WerbPCR", "WerbAcademie", "WerbMap", "WerbExploitation", "WerbCyberDoc", "WerbNIS2"],
    "balises": ["TITRE", "PROJET", "REFERENCE", "VERSION", "DATE", "CLASSIFICATION", "ORGANISATION", "SITE", "MOA", "PRESTATAIRE", "MODULE"],
    "copies": []
   },
@@ -19,7 +19,7 @@
    "titre": "Modèle d'en-tête fictif (démonstration)",
    "role": "Modèle minimal fictif de l'espace de démonstration et des tests automatisés. À ne pas utiliser en production.",
    "espace": "",
-   "modules": ["WerbGouvernance", "WerbEBIOS", "WerbIEC62443", "WerbPresta", "WerbPCR", "WerbAcademie", "WerbMap", "WerbExploitation"],
+   "modules": ["WerbGouvernance", "WerbEBIOS", "WerbIEC62443", "WerbPresta", "WerbPCR", "WerbAcademie", "WerbMap", "WerbExploitation", "WerbCyberDoc", "WerbNIS2"],
    "balises": ["TITRE", "PROJET", "REFERENCE", "VERSION", "DATE", "CLASSIFICATION", "PRESTATAIRE"],
    "copies": ["WerbSMSI/demo/SMSI_GROUPE_DEMO/modeles/Modele_entete.docx", "WerbIEC62443/exemples/Modele_entete_exemple.docx"]
   },

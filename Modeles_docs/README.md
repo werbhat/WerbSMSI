@@ -53,6 +53,8 @@ Pour la mise en place, on le dépose une fois dans `SMSI_<SIGLE>/modeles/Modele_
 | WerbAcademie | Feuille d'émargement, quiz (Word) |
 | WerbMap | Fiche d'un système d'information (Word) |
 | WerbExploitation | Rapport d'une demande de flux (PDF) |
+| WerbCyberDoc | Fiche Markdown d'un document du SMSI (Word), images comprises |
+| WerbNIS2 | Rapport d'audit NIS2, formats Complet et Direction (Word), avec la ligne de confidentialité en pied |
 
 ## Visio — modèles de schémas (WerbCartoSI)
 

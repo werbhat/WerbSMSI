@@ -6,7 +6,15 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
-## [1.35.0] — 2026-12
+## [1.36.0] — 2026-12
+
+### Ajouts
+- **VLAN cohérents dans les classeurs Excel** : liste des VLAN — plan publié par WerbMap (référence), complété des VLAN déjà saisis dans les fiches, un même ID une seule fois — en feuille *Listes VLAN* (classeur par type, une ligne par actif) ou en colonnes *ID VLAN* et *Nom du VLAN* alignées de la feuille *Listes* (un onglet par actif) ; listes déroulantes sur les cellules ID VLAN (ports, interfaces, tableau VLAN, VLAN d'administration) et Nom du VLAN.
+- **Contrôles VLAN à l'import** (rapport avant « Appliquer ») : ID hors 1 à 4094 refusé (cellule ignorée) ; nom vide repris du plan WerbMap (modification visible au rapport) ; avertissements « Conflit VLAN » pour un nom différent du plan, un ID en double avec deux noms dans le tableau VLAN, un VLAN de port ou d'administration absent du tableau VLAN du switch.
+
+### Modifié
+- Socle 1.26.0 et guides 1.5.0 (images en Base64 des fiches Markdown lues dans le module).
+ — 2026-12
 
 ### Ajouts
 - **Repères dans les tables (socle 1.25.0)** : dans toutes les listes, la ligne sélectionnée (clic ou saisie) est teintée sur toute sa largeur avec un liseré à gauche et le reste après chaque modification ; les flèches ↑ ↓ passent à la ligne précédente ou suivante (hors saisie dans un champ) ; lignes cochées et survol légèrement teintés ; l'en-tête reste visible au défilement vertical ; la case à cocher et la colonne d'identification restent visibles au défilement horizontal, et 📌 dans un en-tête fige les colonnes jusqu'à celle-ci (réglage de la session). Rien à l'impression.
@@ -16,6 +24,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 - **Fiche Switch, interface d'administration** : **ID VLAN d'administration** (proposé parmi les VLAN de la fiche, signalé s'il en est absent), **port local d'administration** (proposé parmi les ports de la fiche ou « console », repéré 🛠 dans le tableau des ports, signalé s'il en est absent) et **mode d'accès** (web, SSH, console…). Colonnes ajoutées au classeur Switch.
 - **Procédure de sécurisation : points déduits de la fiche** : RSX-01 à RSX-04 (adresse IP d'administration, masque, passerelle) et CNX-01 (mode d'accès) passent à « Fait » avec la mention **🤖 déduit** et la valeur source ; un choix dans la liste l'emporte toujours ; le champ vidé, le point déduit redevient vide (un point saisi à la main n'est jamais touché). Points déduits comptés dans l'avancement, le tableau de bord et l'impression ; non exportés dans les classeurs (ils se recalculent).
 - **Audit d'import** : le rapport avant application liste chaque **modification proposée** — élément (TAG, bandeau, câble), objet, champ ou ligne de tableau (« Port 3 · ID VLAN », « Sécurisation CNX-02 · État »), valeur **avant** et **après**, lignes ajoutées, tableaux remplacés — avec un filtre ; **⬇ Rapport Excel** (remplace le CSV) : feuilles Synthèse, Modifications, Rejets, Avertissements.
+- **Fiche d'un actif : ⇩ Excel de cet actif et ⇧ Importer** (à côté de « Imprimer / PDF ») : un classeur pour l'actif affiché (même format qu'« un onglet par actif »), modifié dans Excel puis réimporté depuis la fiche avec le même audit d'import ; un classeur qui concerne d'autres actifs est signalé dans le rapport.
 - **⇩ Une ligne par actif (sélection)** dans le menu 📥 Excel : le classeur du type, limité aux assets cochés, avec les données saisies.
 
 ### Corrigé

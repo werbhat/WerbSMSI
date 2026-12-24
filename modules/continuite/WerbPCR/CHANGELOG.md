@@ -6,6 +6,12 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.20.0] — 2026-12
+
+### Ajouts
+- **Images des fiches Markdown liées** aux procédures de reprise : affichées en clair dans la procédure ; intégrées au **document Word du plan** (converties en JPEG, à la largeur de la page, avec leur légende).
+- **Socle 1.26.0 et guides 1.5.0** : les images en Base64 d'une fiche Markdown (`![légende](data:image/png;base64,…)`) s'affichent, en figure légendée agrandie au clic ou dans une phrase ; une image web n'est jamais chargée et devient un lien « image externe non affichée ».
+
 ## [1.19.0] — 2026-12
 
 ### Ajouts

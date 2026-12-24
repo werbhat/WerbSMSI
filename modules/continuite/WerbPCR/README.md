@@ -1,7 +1,7 @@
 # WerbPCR
 
 > Plan de cybersécurité et de reprise d'un site : PCI (périmètre métier EBIOS, approche systémique, SI, fiches par SI, plan d'actions) et PRI (bilan d'impact, RTO / RPO, dépendances, ordre et procédures de reprise, contrôle des sauvegardes)
-> Version **1.19.0** — Développé par **@WerbHat**
+> Version **1.20.0** — Développé par **@WerbHat**
 
 ---
 
@@ -172,7 +172,7 @@ python <WerbSMSI>\charte\outils\werb_charte.py publier .
 
 ## Historique des versions
 
-Version courante : **1.19.0** de décembre 2026 — repères dans les tables : ligne courante en surbrillance (teinte et liseré), flèches ↑ ↓, en-tête et colonnes d'identification figés au défilement (socle 1.25.0). Précédente : **1.18.0** de décembre 2026 — rangement et déclaration automatiques de la base au premier enregistrement dans l'espace (socle 1.23.0).
+Version courante : **1.20.0** de décembre 2026 — images des fiches Markdown liées, à l'écran et dans le Word du plan (socle 1.26.0, guides 1.5.0). Précédente : **1.19.0** de décembre 2026 — repères dans les tables : ligne courante en surbrillance (teinte et liseré), flèches ↑ ↓, en-tête et colonnes d'identification figés au défilement (socle 1.25.0).
 
 ---
 

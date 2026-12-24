@@ -198,6 +198,7 @@ Sur une liste (Pare-feu, Switch, Autres assets, Machines), **cochez** les assets
 - **🔁 Chercher / remplacer** : un texte remplacé dans un champ, sur les assets cochés (ou, sans sélection, sur ceux de l'onglet).
 - **✅ Procédure** : un point (ou toute une section) de la procédure de sécurisation mis à Fait, À faire ou Non applicable sur tous les assets cochés.
 - **📥 Excel › ⇩ Un onglet par actif** : un classeur avec un onglet par asset coché (100 au plus) et un *Sommaire* qui y renvoie. On modifie chaque onglet dans Excel (listes déroulantes comprises), puis **📥 Excel › ⇧ Importer un classeur** : rien ne change avant d'avoir lu le rapport et cliqué « Appliquer ».
+- **Dans la fiche d'un actif** : **⇩ Excel de cet actif** donne un classeur pour cet équipement seul ; on le complète dans Excel (sur le terrain, par exemple), puis **⇧ Importer** depuis la même fiche.
 - **📥 Excel › ⇩ Une ligne par actif (sélection)** : le classeur du type, une ligne par asset coché, pour comparer ou corriger une colonne sur beaucoup d'équipements.
 - **Audit d'import** : le rapport liste chaque modification proposée (asset, champ ou ligne de tableau, valeur avant et après), filtrable, avec les lignes rejetées et les avertissements. **⬇ Rapport Excel** le garde (Synthèse, Modifications, Rejets, Avertissements) : joignez-le au dossier de la mise à jour.
 

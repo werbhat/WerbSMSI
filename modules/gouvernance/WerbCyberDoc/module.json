@@ -2,7 +2,7 @@
   "charte": "1.0",
   "id": "werbcyberdoc",
   "produit": "WerbCyberDoc",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
@@ -14,7 +14,7 @@
   "entree": "application/WerbCyberDoc.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "2d3387cb9553f8a2927e68f7403234906d070f835679525c78d0e45f993d6598"
+    "valeur": "e0dbc60b6858eac85797d8d8a386ec0ff63bab146a70c798a91d5743b3db01f6"
   },
   "donnees": {
     "format": "WERBCYBERDOC",
@@ -48,6 +48,9 @@
     "guides.js",
     "xlsx.js",
     "pdf.js",
+    "../vendor/bibliotheques.js",
+    "modele-word.js",
+    "word.js",
     "app.js"
   ],
   "ouvertureParLien": true,

@@ -1,7 +1,7 @@
 # WerbNIS2
 
 > Conformité NIS2 d'une entité ou d'un site selon le référentiel NIS2 : 20 objectifs, 152 mesures EI / EE, couverture, plan d'actions, rapport
-> Version **1.25.0** — Développé par **@WerbHat**
+> Version **1.26.0** — Développé par **@WerbHat**
 
 ---
 
@@ -72,7 +72,7 @@ Dans le plan d'actions (la grille des 152 moyens acceptables est normative : ni 
 - **Couverture des rubriques** : détail des cotes par rubrique, mesures non attendues de l'entité exclues.
 - **Reprise de la grille 2025** (menu Base) : cotations d'une ancienne base sans mesure NIS2 correspondante, à reporter, avec « Marquer comme traité ».
 - **Plan d'actions** : action par écart (un clic depuis le point ou en lot), responsable, échéance, statut.
-- **Rapport d'audit** imprimable : contexte, synthèse, couverture, constats, plan d'actions, signature du module.
+- **Rapport d'audit** imprimable et en **Word** (formats Complet et Direction) : contexte, synthèse, couverture, constats, plan d'actions, signature du module ; modèle Word de l'entreprise (en-tête, pied, balises) ; mention de confidentialité légale sur la page de garde et en pied de chaque page, modifiable par campagne.
 - **Journal** de chaque modification (avant / après), enregistré avec la base.
 
 ### Différences avec le classeur
@@ -158,6 +158,7 @@ python tests\test_formation.py
 python tests\test_cartographies.py
 python tests\test_sauvegardes.py
 python tests\test_referentiel.py
+python tests\test_rapport.py
 python <WerbSMSI>\charte\outils\werb_charte.py publier .
 ```
 
@@ -175,7 +176,7 @@ L'extraction ne reprend que le référentiel (objectifs, rubriques, mesures, col
 
 ## Historique des versions
 
-Version courante : **1.25.0** de décembre 2026 — repères dans les tables : ligne courante en surbrillance (teinte et liseré), flèches ↑ ↓, en-tête et colonnes d'identification figés au défilement (socle 1.25.0). Précédente : **1.24.0** de décembre 2026 — rapport d'audit refondu (page de garde, gouvernance et contacts, périmètres réglementé et audité, 20 objectifs, évolution, preuves, visa, annexes ; formats Complet et Direction ; couleurs gardées à l'impression) et périmètre audité, méthode et visa par campagne.
+Version courante : **1.26.0** de décembre 2026 — rapport d'audit en Word (Complet et Direction) avec le modèle de l'entreprise et ses balises, mention de confidentialité légale (page de garde et pied de chaque page, modifiable par campagne), classification en liste fermée (socle 1.26.0). Précédente : **1.25.0** de décembre 2026 — repères dans les tables : ligne courante en surbrillance (teinte et liseré), flèches ↑ ↓, en-tête et colonnes d'identification figés au défilement (socle 1.25.0).
 
 ---
 
