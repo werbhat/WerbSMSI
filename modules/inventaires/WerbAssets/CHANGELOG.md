@@ -6,6 +6,21 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.35.0] — 2026-12
+
+### Ajouts
+- **Repères dans les tables (socle 1.25.0)** : dans toutes les listes, la ligne sélectionnée (clic ou saisie) est teintée sur toute sa largeur avec un liseré à gauche et le reste après chaque modification ; les flèches ↑ ↓ passent à la ligne précédente ou suivante (hors saisie dans un champ) ; lignes cochées et survol légèrement teintés ; l'en-tête reste visible au défilement vertical ; la case à cocher et la colonne d'identification restent visibles au défilement horizontal, et 📌 dans un en-tête fige les colonnes jusqu'à celle-ci (réglage de la session). Rien à l'impression.
+- **Section 🛡️ Sécurisation** dans le menu : la page *Règles de configuration* y est rangée ; la section Assets ne garde que les équipements.
+- **Listes d'assets** (Pare-feu, Switch, Autres assets, Machines) : case à cocher par ligne et « tout sélectionner » (onglet affiché, la sélection est gardée d'un onglet de zone à l'autre) ; **✏️ Remplir la sélection** dans un ou plusieurs champs des fiches (fiche créée au besoin) et **🔁 Chercher / remplacer** (assets cochés, sinon assets affichés), avec aperçu avant / après et journal ; **✅ Procédure** : un point ou toute une section mis à Fait, À faire ou Non applicable sur les assets cochés. Les champs tenus par WerbMap restent en lecture seule.
+- **Menu 📥 Excel de chaque liste** : ⇩ modèle vierge et ⇩ modèle rempli de l'onglet affiché, ⇩ **un onglet par actif** pour les assets cochés (100 au plus) — feuille *Sommaire* avec un lien vers chaque onglet, blocs Identification (WerbMap, grisé), Configuration, tableaux (Interfaces, VLAN, Ports, Interfaces réseau) avec des lignes libres, Procédure, listes déroulantes tirées d'une feuille *Listes* — et ⇧ import : le classeur « un onglet par actif » est reconnu et suit le même contrôle et le même rapport que le classeur par type (onglet rattaché à son actif par le TAG du bloc Identification).
+- **Fiche Switch, interface d'administration** : **ID VLAN d'administration** (proposé parmi les VLAN de la fiche, signalé s'il en est absent), **port local d'administration** (proposé parmi les ports de la fiche ou « console », repéré 🛠 dans le tableau des ports, signalé s'il en est absent) et **mode d'accès** (web, SSH, console…). Colonnes ajoutées au classeur Switch.
+- **Procédure de sécurisation : points déduits de la fiche** : RSX-01 à RSX-04 (adresse IP d'administration, masque, passerelle) et CNX-01 (mode d'accès) passent à « Fait » avec la mention **🤖 déduit** et la valeur source ; un choix dans la liste l'emporte toujours ; le champ vidé, le point déduit redevient vide (un point saisi à la main n'est jamais touché). Points déduits comptés dans l'avancement, le tableau de bord et l'impression ; non exportés dans les classeurs (ils se recalculent).
+- **Audit d'import** : le rapport avant application liste chaque **modification proposée** — élément (TAG, bandeau, câble), objet, champ ou ligne de tableau (« Port 3 · ID VLAN », « Sécurisation CNX-02 · État »), valeur **avant** et **après**, lignes ajoutées, tableaux remplacés — avec un filtre ; **⬇ Rapport Excel** (remplace le CSV) : feuilles Synthèse, Modifications, Rejets, Avertissements.
+- **⇩ Une ligne par actif (sélection)** dans le menu 📥 Excel : le classeur du type, limité aux assets cochés, avec les données saisies.
+
+### Corrigé
+- Menu 📥 Excel refermé après un choix ou un clic ailleurs.
+
 ## [1.34.0] — 2026-12
 
 ### Ajouts

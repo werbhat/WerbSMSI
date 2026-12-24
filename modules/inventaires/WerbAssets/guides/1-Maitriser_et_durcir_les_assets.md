@@ -190,6 +190,21 @@ Pendant une panne réseau, l'ordinateur qui ouvre WerbAssets peut lui-même êtr
 
 Pour un relevé en baie ou une mise en service de plusieurs équipements, utilisez **Saisie Excel** : *Modèle de saisie* (une ligne par asset de l'inventaire), remplissage sur place, puis *Importer un classeur*. Le rapport montre chaque création, mise à jour ou ligne rejetée **avant** d'appliquer.
 
+### Saisir en masse
+
+Sur une liste (Pare-feu, Switch, Autres assets, Machines), **cochez** les assets concernés : la sélection est gardée quand on change d'onglet de zone.
+
+- **✏️ Remplir la sélection** : une même valeur dans un ou plusieurs champs des fiches (administrateur, modèle, passerelle…), avec l'aperçu de chaque cellule avant d'appliquer.
+- **🔁 Chercher / remplacer** : un texte remplacé dans un champ, sur les assets cochés (ou, sans sélection, sur ceux de l'onglet).
+- **✅ Procédure** : un point (ou toute une section) de la procédure de sécurisation mis à Fait, À faire ou Non applicable sur tous les assets cochés.
+- **📥 Excel › ⇩ Un onglet par actif** : un classeur avec un onglet par asset coché (100 au plus) et un *Sommaire* qui y renvoie. On modifie chaque onglet dans Excel (listes déroulantes comprises), puis **📥 Excel › ⇧ Importer un classeur** : rien ne change avant d'avoir lu le rapport et cliqué « Appliquer ».
+- **📥 Excel › ⇩ Une ligne par actif (sélection)** : le classeur du type, une ligne par asset coché, pour comparer ou corriger une colonne sur beaucoup d'équipements.
+- **Audit d'import** : le rapport liste chaque modification proposée (asset, champ ou ligne de tableau, valeur avant et après), filtrable, avec les lignes rejetées et les avertissements. **⬇ Rapport Excel** le garde (Synthèse, Modifications, Rejets, Avertissements) : joignez-le au dossier de la mise à jour.
+
+:::plus Points de la procédure déduits de la fiche
+Quand l'adresse IP d'administration, le masque, la passerelle ou le mode d'accès sont renseignés, les points RSX-01 à RSX-04 et CNX-01 passent seuls à « Fait », avec la mention **🤖 déduit**. Un choix dans la liste l'emporte toujours : un point déjà « Fait » vérifié sur l'équipement, ou « À faire » si la configuration n'est pas encore appliquée. Les autres points (comptes, mots de passe, services, analyses) restent à valider à la main : rien dans la fiche ne les prouve.
+:::
+
 ### La revue périodique
 
 Chaque mois, ou chaque trimestre sur un petit site, ouvrez le **tableau de bord** et traitez ses points d'attention :
@@ -205,7 +220,7 @@ Chaque mois, ou chaque trimestre sur un petit site, ouvrez le **tableau de bord*
 
 ### La page « Règles de configuration » : la procédure de suivi
 
-Menu **Assets › 📋 Règles de configuration** : toutes les règles applicables aux pare-feu et aux switch, rangées en trois groupes (commun aux équipements réseau, pare-feu, commutateurs), avec leur nature, la preuve attendue et les références ANSSI. C'est la **procédure à suivre**, même si les fiches des équipements ne sont pas encore détaillées.
+Menu **🛡️ Sécurisation › 📋 Règles de configuration** : toutes les règles applicables aux pare-feu et aux switch, rangées en trois groupes (commun aux équipements réseau, pare-feu, commutateurs), avec leur nature, la preuve attendue et les références ANSSI. C'est la **procédure à suivre**, même si les fiches des équipements ne sont pas encore détaillées.
 
 - **Filtre** par cible et **recherche** sur le texte, la preuve ou une référence (par exemple « vlan »).
 - **Suivi au site**, règle par règle : combien d'équipements sont conformes, en écart, non applicables ou **non revus**, d'après la dernière revue de chacun (un équipement sans revue compte « non revu »). Les équipements en écart sont nommés.

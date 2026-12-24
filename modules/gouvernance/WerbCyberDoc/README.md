@@ -1,7 +1,7 @@
 # WerbCyberDoc
 
 > Registre et cycle de vie des documents du SMSI : pyramide documentaire, versions, approbation, diffusion aux sites
-> Version **0.4.0** — Développé par **@WerbHat**
+> Version **0.5.0** — Développé par **@WerbHat**
 
 ---
 
@@ -115,7 +115,7 @@ python <WerbSMSI>\charte\outils\werb_charte.py audit .
 
 ## Historique des versions
 
-Version courante : **0.4.0** de décembre 2026 — propositions reçues de WerbDocTech (fiches techniques rédigées par une IA, validées par un éditeur du groupe) : acceptées comme documents de niveau 4 en brouillon ou nouvelles versions, ou refusées avec un motif ; éditeur Markdown du socle 1.24.0. Précédente : **0.3.0** de décembre 2026 — rangement et déclaration automatiques de la base au premier enregistrement dans l'espace (socle 1.23.0).
+Version courante : **0.5.0** de décembre 2026 — repères dans les tables : ligne courante en surbrillance (teinte et liseré), flèches ↑ ↓, en-tête et colonnes d'identification figés au défilement (socle 1.25.0). Précédente : **0.4.0** de décembre 2026 — propositions reçues de WerbDocTech (fiches techniques rédigées par une IA, validées par un éditeur du groupe) : acceptées comme documents de niveau 4 en brouillon ou nouvelles versions, ou refusées avec un motif ; éditeur Markdown du socle 1.24.0.
 
 ---
 

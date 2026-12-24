@@ -4,6 +4,14 @@ Toutes les évolutions notables de l'environnement WerbSMSI (charte, portail, ou
 Les modules ont chacun leur propre CHANGELOG.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), numérotation [SemVer](https://semver.org/lang/fr/).
 
+## [0.50.0] — 2026-12
+
+### Ajouts
+- **Repères dans les tables (socle 1.25.0, les 20 modules, portail 1.38.0 ; maquette `docs_build/conception/maquette_tables_reperes.html` validée)** : dans toute table de liste, la ligne sélectionnée est teintée sur toute sa largeur avec un liseré à gauche et le reste après chaque modification ; flèches ↑ ↓ pour changer de ligne ; lignes cochées et survol légèrement teintés ; en-tête toujours visible au défilement vertical ; case à cocher et colonne d'identification figées au défilement horizontal, 📌 dans un en-tête pour figer jusqu'à une autre colonne. Appliqué par le socle sans code dans les modules (charte §7.7). WerbGouvernance : listes dans une zone de défilement bornée, comme les autres modules.
+- **WerbAssets 1.35.0 — saisie en masse** (analyse `docs_build/conception/Analyse_WerbAssets_saisie_masse.md`, décisions du 2026-12-24) : section 🛡️ Sécurisation (Règles de configuration) ; listes d'assets avec sélection, remplir la sélection, chercher / remplacer et procédure en masse ; menu 📥 Excel de chaque liste (modèle vierge ou rempli de l'onglet, un onglet par actif avec Sommaire et feuille Listes, 100 au plus, import des deux formats avec le même rapport) ; fiche Switch : ID VLAN, port local et mode d'accès d'administration ; points RSX-01 à 04 et CNX-01 déduits de la fiche (« 🤖 déduit », choix manuel prioritaire) ; **audit d'import** (détail avant / après de chaque modification proposée, filtrable, rapport Excel Synthèse / Modifications / Rejets / Avertissements) et export d'une ligne par actif de la sélection.
+- Socle 1.25.0, mise au point sur les modules : ligne courante en voile transparent (les couleurs d'état des lignes restent visibles, aussi à l'impression), clé de ligne = premier attribut `data-*` propre à chaque ligne, 📌 seulement après un survol prolongé et jamais sur un en-tête qui porte une commande.
+- Modules publiés : WerbAcademie 1.17.0, WerbAssets 1.35.0, WerbCartoSI 1.22.0, WerbCyberArcade 1.15.0, WerbCyberDoc 0.5.0, WerbDocTech 0.7.0, WerbEBIOS 1.31.0, WerbExploitAD 0.6.0, WerbExploitation 1.64.0, WerbGouvernance 1.35.0, WerbIEC62443 1.26.0, WerbMap 1.55.0, WerbNIS2 1.25.0, WerbPCR 1.19.0, WerbPentest 1.18.0, WerbPresta 1.21.0, WerbRecette 1.19.0, WerbReferentiels 1.17.0, WerbRGPD 1.12.0, WerbVeille 1.20.0.
+
 ## [0.49.0] — 2026-12
 
 ### Ajouts

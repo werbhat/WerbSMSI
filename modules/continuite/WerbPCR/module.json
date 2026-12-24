@@ -2,7 +2,7 @@
   "charte": "1.0",
   "id": "werbpcr",
   "produit": "WerbPCR",
-  "version": "1.18.0",
+  "version": "1.19.0",
   "dateVersion": "2026-12",
   "auteur": "@WerbHat",
   "signature": "Développé par @WerbHat",
@@ -14,7 +14,7 @@
   "entree": "application/WerbPCR.html",
   "empreinte": {
     "algo": "SHA-256",
-    "valeur": "0a8dd8d736cfd7616a8297277e570b185de4565c4bc81bc6882772677df61283"
+    "valeur": "2b04ad27d707def3bb43d69c30985528b09ad86806ff0502c640b51361f71732"
   },
   "donnees": {
     "format": "WERBPCR",

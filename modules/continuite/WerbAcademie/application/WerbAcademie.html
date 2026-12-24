@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbAcademie v1.16.0 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbAcademie v1.17.0 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbAcademie</title>
 <meta name="application-name" content="WerbAcademie">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbAcademie v1.16.0 – Développé par @WerbHat">
+<meta name="generator" content="WerbAcademie v1.17.0 – Développé par @WerbHat">
 <meta name="description" content="Formation et sensibilisation des collaborateurs du groupe : catalogue de formations, slides, liens, quiz, suivi des sessions et des renouvellements">
 <style>/*! WerbAcademie – Développé par @WerbHat */
 :root {
@@ -36511,7 +36511,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbAcademie";
-  const version = "1.16.0";
+  const version = "1.17.0";
   return {
     id: "werbacademie",
     produit, version, auteur: "@WerbHat", signature,
@@ -36530,13 +36530,13 @@ const WERB = Object.freeze((() => {
 window.WERB = WERB;
 console.info(`%c${WERB.produit}%c v${WERB.version} — ${WERB.signature}`, "font-weight:bold;color:#1f3864", "color:#595959");
 
-/*! WerbSMSI socle 1.23.0 – Développé par @WerbHat */
+/*! WerbSMSI socle 1.25.0 – Développé par @WerbHat */
 /* Fonctions communes à tous les modules WerbSMSI (charte 1.0).
    Copier ce fichier tel quel dans sources/src/ : ne pas le modifier dans un module,
    faire évoluer la version de la charte à la place.
    Prérequis : signature.js chargé avant (objet global WERB). */
 const WerbSocle = Object.freeze((() => {
-  const VERSION = "1.23.0";
+  const VERSION = "1.25.0";
   const FAMILLE = "WERBSMSI";
   const TAILLE_MAX = 20 * 1024 * 1024;
   const prefixe = () => `werb.${WERB.id}.`;
@@ -37040,6 +37040,17 @@ const WerbSocle = Object.freeze((() => {
       const w = await (await (await dossier(rep, true)).getFileHandle(nom, { create: true })).createWritable();
       await w.write(String(texte ?? "")); await w.close();
     }
+    // Propositions de fiches à valider (1.24.0, charte §5.6) : groupe/documents/_a_valider/<module>/<fiche>.md. Seule suppression permise
+    // à un module hors portail : une fiche proposée, supprimée sans trace (définitivement) ou déplacée vers le registre une fois acceptée.
+    const DOSSIER_A_VALIDER = DOSSIER_DOCUMENTS + "/_a_valider";
+    async function supprimerTexte(chemin) {
+      if (!racine) throw new Error("Aucun espace WerbSMSI ouvert.");
+      const p = String(chemin || "").split("/");
+      if (!String(chemin).startsWith(DOSSIER_A_VALIDER + "/") || !/\.md$/i.test(chemin) || p.some(x => !x || x === "." || x === ".." || /[\\:*?"<>|\u0000-\u001f]/.test(x)))
+        throw new Error(`Suppression refusée : seules les fiches .md de ${DOSSIER_A_VALIDER}/ se suppriment ainsi (${chemin}).`);
+      const [rep, nom] = decouper(chemin);
+      try { await (await dossier(rep)).removeEntry(nom); } catch (e) { if (e.name !== "NotFoundError") throw e; }
+    }
 
     // L'identifiant « werbsmsi-espace » permet à Edge de rouvrir le sélecteur sur le dernier espace choisi lorsque la page a une
     // origine (http) ; en file://, Edge ne le retient pas d'une page à l'autre.
@@ -37229,7 +37240,7 @@ const WerbSocle = Object.freeze((() => {
       get groupe() { return groupe; },
       choisir, adopter, lire, lister, ecrire, ouvrirFichier, publications, publier,
       creerDossier: chemin => dossier(chemin, true).then(() => undefined),
-      ecrireTexte, DOSSIER_DOCUMENTS, rangementBase, nomLibre, poigneeNouvelle, dossierPoignee, declarerBase,
+      ecrireTexte, supprimerTexte, DOSSIER_DOCUMENTS, DOSSIER_A_VALIDER, rangementBase, nomLibre, poigneeNouvelle, dossierPoignee, declarerBase,
       // Supprime un fichier de l'espace (1.21.0) : réservé au nettoyage de l'espace par le portail (charte §5.6), après sauvegarde
       async supprimer(chemin) {
         if (!racine) throw new Error("Aucun espace WerbSMSI ouvert.");
@@ -38704,7 +38715,150 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
       $w("q").focus();
       return v;
     }
-    return Object.freeze({ redimensionner, hauteur, barre, remplacer });
+    return Object.freeze({ redimensionner, hauteur, barre, remplacer, get reperes() { return reperes; } });
+  })();
+
+  /* ---------- Repères dans les tables (socle 1.25.0, maquette docs_build/conception/maquette_tables_reperes.html validée) ----------
+     Appliqué d'office à toute table de liste « .werb-tab », « table.grid » ou « table.dt » de la page (pas aux tables clé / valeur « .kv »), sans code dans les modules (une table peut s'en exclure : data-werb-reperes="0") :
+     - ligne courante : teinte sur toute la largeur et liseré à gauche ; posée au clic ou à la saisie dans une ligne, retrouvée après chaque
+       rendu par la clé de la ligne (premier attribut data-* du <tr>, sinon texte de la première cellule) ; lignes cochées teintées plus
+       légèrement, survol très légèrement ;
+     - flèches ↑ ↓ (hors saisie dans un champ) : ligne précédente ou suivante, la zone de défilement suit ;
+     - en-tête toujours visible au défilement vertical (plusieurs lignes d'en-tête empilées) ;
+     - colonnes figées à gauche au défilement horizontal : d'office la case à cocher et la colonne d'identification (si elles tiennent dans
+       45 % de la largeur visible) ; 📌 au survol d'un en-tête : figer jusqu'à cette colonne (préférence d'affichage de la session).
+     Rien n'est écrit dans les bases ; à l'impression, aucune teinte ni colonne figée. */
+  const reperes = (() => {
+    if (typeof document === "undefined") return Object.freeze({ actualiser() {} });
+    const STYLE = `
+:root{--werb-sel:rgba(37,110,230,.16);--werb-sel-bord:#2e5090;--werb-coche:rgba(37,110,230,.08);--werb-survol:rgba(37,110,230,.05)}
+:root[data-theme=sombre]{--werb-sel:rgba(110,162,238,.24);--werb-sel-bord:#6ea2ee;--werb-coche:rgba(110,162,238,.12);--werb-survol:rgba(110,162,238,.07)}
+.werb-tab thead th{position:sticky;top:0;z-index:3}:where(.werb-tab thead th){background-color:var(--th,var(--card,#fff))}
+:where(.werb-tab) :where(td.werb-fige,th.werb-fige){position:sticky;background-color:var(--card,#fff)}
+.werb-tab td.werb-fige{z-index:1}.werb-tab thead th.werb-fige{z-index:4}
+.werb-tab .werb-fige-der{box-shadow:4px 0 4px -2px rgba(0,0,0,.18)}
+/* voile transparent : la couleur d'état d'une ligne (port actif, alerte…) reste visible dessous */
+.werb-tab tbody tr:hover>td{box-shadow:inset 0 0 0 100vmax var(--werb-survol)}
+.werb-tab tbody tr.werb-coche>td{box-shadow:inset 0 0 0 100vmax var(--werb-coche)}
+.werb-tab tbody tr.werb-courante>td{box-shadow:inset 0 0 0 100vmax var(--werb-sel)}
+.werb-tab tbody tr.werb-courante>td:first-child{box-shadow:inset 4px 0 0 var(--werb-sel-bord),inset 0 0 0 100vmax var(--werb-sel)}
+.werb-tab tbody tr.werb-courante>td.werb-fige-der:first-child{box-shadow:inset 4px 0 0 var(--werb-sel-bord),inset 0 0 0 100vmax var(--werb-sel),4px 0 4px -2px rgba(0,0,0,.18)}
+.werb-tab tbody tr.werb-courante>td.werb-fige-der:not(:first-child){box-shadow:inset 0 0 0 100vmax var(--werb-sel),4px 0 4px -2px rgba(0,0,0,.18)}
+#werb-epingle{position:fixed;z-index:70;border:1px solid var(--line,#dfe3ea);border-radius:5px;background:var(--card,#fff);padding:0 4px;font-size:12px;line-height:18px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+#werb-epingle.on{background:var(--werb-sel);border-color:var(--werb-sel-bord)}
+@media print{#werb-epingle{display:none!important}.werb-tab tbody tr>td,.werb-tab tbody tr.werb-courante>td{box-shadow:none!important}
+:where(.werb-tab) :where(td.werb-fige,th.werb-fige),.werb-tab thead th{position:static!important}}`;
+    let courante = null, attente = false;   // { table, ligne } : clés de la table et de la ligne courante
+    const SEL = "table.t:not(.kv), table.grid:not(.kv), table.dt:not(.kv)";
+    const actives = () => [...document.querySelectorAll(SEL)].filter(t => t.dataset.werbReperes !== "0");
+    const cleTable = t => t.dataset.table || (t.closest("[data-table]") || {}).dataset?.table || `${(document.querySelector("#main") || {}).dataset?.vue || ""}#${actives().indexOf(t)}`;
+    const lignes = t => [...(t.tBodies || [])].flatMap(b => [...b.rows]);
+    // Attribut d'identification d'une table : le premier data-* des lignes dont la valeur diffère d'une ligne à l'autre
+    // (data-act="ouvrirFiche", commun à toutes les lignes, n'identifie rien) ; à défaut, le texte de la première cellule non vide
+    function nomCle(t) {
+      const L = lignes(t).filter(r => r.cells.length > 1), noms = L.length ? [...L[0].attributes].map(a => a.name).filter(n => n.startsWith("data-") && !n.startsWith("data-werb")) : [];
+      return noms.find(n => { const v = L.map(r => r.getAttribute(n)).filter(Boolean); return v.length === L.length && new Set(v).size === v.length; }) || "";
+    }
+    function cleLigne(tr, nom = nomCle(tr.closest("table"))) {
+      if (nom && tr.getAttribute(nom)) return `${nom}=${tr.getAttribute(nom)}`;
+      const c = [...tr.cells].find(td => td.textContent.trim());
+      return c ? "txt=" + c.textContent.trim().slice(0, 120) : "";
+    }
+    const coche = tr => { const c = tr.cells[0]; const x = c && c.querySelector("input[type=checkbox]"); return !!(x && x.checked); };
+    const conteneur = t => { let e = t.parentElement; while (e && e !== document.body) { const s = getComputedStyle(e); if (/(auto|scroll)/.test(s.overflowX + s.overflowY)) return e; e = e.parentElement; } return null; };
+    // Colonnes : position de départ de chaque cellule (colspan compris)
+    const debuts = tr => { let x = 0; return [...tr.cells].map(c => { const d = x; x += c.colSpan || 1; return [c, d, c.colSpan || 1]; }); };
+    function nFige(t, ths, w) {
+      const pref = preference.lire("fige:" + cleTable(t), null);
+      if (Number.isInteger(pref) && pref >= 0) return Math.min(pref, ths.length - 1);
+      let n = 0; const b = lignes(t).find(r => r.cells.length === ths.length);
+      if ((ths[0] && ths[0].querySelector("input[type=checkbox]")) || (b && b.cells[0] && b.cells[0].querySelector("input[type=checkbox]") && !b.cells[0].textContent.trim())) n = 1;
+      n++;
+      while (n > 0 && ths.slice(0, n).reduce((a, th) => a + th.getBoundingClientRect().width, 0) > .45 * w) n--;
+      return n;
+    }
+    function figer(t) {
+      const tete = t.tHead ? [...t.tHead.rows] : [], ref = tete.slice().sort((a, b) => b.cells.length - a.cells.length)[0];
+      let h = 0; tete.forEach(r => { [...r.cells].forEach(c => { c.style.top = h ? h + "px" : ""; }); h += r.getBoundingClientRect().height; });   // en-têtes empilés
+      const box = conteneur(t), deborde = box && box.scrollWidth > box.clientWidth + 1;
+      const ths = ref ? [...ref.cells] : [], n = deborde && ths.length > 2 ? nFige(t, ths, box.clientWidth) : 0;
+      const lefts = []; let x = 0; ths.forEach(th => { lefts.push(x); x += th.getBoundingClientRect().width; });
+      [...tete, ...lignes(t)].forEach(tr => debuts(tr).forEach(([c, d, s]) => {
+        const f = n > 0 && d + s <= n;
+        c.classList.toggle("werb-fige", f); c.classList.toggle("werb-fige-der", f && d + s === n);
+        c.style.left = f ? (lefts[d] || 0) + "px" : "";
+      }));
+      t.dataset.werbFige = String(n);
+    }
+    function marquer() {
+      for (const t of actives()) {
+        t.classList.add("werb-tab");
+        t.classList.add("werb-tab");
+        const k = cleTable(t), nom = nomCle(t);
+        for (const tr of lignes(t)) {
+          tr.classList.toggle("werb-courante", !!courante && courante.table === k && cleLigne(tr, nom) === courante.ligne);
+          tr.classList.toggle("werb-coche", coche(tr));
+        }
+        figer(t);
+      }
+    }
+    function actualiser() { if (attente) return; attente = true; requestAnimationFrame(() => { attente = false; try { marquer(); } catch (e) { /* table en cours de rendu */ } }); }
+    function choisir(tr) {
+      const t = tr.closest("table"); if (!t || !t.matches(SEL) || t.dataset.werbReperes === "0" || !tr.parentElement || tr.parentElement.tagName !== "TBODY") return;
+      courante = { table: cleTable(t), ligne: cleLigne(tr) };
+      lignes(t).forEach(r => r.classList.toggle("werb-courante", r === tr));
+    }
+    const saisie = el => el && (el.isContentEditable || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || (el.tagName === "INPUT" && !["checkbox", "radio", "button", "submit"].includes(el.type)));
+    function visible(tr) {
+      const box = conteneur(tr.closest("table")); if (!box) { tr.scrollIntoView({ block: "nearest" }); return; }
+      const t = tr.closest("table"), h = t.tHead ? t.tHead.getBoundingClientRect().height : 0, rb = box.getBoundingClientRect(), r = tr.getBoundingClientRect();
+      if (r.top < rb.top + h) box.scrollTop -= rb.top + h - r.top; else if (r.bottom > rb.bottom) box.scrollTop += r.bottom - rb.bottom;
+    }
+    document.addEventListener("pointerdown", e => { const tr = e.target.closest && e.target.closest("table tbody tr"); if (tr) choisir(tr); }, true);
+    document.addEventListener("focusin", e => { const tr = e.target.closest && e.target.closest("table tbody tr"); if (tr) choisir(tr); }, true);
+    document.addEventListener("keydown", e => {
+      if (!["ArrowUp", "ArrowDown"].includes(e.key) || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || saisie(document.activeElement) || !courante) return;
+      if (document.querySelector(".modal-back, .wd-voile, .wt-voile, [role=dialog]:not([hidden])")) return;
+      const tr = document.querySelector(".werb-tab tbody tr.werb-courante"); if (!tr) return;
+      const a = document.activeElement; if (a && a !== document.body && !tr.closest("table").contains(a) && !(conteneur(tr.closest("table")) || document.body).contains(a)) return;
+      let s = tr; do { s = e.key === "ArrowDown" ? s.nextElementSibling : s.previousElementSibling; } while (s && !s.offsetParent);
+      if (!s) return;
+      e.preventDefault(); choisir(s); visible(s);
+    });
+    // 📌 au survol prolongé (½ s) d'un en-tête d'une table qui déborde : figer jusqu'à cette colonne (un second clic revient au réglage
+    // d'office). Jamais sur un en-tête qui contient une commande (case, bouton, liste) ni sur une colonne étroite : rien n'est masqué.
+    let ep = null, cible = null, minuterie = 0;
+    const cacher = () => { clearTimeout(minuterie); if (ep) ep.hidden = true; };
+    function montrer(th) {
+      const t = th.closest("table"), r = th.getBoundingClientRect(), i = debuts(th.parentElement).find(([c]) => c === th)[1] + (th.colSpan || 1) - 1;
+      if (!ep) { ep = Object.assign(document.createElement("button"), { id: "werb-epingle", type: "button", textContent: "📌" }); ep.setAttribute("data-werb-epingle", "");
+        ep.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); if (!cible) return; const [t2, i2] = cible, k = "fige:" + cleTable(t2);
+          preference.ecrire(k, preference.lire(k, null) === i2 + 1 ? null : i2 + 1); ep.hidden = true; figer(t2); });
+        document.body.appendChild(ep); }
+      cible = [t, i]; ep.classList.toggle("on", Number(t.dataset.werbFige) === i + 1 && preference.lire("fige:" + cleTable(t), null) === i + 1);
+      ep.title = "Figer les colonnes jusqu'à celle-ci" + (ep.classList.contains("on") ? " (cliquer pour revenir au réglage d'office)" : "");
+      ep.style.top = (r.top + 2) + "px"; ep.style.left = Math.max(0, r.right - 26) + "px"; ep.hidden = false;
+    }
+    document.addEventListener("mouseover", e => {
+      if (e.target === ep) { clearTimeout(minuterie); return; }
+      const th = e.target.closest && e.target.closest("table thead th");
+      if (!th) { cacher(); return; }
+      const t = th.closest("table"), box = conteneur(t);
+      if (!t.matches(SEL) || t.dataset.werbReperes === "0" || !box || box.scrollWidth <= box.clientWidth + 1 || th.getBoundingClientRect().width < 60
+        || th.querySelector("input, button, select, textarea, a") || (!th.cellIndex && th.parentElement.cells.length < 3)) { cacher(); return; }
+      clearTimeout(minuterie); if (ep && !ep.hidden && cible && cible[0] === t) { montrer(th); return; }
+      minuterie = setTimeout(() => montrer(th), 500);
+    });
+    document.addEventListener("pointerdown", e => { if (e.target !== ep) cacher(); }, true);
+    addEventListener("scroll", cacher, true);
+    const poser = () => {
+      if (!document.getElementById("werb-reperes-style")) document.head.appendChild(Object.assign(document.createElement("style"), { id: "werb-reperes-style", textContent: STYLE }));
+      new MutationObserver(actualiser).observe(document.body, { childList: true, subtree: true });
+      addEventListener("resize", actualiser); document.addEventListener("pointerup", actualiser, true);
+      actualiser();
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poser); else poser();
+    return Object.freeze({ actualiser, get courante() { return courante ? { ...courante } : null; } });
   })();
 
   /* ---------- Documents du SMSI (WerbCyberDoc, socle 1.21.0) ----------
@@ -38803,6 +38957,55 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
     return Object.freeze({ normaliser, pourSite, lire, pastilles, choisir, ouvrir, NIVEAUX: NIV });
   })();
 
+  /* ---------- Fiches Markdown : éditeur brut avec aperçu, rendu et export PDF (socle 1.24.0) ---------- */
+  // - rendre(texte) : HTML du rendu (moteur des guides) ; apercu(texte) : même rendu dans un conteneur .wg (titres lisibles).
+  // - editeur({ texte, lectureSeule, id, idApercu, aide }) : HTML de l'éditeur (texte brut à gauche, aperçu à droite) ; l'aperçu suit la frappe.
+  //   Le module lit la valeur dans son propre écouteur « input » (id du champ, mdTexte par défaut).
+  // - pourPdf(html) : rendu ramené aux éléments de WerbPdf ; pdf({ titre, entete, droite, pied, tete, texte, nom }) : PDF téléchargé (module avec WerbPdf).
+  const markdown = (() => {
+    const STYLE = `.wm-ed{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}.wm-col{display:flex;flex-direction:column;gap:4px;min-width:0}
+.wm-texte{font:13px/1.5 Consolas,monospace;min-height:62vh;resize:vertical;width:100%;box-sizing:border-box}.wm-apercu{min-height:62vh;max-height:75vh;overflow:auto;padding:14px 18px!important;font-size:14px!important}
+.wm-aide{font-size:12px;color:var(--muted,#5d6676)}@media (max-width:1100px){.wm-ed{grid-template-columns:1fr}}`;
+    const style = () => { if (typeof document !== "undefined" && !document.getElementById("werb-markdown-style")) document.head.appendChild(Object.assign(document.createElement("style"), { id: "werb-markdown-style", textContent: STYLE })); };
+    const rendre = t => typeof WerbGuides !== "undefined" && WerbGuides.rendre ? WerbGuides.rendre(String(t ?? "")).html : `<pre style="white-space:pre-wrap">${esc(t)}</pre>`;
+    const apercu = t => `<div class="wg"><div class="wg-doc" style="border:0;max-width:none">${rendre(t)}</div></div>`;
+    const AIDE = "Texte brut (Markdown) — <code># Titre</code>, <code>## Section</code>, <code>- liste</code>, <code>1. étape</code>, <code>**gras**</code>, <code>| tableau |</code>, <code>[lien](https://…)</code>";
+    function editeur({ texte = "", lectureSeule = false, id = "mdTexte", idApercu = "mdApercu", aide = AIDE, charge = true } = {}) {
+      style();
+      return `<div class="wm-ed md-ed" data-werb-md="${esc(idApercu)}" data-editeur><div class="wm-col md-col"><div class="wm-aide small muted">${aide}</div>
+        <textarea id="${esc(id)}" class="wm-texte" spellcheck="true"${lectureSeule || !charge ? " readonly" : ""}>${esc(texte)}</textarea></div>
+        <div class="wm-col md-col"><div class="wm-aide small muted">Aperçu</div><div class="wg"><div id="${esc(idApercu)}" class="wg-doc wm-apercu md-apercu">${charge ? rendre(texte) : "Chargement…"}</div></div></div></div>`;
+    }
+    if (typeof document !== "undefined") document.addEventListener("input", e => {
+      const t = e.target, ed = t && t.closest && t.closest("[data-werb-md]"); if (!ed || t.tagName !== "TEXTAREA") return;
+      const a = document.getElementById(ed.dataset.werbMd); if (a) a.innerHTML = rendre(t.value);
+    }, true);
+    function pourPdf(html) {
+      const r = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html").body.firstElementChild, out = [], t = x => esc(x.textContent.replace(/\s+/g, " ").trim());
+      const bloc = el => {
+        const g = el.tagName;
+        if (["H1", "H2"].includes(g)) out.push(`<${g.toLowerCase()}>${t(el)}</${g.toLowerCase()}>`);
+        else if (/^H[3-6]$/.test(g)) out.push(`<h2>${t(el)}</h2>`);
+        else if (g === "UL" || g === "OL") [...el.children].forEach((li, i) => out.push(`<p>${g === "OL" ? `${i + 1}.` : "•"} ${t(li)}</p>`));
+        else if (g === "PRE") el.textContent.split("\n").filter(l => l.trim()).forEach(l => out.push(`<p>${esc(l)}</p>`));
+        else if (g === "BLOCKQUOTE") out.push(`<div class="alerte">${t(el)}</div>`);
+        else if (g === "TABLE") { const rows = [...el.querySelectorAll("tr")]; if (rows.every(tr => tr.cells.length === 2)) out.push(`<table>${rows.map(tr => `<tr><td>${t(tr.cells[0])}</td><td>${t(tr.cells[1])}</td></tr>`).join("")}</table>`); else rows.forEach(tr => out.push(`<p>${[...tr.cells].map(t).join(" · ")}</p>`)); }
+        else if (["DIV", "SECTION", "DETAILS", "FIGURE"].includes(g)) [...el.children].forEach(bloc);
+        else if (g === "HR" || g === "IMG" || g === "SUMMARY") return;
+        else if (t(el)) out.push(`<p>${t(el)}</p>`);
+      };
+      [...r.children].forEach(bloc);
+      return out.join("");
+    }
+    function pdf({ titre = "", entete = "", droite = "", pied = "", tete = "", texte = "", nom = "fiche.pdf" } = {}) {
+      if (typeof WerbPdf === "undefined") throw new Error("Générateur PDF indisponible dans ce module.");
+      const d = WerbPdf.creer({ titre, entete, droite, pied });
+      d.page(); d.html(tete + pourPdf(rendre(texte)));
+      telecharger(d.blob(), nom, "application/pdf");
+    }
+    return Object.freeze({ rendre, apercu, editeur, pourPdf, pdf, AIDE });
+  })();
+
   /* ---------- Saisie d'une date au clavier (socle 1.16.0) ---------- */
   // Un champ date (<input type="date">) émet « change » dès que la date est valide, même au milieu de la frappe (année 0002 après le premier chiffre) :
   // les modules qui réaffichent la page à chaque changement faisaient perdre le focus et l'on retombait en l'an 2. Pendant la frappe au clavier, le
@@ -38867,7 +39070,7 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poser); else { bandeau.menuBouton(); bandeau.icone(); }
   }
 
-  return Object.freeze({ VERSION, FAMILLE, LOGO, afficherLogo, purger, preference, activerPurgeAutomatique, esc, enveloppe, lireEnveloppe, qualifier, decomposer, sha256, accesDirect, ouvrir, enregistrer, telecharger, espace, lien, nommage, menu, bandeau, tables, TEINTES, teinteCss, verrou, listes, theme, comptes, ia, audit, versions, journal, documents });
+  return Object.freeze({ VERSION, FAMILLE, LOGO, afficherLogo, purger, preference, activerPurgeAutomatique, esc, enveloppe, lireEnveloppe, qualifier, decomposer, sha256, accesDirect, ouvrir, enregistrer, telecharger, espace, lien, nommage, menu, bandeau, tables, TEINTES, teinteCss, verrou, listes, theme, comptes, ia, audit, versions, journal, documents, markdown });
 })());
 window.WerbSocle = WerbSocle;
 

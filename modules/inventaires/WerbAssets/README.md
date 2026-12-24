@@ -1,7 +1,7 @@
 # WerbAssets
 
 > Fiches de configuration des assets réseau d'un site : pare-feu, switch, brassage des baies et autres équipements
-> Version **1.34.0** — Développé par **@WerbHat**
+> Version **1.35.0** — Développé par **@WerbHat**
 
 ---
 
@@ -75,7 +75,8 @@ Dans la liste des bandeaux d'une baie (Brassage) et les tableaux des fiches (int
 
 ### 🗂️ Assets par type et par zone
 
-- Menu **Assets** : 🖥️ Machines, 🧱 Pare-feu, 🔀 Switch, 📟 Autres assets, 🔌 Brassage, 📒 Carnet de câbles.
+- Menu **Assets** : 🖥️ Machines, 🧱 Pare-feu, 🔀 Switch, 📟 Autres assets, 🔌 Brassage, 📒 Carnet de câbles. Menu **🛡️ Sécurisation** (1.35.0) : 📋 Règles de configuration.
+- **Saisie en masse** (1.35.0) : sur chaque liste, cases à cocher, **✏️ Remplir la sélection** et **🔁 Chercher / remplacer** sur les champs des fiches, **✅ Procédure** en masse ; menu **📥 Excel** : modèle vierge ou rempli de l'onglet affiché, **un onglet par actif** pour la sélection (Sommaire avec liens, feuille Listes, 100 actifs au plus), import des deux formats avec le même rapport, qui détaille chaque modification proposée (avant / après) et se télécharge en Excel ; ⇩ une ligne par actif pour la sélection.
 - Le **type WerbMap** décide de la page : « Pare-feu », « Firewall »… vont dans Pare-feu ; « Switch », « Commutateur »… dans Switch ; les autres **actifs réseau** (automates, IHM, caméras, onduleurs…) dans Autres assets ; les **machines physiques** (famille « physique » de WerbMap : serveurs, hyperviseurs, postes de travail) dans Machines (1.19.0). Les machines virtuelles n'y figurent pas. Une fiche peut imposer sa catégorie.
 - **Onglets par zone** : les zones de sécurité publiées par WerbMap, dans leur ordre ; « Sans zone » regroupe les actifs absents du plan IP.
 - Tableau de chaque zone : **TAG, libellé, emplacement**, marque, modèle, avancement de la fiche (à renseigner, partielle, complète) et, pour les pare-feu et switch, avancement de la sécurisation.
@@ -264,7 +265,7 @@ python <WerbSMSI>\charte\outils\werb_charte.py publier .
 
 ## Historique des versions
 
-Version courante : **1.34.0** de décembre 2026 — rangement et déclaration automatiques de la base au premier enregistrement dans l'espace (socle 1.23.0). Précédente : **1.33.0** de décembre 2026 — chaque élément publié porte sa base d'origine et veille des publications de l'espace (socle 1.21.0).
+Version courante : **1.35.0** de décembre 2026 — section Sécurisation, saisie en masse des listes d'assets (sélection, remplir, chercher / remplacer, procédure), Excel par page et un onglet par actif, administration du Switch (VLAN, port local, mode d'accès), points de procédure déduits de la fiche ; repères dans les tables : ligne courante en surbrillance (teinte et liseré), flèches ↑ ↓, en-tête et colonnes d'identification figés au défilement (socle 1.25.0). Précédente : **1.34.0** de décembre 2026 — rangement et déclaration automatiques de la base au premier enregistrement dans l'espace (socle 1.23.0).
 
 ---
 

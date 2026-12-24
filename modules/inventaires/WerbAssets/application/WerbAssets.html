@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbAssets v1.34.0 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbAssets v1.35.0 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbAssets</title>
 <meta name="application-name" content="WerbAssets">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbAssets v1.34.0 – Développé par @WerbHat">
+<meta name="generator" content="WerbAssets v1.35.0 – Développé par @WerbHat">
 <meta name="description" content="Fiches de configuration des assets réseau d'un site : pare-feu, switch, brassage des baies, autres équipements et machines">
 <style>/*! WerbAssets – Développé par @WerbHat */
 :root {
@@ -245,6 +245,17 @@ table.t.brassage th.brs, table.t.brassage td.brs { border-right: 2px solid var(-
 table.t.edit td.brin { position: relative; }
 table.t.edit td.brin input { padding-left: 24px; }
 td.brin .fil { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--muted); pointer-events: none; }
+
+/* 1.35.0 : listes d'assets (sélection, menu Excel), points déduits, port d'administration */
+.menu-xl { position: relative; display: inline-block; }
+.menu-xl > summary { list-style: none; cursor: pointer; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+.menu-xl > summary::-webkit-details-marker { display: none; }
+.menu-xl[open] > summary { border-color: var(--navy-2); }
+.menu-xl-l { position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; display: grid; gap: 4px; min-width: 280px; padding: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 20px var(--ombre); }
+.menu-xl-l button { text-align: left; }
+.deduit { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 8px; font-size: 11.5px; background: var(--ok-bg); color: var(--ok); }
+tr.port-admin > td:nth-child(2)::before { content: "🛠"; margin-right: 3px; }
+@media print { .menu-xl, .outils-t { display: none !important; } }
 </style>
 </head>
 <body>
@@ -264,7 +275,7 @@ td.brin .fil { position: absolute; left: 12px; top: 50%; transform: translateY(-
 <div id="datalists" hidden></div>
 <input type="file" id="file-input" hidden>
 <script>window.BUILD_DATE="décembre 2026";</script>
-<script>window.WERB_GUIDES = [{ fichier: "1-Maitriser_et_durcir_les_assets.md", texte: "<!-- WerbAssets – Développé par @WerbHat -->\n# Maîtriser et durcir les assets du site\n\nCe guide s'adresse à ceux qui installent, exploitent ou financent les équipements réseau d'un site industriel : pare-feu, switch, baies de brassage, automates, IHM, passerelles, onduleurs communicants. Il défend deux idées :\n\n1. **Un asset mal connu se répare lentement.** Une configuration non documentée ou un raccordement mal repéré dans une baie allongent **toujours** la durée d'interruption après une panne ou une attaque : ils font monter le RTO réel.\n2. **Un asset se durcit à sa première configuration.** Le durcir plus tard, une fois en production, est plus long, plus cher et plus risqué.\n\nLa dernière partie explique comment tenir WerbAssets pour que ces deux idées deviennent une habitude du site.\n\n---\n\n:::debutant L'idée à retenir\n\nUn équipement **mal connu se répare lentement** : une configuration non documentée ou un câble mal repéré allongent toujours l'arrêt après une panne ou une attaque. WerbAssets garde, pour chaque asset, sa fiche et son raccordement ; **durcir** veut dire réduire ce qu'un attaquant peut exploiter dès la première configuration.\n\n:::\n\n## 1. Ce que l'on ne connaît pas allonge la reprise\n\n### Le RTO se joue avant l'incident\n\nLe **RTO** (*Recovery Time Objective*, durée maximale d'interruption admissible) se fixe avec le métier dans le plan de reprise informatique (WerbPCR, *Plan PRI*). Ce n'est pas un souhait : le temps réel de reprise est la **somme de durées bien concrètes**, et chacune s'allonge dès qu'il manque une information.\n\n| Étape de la reprise | Ce qui la rallonge quand l'asset est mal connu |\n|---|---|\n| Comprendre ce qui est tombé | Aucun plan des flux ni des raccordements : on cherche quel équipement porte quel réseau, en interrogeant les uns et les autres |\n| Trouver l'équipement et ses câbles | Baie mal identifiée, bandeau sans plan, câbles sans repère : on suit les câbles à la main |\n| Remplacer ou réinitialiser | Modèle, version de firmware ou options inconnus : la pièce de rechange n'est pas la bonne, ou ne se comporte pas pareil |\n| Reconfigurer | VLAN, ports, règles de filtrage reconstitués de mémoire ou par essais successifs |\n| Vérifier | Aucune référence de ce qui est « normal » : on découvre les oublis quand la production les réclame, un par un |\n\nChaque inconnue transforme quelques minutes en heures. Cumulées, elles transforment une panne de matériel banale en arrêt de production.\n\n### Des situations très courantes\n\n- **Un switch de cellule est remplacé.** Avec la fiche (ports, VLAN par port, ports en tronc, ports bloqués) et la configuration sauvegardée, on restaure et on vérifie. Sans elles, on rebranche port par port en essayant de deviner ce que faisait chaque câble ; un VLAN mal affecté place une machine dans la mauvaise zone, et le défaut n'apparaît que plus tard.\n- **Le pare-feu tombe.** Sans sauvegarde de configuration ni fiche des interfaces, les règles se reconstruisent à partir des souvenirs de chacun. Les flux oubliés (télémaintenance, synchronisation d'horloge, remontée vers l'historique) réapparaissent sous forme d'incidents dans les jours qui suivent.\n- **Un câble est débranché pendant une intervention.** Sans repère aux deux extrémités ni plan de raccordement, impossible de savoir où il allait. Un petit switch ajouté « provisoirement » dans un coffret et jamais documenté devient une panne fantôme.\n- **Le mot de passe d'administration est introuvable.** Il ne reste que le retour aux paramètres d'usine, donc une reconfiguration complète, souvent sans plan.\n- **La version de firmware est inconnue.** On installe la plus récente : le comportement change, un automate ne dialogue plus avec sa supervision.\n- **Seul le prestataire sait.** Son délai d'intervention (la nuit, le week-end) s'ajoute au RTO.\n\n### Un ordre de grandeur\n\nLes durées ci-dessous sont **illustratives** : elles donnent l'écart typique entre un asset maîtrisé et un asset inconnu, pour le remplacement d'un switch de cellule de 24 ports.\n\n| Ce qui est disponible | Durée typique de remise en service |\n|---|---|\n| Fiche à jour, configuration sauvegardée et testée, câbles repérés | Environ une heure |\n| Fiche à jour, sans sauvegarde de configuration | Deux à trois heures (reconfiguration à la main, d'après la fiche) |\n| Ni fiche, ni sauvegarde, ni repère | Une demi-journée à plusieurs jours, puis des défauts découverts après le redémarrage |\n\nL'écart ne vient pas de la compétence des équipes : il vient de **ce qu'elles trouvent en arrivant**.\n\n### Après une cyberattaque, c'est pire\n\nAprès une attaque, on ne peut plus faire confiance à la configuration en place : un attaquant a pu ajouter une règle, un compte, une redirection de port. Pour reprendre, il faut savoir **ce qui est légitime**. Sans configuration de référence documentée, on ne distingue pas une règle ajoutée par l'attaquant d'une règle oubliée : il faut tout reconstruire, sans plan, alors même que la pression est la plus forte.\n\n> **Repère** : un RTO de 4 h annoncé dans le PRI n'est tenable que si les fiches des assets du système sont à jour. Sinon, le RTO réel est inconnu, et presque toujours plus long.\n\n### Ce que « connaître un asset en profondeur » veut dire\n\nPour chaque équipement, on doit pouvoir répondre sans aller le voir :\n\n- **qui il est** : TAG, type, marque, modèle, numéro de série, version de firmware ;\n- **où il est** : site, zone, baie, position, bandeau ;\n- **comment il est raccordé** : chaque port utilisé, son câble, son repère, ce qu'il y a au bout ;\n- **comment il est configuré** : interfaces, VLAN, adresses, règles, adresse d'administration ;\n- **qui l'administre et comment on y accède** (le mot de passe, lui, reste dans le coffre-fort, jamais dans la fiche) ;\n- **où est la sauvegarde de sa configuration**, et quand sa restauration a été testée ;\n- **comment il a été durci**, et ce qui reste à faire.\n\nC'est exactement ce que tient une fiche WerbAssets.\n\n---\n\n:::plus Durcir un asset : de quoi parle-t-on ?\n\n## 2. Durcir un asset : de quoi parle-t-on ?\n\nUn équipement sort de l'usine configuré pour **fonctionner partout, facilement** : comptes par défaut, mots de passe connus de tous, services ouverts, tous les ports actifs. C'est pratique pour l'installer, et tout aussi pratique pour un attaquant.\n\n**Durcir** (*hardening*), c'est réduire sa **surface d'attaque** : tout ce qui n'est pas nécessaire à son rôle est retiré, désactivé ou fermé ; ce qui reste est protégé, tracé et tenu à jour. On passe de « fonctionne partout » à **« ne fait que ce qu'on attend de lui, et seulement pour ceux qui doivent »**.\n\n### Les domaines du durcissement\n\n| Domaine | Mesures typiques |\n|---|---|\n| Mises à jour | Firmware à jour, validé par le constructeur pour l'usage industriel ; version notée dans la fiche |\n| Comptes | Compte d'usine supprimé ou désactivé, mots de passe par défaut remplacés, comptes nominatifs, droits au strict nécessaire |\n| Authentification | Mots de passe longs conservés dans le coffre-fort, verrouillage après plusieurs erreurs, double authentification quand l'équipement le permet |\n| Administration | Protocoles chiffrés (SSH, HTTPS) à la place de Telnet et HTTP ; administration seulement depuis le réseau d'administration ; fermeture de session après inactivité |\n| Services | Désactivation de ce qui ne sert pas : serveur web inutile, SNMP v1 et v2c (communauté « public »), UPnP, protocoles de découverte hors besoin, fonctions d'écriture OT non utilisées |\n| Ports | Ports inutilisés désactivés ou placés dans un VLAN sans issue ; contrôle des équipements raccordés ; VLAN 1 non utilisé pour les flux |\n| Filtrage | Tout est interdit sauf ce qui est explicitement autorisé ; règles au plus juste, sans « tout vers tout » ; protection contre l'usurpation d'adresse (antispoofing) |\n| Traçabilité | Horloge synchronisée (NTP), journaux envoyés vers un serveur central (syslog), bannière d'avertissement |\n| Sauvegarde | Configuration sauvegardée **après** durcissement, restauration testée |\n| Physique | Baie fermée à clé, ports en façade obturés, sélecteur RUN / PROG des automates en position protégée |\n\n### Les particularités d'un site industriel\n\n- On ne met pas à jour un automate comme un poste de bureau : une mise à jour se **valide** avec le constructeur ou l'intégrateur, et se planifie sur un arrêt.\n- Quand une mesure est impossible (équipement ancien, logiciel figé), on la **compense** : cloisonnement par le pare-feu, accès limité, surveillance renforcée. La compensation se note dans la fiche.\n- Certains équipements supportent mal les analyses réseau : les scans se font **hors production**.\n- Références utiles : l'IEC 62443-4-2 (exigences de sécurité des composants), l'IEC 62443-3-3 (exigences du système), les guides de l'ANSSI sur l'hygiène informatique et sur la cybersécurité des systèmes industriels.\n\nDurcir ne doit rien casser : c'est pour cela qu'on teste, et que le bon moment pour le faire est le suivant.\n\n---\n\n\n:::\n\n:::expert Durcir dès la première configuration\n\n## 3. Durcir dès la première configuration\n\n### Pourquoi à la mise en service\n\n|  | À la mise en service | En production |\n|---|---|---|\n| Arrêt | L'équipement n'est pas encore critique : on redémarre librement | Chaque redémarrage (mise à jour, changement de mode) demande une fenêtre d'arrêt négociée avec la production |\n| Flux | Aucun flux métier à casser | Fermer un port ou couper un service peut arrêter un flux que personne n'avait documenté |\n| Tests | Scans et captures sans risque | Un scan peut perturber un automate ou une IHM fragile |\n| Retour arrière | On recommence | Il faut une procédure de retour arrière, préparée et testée |\n| Coût | Quelques heures, prévues dans le projet | Un projet à part, souvent repoussé : la « dette de sécurité » s'accumule |\n| Référence | La configuration durcie devient la référence documentée | La référence n'existe pas : on la découvre en même temps qu'on la modifie |\n\nDurcir à la mise en service coûte peu ; durcir en production coûte cher et expose à l'arrêt. Chaque équipement installé sans durcissement est une **dette** que le site paiera plus tard, au pire moment.\n\n### Une procédure, dès la première configuration\n\nLa procédure est **écrite**, la même pour tous les équipements d'un même type, et appliquée **avant** le raccordement au réseau de production :\n\n1. **Mettre à jour le firmware** vers la version validée.\n2. **Sécuriser l'accès** : type d'interface, authentification, compte d'usine supprimé, mot de passe par défaut remplacé, complexité, politique d'erreur.\n3. **Configurer le réseau** : interfaces, VLAN, adresse d'administration, antispoofing.\n4. **Désactiver les services** inutiles.\n5. **Poser les règles** au plus juste.\n6. **Sauvegarder la configuration** et inscrire la sauvegarde au registre.\n7. **Analyser hors production** : découverte des ports ouverts, capture des échanges, vulnérabilités connues de la version installée.\n8. **Contrôler en production**, une fois raccordé.\n\nCe sont les **8 étapes et 23 points** de la *Procédure de configuration et de sécurisation* de chaque fiche pare-feu et switch de WerbAssets : chaque point est **Fait**, **À faire** ou **Non applicable**, avec une valeur ou un commentaire, jamais un mot de passe.\n\nQuand l'équipement est livré par un intégrateur, exigez qu'il le livre **durci et documenté** : fiche remplie, procédure suivie, configuration sauvegardée. C'est une clause du cahier d'exigences cyber du prestataire (WerbPresta).\n\n### Durcir un équipement déjà en production\n\nQuand il faut le faire quand même :\n\n1. **Connaître d'abord** : compléter la fiche, observer les flux réels (capture sur un port miroir pendant un cycle de production complet).\n2. **Sauvegarder** la configuration actuelle : c'est le retour arrière.\n3. **Prioriser** : pare-feu en frontière de zone, équipements joignables à distance, ports accessibles en façade.\n4. **Changer par petits lots**, sur une fenêtre de maintenance, avec l'exploitation présente, un équipement à la fois.\n5. **Vérifier** les flux après chaque lot ; revenir en arrière au moindre doute.\n6. **Mettre à jour la fiche** et sauvegarder la nouvelle configuration.\n\n---\n\n\n:::\n\n## 4. Bien tenir WerbAssets\n\n### Les principes\n\n- **WerbMap fait foi pour l'inventaire** : un équipement se déclare d'abord dans WerbMap (TAG, type, zone, coffret), qui le publie ; WerbAssets le reprend au rechargement de l'inventaire. *+ Asset hors inventaire* reste provisoire, le temps de le déclarer dans WerbMap.\n- **Une base par site**, rangée dans `sites/<CODE>/inventaires/`, avec des droits réservés à l'équipe du site : elle décrit la configuration du réseau.\n- **Aucun secret** : ni mot de passe, ni clé, ni fichier de configuration dans WerbAssets. Les mots de passe vont dans le coffre-fort (guide « Les mots de passe » de WerbMap), les configurations dans l'espace de sauvegarde inscrit au registre des sauvegardes (WerbExploitation).\n- **Règle d'or : une intervention, une fiche à jour.** Le jour même, par celui qui est intervenu. Le journal garde qui a changé quoi.\n\n### À la mise en service d'un équipement\n\n- [ ] Actif créé dans WerbMap (TAG, type, zone, coffret) et inventaire publié\n- [ ] Inventaire rechargé dans WerbAssets, fiche créée (modèle, numéro de série, firmware, administrateur, adresse d'administration)\n- [ ] Interfaces, VLAN et ports saisis ; ports inutilisés bloqués\n- [ ] Raccordements saisis dans le brassage, câbles repérés aux deux extrémités (repère câble, repère fil / brin, aboutissant) ; cordons et jarretières entre ports saisis dans « Brassé vers », avec leur repère\n- [ ] Procédure de configuration et de sécurisation : chaque point **Fait** ou **Non applicable** (avec la raison)\n- [ ] Configuration sauvegardée après durcissement, sauvegarde inscrite au registre, restauration testée\n- [ ] Mot de passe d'administration rangé dans le coffre-fort\n- [ ] Fiche et baie imprimées\n\n### Garder une copie hors de l'outil\n\nPendant une panne réseau, l'ordinateur qui ouvre WerbAssets peut lui-même être inaccessible. **Imprimez la baie** (*Imprimer la baie* : tous ses bandeaux) et les fiches de ses équipements, et rangez-les dans la baie ou dans le classeur d'exploitation. Remplacez-les à chaque modification importante.\n\n### Saisir sur le terrain\n\nPour un relevé en baie ou une mise en service de plusieurs équipements, utilisez **Saisie Excel** : *Modèle de saisie* (une ligne par asset de l'inventaire), remplissage sur place, puis *Importer un classeur*. Le rapport montre chaque création, mise à jour ou ligne rejetée **avant** d'appliquer.\n\n### La revue périodique\n\nChaque mois, ou chaque trimestre sur un petit site, ouvrez le **tableau de bord** et traitez ses points d'attention :\n\n| Point d'attention | Action |\n|---|---|\n| Inventaire WerbMap absent ou de plus de 90 jours | Faire publier l'inventaire dans WerbMap, puis le recharger |\n| Fiches à renseigner | Compléter en priorité les pare-feu et les switch de cœur |\n| Points de sécurisation à faire | Planifier, ou noter une mesure compensatoire et passer le point en Non applicable avec sa raison |\n| Fiche orpheline | L'équipement a disparu de WerbMap : retiré du site (effacer la fiche) ou oublié dans l'inventaire (le redéclarer) |\n| Écart de modèle ou de firmware avec WerbMap | Vérifier sur l'équipement, puis corriger la source fautive |\n| Revue de pare-feu ou de switch échue ou proche | Planifier la revue de configuration (voir ci-dessous) |\n\n### La page « Règles de configuration » : la procédure de suivi\n\nMenu **Assets › 📋 Règles de configuration** : toutes les règles applicables aux pare-feu et aux switch, rangées en trois groupes (commun aux équipements réseau, pare-feu, commutateurs), avec leur nature, la preuve attendue et les références ANSSI. C'est la **procédure à suivre**, même si les fiches des équipements ne sont pas encore détaillées.\n\n- **Filtre** par cible et **recherche** sur le texte, la preuve ou une référence (par exemple « vlan »).\n- **Suivi au site**, règle par règle : combien d'équipements sont conformes, en écart, non applicables ou **non revus**, d'après la dernière revue de chacun (un équipement sans revue compte « non revu »). Les équipements en écart sont nommés.\n- **🖨 Imprimer la procédure** : une feuille vierge à remplir sur place (équipement, date, relecteur, firmware, puis pour chaque règle ☐ Conforme ☐ Écart ☐ Non applicable et un commentaire), pour la cible choisie. Reportez ensuite le résultat dans la revue de l'équipement.\n\n### Les revues de configuration des pare-feu et des switch\n\nEn bas de la fiche d'un **pare-feu** ou d'un **switch**, la section **Revues de configuration** liste les revues passées et ouvre une nouvelle revue (**➕ Nouvelle revue**) :\n\n1. **Date**, **relecteur** (une fonction : responsable réseau, intégrateur…) et **firmware constaté** sur l'équipement.\n2. **Check-list** : une ligne par règle de configuration applicable, avec un état — **conforme**, **écart**, **non applicable** — et un commentaire (obligatoire pour noter ce qui manque). « Tout conforme » coche d'un coup les règles vérifiées.\n3. **Actions** à mener et **prochaine échéance** : 12 mois par défaut, durée réglable dans **Référentiels**.\n\nLes règles viennent de la politique du groupe **« Configuration des équipements réseau »** (WerbGouvernance), reçue avec `groupe:politiques` : règles « équipements réseau » + « pare-feu » pour un pare-feu, « équipements réseau » + « commutateurs » pour un switch. Hors espace WerbSMSI, ou tant que le groupe n'a rien publié, le module propose les **règles par défaut** (même modèle, d'après l'ANSSI) ; l'origine des règles est notée sur la revue. Une revue **fige** l'intitulé des règles revues : une règle modifiée ensuite par le groupe ne change pas une revue passée.\n\nChaque revue s'**imprime** (A4). Le tableau de bord signale les revues **échues**, celles qui arrivent à échéance **sous 30 jours** et les pare-feu ou switch **jamais revus**.\n\n### Avec les autres modules\n\n- **WerbMap** : l'inventaire, les zones et les systèmes d'information dont les assets font partie.\n- **WerbPCR** : le RTO de chaque système et ses procédures de reprise s'appuient sur les fiches WerbAssets. Une procédure qui dit « reconfigurer le switch » doit pouvoir renvoyer à une fiche à jour et à une configuration sauvegardée.\n- **WerbExploitation** : le registre des sauvegardes des configurations, les mises à jour de firmware et les interventions.\n- **WerbRecette** : la recette réseau après une mise en service ou une modification, et les contrôles de non-régression.\n- **WerbPresta** : les exigences envers les intégrateurs et les mainteneurs (livrer durci et documenté).\n\n> **En résumé** : chaque heure passée à documenter et à durcir un équipement à sa mise en service est une heure, souvent bien plus, gagnée le jour où il tombe.\n" }];
+<script>window.WERB_GUIDES = [{ fichier: "1-Maitriser_et_durcir_les_assets.md", texte: "<!-- WerbAssets – Développé par @WerbHat -->\n# Maîtriser et durcir les assets du site\n\nCe guide s'adresse à ceux qui installent, exploitent ou financent les équipements réseau d'un site industriel : pare-feu, switch, baies de brassage, automates, IHM, passerelles, onduleurs communicants. Il défend deux idées :\n\n1. **Un asset mal connu se répare lentement.** Une configuration non documentée ou un raccordement mal repéré dans une baie allongent **toujours** la durée d'interruption après une panne ou une attaque : ils font monter le RTO réel.\n2. **Un asset se durcit à sa première configuration.** Le durcir plus tard, une fois en production, est plus long, plus cher et plus risqué.\n\nLa dernière partie explique comment tenir WerbAssets pour que ces deux idées deviennent une habitude du site.\n\n---\n\n:::debutant L'idée à retenir\n\nUn équipement **mal connu se répare lentement** : une configuration non documentée ou un câble mal repéré allongent toujours l'arrêt après une panne ou une attaque. WerbAssets garde, pour chaque asset, sa fiche et son raccordement ; **durcir** veut dire réduire ce qu'un attaquant peut exploiter dès la première configuration.\n\n:::\n\n## 1. Ce que l'on ne connaît pas allonge la reprise\n\n### Le RTO se joue avant l'incident\n\nLe **RTO** (*Recovery Time Objective*, durée maximale d'interruption admissible) se fixe avec le métier dans le plan de reprise informatique (WerbPCR, *Plan PRI*). Ce n'est pas un souhait : le temps réel de reprise est la **somme de durées bien concrètes**, et chacune s'allonge dès qu'il manque une information.\n\n| Étape de la reprise | Ce qui la rallonge quand l'asset est mal connu |\n|---|---|\n| Comprendre ce qui est tombé | Aucun plan des flux ni des raccordements : on cherche quel équipement porte quel réseau, en interrogeant les uns et les autres |\n| Trouver l'équipement et ses câbles | Baie mal identifiée, bandeau sans plan, câbles sans repère : on suit les câbles à la main |\n| Remplacer ou réinitialiser | Modèle, version de firmware ou options inconnus : la pièce de rechange n'est pas la bonne, ou ne se comporte pas pareil |\n| Reconfigurer | VLAN, ports, règles de filtrage reconstitués de mémoire ou par essais successifs |\n| Vérifier | Aucune référence de ce qui est « normal » : on découvre les oublis quand la production les réclame, un par un |\n\nChaque inconnue transforme quelques minutes en heures. Cumulées, elles transforment une panne de matériel banale en arrêt de production.\n\n### Des situations très courantes\n\n- **Un switch de cellule est remplacé.** Avec la fiche (ports, VLAN par port, ports en tronc, ports bloqués) et la configuration sauvegardée, on restaure et on vérifie. Sans elles, on rebranche port par port en essayant de deviner ce que faisait chaque câble ; un VLAN mal affecté place une machine dans la mauvaise zone, et le défaut n'apparaît que plus tard.\n- **Le pare-feu tombe.** Sans sauvegarde de configuration ni fiche des interfaces, les règles se reconstruisent à partir des souvenirs de chacun. Les flux oubliés (télémaintenance, synchronisation d'horloge, remontée vers l'historique) réapparaissent sous forme d'incidents dans les jours qui suivent.\n- **Un câble est débranché pendant une intervention.** Sans repère aux deux extrémités ni plan de raccordement, impossible de savoir où il allait. Un petit switch ajouté « provisoirement » dans un coffret et jamais documenté devient une panne fantôme.\n- **Le mot de passe d'administration est introuvable.** Il ne reste que le retour aux paramètres d'usine, donc une reconfiguration complète, souvent sans plan.\n- **La version de firmware est inconnue.** On installe la plus récente : le comportement change, un automate ne dialogue plus avec sa supervision.\n- **Seul le prestataire sait.** Son délai d'intervention (la nuit, le week-end) s'ajoute au RTO.\n\n### Un ordre de grandeur\n\nLes durées ci-dessous sont **illustratives** : elles donnent l'écart typique entre un asset maîtrisé et un asset inconnu, pour le remplacement d'un switch de cellule de 24 ports.\n\n| Ce qui est disponible | Durée typique de remise en service |\n|---|---|\n| Fiche à jour, configuration sauvegardée et testée, câbles repérés | Environ une heure |\n| Fiche à jour, sans sauvegarde de configuration | Deux à trois heures (reconfiguration à la main, d'après la fiche) |\n| Ni fiche, ni sauvegarde, ni repère | Une demi-journée à plusieurs jours, puis des défauts découverts après le redémarrage |\n\nL'écart ne vient pas de la compétence des équipes : il vient de **ce qu'elles trouvent en arrivant**.\n\n### Après une cyberattaque, c'est pire\n\nAprès une attaque, on ne peut plus faire confiance à la configuration en place : un attaquant a pu ajouter une règle, un compte, une redirection de port. Pour reprendre, il faut savoir **ce qui est légitime**. Sans configuration de référence documentée, on ne distingue pas une règle ajoutée par l'attaquant d'une règle oubliée : il faut tout reconstruire, sans plan, alors même que la pression est la plus forte.\n\n> **Repère** : un RTO de 4 h annoncé dans le PRI n'est tenable que si les fiches des assets du système sont à jour. Sinon, le RTO réel est inconnu, et presque toujours plus long.\n\n### Ce que « connaître un asset en profondeur » veut dire\n\nPour chaque équipement, on doit pouvoir répondre sans aller le voir :\n\n- **qui il est** : TAG, type, marque, modèle, numéro de série, version de firmware ;\n- **où il est** : site, zone, baie, position, bandeau ;\n- **comment il est raccordé** : chaque port utilisé, son câble, son repère, ce qu'il y a au bout ;\n- **comment il est configuré** : interfaces, VLAN, adresses, règles, adresse d'administration ;\n- **qui l'administre et comment on y accède** (le mot de passe, lui, reste dans le coffre-fort, jamais dans la fiche) ;\n- **où est la sauvegarde de sa configuration**, et quand sa restauration a été testée ;\n- **comment il a été durci**, et ce qui reste à faire.\n\nC'est exactement ce que tient une fiche WerbAssets.\n\n---\n\n:::plus Durcir un asset : de quoi parle-t-on ?\n\n## 2. Durcir un asset : de quoi parle-t-on ?\n\nUn équipement sort de l'usine configuré pour **fonctionner partout, facilement** : comptes par défaut, mots de passe connus de tous, services ouverts, tous les ports actifs. C'est pratique pour l'installer, et tout aussi pratique pour un attaquant.\n\n**Durcir** (*hardening*), c'est réduire sa **surface d'attaque** : tout ce qui n'est pas nécessaire à son rôle est retiré, désactivé ou fermé ; ce qui reste est protégé, tracé et tenu à jour. On passe de « fonctionne partout » à **« ne fait que ce qu'on attend de lui, et seulement pour ceux qui doivent »**.\n\n### Les domaines du durcissement\n\n| Domaine | Mesures typiques |\n|---|---|\n| Mises à jour | Firmware à jour, validé par le constructeur pour l'usage industriel ; version notée dans la fiche |\n| Comptes | Compte d'usine supprimé ou désactivé, mots de passe par défaut remplacés, comptes nominatifs, droits au strict nécessaire |\n| Authentification | Mots de passe longs conservés dans le coffre-fort, verrouillage après plusieurs erreurs, double authentification quand l'équipement le permet |\n| Administration | Protocoles chiffrés (SSH, HTTPS) à la place de Telnet et HTTP ; administration seulement depuis le réseau d'administration ; fermeture de session après inactivité |\n| Services | Désactivation de ce qui ne sert pas : serveur web inutile, SNMP v1 et v2c (communauté « public »), UPnP, protocoles de découverte hors besoin, fonctions d'écriture OT non utilisées |\n| Ports | Ports inutilisés désactivés ou placés dans un VLAN sans issue ; contrôle des équipements raccordés ; VLAN 1 non utilisé pour les flux |\n| Filtrage | Tout est interdit sauf ce qui est explicitement autorisé ; règles au plus juste, sans « tout vers tout » ; protection contre l'usurpation d'adresse (antispoofing) |\n| Traçabilité | Horloge synchronisée (NTP), journaux envoyés vers un serveur central (syslog), bannière d'avertissement |\n| Sauvegarde | Configuration sauvegardée **après** durcissement, restauration testée |\n| Physique | Baie fermée à clé, ports en façade obturés, sélecteur RUN / PROG des automates en position protégée |\n\n### Les particularités d'un site industriel\n\n- On ne met pas à jour un automate comme un poste de bureau : une mise à jour se **valide** avec le constructeur ou l'intégrateur, et se planifie sur un arrêt.\n- Quand une mesure est impossible (équipement ancien, logiciel figé), on la **compense** : cloisonnement par le pare-feu, accès limité, surveillance renforcée. La compensation se note dans la fiche.\n- Certains équipements supportent mal les analyses réseau : les scans se font **hors production**.\n- Références utiles : l'IEC 62443-4-2 (exigences de sécurité des composants), l'IEC 62443-3-3 (exigences du système), les guides de l'ANSSI sur l'hygiène informatique et sur la cybersécurité des systèmes industriels.\n\nDurcir ne doit rien casser : c'est pour cela qu'on teste, et que le bon moment pour le faire est le suivant.\n\n---\n\n\n:::\n\n:::expert Durcir dès la première configuration\n\n## 3. Durcir dès la première configuration\n\n### Pourquoi à la mise en service\n\n|  | À la mise en service | En production |\n|---|---|---|\n| Arrêt | L'équipement n'est pas encore critique : on redémarre librement | Chaque redémarrage (mise à jour, changement de mode) demande une fenêtre d'arrêt négociée avec la production |\n| Flux | Aucun flux métier à casser | Fermer un port ou couper un service peut arrêter un flux que personne n'avait documenté |\n| Tests | Scans et captures sans risque | Un scan peut perturber un automate ou une IHM fragile |\n| Retour arrière | On recommence | Il faut une procédure de retour arrière, préparée et testée |\n| Coût | Quelques heures, prévues dans le projet | Un projet à part, souvent repoussé : la « dette de sécurité » s'accumule |\n| Référence | La configuration durcie devient la référence documentée | La référence n'existe pas : on la découvre en même temps qu'on la modifie |\n\nDurcir à la mise en service coûte peu ; durcir en production coûte cher et expose à l'arrêt. Chaque équipement installé sans durcissement est une **dette** que le site paiera plus tard, au pire moment.\n\n### Une procédure, dès la première configuration\n\nLa procédure est **écrite**, la même pour tous les équipements d'un même type, et appliquée **avant** le raccordement au réseau de production :\n\n1. **Mettre à jour le firmware** vers la version validée.\n2. **Sécuriser l'accès** : type d'interface, authentification, compte d'usine supprimé, mot de passe par défaut remplacé, complexité, politique d'erreur.\n3. **Configurer le réseau** : interfaces, VLAN, adresse d'administration, antispoofing.\n4. **Désactiver les services** inutiles.\n5. **Poser les règles** au plus juste.\n6. **Sauvegarder la configuration** et inscrire la sauvegarde au registre.\n7. **Analyser hors production** : découverte des ports ouverts, capture des échanges, vulnérabilités connues de la version installée.\n8. **Contrôler en production**, une fois raccordé.\n\nCe sont les **8 étapes et 23 points** de la *Procédure de configuration et de sécurisation* de chaque fiche pare-feu et switch de WerbAssets : chaque point est **Fait**, **À faire** ou **Non applicable**, avec une valeur ou un commentaire, jamais un mot de passe.\n\nQuand l'équipement est livré par un intégrateur, exigez qu'il le livre **durci et documenté** : fiche remplie, procédure suivie, configuration sauvegardée. C'est une clause du cahier d'exigences cyber du prestataire (WerbPresta).\n\n### Durcir un équipement déjà en production\n\nQuand il faut le faire quand même :\n\n1. **Connaître d'abord** : compléter la fiche, observer les flux réels (capture sur un port miroir pendant un cycle de production complet).\n2. **Sauvegarder** la configuration actuelle : c'est le retour arrière.\n3. **Prioriser** : pare-feu en frontière de zone, équipements joignables à distance, ports accessibles en façade.\n4. **Changer par petits lots**, sur une fenêtre de maintenance, avec l'exploitation présente, un équipement à la fois.\n5. **Vérifier** les flux après chaque lot ; revenir en arrière au moindre doute.\n6. **Mettre à jour la fiche** et sauvegarder la nouvelle configuration.\n\n---\n\n\n:::\n\n## 4. Bien tenir WerbAssets\n\n### Les principes\n\n- **WerbMap fait foi pour l'inventaire** : un équipement se déclare d'abord dans WerbMap (TAG, type, zone, coffret), qui le publie ; WerbAssets le reprend au rechargement de l'inventaire. *+ Asset hors inventaire* reste provisoire, le temps de le déclarer dans WerbMap.\n- **Une base par site**, rangée dans `sites/<CODE>/inventaires/`, avec des droits réservés à l'équipe du site : elle décrit la configuration du réseau.\n- **Aucun secret** : ni mot de passe, ni clé, ni fichier de configuration dans WerbAssets. Les mots de passe vont dans le coffre-fort (guide « Les mots de passe » de WerbMap), les configurations dans l'espace de sauvegarde inscrit au registre des sauvegardes (WerbExploitation).\n- **Règle d'or : une intervention, une fiche à jour.** Le jour même, par celui qui est intervenu. Le journal garde qui a changé quoi.\n\n### À la mise en service d'un équipement\n\n- [ ] Actif créé dans WerbMap (TAG, type, zone, coffret) et inventaire publié\n- [ ] Inventaire rechargé dans WerbAssets, fiche créée (modèle, numéro de série, firmware, administrateur, adresse d'administration)\n- [ ] Interfaces, VLAN et ports saisis ; ports inutilisés bloqués\n- [ ] Raccordements saisis dans le brassage, câbles repérés aux deux extrémités (repère câble, repère fil / brin, aboutissant) ; cordons et jarretières entre ports saisis dans « Brassé vers », avec leur repère\n- [ ] Procédure de configuration et de sécurisation : chaque point **Fait** ou **Non applicable** (avec la raison)\n- [ ] Configuration sauvegardée après durcissement, sauvegarde inscrite au registre, restauration testée\n- [ ] Mot de passe d'administration rangé dans le coffre-fort\n- [ ] Fiche et baie imprimées\n\n### Garder une copie hors de l'outil\n\nPendant une panne réseau, l'ordinateur qui ouvre WerbAssets peut lui-même être inaccessible. **Imprimez la baie** (*Imprimer la baie* : tous ses bandeaux) et les fiches de ses équipements, et rangez-les dans la baie ou dans le classeur d'exploitation. Remplacez-les à chaque modification importante.\n\n### Saisir sur le terrain\n\nPour un relevé en baie ou une mise en service de plusieurs équipements, utilisez **Saisie Excel** : *Modèle de saisie* (une ligne par asset de l'inventaire), remplissage sur place, puis *Importer un classeur*. Le rapport montre chaque création, mise à jour ou ligne rejetée **avant** d'appliquer.\n\n### Saisir en masse\n\nSur une liste (Pare-feu, Switch, Autres assets, Machines), **cochez** les assets concernés : la sélection est gardée quand on change d'onglet de zone.\n\n- **✏️ Remplir la sélection** : une même valeur dans un ou plusieurs champs des fiches (administrateur, modèle, passerelle…), avec l'aperçu de chaque cellule avant d'appliquer.\n- **🔁 Chercher / remplacer** : un texte remplacé dans un champ, sur les assets cochés (ou, sans sélection, sur ceux de l'onglet).\n- **✅ Procédure** : un point (ou toute une section) de la procédure de sécurisation mis à Fait, À faire ou Non applicable sur tous les assets cochés.\n- **📥 Excel › ⇩ Un onglet par actif** : un classeur avec un onglet par asset coché (100 au plus) et un *Sommaire* qui y renvoie. On modifie chaque onglet dans Excel (listes déroulantes comprises), puis **📥 Excel › ⇧ Importer un classeur** : rien ne change avant d'avoir lu le rapport et cliqué « Appliquer ».\n- **📥 Excel › ⇩ Une ligne par actif (sélection)** : le classeur du type, une ligne par asset coché, pour comparer ou corriger une colonne sur beaucoup d'équipements.\n- **Audit d'import** : le rapport liste chaque modification proposée (asset, champ ou ligne de tableau, valeur avant et après), filtrable, avec les lignes rejetées et les avertissements. **⬇ Rapport Excel** le garde (Synthèse, Modifications, Rejets, Avertissements) : joignez-le au dossier de la mise à jour.\n\n:::plus Points de la procédure déduits de la fiche\nQuand l'adresse IP d'administration, le masque, la passerelle ou le mode d'accès sont renseignés, les points RSX-01 à RSX-04 et CNX-01 passent seuls à « Fait », avec la mention **🤖 déduit**. Un choix dans la liste l'emporte toujours : un point déjà « Fait » vérifié sur l'équipement, ou « À faire » si la configuration n'est pas encore appliquée. Les autres points (comptes, mots de passe, services, analyses) restent à valider à la main : rien dans la fiche ne les prouve.\n:::\n\n### La revue périodique\n\nChaque mois, ou chaque trimestre sur un petit site, ouvrez le **tableau de bord** et traitez ses points d'attention :\n\n| Point d'attention | Action |\n|---|---|\n| Inventaire WerbMap absent ou de plus de 90 jours | Faire publier l'inventaire dans WerbMap, puis le recharger |\n| Fiches à renseigner | Compléter en priorité les pare-feu et les switch de cœur |\n| Points de sécurisation à faire | Planifier, ou noter une mesure compensatoire et passer le point en Non applicable avec sa raison |\n| Fiche orpheline | L'équipement a disparu de WerbMap : retiré du site (effacer la fiche) ou oublié dans l'inventaire (le redéclarer) |\n| Écart de modèle ou de firmware avec WerbMap | Vérifier sur l'équipement, puis corriger la source fautive |\n| Revue de pare-feu ou de switch échue ou proche | Planifier la revue de configuration (voir ci-dessous) |\n\n### La page « Règles de configuration » : la procédure de suivi\n\nMenu **🛡️ Sécurisation › 📋 Règles de configuration** : toutes les règles applicables aux pare-feu et aux switch, rangées en trois groupes (commun aux équipements réseau, pare-feu, commutateurs), avec leur nature, la preuve attendue et les références ANSSI. C'est la **procédure à suivre**, même si les fiches des équipements ne sont pas encore détaillées.\n\n- **Filtre** par cible et **recherche** sur le texte, la preuve ou une référence (par exemple « vlan »).\n- **Suivi au site**, règle par règle : combien d'équipements sont conformes, en écart, non applicables ou **non revus**, d'après la dernière revue de chacun (un équipement sans revue compte « non revu »). Les équipements en écart sont nommés.\n- **🖨 Imprimer la procédure** : une feuille vierge à remplir sur place (équipement, date, relecteur, firmware, puis pour chaque règle ☐ Conforme ☐ Écart ☐ Non applicable et un commentaire), pour la cible choisie. Reportez ensuite le résultat dans la revue de l'équipement.\n\n### Les revues de configuration des pare-feu et des switch\n\nEn bas de la fiche d'un **pare-feu** ou d'un **switch**, la section **Revues de configuration** liste les revues passées et ouvre une nouvelle revue (**➕ Nouvelle revue**) :\n\n1. **Date**, **relecteur** (une fonction : responsable réseau, intégrateur…) et **firmware constaté** sur l'équipement.\n2. **Check-list** : une ligne par règle de configuration applicable, avec un état — **conforme**, **écart**, **non applicable** — et un commentaire (obligatoire pour noter ce qui manque). « Tout conforme » coche d'un coup les règles vérifiées.\n3. **Actions** à mener et **prochaine échéance** : 12 mois par défaut, durée réglable dans **Référentiels**.\n\nLes règles viennent de la politique du groupe **« Configuration des équipements réseau »** (WerbGouvernance), reçue avec `groupe:politiques` : règles « équipements réseau » + « pare-feu » pour un pare-feu, « équipements réseau » + « commutateurs » pour un switch. Hors espace WerbSMSI, ou tant que le groupe n'a rien publié, le module propose les **règles par défaut** (même modèle, d'après l'ANSSI) ; l'origine des règles est notée sur la revue. Une revue **fige** l'intitulé des règles revues : une règle modifiée ensuite par le groupe ne change pas une revue passée.\n\nChaque revue s'**imprime** (A4). Le tableau de bord signale les revues **échues**, celles qui arrivent à échéance **sous 30 jours** et les pare-feu ou switch **jamais revus**.\n\n### Avec les autres modules\n\n- **WerbMap** : l'inventaire, les zones et les systèmes d'information dont les assets font partie.\n- **WerbPCR** : le RTO de chaque système et ses procédures de reprise s'appuient sur les fiches WerbAssets. Une procédure qui dit « reconfigurer le switch » doit pouvoir renvoyer à une fiche à jour et à une configuration sauvegardée.\n- **WerbExploitation** : le registre des sauvegardes des configurations, les mises à jour de firmware et les interventions.\n- **WerbRecette** : la recette réseau après une mise en service ou une modification, et les contrôles de non-régression.\n- **WerbPresta** : les exigences envers les intégrateurs et les mainteneurs (livrer durci et documenté).\n\n> **En résumé** : chaque heure passée à documenter et à durcir un équipement à sa mise en service est une heure, souvent bien plus, gagnée le jour où il tombe.\n" }];
 window.WERB_EXEMPLE = { nom: "Exemple_LYON.werbassets.json", texte: "{\n \"format\": \"WERBASSETS\",\n \"schema\": 1,\n \"famille\": \"WERBSMSI\",\n \"meta\": {\n  \"produit\": \"WerbAssets\",\n  \"appVersion\": \"1.0.0\",\n  \"auteur\": \"@WerbHat\",\n  \"generateur\": \"WerbAssets v1.0.0 – Développé par @WerbHat\",\n  \"creeLe\": \"2026-10-26\",\n  \"modifieLe\": \"2026-10-26T08:00:00Z\",\n  \"modifiePar\": \"Exemple\",\n  \"groupeId\": \"e6a47cd7-77fe-463f-b6ea-b50ff390bfc7\",\n  \"portee\": \"site\",\n  \"site\": \"LYON\"\n },\n \"verrou\": null,\n \"journal\": [\n  {\n   \"date\": \"2026-10-26T08:00:00Z\",\n   \"par\": \"Exemple\",\n   \"action\": \"Création\",\n   \"objet\": \"Base\",\n   \"element\": \"\",\n   \"champ\": \"\",\n   \"avant\": \"\",\n   \"apres\": \"Base d'exemple fictive\"\n  }\n ],\n \"data\": {\n  \"site\": {\n   \"nom\": \"Usine de Lyon (fictive)\"\n  },\n  \"inventaire\": {\n   \"site\": \"LYON\",\n   \"source\": \"sites/LYON/publications\",\n   \"publieLe\": \"2026-10-24T00:00:00Z\",\n   \"chargeLe\": \"2026-10-26T08:00:00Z\",\n   \"actifs\": [\n    {\n     \"id\": \"API_L2_01\",\n     \"type\": \"Automate\",\n     \"famille\": \"reseau\",\n     \"zone\": \"Z-PROC\",\n     \"criticite\": \"process\",\n     \"libelle\": \"Automate ligne 2\",\n     \"emplacement\": \"Atelier ligne 2\",\n     \"coffret\": \"CF-L2-01\",\n     \"marque\": \"Constructeur A\"\n    },\n    {\n     \"id\": \"SW_CORE01\",\n     \"type\": \"Switch\",\n     \"famille\": \"reseau\",\n     \"zone\": \"Z-SUP\",\n     \"libelle\": \"Commutateur de cœur OT\",\n     \"emplacement\": \"Salle serveurs B\",\n     \"coffret\": \"BAIE-01\"\n    },\n    {\n     \"id\": \"FW_OT01\",\n     \"type\": \"Pare-feu\",\n     \"famille\": \"reseau\",\n     \"zone\": \"Z-SUP\",\n     \"criticite\": \"critique\",\n     \"libelle\": \"Pare-feu IT / OT\",\n     \"emplacement\": \"Salle serveurs B\",\n     \"coffret\": \"BAIE-01\"\n    },\n    {\n     \"id\": \"SRV_SCADA01\",\n     \"type\": \"Serveur\",\n     \"famille\": \"physique\",\n     \"zone\": \"Z-SUP\",\n     \"criticite\": \"metier-critique\",\n     \"libelle\": \"Serveur de supervision\",\n     \"emplacement\": \"Salle serveurs B\",\n     \"coffret\": \"BAIE-01\",\n     \"os\": \"Windows Server 2022\",\n     \"fonction\": \"Supervision\",\n     \"marque\": \"Constructeur B\"\n    },\n    {\n     \"id\": \"HYP_OT01\",\n     \"type\": \"Hyperviseur\",\n     \"famille\": \"physique\",\n     \"zone\": \"Z-SUP\",\n     \"libelle\": \"Hyperviseur OT\",\n     \"emplacement\": \"Salle serveurs B\",\n     \"coffret\": \"BAIE-01\",\n     \"os\": \"Hyperviseur 8.0\",\n     \"fonction\": \"Virtualisation\"\n    },\n    {\n     \"id\": \"NAS_BCK01\",\n     \"type\": \"Serveur\",\n     \"famille\": \"physique\",\n     \"zone\": \"Z-SUP\",\n     \"libelle\": \"NAS de sauvegarde\",\n     \"emplacement\": \"Local technique\",\n     \"os\": \"DSM 7.2\",\n     \"fonction\": \"Sauvegardes\"\n    },\n    {\n     \"id\": \"PC_ING01\",\n     \"type\": \"Station de travail\",\n     \"famille\": \"physique\",\n     \"zone\": \"Z-SUP\",\n     \"libelle\": \"Poste d'ingénierie automatisme\",\n     \"emplacement\": \"Bureau méthodes\",\n     \"os\": \"Windows 11 23H2\",\n     \"fonction\": \"Ingénierie\"\n    },\n    {\n     \"id\": \"VM_HIST01\",\n     \"type\": \"Machine virtuelle\",\n     \"famille\": \"virtuelle\",\n     \"zone\": \"Z-SUP\",\n     \"libelle\": \"Historian\",\n     \"hote\": \"HYP_OT01\",\n     \"os\": \"Windows Server 2019\",\n     \"fonction\": \"Historisation\"\n    },\n    {\n     \"id\": \"VM_AD01\",\n     \"type\": \"Machine virtuelle\",\n     \"famille\": \"virtuelle\",\n     \"zone\": \"Z-SUP\",\n     \"libelle\": \"Contrôleur de domaine OT\",\n     \"hote\": \"HYP_OT01\",\n     \"os\": \"Windows Server 2022\",\n     \"fonction\": \"Annuaire\"\n    }\n   ],\n   \"zones\": [\n    {\n     \"id\": \"Z-PROC\",\n     \"nom\": \"Réseaux process\",\n     \"slt\": \"3\"\n    },\n    {\n     \"id\": \"Z-SUP\",\n     \"nom\": \"Supervision\",\n     \"slt\": \"2\"\n    }\n   ]\n  },\n  \"fiches\": [\n   {\n    \"tag\": \"FW_OT01\",\n    \"cat\": \"\",\n    \"ref\": {\n     \"type\": \"Pare-feu\",\n     \"famille\": \"reseau\",\n     \"zone\": \"Z-SUP\",\n     \"libelle\": \"Pare-feu IT / OT\",\n     \"emplacement\": \"Salle serveurs B\",\n     \"coffret\": \"BAIE-01\"\n    },\n    \"modele\": \"NGFW-100\",\n    \"version\": \"7.2.8\",\n    \"serie\": \"FW100-DEMO-0001\",\n    \"administrateur\": \"Équipe OT du site\",\n    \"commentaire\": \"Pare-feu de séparation entre le réseau de gestion et les réseaux industriels.\",\n    \"reseauPublic\": \"203.0.113.0/29\",\n    \"ipPublique\": \"203.0.113.2\",\n    \"routeurWan\": \"Routeur opérateur\",\n    \"portWan\": \"WAN1\",\n    \"typeWan\": \"Fibre\",\n    \"passerelle\": \"203.0.113.1\",\n    \"autresInfos\": \"Haute disponibilité prévue en 2027 (lien HA sur Ethernet 4).\",\n    \"filtrageUrl\": \"Désactivé : aucun accès Internet depuis les réseaux industriels.\",\n    \"interfaces\": [\n     {\n      \"port\": \"Ethernet 1\",\n      \"type\": \"Physique\",\n      \"affectation\": \"Réseau WAN\",\n      \"dhcp\": \"NON\",\n      \"etat\": \"En service\",\n      \"reseau\": \"RSX_WAN\",\n      \"vlanNom\": \"\",\n      \"vlanId\": \"\",\n      \"cidr\": \"203.0.113.0/29\",\n      \"masque\": \"255.255.255.248\",\n      \"ipPasserelle\": \"203.0.113.2\",\n      \"ipActifs\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"port\": \"Ethernet 2\",\n      \"type\": \"Physique\",\n      \"affectation\": \"Supervision\",\n      \"dhcp\": \"NON\",\n      \"etat\": \"En service\",\n      \"reseau\": \"RSX_SUP\",\n      \"vlanNom\": \"VL200_SUP\",\n      \"vlanId\": \"200\",\n      \"cidr\": \"10.20.0.0/24\",\n      \"masque\": \"255.255.255.0\",\n      \"ipPasserelle\": \"10.20.0.254\",\n      \"ipActifs\": \"10.20.0.10 SRV_SCADA01\\n10.20.0.11 HYP_OT01\\n10.20.0.20 PC_ING01\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"port\": \"Ethernet 2.210\",\n      \"type\": \"VLAN\",\n      \"affectation\": \"Administration\",\n      \"dhcp\": \"NON\",\n      \"etat\": \"En cours\",\n      \"reseau\": \"RSX_ADMIN\",\n      \"vlanNom\": \"VL210_ADMIN\",\n      \"vlanId\": \"210\",\n      \"cidr\": \"10.21.0.0/26\",\n      \"masque\": \"255.255.255.192\",\n      \"ipPasserelle\": \"10.21.0.62\",\n      \"ipActifs\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"port\": \"Ethernet 3\",\n      \"type\": \"Physique\",\n      \"affectation\": \"Process ligne 2\",\n      \"dhcp\": \"NON\",\n      \"etat\": \"En service\",\n      \"reseau\": \"RSX_PROC_L2\",\n      \"vlanNom\": \"VL110_PROC\",\n      \"vlanId\": \"110\",\n      \"cidr\": \"10.11.0.0/24\",\n      \"masque\": \"255.255.255.0\",\n      \"ipPasserelle\": \"10.11.0.254\",\n      \"ipActifs\": \"10.11.0.20 API_L2_01\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"port\": \"Ethernet 4\",\n      \"type\": \"Physique\",\n      \"affectation\": \"Liaison HA\",\n      \"dhcp\": \"NON\",\n      \"etat\": \"Réservé\",\n      \"reseau\": \"\",\n      \"vlanNom\": \"\",\n      \"vlanId\": \"\",\n      \"cidr\": \"\",\n      \"masque\": \"\",\n      \"ipPasserelle\": \"\",\n      \"ipActifs\": \"\",\n      \"commentaire\": \"Réservé au second pare-feu\"\n     }\n    ],\n    \"controles\": {\n     \"MAJ-01\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"Firmware 7.2.8 installé le 15/09/2026\"\n     },\n     \"CNX-01\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"Serveur web embarqué (HTTPS)\"\n     },\n     \"CNX-02\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"Mot de passe et second facteur\"\n     },\n     \"CNX-03\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"\"\n     },\n     \"CNX-04\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"\"\n     },\n     \"CNX-05\": {\n      \"etat\": \"afaire\",\n      \"valeur\": \"Longueur minimale à porter à 14 caractères\"\n     },\n     \"CNX-06\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"Verrouillage après 5 échecs\"\n     },\n     \"RSX-01\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"IP fixe\"\n     },\n     \"RSX-02\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"\"\n     },\n     \"RSX-03\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"\"\n     },\n     \"RSX-04\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"\"\n     },\n     \"RSX-05\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"Activé sur toutes les interfaces\"\n     },\n     \"SRV-01\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"\"\n     },\n     \"SRV-02\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"\"\n     },\n     \"SRV-03\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"Telnet et HTTP désactivés\"\n     },\n     \"REG-01\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"\"\n     },\n     \"REG-02\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"Matrice de flux WerbMap\"\n     },\n     \"SAV-01\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"Sauvegarde chiffrée sur NAS_BCK01\"\n     },\n     \"HPR-01\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"\"\n     },\n     \"HPR-02\": {\n      \"etat\": \"na\",\n      \"valeur\": \"\"\n     },\n     \"HPR-03\": {\n      \"etat\": \"afaire\",\n      \"valeur\": \"\"\n     },\n     \"PRD-01\": {\n      \"etat\": \"na\",\n      \"valeur\": \"Interdit en production\"\n     },\n     \"PRD-02\": {\n      \"etat\": \"na\",\n      \"valeur\": \"\"\n     }\n    }\n   },\n   {\n    \"tag\": \"SW_CORE01\",\n    \"cat\": \"\",\n    \"ref\": {\n     \"type\": \"Switch\",\n     \"famille\": \"reseau\",\n     \"zone\": \"Z-SUP\",\n     \"libelle\": \"Commutateur de cœur OT\",\n     \"emplacement\": \"Salle serveurs B\",\n     \"coffret\": \"BAIE-01\"\n    },\n    \"modele\": \"SW-24G-2SFP\",\n    \"version\": \"10.12\",\n    \"serie\": \"SWC-DEMO-0001\",\n    \"administrateur\": \"Équipe OT du site\",\n    \"ipAdmin\": \"10.21.0.10\",\n    \"masqueAdmin\": \"255.255.255.192\",\n    \"passerelleAdmin\": \"10.21.0.62\",\n    \"nbRj45\": \"24\",\n    \"nbSfp\": \"2\",\n    \"guideDoc\": \"Procédure de configuration : DOC-SW-001 (fictive)\",\n    \"annexes\": \"\",\n    \"vlans\": [\n     {\n      \"id\": \"1\",\n      \"nom\": \"Défaut (inutilisé)\",\n      \"commentaire\": \"Aucun port\"\n     },\n     {\n      \"id\": \"110\",\n      \"nom\": \"VL110_PROC\",\n      \"commentaire\": \"Process ligne 2\"\n     },\n     {\n      \"id\": \"200\",\n      \"nom\": \"VL200_SUP\",\n      \"commentaire\": \"Supervision\"\n     },\n     {\n      \"id\": \"210\",\n      \"nom\": \"VL210_ADMIN\",\n      \"commentaire\": \"Administration des équipements\"\n     }\n    ],\n    \"ports\": [\n     {\n      \"n\": \"1\",\n      \"libelle\": \"SRV_SCADA01\",\n      \"type\": \"RJ45\",\n      \"etat\": \"ACTIF\",\n      \"vlan\": \"200\",\n      \"ut\": \"Untagged\",\n      \"repere\": \"C-001\",\n      \"about\": \"SRV_SCADA01\",\n      \"commentaire\": \"\",\n      \"statut\": \"En service\"\n     },\n     {\n      \"n\": \"2\",\n      \"libelle\": \"HYP_OT01\",\n      \"type\": \"RJ45\",\n      \"etat\": \"ACTIF\",\n      \"vlan\": \"200\",\n      \"ut\": \"Untagged\",\n      \"repere\": \"C-002\",\n      \"about\": \"HYP_OT01\",\n      \"commentaire\": \"\",\n      \"statut\": \"En service\"\n     },\n     {\n      \"n\": \"3\",\n      \"libelle\": \"PC_ING01\",\n      \"type\": \"RJ45\",\n      \"etat\": \"ACTIF\",\n      \"vlan\": \"200\",\n      \"ut\": \"Untagged\",\n      \"brasseVers\": \"BAIE-01-BS01/3\",\n      \"repere\": \"C-003\",\n      \"about\": \"PC_ING01\",\n      \"commentaire\": \"\",\n      \"statut\": \"En service\"\n     },\n     {\n      \"n\": \"4\",\n      \"libelle\": \"Réservé poste d'ingénierie 2\",\n      \"type\": \"RJ45\",\n      \"etat\": \"BLOQUÉ\",\n      \"vlan\": \"200\",\n      \"ut\": \"\",\n      \"repere\": \"\",\n      \"about\": \"\",\n      \"commentaire\": \"\",\n      \"statut\": \"Réservé\"\n     },\n     {\n      \"n\": \"5\",\n      \"libelle\": \"\",\n      \"type\": \"RJ45\",\n      \"etat\": \"BLOQUÉ\",\n      \"vlan\": \"\",\n      \"ut\": \"\",\n      \"repere\": \"\",\n      \"about\": \"\",\n      \"commentaire\": \"\",\n      \"statut\": \"\"\n     },\n     {\n      \"n\": \"6\",\n      \"libelle\": \"\",\n      \"type\": \"RJ45\",\n      \"etat\": \"BLOQUÉ\",\n      \"vlan\": \"\",\n      \"ut\": \"\",\n      \"repere\": \"\",\n      \"about\": \"\",\n      \"commentaire\": \"\",\n      \"statut\": \"\"\n     },\n     {\n      \"n\": \"7\",\n      \"libelle\": \"\",\n      \"type\": \"RJ45\",\n      \"etat\": \"BLOQUÉ\",\n      \"vlan\": \"\",\n      \"ut\": \"\",\n      \"repere\": \"\",\n      \"about\": \"\",\n      \"commentaire\": \"\",\n      \"statut\": \"\"\n     },\n     {\n      \"n\": \"8\",\n      \"libelle\": \"\",\n      \"type\": \"RJ45\",\n      \"etat\": \"BLOQUÉ\",\n      \"vlan\": \"\",\n      \"ut\": \"\",\n      \"repere\": \"\",\n      \"about\": \"\",\n      \"commentaire\": \"\",\n      \"statut\": \"\"\n     },\n     {\n      \"n\": \"9\",\n      \"libelle\": \"\",\n      \"type\": \"RJ45\",\n      \"etat\": \"BLOQUÉ\",\n      \"vlan\": \"\",\n      \"ut\": \"\",\n      \"repere\": \"\",\n      \"about\": \"\",\n      \"commentaire\": \"\",\n      \"statut\": \"\"\n     },\n     {\n      \"n\": \"10\",\n      \"libelle\": \"\",\n      \"type\": \"RJ45\",\n      \"etat\": \"BLOQUÉ\",\n      \"vlan\": \"\",\n      \"ut\": \"\",\n      \"repere\": \"\",\n      \"about\": \"\",\n      \"commentaire\": \"\",\n      \"statut\": \"\"\n     },\n     {\n      \"n\": \"11\",\n      \"libelle\": \"\",\n      \"type\": \"RJ45\",\n      \"etat\": \"BLOQUÉ\",\n      \"vlan\": \"\",\n      \"ut\": \"\",\n      \"repere\": \"\",\n      \"about\": \"\",\n      \"commentaire\": \"\",\n      \"statut\": \"\"\n     },\n     {\n      \"n\": \"12\",\n      \"libelle\": \"\",\n      \"type\": \"RJ45\",\n      \"etat\": \"BLOQUÉ\",\n      \"vlan\": \"\",\n      \"ut\": \"\",\n      \"repere\": \"\",\n      \"about\": \"\",\n      \"commentaire\": \"\",\n      \"statut\": \"\"\n     },\n     {\n      \"n\": \"13\",\n      \"libelle\": \"\",\n      \"type\": \"RJ45\",\n      \"etat\": \"BLOQUÉ\",\n      \"vlan\": \"\",\n      \"ut\": \"\",\n      \"repere\": \"\",\n      \"about\": \"\",\n      \"commentaire\": \"\",\n      \"statut\": \"\"\n     },\n     {\n      \"n\": \"14\",\n      \"libelle\": \"\",\n      \"type\": \"RJ45\",\n      \"etat\": \"BLOQUÉ\",\n      \"vlan\": \"\",\n      \"ut\": \"\",\n      \"repere\": \"\",\n      \"about\": \"\",\n      \"commentaire\": \"\",\n      \"statut\": \"\"\n     },\n     {\n      \"n\": \"15\",\n      \"libelle\": \"\",\n      \"type\": \"RJ45\",\n      \"etat\": \"BLOQUÉ\",\n      \"vlan\": \"\",\n      \"ut\": \"\",\n      \"repere\": \"\",\n      \"about\": \"\",\n      \"commentaire\": \"\",\n      \"statut\": \"\"\n     },\n     {\n      \"n\": \"16\",\n      \"libelle\": \"\",\n      \"type\": \"RJ45\",\n      \"etat\": \"BLOQUÉ\",\n      \"vlan\": \"\",\n      \"ut\": \"\",\n      \"repere\": \"\",\n      \"about\": \"\",\n      \"commentaire\": \"\",\n      \"statut\": \"\"\n     },\n     {\n      \"n\": \"17\",\n      \"libelle\": \"\",\n      \"type\": \"RJ45\",\n      \"etat\": \"BLOQUÉ\",\n      \"vlan\": \"\",\n      \"ut\": \"\",\n      \"repere\": \"\",\n      \"about\": \"\",\n      \"commentaire\": \"\",\n      \"statut\": \"\"\n     },\n     {\n      \"n\": \"18\",\n      \"libelle\": \"\",\n      \"type\": \"RJ45\",\n      \"etat\": \"BLOQUÉ\",\n      \"vlan\": \"\",\n      \"ut\": \"\",\n      \"repere\": \"\",\n      \"about\": \"\",\n      \"commentaire\": \"\",\n      \"statut\": \"\"\n     },\n     {\n      \"n\": \"19\",\n      \"libelle\": \"\",\n      \"type\": \"RJ45\",\n      \"etat\": \"BLOQUÉ\",\n      \"vlan\": \"\",\n      \"ut\": \"\",\n      \"repere\": \"\",\n      \"about\": \"\",\n      \"commentaire\": \"\",\n      \"statut\": \"\"\n     },\n     {\n      \"n\": \"20\",\n      \"libelle\": \"\",\n      \"type\": \"RJ45\",\n      \"etat\": \"BLOQUÉ\",\n      \"vlan\": \"\",\n      \"ut\": \"\",\n      \"repere\": \"\",\n      \"about\": \"\",\n      \"commentaire\": \"\",\n      \"statut\": \"\"\n     },\n     {\n      \"n\": \"21\",\n      \"libelle\": \"\",\n      \"type\": \"RJ45\",\n      \"etat\": \"BLOQUÉ\",\n      \"vlan\": \"\",\n      \"ut\": \"\",\n      \"repere\": \"\",\n      \"about\": \"\",\n      \"commentaire\": \"\",\n      \"statut\": \"\"\n     },\n     {\n      \"n\": \"22\",\n      \"libelle\": \"\",\n      \"type\": \"RJ45\",\n      \"etat\": \"BLOQUÉ\",\n      \"vlan\": \"\",\n      \"ut\": \"\",\n      \"repere\": \"\",\n      \"about\": \"\",\n      \"commentaire\": \"\",\n      \"statut\": \"\"\n     },\n     {\n      \"n\": \"23\",\n      \"libelle\": \"\",\n      \"type\": \"RJ45\",\n      \"etat\": \"BLOQUÉ\",\n      \"vlan\": \"\",\n      \"ut\": \"\",\n      \"repere\": \"\",\n      \"about\": \"\",\n      \"commentaire\": \"\",\n      \"statut\": \"\"\n     },\n     {\n      \"n\": \"24\",\n      \"libelle\": \"Uplink FW_OT01 Ethernet 2\",\n      \"type\": \"RJ45\",\n      \"etat\": \"ACTIF\",\n      \"vlan\": \"200;210\",\n      \"ut\": \"Tagged\",\n      \"repere\": \"C-024\",\n      \"about\": \"FW_OT01\",\n      \"commentaire\": \"\",\n      \"statut\": \"En service\"\n     },\n     {\n      \"n\": \"25\",\n      \"libelle\": \"Trunk vers coffret ligne 2\",\n      \"type\": \"SFP\",\n      \"etat\": \"ACTIF\",\n      \"vlan\": \"110\",\n      \"ut\": \"Tagged\",\n      \"repere\": \"F-001\",\n      \"about\": \"BAIE-01-RO01 port 1\",\n      \"commentaire\": \"\",\n      \"statut\": \"En service\"\n     },\n     {\n      \"n\": \"26\",\n      \"libelle\": \"\",\n      \"type\": \"SFP\",\n      \"etat\": \"BLOQUÉ\",\n      \"vlan\": \"\",\n      \"ut\": \"\",\n      \"repere\": \"\",\n      \"about\": \"\",\n      \"commentaire\": \"Future liaison vers la supervision secours\",\n      \"statut\": \"En cours\"\n     }\n    ],\n    \"controles\": {\n     \"MAJ-01\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"10.12\"\n     },\n     \"CNX-01\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"Serveur web embarqué\"\n     },\n     \"CNX-02\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"Mot de passe uniquement\"\n     },\n     \"CNX-03\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"\"\n     },\n     \"CNX-04\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"\"\n     },\n     \"CNX-05\": {\n      \"etat\": \"afaire\",\n      \"valeur\": \"\"\n     },\n     \"RSX-01\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"IP fixe\"\n     },\n     \"RSX-02\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"\"\n     },\n     \"SRV-03\": {\n      \"etat\": \"afaire\",\n      \"valeur\": \"SNMP v1 encore actif\"\n     },\n     \"SAV-01\": {\n      \"etat\": \"fait\",\n      \"valeur\": \"Export de configuration du 02/10/2026\"\n     }\n    }\n   },\n   {\n    \"tag\": \"API_L2_01\",\n    \"cat\": \"\",\n    \"ref\": {\n     \"type\": \"Automate\",\n     \"famille\": \"reseau\",\n     \"zone\": \"Z-PROC\",\n     \"libelle\": \"Automate ligne 2\",\n     \"emplacement\": \"Atelier ligne 2\",\n     \"coffret\": \"CF-L2-01\"\n    },\n    \"modele\": \"CPU-1500 (fictif)\",\n    \"version\": \"2.9\",\n    \"administrateur\": \"Automaticien du site\",\n    \"ipAdmin\": \"10.11.0.20\",\n    \"acces\": \"Logiciel de programmation du constructeur\",\n    \"notes\": \"Protection en écriture activée ; mot de passe de niveau 3 détenu par le responsable automatisme.\"\n   },\n   {\n    \"tag\": \"SW_L2_02\",\n    \"cat\": \"switch\",\n    \"ref\": {\n     \"type\": \"Switch\",\n     \"famille\": \"reseau\",\n     \"zone\": \"Z-PROC\",\n     \"libelle\": \"Ancien switch ligne 2 (déposé)\",\n     \"emplacement\": \"Atelier ligne 2\",\n     \"coffret\": \"CF-L2-01\"\n    },\n    \"modele\": \"SW-8G\",\n    \"version\": \"3.1\",\n    \"serie\": \"SWL-DEMO-0002\",\n    \"commentaire\": \"Déposé en 2026 et retiré de WerbMap : fiche conservée pour l'historique.\",\n    \"nbRj45\": \"8\",\n    \"nbSfp\": \"0\"\n   }\n  ],\n  \"baies\": [\n   {\n    \"id\": \"xbaie01\",\n    \"tag\": \"BAIE-01\",\n    \"libelle\": \"Baie principale salle serveurs B\",\n    \"emplacement\": \"Salle serveurs B\"\n   },\n   {\n    \"id\": \"xcfl201\",\n    \"tag\": \"CF-L2-01\",\n    \"libelle\": \"Coffret réseau ligne 2\",\n    \"emplacement\": \"Atelier ligne 2\"\n   }\n  ],\n  \"bandeaux\": [\n   {\n    \"id\": \"xbs01\",\n    \"baie\": \"BAIE-01\",\n    \"tag\": \"BAIE-01-BS01\",\n    \"libelle\": \"Bandeau cuivre salle de contrôle\",\n    \"position\": \"31\",\n    \"nbPorts\": \"24\",\n    \"typePort\": \"RJ45\",\n    \"commentaire\": \"\",\n    \"raccords\": [\n     {\n      \"n\": \"1\",\n      \"reseau\": \"Supervision\",\n      \"repereLiaison\": \"C-101\",\n      \"tenant\": \"Salle de contrôle prise P01\",\n      \"detail\": \"RJ45\",\n      \"repAbout\": \"PC_ING01\",\n      \"actifAbout\": \"PC_ING01\",\n      \"commentaire\": \"\",\n      \"repCordon\": \"C-101\"\n     },\n     {\n      \"n\": \"2\",\n      \"reseau\": \"\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"3\",\n      \"reseau\": \"Supervision\",\n      \"repereLiaison\": \"C-003\",\n      \"tenant\": \"SW_CORE01\",\n      \"detail\": \"RJ45\",\n      \"repAbout\": \"SW_CORE01 port 3\",\n      \"actifAbout\": \"SW_CORE01\",\n      \"commentaire\": \"\",\n      \"repCordon\": \"C-003\"\n     },\n     {\n      \"n\": \"4\",\n      \"reseau\": \"\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"5\",\n      \"reseau\": \"\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"6\",\n      \"reseau\": \"\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"7\",\n      \"reseau\": \"\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"8\",\n      \"reseau\": \"\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"9\",\n      \"reseau\": \"\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"10\",\n      \"reseau\": \"\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"11\",\n      \"reseau\": \"\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"12\",\n      \"reseau\": \"\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"13\",\n      \"reseau\": \"\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"14\",\n      \"reseau\": \"\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"15\",\n      \"reseau\": \"\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"16\",\n      \"reseau\": \"\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"17\",\n      \"reseau\": \"\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"18\",\n      \"reseau\": \"\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"19\",\n      \"reseau\": \"\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"20\",\n      \"reseau\": \"\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"21\",\n      \"reseau\": \"\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"22\",\n      \"reseau\": \"\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"23\",\n      \"reseau\": \"\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"24\",\n      \"reseau\": \"Trunk interco temporaire\",\n      \"repereLiaison\": \"nc\",\n      \"tenant\": \"CF-L2-01\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"À retirer après la mise en service de la fibre\"\n     }\n    ]\n   },\n   {\n    \"id\": \"xro01\",\n    \"baie\": \"BAIE-01\",\n    \"tag\": \"BAIE-01-RO01\",\n    \"libelle\": \"Tiroir optique vers la ligne 2\",\n    \"position\": \"38\",\n    \"nbPorts\": \"12\",\n    \"typePort\": \"Fibre LC duplex\",\n    \"commentaire\": \"Fibre multimode OM3\",\n    \"raccords\": [\n     {\n      \"n\": \"1\",\n      \"reseau\": \"Trunk ligne 2\",\n      \"repereLiaison\": \"WO-BAIE01-RO01/CF-L2-01-RO01-A\",\n      \"tenant\": \"CF-L2-01-RO01\",\n      \"detail\": \"Rd\",\n      \"repAbout\": \"SW_CORE01 port 25\",\n      \"actifAbout\": \"TX - LC en 1000baseSX\",\n      \"commentaire\": \"\",\n      \"repCordon\": \"F-001\"\n     },\n     {\n      \"n\": \"2\",\n      \"reseau\": \"Trunk ligne 2\",\n      \"repereLiaison\": \"WO-BAIE01-RO01/CF-L2-01-RO01-A\",\n      \"tenant\": \"CF-L2-01-RO01\",\n      \"detail\": \"Bk\",\n      \"repAbout\": \"SW_CORE01 port 25\",\n      \"actifAbout\": \"RX - LC en 1000baseSX\",\n      \"commentaire\": \"\",\n      \"repCordon\": \"F-001\"\n     },\n     {\n      \"n\": \"3\",\n      \"reseau\": \"libre\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"4\",\n      \"reseau\": \"libre\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"5\",\n      \"reseau\": \"libre\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"6\",\n      \"reseau\": \"libre\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"7\",\n      \"reseau\": \"libre\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"8\",\n      \"reseau\": \"libre\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"9\",\n      \"reseau\": \"libre\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"10\",\n      \"reseau\": \"libre\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"11\",\n      \"reseau\": \"libre\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"12\",\n      \"reseau\": \"libre\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     }\n    ]\n   },\n   {\n    \"id\": \"xro02\",\n    \"baie\": \"CF-L2-01\",\n    \"tag\": \"CF-L2-01-RO01\",\n    \"libelle\": \"Tiroir optique du coffret ligne 2\",\n    \"position\": \"2\",\n    \"nbPorts\": \"12\",\n    \"typePort\": \"Fibre LC duplex\",\n    \"commentaire\": \"\",\n    \"raccords\": [\n     {\n      \"n\": \"1\",\n      \"reseau\": \"Trunk vers baie principale\",\n      \"repereLiaison\": \"WO-BAIE01-RO01/CF-L2-01-RO01-A\",\n      \"tenant\": \"BAIE-01-RO01\",\n      \"detail\": \"Rd\",\n      \"repAbout\": \"API_L2_01 X1\",\n      \"actifAbout\": \"TX - LC en 1000baseSX\",\n      \"commentaire\": \"\",\n      \"repCordon\": \"F-001\"\n     },\n     {\n      \"n\": \"2\",\n      \"reseau\": \"Trunk vers baie principale\",\n      \"repereLiaison\": \"WO-BAIE01-RO01/CF-L2-01-RO01-A\",\n      \"tenant\": \"BAIE-01-RO01\",\n      \"detail\": \"Bk\",\n      \"repAbout\": \"API_L2_01 X1\",\n      \"actifAbout\": \"RX - LC en 1000baseSX\",\n      \"commentaire\": \"\",\n      \"repCordon\": \"F-001\"\n     },\n     {\n      \"n\": \"3\",\n      \"reseau\": \"libre\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"4\",\n      \"reseau\": \"libre\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"5\",\n      \"reseau\": \"libre\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"6\",\n      \"reseau\": \"libre\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"7\",\n      \"reseau\": \"libre\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"8\",\n      \"reseau\": \"libre\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"9\",\n      \"reseau\": \"libre\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"10\",\n      \"reseau\": \"libre\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"11\",\n      \"reseau\": \"libre\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     },\n     {\n      \"n\": \"12\",\n      \"reseau\": \"libre\",\n      \"repereLiaison\": \"\",\n      \"tenant\": \"\",\n      \"detail\": \"\",\n      \"repAbout\": \"\",\n      \"actifAbout\": \"\",\n      \"commentaire\": \"\"\n     }\n    ]\n   }\n  ]\n }\n}\n" };
 /*! WerbAssets – Développé par @WerbHat */
 /* Identité du module : source unique utilisée par l'interface, le fichier de données et tous les exports.
@@ -273,7 +284,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbAssets";
-  const version = "1.34.0";
+  const version = "1.35.0";
   return {
     id: "werbassets",
     produit, version, auteur: "@WerbHat", signature,
@@ -292,13 +303,13 @@ const WERB = Object.freeze((() => {
 window.WERB = WERB;
 console.info(`%c${WERB.produit}%c v${WERB.version} — ${WERB.signature}`, "font-weight:bold;color:#1f3864", "color:#595959");
 
-/*! WerbSMSI socle 1.23.0 – Développé par @WerbHat */
+/*! WerbSMSI socle 1.25.0 – Développé par @WerbHat */
 /* Fonctions communes à tous les modules WerbSMSI (charte 1.0).
    Copier ce fichier tel quel dans sources/src/ : ne pas le modifier dans un module,
    faire évoluer la version de la charte à la place.
    Prérequis : signature.js chargé avant (objet global WERB). */
 const WerbSocle = Object.freeze((() => {
-  const VERSION = "1.23.0";
+  const VERSION = "1.25.0";
   const FAMILLE = "WERBSMSI";
   const TAILLE_MAX = 20 * 1024 * 1024;
   const prefixe = () => `werb.${WERB.id}.`;
@@ -802,6 +813,17 @@ const WerbSocle = Object.freeze((() => {
       const w = await (await (await dossier(rep, true)).getFileHandle(nom, { create: true })).createWritable();
       await w.write(String(texte ?? "")); await w.close();
     }
+    // Propositions de fiches à valider (1.24.0, charte §5.6) : groupe/documents/_a_valider/<module>/<fiche>.md. Seule suppression permise
+    // à un module hors portail : une fiche proposée, supprimée sans trace (définitivement) ou déplacée vers le registre une fois acceptée.
+    const DOSSIER_A_VALIDER = DOSSIER_DOCUMENTS + "/_a_valider";
+    async function supprimerTexte(chemin) {
+      if (!racine) throw new Error("Aucun espace WerbSMSI ouvert.");
+      const p = String(chemin || "").split("/");
+      if (!String(chemin).startsWith(DOSSIER_A_VALIDER + "/") || !/\.md$/i.test(chemin) || p.some(x => !x || x === "." || x === ".." || /[\\:*?"<>|\u0000-\u001f]/.test(x)))
+        throw new Error(`Suppression refusée : seules les fiches .md de ${DOSSIER_A_VALIDER}/ se suppriment ainsi (${chemin}).`);
+      const [rep, nom] = decouper(chemin);
+      try { await (await dossier(rep)).removeEntry(nom); } catch (e) { if (e.name !== "NotFoundError") throw e; }
+    }
 
     // L'identifiant « werbsmsi-espace » permet à Edge de rouvrir le sélecteur sur le dernier espace choisi lorsque la page a une
     // origine (http) ; en file://, Edge ne le retient pas d'une page à l'autre.
@@ -991,7 +1013,7 @@ const WerbSocle = Object.freeze((() => {
       get groupe() { return groupe; },
       choisir, adopter, lire, lister, ecrire, ouvrirFichier, publications, publier,
       creerDossier: chemin => dossier(chemin, true).then(() => undefined),
-      ecrireTexte, DOSSIER_DOCUMENTS, rangementBase, nomLibre, poigneeNouvelle, dossierPoignee, declarerBase,
+      ecrireTexte, supprimerTexte, DOSSIER_DOCUMENTS, DOSSIER_A_VALIDER, rangementBase, nomLibre, poigneeNouvelle, dossierPoignee, declarerBase,
       // Supprime un fichier de l'espace (1.21.0) : réservé au nettoyage de l'espace par le portail (charte §5.6), après sauvegarde
       async supprimer(chemin) {
         if (!racine) throw new Error("Aucun espace WerbSMSI ouvert.");
@@ -2466,7 +2488,150 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
       $w("q").focus();
       return v;
     }
-    return Object.freeze({ redimensionner, hauteur, barre, remplacer });
+    return Object.freeze({ redimensionner, hauteur, barre, remplacer, get reperes() { return reperes; } });
+  })();
+
+  /* ---------- Repères dans les tables (socle 1.25.0, maquette docs_build/conception/maquette_tables_reperes.html validée) ----------
+     Appliqué d'office à toute table de liste « .werb-tab », « table.grid » ou « table.dt » de la page (pas aux tables clé / valeur « .kv »), sans code dans les modules (une table peut s'en exclure : data-werb-reperes="0") :
+     - ligne courante : teinte sur toute la largeur et liseré à gauche ; posée au clic ou à la saisie dans une ligne, retrouvée après chaque
+       rendu par la clé de la ligne (premier attribut data-* du <tr>, sinon texte de la première cellule) ; lignes cochées teintées plus
+       légèrement, survol très légèrement ;
+     - flèches ↑ ↓ (hors saisie dans un champ) : ligne précédente ou suivante, la zone de défilement suit ;
+     - en-tête toujours visible au défilement vertical (plusieurs lignes d'en-tête empilées) ;
+     - colonnes figées à gauche au défilement horizontal : d'office la case à cocher et la colonne d'identification (si elles tiennent dans
+       45 % de la largeur visible) ; 📌 au survol d'un en-tête : figer jusqu'à cette colonne (préférence d'affichage de la session).
+     Rien n'est écrit dans les bases ; à l'impression, aucune teinte ni colonne figée. */
+  const reperes = (() => {
+    if (typeof document === "undefined") return Object.freeze({ actualiser() {} });
+    const STYLE = `
+:root{--werb-sel:rgba(37,110,230,.16);--werb-sel-bord:#2e5090;--werb-coche:rgba(37,110,230,.08);--werb-survol:rgba(37,110,230,.05)}
+:root[data-theme=sombre]{--werb-sel:rgba(110,162,238,.24);--werb-sel-bord:#6ea2ee;--werb-coche:rgba(110,162,238,.12);--werb-survol:rgba(110,162,238,.07)}
+.werb-tab thead th{position:sticky;top:0;z-index:3}:where(.werb-tab thead th){background-color:var(--th,var(--card,#fff))}
+:where(.werb-tab) :where(td.werb-fige,th.werb-fige){position:sticky;background-color:var(--card,#fff)}
+.werb-tab td.werb-fige{z-index:1}.werb-tab thead th.werb-fige{z-index:4}
+.werb-tab .werb-fige-der{box-shadow:4px 0 4px -2px rgba(0,0,0,.18)}
+/* voile transparent : la couleur d'état d'une ligne (port actif, alerte…) reste visible dessous */
+.werb-tab tbody tr:hover>td{box-shadow:inset 0 0 0 100vmax var(--werb-survol)}
+.werb-tab tbody tr.werb-coche>td{box-shadow:inset 0 0 0 100vmax var(--werb-coche)}
+.werb-tab tbody tr.werb-courante>td{box-shadow:inset 0 0 0 100vmax var(--werb-sel)}
+.werb-tab tbody tr.werb-courante>td:first-child{box-shadow:inset 4px 0 0 var(--werb-sel-bord),inset 0 0 0 100vmax var(--werb-sel)}
+.werb-tab tbody tr.werb-courante>td.werb-fige-der:first-child{box-shadow:inset 4px 0 0 var(--werb-sel-bord),inset 0 0 0 100vmax var(--werb-sel),4px 0 4px -2px rgba(0,0,0,.18)}
+.werb-tab tbody tr.werb-courante>td.werb-fige-der:not(:first-child){box-shadow:inset 0 0 0 100vmax var(--werb-sel),4px 0 4px -2px rgba(0,0,0,.18)}
+#werb-epingle{position:fixed;z-index:70;border:1px solid var(--line,#dfe3ea);border-radius:5px;background:var(--card,#fff);padding:0 4px;font-size:12px;line-height:18px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+#werb-epingle.on{background:var(--werb-sel);border-color:var(--werb-sel-bord)}
+@media print{#werb-epingle{display:none!important}.werb-tab tbody tr>td,.werb-tab tbody tr.werb-courante>td{box-shadow:none!important}
+:where(.werb-tab) :where(td.werb-fige,th.werb-fige),.werb-tab thead th{position:static!important}}`;
+    let courante = null, attente = false;   // { table, ligne } : clés de la table et de la ligne courante
+    const SEL = "table.t:not(.kv), table.grid:not(.kv), table.dt:not(.kv)";
+    const actives = () => [...document.querySelectorAll(SEL)].filter(t => t.dataset.werbReperes !== "0");
+    const cleTable = t => t.dataset.table || (t.closest("[data-table]") || {}).dataset?.table || `${(document.querySelector("#main") || {}).dataset?.vue || ""}#${actives().indexOf(t)}`;
+    const lignes = t => [...(t.tBodies || [])].flatMap(b => [...b.rows]);
+    // Attribut d'identification d'une table : le premier data-* des lignes dont la valeur diffère d'une ligne à l'autre
+    // (data-act="ouvrirFiche", commun à toutes les lignes, n'identifie rien) ; à défaut, le texte de la première cellule non vide
+    function nomCle(t) {
+      const L = lignes(t).filter(r => r.cells.length > 1), noms = L.length ? [...L[0].attributes].map(a => a.name).filter(n => n.startsWith("data-") && !n.startsWith("data-werb")) : [];
+      return noms.find(n => { const v = L.map(r => r.getAttribute(n)).filter(Boolean); return v.length === L.length && new Set(v).size === v.length; }) || "";
+    }
+    function cleLigne(tr, nom = nomCle(tr.closest("table"))) {
+      if (nom && tr.getAttribute(nom)) return `${nom}=${tr.getAttribute(nom)}`;
+      const c = [...tr.cells].find(td => td.textContent.trim());
+      return c ? "txt=" + c.textContent.trim().slice(0, 120) : "";
+    }
+    const coche = tr => { const c = tr.cells[0]; const x = c && c.querySelector("input[type=checkbox]"); return !!(x && x.checked); };
+    const conteneur = t => { let e = t.parentElement; while (e && e !== document.body) { const s = getComputedStyle(e); if (/(auto|scroll)/.test(s.overflowX + s.overflowY)) return e; e = e.parentElement; } return null; };
+    // Colonnes : position de départ de chaque cellule (colspan compris)
+    const debuts = tr => { let x = 0; return [...tr.cells].map(c => { const d = x; x += c.colSpan || 1; return [c, d, c.colSpan || 1]; }); };
+    function nFige(t, ths, w) {
+      const pref = preference.lire("fige:" + cleTable(t), null);
+      if (Number.isInteger(pref) && pref >= 0) return Math.min(pref, ths.length - 1);
+      let n = 0; const b = lignes(t).find(r => r.cells.length === ths.length);
+      if ((ths[0] && ths[0].querySelector("input[type=checkbox]")) || (b && b.cells[0] && b.cells[0].querySelector("input[type=checkbox]") && !b.cells[0].textContent.trim())) n = 1;
+      n++;
+      while (n > 0 && ths.slice(0, n).reduce((a, th) => a + th.getBoundingClientRect().width, 0) > .45 * w) n--;
+      return n;
+    }
+    function figer(t) {
+      const tete = t.tHead ? [...t.tHead.rows] : [], ref = tete.slice().sort((a, b) => b.cells.length - a.cells.length)[0];
+      let h = 0; tete.forEach(r => { [...r.cells].forEach(c => { c.style.top = h ? h + "px" : ""; }); h += r.getBoundingClientRect().height; });   // en-têtes empilés
+      const box = conteneur(t), deborde = box && box.scrollWidth > box.clientWidth + 1;
+      const ths = ref ? [...ref.cells] : [], n = deborde && ths.length > 2 ? nFige(t, ths, box.clientWidth) : 0;
+      const lefts = []; let x = 0; ths.forEach(th => { lefts.push(x); x += th.getBoundingClientRect().width; });
+      [...tete, ...lignes(t)].forEach(tr => debuts(tr).forEach(([c, d, s]) => {
+        const f = n > 0 && d + s <= n;
+        c.classList.toggle("werb-fige", f); c.classList.toggle("werb-fige-der", f && d + s === n);
+        c.style.left = f ? (lefts[d] || 0) + "px" : "";
+      }));
+      t.dataset.werbFige = String(n);
+    }
+    function marquer() {
+      for (const t of actives()) {
+        t.classList.add("werb-tab");
+        t.classList.add("werb-tab");
+        const k = cleTable(t), nom = nomCle(t);
+        for (const tr of lignes(t)) {
+          tr.classList.toggle("werb-courante", !!courante && courante.table === k && cleLigne(tr, nom) === courante.ligne);
+          tr.classList.toggle("werb-coche", coche(tr));
+        }
+        figer(t);
+      }
+    }
+    function actualiser() { if (attente) return; attente = true; requestAnimationFrame(() => { attente = false; try { marquer(); } catch (e) { /* table en cours de rendu */ } }); }
+    function choisir(tr) {
+      const t = tr.closest("table"); if (!t || !t.matches(SEL) || t.dataset.werbReperes === "0" || !tr.parentElement || tr.parentElement.tagName !== "TBODY") return;
+      courante = { table: cleTable(t), ligne: cleLigne(tr) };
+      lignes(t).forEach(r => r.classList.toggle("werb-courante", r === tr));
+    }
+    const saisie = el => el && (el.isContentEditable || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || (el.tagName === "INPUT" && !["checkbox", "radio", "button", "submit"].includes(el.type)));
+    function visible(tr) {
+      const box = conteneur(tr.closest("table")); if (!box) { tr.scrollIntoView({ block: "nearest" }); return; }
+      const t = tr.closest("table"), h = t.tHead ? t.tHead.getBoundingClientRect().height : 0, rb = box.getBoundingClientRect(), r = tr.getBoundingClientRect();
+      if (r.top < rb.top + h) box.scrollTop -= rb.top + h - r.top; else if (r.bottom > rb.bottom) box.scrollTop += r.bottom - rb.bottom;
+    }
+    document.addEventListener("pointerdown", e => { const tr = e.target.closest && e.target.closest("table tbody tr"); if (tr) choisir(tr); }, true);
+    document.addEventListener("focusin", e => { const tr = e.target.closest && e.target.closest("table tbody tr"); if (tr) choisir(tr); }, true);
+    document.addEventListener("keydown", e => {
+      if (!["ArrowUp", "ArrowDown"].includes(e.key) || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || saisie(document.activeElement) || !courante) return;
+      if (document.querySelector(".modal-back, .wd-voile, .wt-voile, [role=dialog]:not([hidden])")) return;
+      const tr = document.querySelector(".werb-tab tbody tr.werb-courante"); if (!tr) return;
+      const a = document.activeElement; if (a && a !== document.body && !tr.closest("table").contains(a) && !(conteneur(tr.closest("table")) || document.body).contains(a)) return;
+      let s = tr; do { s = e.key === "ArrowDown" ? s.nextElementSibling : s.previousElementSibling; } while (s && !s.offsetParent);
+      if (!s) return;
+      e.preventDefault(); choisir(s); visible(s);
+    });
+    // 📌 au survol prolongé (½ s) d'un en-tête d'une table qui déborde : figer jusqu'à cette colonne (un second clic revient au réglage
+    // d'office). Jamais sur un en-tête qui contient une commande (case, bouton, liste) ni sur une colonne étroite : rien n'est masqué.
+    let ep = null, cible = null, minuterie = 0;
+    const cacher = () => { clearTimeout(minuterie); if (ep) ep.hidden = true; };
+    function montrer(th) {
+      const t = th.closest("table"), r = th.getBoundingClientRect(), i = debuts(th.parentElement).find(([c]) => c === th)[1] + (th.colSpan || 1) - 1;
+      if (!ep) { ep = Object.assign(document.createElement("button"), { id: "werb-epingle", type: "button", textContent: "📌" }); ep.setAttribute("data-werb-epingle", "");
+        ep.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); if (!cible) return; const [t2, i2] = cible, k = "fige:" + cleTable(t2);
+          preference.ecrire(k, preference.lire(k, null) === i2 + 1 ? null : i2 + 1); ep.hidden = true; figer(t2); });
+        document.body.appendChild(ep); }
+      cible = [t, i]; ep.classList.toggle("on", Number(t.dataset.werbFige) === i + 1 && preference.lire("fige:" + cleTable(t), null) === i + 1);
+      ep.title = "Figer les colonnes jusqu'à celle-ci" + (ep.classList.contains("on") ? " (cliquer pour revenir au réglage d'office)" : "");
+      ep.style.top = (r.top + 2) + "px"; ep.style.left = Math.max(0, r.right - 26) + "px"; ep.hidden = false;
+    }
+    document.addEventListener("mouseover", e => {
+      if (e.target === ep) { clearTimeout(minuterie); return; }
+      const th = e.target.closest && e.target.closest("table thead th");
+      if (!th) { cacher(); return; }
+      const t = th.closest("table"), box = conteneur(t);
+      if (!t.matches(SEL) || t.dataset.werbReperes === "0" || !box || box.scrollWidth <= box.clientWidth + 1 || th.getBoundingClientRect().width < 60
+        || th.querySelector("input, button, select, textarea, a") || (!th.cellIndex && th.parentElement.cells.length < 3)) { cacher(); return; }
+      clearTimeout(minuterie); if (ep && !ep.hidden && cible && cible[0] === t) { montrer(th); return; }
+      minuterie = setTimeout(() => montrer(th), 500);
+    });
+    document.addEventListener("pointerdown", e => { if (e.target !== ep) cacher(); }, true);
+    addEventListener("scroll", cacher, true);
+    const poser = () => {
+      if (!document.getElementById("werb-reperes-style")) document.head.appendChild(Object.assign(document.createElement("style"), { id: "werb-reperes-style", textContent: STYLE }));
+      new MutationObserver(actualiser).observe(document.body, { childList: true, subtree: true });
+      addEventListener("resize", actualiser); document.addEventListener("pointerup", actualiser, true);
+      actualiser();
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poser); else poser();
+    return Object.freeze({ actualiser, get courante() { return courante ? { ...courante } : null; } });
   })();
 
   /* ---------- Documents du SMSI (WerbCyberDoc, socle 1.21.0) ----------
@@ -2565,6 +2730,55 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
     return Object.freeze({ normaliser, pourSite, lire, pastilles, choisir, ouvrir, NIVEAUX: NIV });
   })();
 
+  /* ---------- Fiches Markdown : éditeur brut avec aperçu, rendu et export PDF (socle 1.24.0) ---------- */
+  // - rendre(texte) : HTML du rendu (moteur des guides) ; apercu(texte) : même rendu dans un conteneur .wg (titres lisibles).
+  // - editeur({ texte, lectureSeule, id, idApercu, aide }) : HTML de l'éditeur (texte brut à gauche, aperçu à droite) ; l'aperçu suit la frappe.
+  //   Le module lit la valeur dans son propre écouteur « input » (id du champ, mdTexte par défaut).
+  // - pourPdf(html) : rendu ramené aux éléments de WerbPdf ; pdf({ titre, entete, droite, pied, tete, texte, nom }) : PDF téléchargé (module avec WerbPdf).
+  const markdown = (() => {
+    const STYLE = `.wm-ed{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}.wm-col{display:flex;flex-direction:column;gap:4px;min-width:0}
+.wm-texte{font:13px/1.5 Consolas,monospace;min-height:62vh;resize:vertical;width:100%;box-sizing:border-box}.wm-apercu{min-height:62vh;max-height:75vh;overflow:auto;padding:14px 18px!important;font-size:14px!important}
+.wm-aide{font-size:12px;color:var(--muted,#5d6676)}@media (max-width:1100px){.wm-ed{grid-template-columns:1fr}}`;
+    const style = () => { if (typeof document !== "undefined" && !document.getElementById("werb-markdown-style")) document.head.appendChild(Object.assign(document.createElement("style"), { id: "werb-markdown-style", textContent: STYLE })); };
+    const rendre = t => typeof WerbGuides !== "undefined" && WerbGuides.rendre ? WerbGuides.rendre(String(t ?? "")).html : `<pre style="white-space:pre-wrap">${esc(t)}</pre>`;
+    const apercu = t => `<div class="wg"><div class="wg-doc" style="border:0;max-width:none">${rendre(t)}</div></div>`;
+    const AIDE = "Texte brut (Markdown) — <code># Titre</code>, <code>## Section</code>, <code>- liste</code>, <code>1. étape</code>, <code>**gras**</code>, <code>| tableau |</code>, <code>[lien](https://…)</code>";
+    function editeur({ texte = "", lectureSeule = false, id = "mdTexte", idApercu = "mdApercu", aide = AIDE, charge = true } = {}) {
+      style();
+      return `<div class="wm-ed md-ed" data-werb-md="${esc(idApercu)}" data-editeur><div class="wm-col md-col"><div class="wm-aide small muted">${aide}</div>
+        <textarea id="${esc(id)}" class="wm-texte" spellcheck="true"${lectureSeule || !charge ? " readonly" : ""}>${esc(texte)}</textarea></div>
+        <div class="wm-col md-col"><div class="wm-aide small muted">Aperçu</div><div class="wg"><div id="${esc(idApercu)}" class="wg-doc wm-apercu md-apercu">${charge ? rendre(texte) : "Chargement…"}</div></div></div></div>`;
+    }
+    if (typeof document !== "undefined") document.addEventListener("input", e => {
+      const t = e.target, ed = t && t.closest && t.closest("[data-werb-md]"); if (!ed || t.tagName !== "TEXTAREA") return;
+      const a = document.getElementById(ed.dataset.werbMd); if (a) a.innerHTML = rendre(t.value);
+    }, true);
+    function pourPdf(html) {
+      const r = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html").body.firstElementChild, out = [], t = x => esc(x.textContent.replace(/\s+/g, " ").trim());
+      const bloc = el => {
+        const g = el.tagName;
+        if (["H1", "H2"].includes(g)) out.push(`<${g.toLowerCase()}>${t(el)}</${g.toLowerCase()}>`);
+        else if (/^H[3-6]$/.test(g)) out.push(`<h2>${t(el)}</h2>`);
+        else if (g === "UL" || g === "OL") [...el.children].forEach((li, i) => out.push(`<p>${g === "OL" ? `${i + 1}.` : "•"} ${t(li)}</p>`));
+        else if (g === "PRE") el.textContent.split("\n").filter(l => l.trim()).forEach(l => out.push(`<p>${esc(l)}</p>`));
+        else if (g === "BLOCKQUOTE") out.push(`<div class="alerte">${t(el)}</div>`);
+        else if (g === "TABLE") { const rows = [...el.querySelectorAll("tr")]; if (rows.every(tr => tr.cells.length === 2)) out.push(`<table>${rows.map(tr => `<tr><td>${t(tr.cells[0])}</td><td>${t(tr.cells[1])}</td></tr>`).join("")}</table>`); else rows.forEach(tr => out.push(`<p>${[...tr.cells].map(t).join(" · ")}</p>`)); }
+        else if (["DIV", "SECTION", "DETAILS", "FIGURE"].includes(g)) [...el.children].forEach(bloc);
+        else if (g === "HR" || g === "IMG" || g === "SUMMARY") return;
+        else if (t(el)) out.push(`<p>${t(el)}</p>`);
+      };
+      [...r.children].forEach(bloc);
+      return out.join("");
+    }
+    function pdf({ titre = "", entete = "", droite = "", pied = "", tete = "", texte = "", nom = "fiche.pdf" } = {}) {
+      if (typeof WerbPdf === "undefined") throw new Error("Générateur PDF indisponible dans ce module.");
+      const d = WerbPdf.creer({ titre, entete, droite, pied });
+      d.page(); d.html(tete + pourPdf(rendre(texte)));
+      telecharger(d.blob(), nom, "application/pdf");
+    }
+    return Object.freeze({ rendre, apercu, editeur, pourPdf, pdf, AIDE });
+  })();
+
   /* ---------- Saisie d'une date au clavier (socle 1.16.0) ---------- */
   // Un champ date (<input type="date">) émet « change » dès que la date est valide, même au milieu de la frappe (année 0002 après le premier chiffre) :
   // les modules qui réaffichent la page à chaque changement faisaient perdre le focus et l'on retombait en l'an 2. Pendant la frappe au clavier, le
@@ -2629,7 +2843,7 @@ body.wt-glisse{cursor:col-resize!important;user-select:none!important}
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poser); else { bandeau.menuBouton(); bandeau.icone(); }
   }
 
-  return Object.freeze({ VERSION, FAMILLE, LOGO, afficherLogo, purger, preference, activerPurgeAutomatique, esc, enveloppe, lireEnveloppe, qualifier, decomposer, sha256, accesDirect, ouvrir, enregistrer, telecharger, espace, lien, nommage, menu, bandeau, tables, TEINTES, teinteCss, verrou, listes, theme, comptes, ia, audit, versions, journal, documents });
+  return Object.freeze({ VERSION, FAMILLE, LOGO, afficherLogo, purger, preference, activerPurgeAutomatique, esc, enveloppe, lireEnveloppe, qualifier, decomposer, sha256, accesDirect, ouvrir, enregistrer, telecharger, espace, lien, nommage, menu, bandeau, tables, TEINTES, teinteCss, verrou, listes, theme, comptes, ia, audit, versions, journal, documents, markdown });
 })());
 window.WerbSocle = WerbSocle;
 
@@ -3148,16 +3362,19 @@ const WerbXlsx = (() => {
       + `<cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>${xf(1, 2)}${xf(0, 0)}${xf(2, 3)}${xf(0, 0, 164)}</cellXfs>`
       + `<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><\/styleSheet>`;   // « <\/ » : pas de fin de balise style dans le livrable
   }
-  // Feuille : { nom, lignes: [[valeur | { v, s, n }]], largeurs: [n], listes: [{ col (0 = A), valeurs: [] | plage: "Listes!$A$2:$A$9", strict }],
-  //           info: [index de colonnes grisées], cachee }
+  // Feuille : { nom, lignes: [[valeur | { v, s, n, lien }]], largeurs: [n], listes: [{ col (0 = A), valeurs: [] | plage: "Listes!$A$2:$A$9", strict, ref }],
+  //           info: [index de colonnes grisées], cachee, brut }
+  // WerbAssets 1.35.0 : lien : cellule liée à une autre feuille (« 'SW_01'!A1 ») ; ref : plage précise de la liste (« B12 », « D5:D40 ») ;
+  // brut : feuille en blocs (ni volet figé ni filtre automatique)
   // Les cellules sont au format Texte (numFmt 49) : Excel garde « 0012 », « 10.1.1.0/24 » ou « 1;254 » tels quels ; n : nombre (dates).
   // Liste stricte : Excel refuse une autre valeur ; sinon il avertit seulement. Une plage évite la limite de 255 caractères des valeurs.
   function feuille(f) {
-    const nc = Math.max(1, ...f.lignes.map(l => l.length)), info = new Set(f.info || []);
+    const nc = Math.max(1, ...f.lignes.map(l => l.length)), info = new Set(f.info || []), liens = [];
     const cellule = (c, i, j) => {
       const o = c !== null && typeof c === "object" ? c : { v: c };
       const ref = lettre(j + 1) + (i + 1), s = ` s="${o.s ?? (i === 0 ? STYLE.titre : info.has(j) ? STYLE.info : STYLE.cellule)}"`, v = o.v;
       if (v === "" || v === null || v === undefined) return `<c r="${ref}"${s}/>`;
+      if (o.lien) liens.push(`<hyperlink ref="${ref}" location="${X(o.lien)}" display="${X(v)}"/>`);   // lien interne (feuille Sommaire)
       if (o.n && Number.isFinite(+v)) return `<c r="${ref}"${s}><v>${+v}</v></c>`;
       return `<c r="${ref}"${s} t="inlineStr"><is><t xml:space="preserve">${X(v)}</t></is></c>`;
     };
@@ -3166,13 +3383,13 @@ const WerbXlsx = (() => {
       const col = lettre(l.col + 1), formule = l.plage || `"${l.valeurs.map(v => String(v).replace(/[",]/g, " ")).join(",")}"`;
       const msg = l.strict ? `errorStyle="stop" errorTitle="Valeur hors liste" error="Choisissez une valeur de la liste : une autre valeur serait rejetée à l'import."`
         : `errorStyle="warning" errorTitle="Valeur hors liste" error="Cette valeur n'est pas dans la liste : elle sera signalée à l'import."`;
-      return `<dataValidation type="list" ${msg} allowBlank="1" showErrorMessage="1" sqref="${col}2:${col}${LIGNES_LISTES + 1}"><formula1>${X(formule)}</formula1></dataValidation>`;
+      return `<dataValidation type="list" ${msg} allowBlank="1" showErrorMessage="1" sqref="${l.ref || `${col}2:${col}${LIGNES_LISTES + 1}`}"><formula1>${X(formule)}</formula1></dataValidation>`;
     });
     return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">`
-      + `<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>`
+      + (f.brut ? `<sheetViews><sheetView workbookViewId="0"/></sheetViews>` : `<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>`)
       + `<cols>${Array.from({ length: nc }, (_, j) => `<col min="${j + 1}" max="${j + 1}" width="${(f.largeurs && f.largeurs[j]) || 18}" customWidth="1"/>`).join("")}</cols>`
-      + `<sheetData>${donnees}</sheetData>${f.lignes.length > 1 ? `<autoFilter ref="A1:${lettre(nc)}${f.lignes.length}"/>` : ""}`
-      + (listes.length ? `<dataValidations count="${listes.length}">${listes.join("")}</dataValidations>` : "") + `</worksheet>`;
+      + `<sheetData>${donnees}</sheetData>${f.lignes.length > 1 && !f.brut ? `<autoFilter ref="A1:${lettre(nc)}${f.lignes.length}"/>` : ""}`
+      + (listes.length ? `<dataValidations count="${listes.length}">${listes.join("")}</dataValidations>` : "") + (liens.length ? `<hyperlinks>${liens.join("")}</hyperlinks>` : "") + `</worksheet>`;
   }
   // Classeur à partir de feuilles (voir feuille) ; titre et signature dans les propriétés du fichier
   function classeur(feuilles, { titre = "", signature = "" } = {}) {
@@ -3305,7 +3522,9 @@ const WerbXlsx = (() => {
     ],
     switch: [
       ["Informations générales", IDENT],
-      ["Interface d'administration", [c("ipAdmin", "IP d'administration"), c("masqueAdmin", "Masque"), c("passerelleAdmin", "Passerelle")]],
+      ["Interface d'administration", [c("ipAdmin", "IP d'administration"), c("masqueAdmin", "Masque"), c("passerelleAdmin", "Passerelle"),
+        c("vlanAdmin", "ID VLAN d'administration", "dl", { dl: "dl-fiche-vlans", cls: "sm" }), c("portAdmin", "Port local d'administration", "dl", { dl: "dl-fiche-ports", cls: "sm" }),
+        c("acces", "Mode d'accès (web, SSH, console…)")]],   // 1.35.0
       ["Nombre de ports", [c("nbRj45", "Ports RJ45", "num"), c("nbSfp", "Ports SFP", "num")]],
       ["Guide et documentation", [c("guideDoc", "Guide et doc", "area"), c("annexes", "Annexes", "area")]],
     ],
@@ -3376,7 +3595,7 @@ const WerbXlsx = (() => {
   let S = null, ENV = { creeLe: "", journal: [] }, LIAISON = {}, fichier = { poignee: null, nom: "", modifie: null }, dirty = false, user = WerbSocle.lien.utilisateur();   // nom saisi dans le portail (socle 1.10.0, charte §5.5) : pas d'écran « Votre nom »
   WerbSocle.comptes.surConnexion(c => { user = c.nom; try { renderTopbar(); } catch (e) { /* bandeau absent */ } });   // compte de l'espace connecté (socle 1.14.0, charte §5.11) : il signe le journal et les publications
   let vue = "tdb";
-  const ui = { cq: "", coche: {}, arch: false, zone: {}, q: {}, baie: "", sel: null, retour: "", xcat: "parefeu", mode: "completer", jq: "", iq: "" };
+  const ui = { cochA: {}, cq: "", coche: {}, arch: false, zone: {}, q: {}, baie: "", sel: null, retour: "", xcat: "parefeu", mode: "completer", jq: "", iq: "" };
   let IDX = new Map(), FIDX = new Map();   // TAG en majuscules → actif de l'inventaire, → fiche
   let SMSI_ERR = "", RAPPORT = null;
   let LISTES = {}, LISTES_GROUPE = null, LISTES_MSG = "";   // dernière fusion des listes du groupe (charte §5.9)
@@ -3583,9 +3802,22 @@ const WerbXlsx = (() => {
     const p = avancement(f, cat);
     return p === 0 ? badge("à renseigner") : p < 100 ? badge(`partielle ${p} %`, "b-warn") : badge("complète", "b-ok");
   }
+  // Points de la procédure déduits de la fiche (1.35.0, décision du 2026-12-24) : « Fait 🤖 déduit », un choix manuel l'emporte toujours ;
+  // le champ vidé, le point déduit redevient vide (un point saisi à la main n'est jamais touché)
+  const DEDUITS = {
+    "RSX-01": f => f.ipAdmin ? `adresse fixe ${f.ipAdmin}` : "", "RSX-02": f => f.ipAdmin ? `IP ${f.ipAdmin}` : "",
+    "RSX-03": f => f.masqueAdmin ? `masque ${f.masqueAdmin}` : "", "RSX-04": f => f.passerelleAdmin ? `passerelle ${f.passerelleAdmin}` : "",
+    "CNX-01": f => f.acces ? `accès ${f.acces}` : "",
+  };
+  function ctrlDe(f, code) {
+    const o = (f && f.controles[code]) || { etat: "", valeur: "" };
+    if (o.etat || !f || !DEDUITS[code]) return { etat: o.etat || "", valeur: o.valeur || "", auto: "" };
+    const src = DEDUITS[code](f);
+    return { etat: src ? "fait" : "", valeur: o.valeur || "", auto: src };
+  }
   function statCtrl(f) {
     const st = { fait: 0, afaire: 0, na: 0 };
-    POINTS.forEach(p => { const e = f && f.controles[p.code] ? f.controles[p.code].etat : ""; if (e) st[e]++; });
+    POINTS.forEach(p => { const e = f ? ctrlDe(f, p.code).etat : ""; if (e) st[e]++; });
     st.utiles = POINTS.length - st.na;
     st.pct = st.utiles ? Math.round(100 * st.fait / st.utiles) : 100;
     return st;
@@ -4304,7 +4536,8 @@ const WerbXlsx = (() => {
   VUES.reglesCfg = () => vueReglesCfg();   // page « Règles de configuration » (1.31.1)
   const MENU = [
     { g: "pilot", i: "📊", l: "Pilotage", c: "bleu", t: [["tdb", "Tableau de bord"]] },
-    { g: "assets", i: "🗂️", l: "Assets", c: "vert", t: [["machine", "🖥️ Machines"], ["parefeu", "🧱 Pare-feu"], ["switch", "🔀 Switch"], ["reglesCfg", "📋 Règles de configuration"], ["autre", "📟 Autres assets"], ["brassage", "🔌 Brassage"], ["cables", "📒 Carnet de câbles"]] },
+    { g: "assets", i: "🗂️", l: "Assets", c: "vert", t: [["machine", "🖥️ Machines"], ["parefeu", "🧱 Pare-feu"], ["switch", "🔀 Switch"], ["autre", "📟 Autres assets"], ["brassage", "🔌 Brassage"], ["cables", "📒 Carnet de câbles"]] },
+    { g: "secu", i: "🛡️", l: "Sécurisation", c: "rouge", t: [["reglesCfg", "📋 Règles de configuration"]] },   // 1.35.0 : page de règles et de suivi, hors des types d'asset
     { g: "inv", i: "🗄️", l: "Inventaire WerbMap", c: "cyan", t: [["inventaire", "Actifs du site"]] },
     { g: "xl", i: "📥", l: "Saisie Excel", c: "ambre", t: [["excel", "Modèles, export et import"]] },
     { g: "adm", i: "⚙️", l: "Administration", c: "ardoise", t: [["werbsmsi", "Intégration WerbSMSI"], ["fichier", "Fichier et échanges"], ["refs", "Référentiels"], ["journal", "Journal"], ["apropos", "À propos"]] },
@@ -4354,9 +4587,10 @@ const WerbXlsx = (() => {
   const section = (titre, cols, o) => `<div class="card"><h2>${esc(titre)}</h2><div class="fiche">${cols.map(col => `<div class="${col.t === "area" ? "lg" : ""}"><label class="f">${esc(col.l)}</label>${champ(col, o[col.f], col.f)}</div>`).join("")}</div></div>`;
   // État d'un port de switch : ACTIF → ligne vert clair, BLOQUÉ → ligne rouge pâle (écran et impression, thème clair / sombre)
   const etatPort = (k, r) => (k === "ports" ? { "ACTIF": "actif", "BLOQUÉ": "bloque" }[r.etat] || "" : "");
-  function classeLigne(k, r) {
+  function classeLigne(k, r, x = null) {
+    const adm = k === "ports" && x && x.portAdmin && String(r.n).trim() === String(x.portAdmin).trim() ? "port-admin" : "";
     const st = { "En service": "st-service", "Réservé": "st-reserve", "En cours": "st-cours" }[k === "interfaces" ? r.etat : ["ports", "raccords", "nics"].includes(k) ? r.statut : ""] || "";
-    const cl = [st, etatPort(k, r), k === "raccords" && /^libre$/i.test(r.reseau) ? "libre" : ""].filter(Boolean).join(" ");
+    const cl = [st, etatPort(k, r), adm, k === "raccords" && /^libre$/i.test(r.reseau) ? "libre" : ""].filter(Boolean).join(" ");
     return cl ? ` class="${cl}"` : "";
   }
   // Côtés du bandeau au-dessus des colonnes des raccordements : arrière (tenant), port, avant (aboutissant)
@@ -4386,7 +4620,7 @@ const WerbXlsx = (() => {
       ${TABS_ACTIF.includes(k) ? `<p class="small muted noprint" data-aide-brassage>« Brassé vers » : choisir dans la liste un port de bandeau (BD-A2/12 : le port du bandeau reçoit l'actif et l'aboutissant final) ou un port de switch, de pare-feu ou d'un autre asset (SW_CORE01/3 : lien direct, le port d'en face reçoit le lien retour).</p>` : ""}
       ${anom.length ? `<div class="warnbox small" data-anomalies-brassage>${anom.map(([n, m]) => `${b ? "Port " : ""}${esc(n)} : ${esc(m)}`).join("<br>")}</div>` : ""}${dlPorts}
       ${outilsTable(k)}<div class="tablewrap plein"><table class="t edit${b ? " brassage" : ""}" data-table="${k}"><thead>${b ? ligneCotes(T.cols, "<th></th>", "<th></th>", !!V) : ""}<tr>${caseTout(k, l)}${T.cols.map(col => `<th data-col="${col.f}"${col.cote ? ` class="cote-${col.cote}"` : ""}${col.aide ? ` title="${esc(col.aide)}"` : ""}>${esc(col.l)}</th>${V && col.f === "n" ? `<th class="brs cote-p" title="Liens entre ports du bandeau">⇅</th>` : ""}`).join("")}<th></th></tr></thead><tbody>
-      ${l.map((r, n) => `<tr${classeLigne(k, r)}>${caseT(k, n, r)}${T.cols.map(col => `<td class="${clsCol(col, n)}">${champ(col, b && col.f === "brasseVers" && !r.brasseVers ? affPort(r) : r[col.f], `${k}.${n}.${col.f}`, true)}${b && col.f === "repereFil" ? pastilleFil(r.repereFil) : ""}</td>${V && col.f === "n" ? dessin(n) : ""}`).join("")}<td class="act"><button class="small danger" data-act="ligneSuppr" data-tab="${k}" data-i="${n}" title="Supprimer la ligne">✕</button></td></tr>`).join("")
+      ${l.map((r, n) => `<tr${classeLigne(k, r, fa)}>${caseT(k, n, r)}${T.cols.map(col => `<td class="${clsCol(col, n)}">${champ(col, b && col.f === "brasseVers" && !r.brasseVers ? affPort(r) : r[col.f], `${k}.${n}.${col.f}`, true)}${b && col.f === "repereFil" ? pastilleFil(r.repereFil) : ""}</td>${V && col.f === "n" ? dessin(n) : ""}`).join("")}<td class="act"><button class="small danger" data-act="ligneSuppr" data-tab="${k}" data-i="${n}" title="Supprimer la ligne">✕</button></td></tr>`).join("")
       || `<tr><td colspan="${T.cols.length + (V ? 3 : 2)}" class="empty">Aucune ligne.</td></tr>`}</tbody></table></div></div>`;
   }
   /* ===================================================== remplir la sélection (1.18.0) */
@@ -4411,43 +4645,10 @@ const WerbXlsx = (() => {
     if (k === "interfaces" && f === "cidr" && !r.masque) { const mq = masqueCidr(v); if (mq) { r.masque = mq; journaliser("Modification", objetCible(x), x.tag, nomLigneT(k, r) + " · Masque", "", mq + " (déduit du CIDR)"); } }
     return 1;
   }
-  function remplirSelection(k) {
+  function remplirSelection(k) {   // 1.35.0 : fenêtre commune avec les listes d'assets (dialogueRemplir)
     const T = defT(k), x = k === "bandeaux" ? null : cible(), lignes = cochees(k).filter(r => !r.archive), cols = colsRemplir(k);
     if (!lignes.length) { toast("Cochez d'abord les lignes à remplir.", "err"); return; }
-    const v = Object.assign(document.createElement("div"), { className: "wt-voile" });
-    v.innerHTML = `<div class="wt-fen" role="dialog" aria-modal="true" data-remplir="${k}"><h2>✏️ Remplir la sélection · ${esc(T.l)}</h2>
-      <p class="small muted">${lignes.length} ligne(s) cochée(s) : ${esc(lignes.slice(0, 8).map(r => nomLigneT(k, r)).join(", "))}${lignes.length > 8 ? "…" : ""}</p>
-      <div class="wt-g"><div style="flex:1"><label>Valeur à écrire</label><input type="text" data-wt="val" autocomplete="off" placeholder="Laisser vide pour effacer les cellules"></div></div>
-      <label>Colonnes à remplir</label><div class="wt-g remplir-cols">${cols.map(col => `<label class="wt-ch"><input type="checkbox" data-wcol="${col.f}"> ${esc(col.l)}</label>`).join("")}</div>
-      <div data-wt="apercu" class="wt-ap"></div>
-      <div class="wt-act"><button type="button" data-wt="non">Annuler</button><button type="button" class="p" data-wt="oui" disabled>Appliquer</button></div></div>`;
-    const $w = n => v.querySelector(`[data-wt=${n}]`);
-    let plan = [];
-    const calculer = () => {
-      const val = $w("val").value.trim(), choisies = cols.filter(col => v.querySelector(`[data-wcol="${col.f}"]`).checked);
-      const refus = choisies.filter(col => valeurCol(col, val) === null);
-      // liste de choix de la colonne quand une seule est cochée
-      const une = choisies.length === 1 ? choisies[0] : null, o = une && (optionsCol(une) || (une.dl ? [...document.querySelectorAll(`#${une.dl} option`)].map(e => e.value) : null));
-      let dl = v.querySelector("datalist"); if (!dl) { dl = document.createElement("datalist"); dl.id = "dl-remplir"; v.appendChild(dl); $w("val").setAttribute("list", "dl-remplir"); }
-      dl.innerHTML = (o || []).map(x => `<option value="${esc(x)}">`).join("");
-      plan = [];
-      if (!refus.length) lignes.forEach(r => choisies.forEach(col => { const nv = valeurCol(col, val); if ((r[col.f] || "") !== nv) plan.push({ r, col, avant: r[col.f] || "", apres: nv }); }));
-      $w("oui").disabled = !plan.length;
-      $w("oui").textContent = plan.length ? `Appliquer (${plan.length})` : "Appliquer";
-      $w("apercu").innerHTML = refus.length ? `<p class="small" style="color:var(--warn)">« ${esc(val)} » n'est pas dans la liste de ${refus.map(c => `« ${esc(c.l)} »`).join(", ")} : ${refus.map(c => (c.o ? c.o() : []).join(", ")).join(" ; ")}.</p>`
-        : !choisies.length ? `<p class="muted small">Cochez une ou plusieurs colonnes : l'aperçu des cellules modifiées s'affiche ici.</p>`
-        : !plan.length ? `<p class="muted small">Aucune cellule ne change.</p>`
-        : `<table><thead><tr><th>Ligne</th><th>Colonne</th><th>Avant</th><th>Après</th></tr></thead><tbody>${plan.slice(0, 300).map(p => `<tr><td>${esc(nomLigneT(k, p.r))}</td><td>${esc(p.col.l)}</td><td class="av">${esc(p.avant)}</td><td class="ap">${esc(p.apres) || "<i>(vide)</i>"}</td></tr>`).join("")}</tbody></table>${plan.length > 300 ? `<p class="small">… et ${plan.length - 300} autre(s)</p>` : ""}`;
-    };
-    const appliquerPlan = () => {
-      if (!plan.length) { toast($w("apercu").innerText.trim() || "Aucune cellule ne change.", ""); return; }
-      let n = 0; plan.forEach(p => { n += ecrireCellule(k, x, p.r, p.col.f, p.apres); });
-      v.remove(); marquer(); render(); toast(`${n} cellule(s) remplie(s) sur ${lignes.length} ligne(s).`, "ok");
-    };
-    v.addEventListener("input", calculer); v.addEventListener("change", calculer);
-    v.addEventListener("click", e => { const n = e.target.dataset && e.target.dataset.wt; if (n === "non" || e.target === v) v.remove(); else if (n === "oui") appliquerPlan(); });
-    v.addEventListener("keydown", e => { if (e.key === "Escape") v.remove(); else if (e.key === "Enter" && e.target.dataset.wt === "val") { e.preventDefault(); appliquerPlan(); } });
-    document.body.appendChild(v); calculer(); $w("val").focus();
+    dialogueRemplir({ id: k, titre: T.l, lignes, cols, nom: r => nomLigneT(k, r), lire: (r, f) => r[f], ecrire: (r, col, v) => ecrireCellule(k, x, r, col.f, v) });
   }
   /* ===================================================== outils des tables (charte §7.7) */
   // Tableaux des fiches et des bandeaux : sélection et suppression (une ligne est un port ou une interface : pas d'archivage) ;
@@ -4510,30 +4711,44 @@ const WerbXlsx = (() => {
       <button class="small noprint" data-act="ctrlNA"${ro} title="Mettre « Non applicable » sur toutes les lignes de la procédure (valeurs et commentaires conservés)">⊘ Tout « Non applicable »</button></div>
       <p class="small muted">Indiquez seulement que le point est traité et comment : ne saisissez jamais de mot de passe.</p>
       <table class="t ctrl"><tbody>${CONTROLES.map(([s, l], si) => `<tr class="dom"><td colspan="3"><div class="row"><span>${esc(s)}</span><span class="spacer"></span><button class="small noprint" data-act="ctrlNA" data-s="${si}"${ro} title="Mettre « Non applicable » sur les lignes de cette section">⊘ Section non applicable</button></div></td></tr>` + l.map(([code, lib]) => {
-        const o = f.controles[code] || {};
-        return `<tr><td style="width:46%"><span class="mono muted">${code}</span> ${esc(lib)}</td><td style="width:160px"><select class="ctl ${o.etat || ""}" data-k="controles.${code}.etat">${optPaires(ETATS_CTRL, o.etat, "—")}</select></td>
+        const o = ctrlDe(f, code);
+        return `<tr${o.auto ? ` data-deduit="${code}"` : ""}><td style="width:46%"><span class="mono muted">${code}</span> ${esc(lib)}${o.auto ? ` <span class="deduit" title="Déduit de la fiche : un choix dans la liste l'emporte">🤖 déduit : ${esc(o.auto)}</span>` : ""}</td><td style="width:160px"><select class="ctl ${o.etat || ""}" data-k="controles.${code}.etat">${optPaires(ETATS_CTRL, o.etat, "—")}</select></td>
           <td><input data-k="controles.${code}.valeur" value="${esc(o.valeur || "")}" placeholder="Valeur / commentaire"></td></tr>`;
       }).join("")).join("")}</tbody></table></div>`;
   }
 
   // Liste d'une catégorie : onglets par zone, tableau TAG / libellé / emplacement
-  function vueCat(cat) {
-    const C = CAT[cat], liste = assets(cat), tabs = onglets(liste);
+  // Lignes affichées d'une liste : onglet de zone et filtre (1.35.0 : partagé avec la sélection et le chercher / remplacer)
+  function listeVisible(cat) {
+    const liste = assets(cat), tabs = onglets(liste);
     let z = ui.zone[cat];
     if (!tabs.some(t => t.z === z)) z = ui.zone[cat] = tabs.length ? tabs[0].z : "";
     const q = (ui.q[cat] || "").toLowerCase();
-    const l = liste.filter(x => (x.i.zone || SANS) === z && (!q || [x.tag, x.i.libelle, x.i.emplacement, x.i.type, x.i.marque, x.f && x.f.modele].some(v => String(v || "").toLowerCase().includes(q))))
+    return liste.filter(x => (x.i.zone || SANS) === z && (!q || [x.tag, x.i.libelle, x.i.emplacement, x.i.type, x.i.marque, x.f && x.f.modele].some(v => String(v || "").toLowerCase().includes(q))))
       .sort((a, b) => parNumero(a.tag, b.tag));
+  }
+  function vueCat(cat) {
+    const C = CAT[cat], liste = assets(cat), l = listeVisible(cat), tabs = onglets(liste), z = ui.zone[cat];
+    const sel = cocheesA(cat), ro = WerbSocle.verrou.lectureSeule ? " disabled" : "", setSel = new Set(sel);
     const ctrl = !SANS_CTRL.includes(cat);
     return `<h1>${C.i} ${esc(C.l)}</h1><p class="sub">${esc(SOUS[cat])}</p>
       ${invCharge() ? "" : `<div class="warnbox">Inventaire WerbMap non chargé : chargez-le dans <a href="#" data-nav="inventaire">Inventaire WerbMap</a> pour retrouver les assets du site par zone.</div>`}
       <div class="tabs">${tabs.map(t => `<button class="tab${t.z === z ? " act" : ""}" data-act="zone" data-c="${cat}" data-z="${esc(t.z)}">${esc(t.l)} <span class="n">${t.n}</span></button>`).join("") || `<span class="small muted">Aucun asset de cette catégorie.</span>`}</div>
       <div class="row barre noprint"><button data-act="horsInv" data-c="${cat}">+ Asset hors inventaire</button><input placeholder="🔍 Filtrer" data-q="${cat}" value="${esc(ui.q[cat] || "")}" style="max-width:240px">
-      <span class="spacer"></span><button data-act="excelCat" data-c="${cat}">📥 Saisie Excel</button><button data-act="imprimerZone" data-c="${cat}"${l.length ? "" : " disabled"}>🖨 Imprimer les fiches de l'onglet</button><span class="small muted">${l.length} asset(s)</span></div>
-      <div class="tablewrap"><table class="t liste" data-table="${cat}"><thead><tr><th data-col="tag">TAG</th><th data-col="libelle">Libellé</th><th data-col="emplacement">Emplacement</th><th data-col="coffret">Coffret</th>${ctrl ? "" : `<th data-col="type">Type</th>`}<th data-col="marque">Marque</th><th data-col="modele">Modèle</th><th data-col="fiche">Fiche</th>${ctrl ? `<th data-col="ctrl">Sécurisation</th>` : ""}<th data-col="positionU" title="Position de l'asset dans la baie, saisie ici ou dans la fiche">Position (U)</th></tr></thead><tbody>
-      ${l.map(x => `<tr class="clic" data-act="ouvrirFiche" data-tag="${esc(x.tag)}"><td><b>${esc(x.tag)}</b>${x.orph && invCharge() ? " " + badge("orpheline", "b-warn") : ""}</td><td>${esc(x.i.libelle)}</td><td>${esc(x.i.emplacement || "")}</td><td>${coffretCase(x.i.coffret)}</td>
+      <span class="spacer"></span><details class="menu-xl" data-menu-xl="${cat}"><summary>📥 Excel</summary><div class="menu-xl-l">
+        <button data-act="xlPage" data-c="${cat}" data-m="vierge" title="Classeur du type, assets de l'onglet affiché, colonnes de configuration vides">⇩ Modèle vierge (onglet affiché)</button>
+        <button data-act="xlPage" data-c="${cat}" data-m="rempli" title="Le même classeur, avec les données déjà saisies">⇩ Modèle rempli (onglet affiché)</button>
+        <button data-act="xlPage" data-c="${cat}" data-m="selection"${sel.length ? "" : " disabled"} title="Classeur du type, une ligne par asset coché, avec les données saisies">⇩ Une ligne par actif (sélection : ${sel.length})</button>
+        <button data-act="xlActifs" data-c="${cat}"${sel.length ? "" : " disabled"} title="Un onglet par actif coché (${XL_MAX_ACTIFS} au plus), feuille Sommaire et feuille Listes">⇩ Un onglet par actif (sélection : ${sel.length})</button>
+        <button data-act="xlImportPage" data-c="${cat}"${ro}>⇧ Importer un classeur…</button><button data-act="excelCat" data-c="${cat}">Page Saisie Excel…</button></div></details><button data-act="imprimerZone" data-c="${cat}"${l.length ? "" : " disabled"}>🖨 Imprimer les fiches de l'onglet</button><span class="small muted">${l.length} asset(s)</span></div>
+      <div class="row noprint outils-t" data-outils-liste="${cat}"><button class="small" data-act="remplacerA" data-c="${cat}"${ro} title="Remplacer un texte dans un champ des fiches (assets cochés, sinon assets affichés), avec aperçu">🔁 Chercher / remplacer</button>
+        <button class="small" data-act="remplirA" data-c="${cat}"${sel.length && !ro ? "" : " disabled"} title="Écrire une même valeur dans un ou plusieurs champs des fiches cochées">✏️ Remplir la sélection</button>
+        ${ctrl ? `<button class="small" data-act="procA" data-c="${cat}"${sel.length && !ro ? "" : " disabled"} title="Mettre un point ou une section de la procédure à Fait, À faire ou Non applicable sur les assets cochés">✅ Procédure</button>` : ""}
+        ${sel.length ? `<span class="small"><b>${sel.length}</b> sélectionné(s)</span><button class="small" data-act="viderA" data-c="${cat}">Désélectionner</button>` : `<span class="small muted">Cochez des assets pour les remplir en masse ou les exporter.</span>`}</div>
+      <div class="tablewrap"><table class="t liste" data-table="${cat}"><thead><tr><th class="sel"><input type="checkbox" data-cocheatout="${cat}"${l.length && l.every(x => setSel.has(x.tag)) ? " checked" : ""} title="Tout sélectionner (onglet affiché)" aria-label="Tout sélectionner"></th><th data-col="tag">TAG</th><th data-col="libelle">Libellé</th><th data-col="emplacement">Emplacement</th><th data-col="coffret">Coffret</th>${ctrl ? "" : `<th data-col="type">Type</th>`}<th data-col="marque">Marque</th><th data-col="modele">Modèle</th><th data-col="fiche">Fiche</th>${ctrl ? `<th data-col="ctrl">Sécurisation</th>` : ""}<th data-col="positionU" title="Position de l'asset dans la baie, saisie ici ou dans la fiche">Position (U)</th></tr></thead><tbody>
+      ${l.map(x => `<tr class="clic" data-act="ouvrirFiche" data-tag="${esc(x.tag)}"><td class="sel"><input type="checkbox" data-cochea="${cat}" data-tag="${esc(x.tag)}"${setSel.has(x.tag) ? " checked" : ""} aria-label="Sélectionner ${esc(x.tag)}"></td><td><b>${esc(x.tag)}</b>${x.orph && invCharge() ? " " + badge("orpheline", "b-warn") : ""}</td><td>${esc(x.i.libelle)}</td><td>${esc(x.i.emplacement || "")}</td><td>${coffretCase(x.i.coffret)}</td>
         ${ctrl ? "" : `<td>${esc(x.i.type)}</td>`}<td>${esc(x.i.marque)}</td><td>${esc((x.f && x.f.modele) || x.i.modele || "")}</td><td>${badgeAvancement(x.f, cat)}</td>${ctrl ? `<td>${badgeCtrl(x.f)}</td>` : ""}<td class="pos"><input class="pos-u" data-pos="${esc(x.tag)}" value="${esc((x.f && x.f.positionU) || "")}" placeholder="U" aria-label="Position dans la baie (U)"${WerbSocle.verrou.lectureSeule ? " disabled" : ""}></td></tr>`).join("")
-      || `<tr><td colspan="11" class="empty">Aucun asset dans cet onglet.</td></tr>`}</tbody></table></div>`;
+      || `<tr><td colspan="12" class="empty">Aucun asset dans cet onglet.</td></tr>`}</tbody></table></div>`;
   }
   CATS.forEach(x => { VUES[x.k] = () => vueCat(x.k); });
 
@@ -4567,12 +4782,21 @@ const WerbXlsx = (() => {
       ${i.commentaire ? `<div style="grid-column:1/-1"><label class="f">Commentaire WerbMap</label><div class="v">${esc(i.commentaire)}</div></div>` : ""}
       <div><label class="f">Catégorie de la fiche</label><select data-k="cat">${optPaires([["", `Automatique${auto ? " (" + CAT[auto].l + ")" : ""}`], ...CATS.map(x => [x.k, x.l])], f.cat)}</select></div></div></div>
       ${ecartWerbMap(f, i)}
-      ${SECTIONS[cat].map(([t, cols]) => section(t, cols, f)).join("")}
+      ${SECTIONS[cat].map(([t, cols]) => section(t, cols, f)).join("")}${cat === "switch" ? adminSwitch(f) : ""}
       ${TABS_CAT[cat].map(k => tableau(k, f[k], k === "vlans" ? btnVlans : outils)).join("")}
       ${SANS_CTRL.includes(cat) ? "" : controlesHtml(f)}
       ${revuesHtml(f, cat)}`;
   };
 
+  // Fiche Switch (1.35.0) : listes du VLAN et du port d'administration, cohérence avec les tableaux VLAN et Ports
+  function adminSwitch(f) {
+    const ids = f.vlans.map(v => String(v.id).trim()).filter(Boolean), ports = f.ports.map(p => String(p.n).trim()).filter(Boolean), al = [];
+    if (f.vlanAdmin && !ids.includes(String(f.vlanAdmin).trim())) al.push(`ID VLAN d'administration ${f.vlanAdmin} absent du tableau VLAN de la fiche.`);
+    if (f.portAdmin && !/^console$/i.test(f.portAdmin) && !ports.includes(String(f.portAdmin).trim())) al.push(`Port local d'administration ${f.portAdmin} absent du tableau des ports.`);
+    return `<datalist id="dl-fiche-vlans">${f.vlans.filter(v => v.id).map(v => `<option value="${esc(v.id)}">${esc(v.nom || "")}</option>`).join("")}</datalist>
+      <datalist id="dl-fiche-ports">${f.ports.filter(p => p.n).map(p => `<option value="${esc(p.n)}">${esc(p.libelle || p.type || "")}</option>`).join("")}<option value="console">Port console</option></datalist>
+      ${al.length ? `<div class="warnbox small" data-admin-switch>${al.map(esc).join("<br>")}</div>` : ""}`;
+  }
   // Brassage : onglets par baie, bandeaux de la baie
   VUES.brassage = () => {
     const bs = baiesListe();
@@ -4732,7 +4956,7 @@ const WerbXlsx = (() => {
   };
 
   // Lignes du classeur d'une catégorie ; avec = false : modèle de saisie (identité des assets seulement)
-  function lignesClasseur(k, avec) {
+  function lignesClasseur(k, avec, filtre = null) {
     const val = (o, f) => (o && o[f] !== undefined ? o[f] : "");
     if (k === "brassage") {
       const bx = avec ? S.bandeaux.slice().sort((a, b) => parNumero(a.baie, b.baie) || parNumero(a.position, b.position)) : [];
@@ -4743,7 +4967,7 @@ const WerbXlsx = (() => {
         cables: S.cables.slice().sort((a, b) => parNumero(a.repere, b.repere)).map(cb => COL_CABLE.map(col => cb[col.f])),
       };
     }
-    const l = assets(k).sort((a, b) => parNumero(a.i.zone || "~", b.i.zone || "~") || parNumero(a.tag, b.tag));
+    const l = assets(k).filter(x => !filtre || filtre.has(x.tag)).sort((a, b) => parNumero(a.i.zone || "~", b.i.zone || "~") || parNumero(a.tag, b.tag));
     const out = { fiches: l.map(x => [x.tag, x.i.libelle || "", emplacementDe(x.i), x.i.zone || "", x.i.type || "", ...champsCat(k).map(col => avec ? val(x.f, col.f) : "")]) };
     TABS_CAT[k].forEach(t => { out[t] = avec ? l.filter(x => x.f).flatMap(x => x.f[t].map(r => [x.tag, ...TAB[t].cols.map(col => r[col.f])])) : []; });
     if (!SANS_CTRL.includes(k)) out.controles = l.flatMap(x => POINTS.map(p => { const o = avec && x.f ? x.f.controles[p.code] : null; return [x.tag, p.code, p.section, p.libelle, libEtat(o), o ? o.valeur : ""]; }));
@@ -4762,20 +4986,186 @@ const WerbXlsx = (() => {
       ["Ne jamais saisir de mot de passe ni de clé : la procédure de sécurisation indique seulement que le point est traité."],
       [WERB.ligne]];
   }
-  function classeurCat(k, avec) {
-    const defs = feuillesCat(k), donnees = lignesClasseur(k, avec);
+  function classeurCat(k, avec, filtre = null) {
+    const defs = feuillesCat(k), donnees = lignesClasseur(k, avec, filtre);
     const feuilles = defs.map(d => ({ nom: d.nom, info: d.info, largeurs: d.cols.map(col => col.t === "area" ? 40 : col.cls === "sm" ? 10 : 20),
       lignes: [d.cols.map(col => col.l), ...donnees[d.k]], listes: d.cols.map((col, j) => ({ col: j, valeurs: col.o ? col.o() : [] })) }));
     feuilles.push({ nom: "Mode d'emploi", largeurs: [18, 30, 50, 50], lignes: modeEmploi(k, defs) });
     return WerbXlsx.classeur(feuilles, { titre: `${WERB.produit} – ${libXl(k)} – ${siteNom()}`, signature: WERB.ligne });
   }
-  async function telechargerClasseur(avec) {
-    const k = ui.xcat;
+  async function telechargerClasseur(avec, k = ui.xcat, filtre = null, suffixe = "") {
     try {
-      const blob = await classeurCat(k, avec), site = (LIAISON.site || S.site.nom || "SITE").replace(/[^\w-]+/g, "_");
-      WerbSocle.telecharger(blob, `${avec ? "Export" : "Saisie"}_${libXl(k).replace(/[^\w-]+/g, "_")}_${site}_${AUJ()}.xlsx`, WerbXlsx.TYPE);
+      const blob = await classeurCat(k, avec, filtre), site = (LIAISON.site || S.site.nom || "SITE").replace(/[^\w-]+/g, "_");
+      WerbSocle.telecharger(blob, `${avec ? "Export" : "Saisie"}_${libXl(k).replace(/[^\w-]+/g, "_")}${suffixe.replace(/[^\w-]+/g, "_")}_${site}_${AUJ()}.xlsx`, WerbXlsx.TYPE);
       journaliser("Export", "Classeur Excel", libXl(k), "", "", avec ? "Export des fiches" : "Modèle de saisie"); marquer();
     } catch (e) { toast("Génération du classeur impossible : " + e.message, "err"); }
+  }
+
+  /* ===================================================== listes d'assets : sélection et saisie en masse (1.35.0)
+     Analyse docs_build/conception/Analyse_WerbAssets_saisie_masse.md, décisions du 2026-12-24 : cases à cocher sur les listes Pare-feu,
+     Switch, Autres assets et Machines ; remplir la sélection et chercher / remplacer sur les champs des fiches ; procédure en masse ;
+     Excel depuis la page (modèle vierge ou rempli de l'onglet affiché, un onglet par actif pour la sélection, import). */
+  const cocheesA = cat => [...(ui.cochA[cat] || new Set())];
+  const colsMasse = cat => champsCat(cat);   // champs de la fiche (WerbMap reste en lecture seule)
+  const valeurFiche = (tag, f) => { const x = ficheDe(tag); return x ? x[f] || "" : ""; };
+  function ecrireFicheMasse(tag, col, v, origine) {
+    const f = ficheOuNouvelle(tag), av = f[col.f] || "";
+    if (av === v) return 0;
+    f[col.f] = v; journaliser("Modification", CAT[catDe(tag) || "autre"].obj, f.tag, col.l, av, `${v} (${origine})`);
+    return 1;
+  }
+  // Fenêtre « Remplir la sélection » commune aux tableaux d'une fiche et aux listes d'assets
+  function dialogueRemplir({ id, titre, lignes, cols, nom, lire, ecrire }) {
+    const v = Object.assign(document.createElement("div"), { className: "wt-voile" });
+    v.innerHTML = `<div class="wt-fen" role="dialog" aria-modal="true" data-remplir="${esc(id)}"><h2>✏️ Remplir la sélection · ${esc(titre)}</h2>
+      <p class="small muted">${lignes.length} ligne(s) cochée(s) : ${esc(lignes.slice(0, 8).map(nom).join(", "))}${lignes.length > 8 ? "…" : ""}</p>
+      <div class="wt-g"><div style="flex:1"><label>Valeur à écrire</label><input type="text" data-wt="val" autocomplete="off" placeholder="Laisser vide pour effacer les cellules"></div></div>
+      <label>Colonnes à remplir</label><div class="wt-g remplir-cols">${cols.map(col => `<label class="wt-ch"><input type="checkbox" data-wcol="${col.f}"> ${esc(col.l)}</label>`).join("")}</div>
+      <div data-wt="apercu" class="wt-ap"></div>
+      <div class="wt-act"><button type="button" data-wt="non">Annuler</button><button type="button" class="p" data-wt="oui" disabled>Appliquer</button></div></div>`;
+    const $w = n => v.querySelector(`[data-wt=${n}]`);
+    let plan = [];
+    const calculer = () => {
+      const val = $w("val").value.trim(), choisies = cols.filter(col => v.querySelector(`[data-wcol="${col.f}"]`).checked);
+      const refus = choisies.filter(col => valeurCol(col, val) === null);
+      const une = choisies.length === 1 ? choisies[0] : null, o = une && (optionsCol(une) || (une.dl ? [...document.querySelectorAll(`#${une.dl} option`)].map(e => e.value) : null));
+      let dl = v.querySelector("datalist"); if (!dl) { dl = document.createElement("datalist"); dl.id = "dl-remplir"; v.appendChild(dl); $w("val").setAttribute("list", "dl-remplir"); }
+      dl.innerHTML = (o || []).map(x => `<option value="${esc(x)}">`).join("");
+      plan = [];
+      if (!refus.length) lignes.forEach(r => choisies.forEach(col => { const nv = valeurCol(col, val), av = lire(r, col.f) || ""; if (av !== nv) plan.push({ r, col, avant: av, apres: nv }); }));
+      $w("oui").disabled = !plan.length;
+      $w("oui").textContent = plan.length ? `Appliquer (${plan.length})` : "Appliquer";
+      $w("apercu").innerHTML = refus.length ? `<p class="small" style="color:var(--warn)">« ${esc(val)} » n'est pas dans la liste de ${refus.map(c => `« ${esc(c.l)} »`).join(", ")} : ${refus.map(c => (c.o ? c.o() : []).join(", ")).join(" ; ")}.</p>`
+        : !choisies.length ? `<p class="muted small">Cochez une ou plusieurs colonnes : l'aperçu des cellules modifiées s'affiche ici.</p>`
+        : !plan.length ? `<p class="muted small">Aucune cellule ne change.</p>`
+        : `<table><thead><tr><th>Ligne</th><th>Colonne</th><th>Avant</th><th>Après</th></tr></thead><tbody>${plan.slice(0, 300).map(p => `<tr><td>${esc(nom(p.r))}</td><td>${esc(p.col.l)}</td><td class="av">${esc(p.avant)}</td><td class="ap">${esc(p.apres) || "<i>(vide)</i>"}</td></tr>`).join("")}</tbody></table>${plan.length > 300 ? `<p class="small muted">… et ${plan.length - 300} autre(s)</p>` : ""}`;
+    };
+    const appliquerPlan = () => {
+      if (!plan.length) { toast($w("apercu").innerText.trim() || "Aucune cellule ne change.", ""); return; }
+      let n = 0; plan.forEach(p => { n += ecrire(p.r, p.col, p.apres); });
+      v.remove(); marquer(); indexer(); render(); toast(`${n} cellule(s) remplie(s) sur ${lignes.length} ligne(s).`, "ok");
+    };
+    v.addEventListener("input", calculer); v.addEventListener("change", calculer);
+    v.addEventListener("click", e => { const n = e.target.dataset && e.target.dataset.wt; if (n === "non" || e.target === v) v.remove(); else if (n === "oui") appliquerPlan(); });
+    v.addEventListener("keydown", e => { if (e.key === "Escape") v.remove(); else if (e.key === "Enter" && e.target.dataset.wt === "val") { e.preventDefault(); appliquerPlan(); } });
+    document.body.appendChild(v); calculer(); $w("val").focus();
+  }
+  function remplirAssets(cat) {
+    const tags = cocheesA(cat); if (!tags.length) { toast("Cochez d'abord les assets à remplir.", "err"); return; }
+    dialogueRemplir({ id: cat, titre: CAT[cat].l, lignes: tags, cols: colsMasse(cat), nom: t => t, lire: valeurFiche, ecrire: (t, col, v) => ecrireFicheMasse(t, col, v, "remplissage en masse") });
+  }
+  function remplacerAssets(cat) {
+    const sel = cocheesA(cat), tags = sel.length ? sel : listeVisible(cat).map(x => x.tag);
+    const cols = colsMasse(cat).filter(col => col.t === "text" || col.t === "area" || (col.t === "dl" && !col.o));
+    WerbSocle.tables.remplacer({ titre: `Chercher / remplacer · ${CAT[cat].l}${sel.length ? ` (${sel.length} sélectionné(s))` : ""}`, colonnes: cols.map(col => ({ id: col.f, libelle: col.l })),
+      lignes: tags.map(tag => ({ tag })), lire: (r, f) => valeurFiche(r.tag, f), nomLigne: r => r.tag,
+      surAppliquer: l => { let n = 0; l.forEach(ch => { n += ecrireFicheMasse(ch.ligne.tag, cols.find(x => x.f === ch.col), ch.apres, "chercher / remplacer"); }); marquer(); indexer(); render(); toast(`${n} cellule(s) remplacée(s).`, "ok"); } });
+  }
+  // Procédure en masse : un point (ou toute une section) mis à Fait, À faire ou Non applicable sur les assets cochés
+  function procedureMasse(cat) {
+    const tags = cocheesA(cat); if (!tags.length) { toast("Cochez d'abord les assets.", "err"); return; }
+    const back = document.createElement("div"); back.className = "modal-back";
+    back.innerHTML = `<div class="modal" role="dialog" data-proc-masse><h2>✅ Procédure de sécurisation · ${tags.length} asset(s)</h2>
+      <label class="f">Point ou section</label><select data-pm="point">${CONTROLES.map(([s, l], si) => `<optgroup label="${esc(s)}"><option value="s:${si}">Toute la section « ${esc(s)} »</option>${l.map(([code, lib]) => `<option value="${code}">${code} · ${esc(lib)}</option>`).join("")}</optgroup>`).join("")}</select>
+      <label class="f">État</label><select data-pm="etat">${optPaires(ETATS_CTRL, "fait")}</select>
+      <label class="f">Valeur / commentaire (facultatif, sans mot de passe)</label><input data-pm="valeur" placeholder="Laisser vide pour garder la valeur de chaque asset">
+      <div class="actions"><button data-x="non">Annuler</button><button class="primary" data-x="oui">Appliquer</button></div></div>`;
+    back.addEventListener("click", e => {
+      const x = e.target.dataset.x; if (!x) return;
+      if (x === "oui") {
+        const pt = back.querySelector("[data-pm=point]").value, etat = back.querySelector("[data-pm=etat]").value, val = back.querySelector("[data-pm=valeur]").value.trim();
+        const codes = pt.startsWith("s:") ? CONTROLES[+pt.slice(2)][1].map(([c]) => c) : [pt];
+        let n = 0;
+        tags.forEach(tag => { const f = ficheOuNouvelle(tag); codes.forEach(code => {
+          const o = f.controles[code] = f.controles[code] || { etat: "", valeur: "" }, av = o.etat;
+          if (av === etat && (!val || o.valeur === val)) return;
+          o.etat = etat; if (val) o.valeur = val; n++;
+          journaliser("Modification", CAT[cat].obj, f.tag, `Sécurisation ${code}`, av, `${etat} (procédure en masse)`);
+        }); });
+        marquer(); indexer(); render(); toast(`${n} point(s) mis à jour sur ${tags.length} asset(s).`, "ok");
+      }
+      back.remove();
+    });
+    $("#modal-root").appendChild(back);
+  }
+
+  /* ---------- Excel : un onglet par actif (sélection, 100 au plus) ---------- */
+  const XL_MARQUE = "WerbAssets · un onglet par actif", XL_MAX_ACTIFS = 100;
+  const nomOnglet = (tag, pris) => { let b = String(tag).replace(/[[\]:*?/\\']/g, "_").slice(0, 31) || "Actif", n = b, i = 2; while (pris.has(n.toUpperCase())) { const s = "~" + i++; n = b.slice(0, 31 - s.length) + s; } pris.add(n.toUpperCase()); return n; };
+  function classeurActifs(cat, tags) {
+    const C = CAT[cat], T = WerbXlsx.STYLE, L = [], refs = new Map();
+    // Feuille « Listes » : une colonne par liste de valeurs ; la plage sert aux listes déroulantes des onglets
+    const plage = (titre, valeurs) => {
+      const v = [...new Set(valeurs.filter(Boolean).map(String))]; if (!v.length) return null;
+      const cle = titre + "|" + v.join("|"); if (refs.has(cle)) return refs.get(cle);
+      const j = L.length; L.push([titre, ...v]); const col = WerbXlsx.lettre(j + 1), r = `'Listes'!$${col}$2:$${col}$${v.length + 1}`; refs.set(cle, r); return r;
+    };
+    const tagsActifs = [...S.inventaire.actifs.map(a => a.id), ...orphelines().map(f => f.tag)];
+    const ports = [...S.bandeaux.flatMap(b => b.raccords.map(r => `${b.tag}/${r.n}`)), ...optionsPortsActifs().map(x => x[0])];
+    const listeCol = col => col.f === "brasseVers" ? plage("Ports (brassé vers)", ports) : col.f === "about" ? plage("TAG des actifs", tagsActifs)
+      : col.o ? plage(col.l, col.o()) : col.dl && /typesNic/.test(col.dl) ? plage(col.l, TAB.nics.cols.find(x => x.f === "type").o()) : null;
+    const pris = new Set(["SOMMAIRE", "LISTES", "MODE D'EMPLOI"]), onglets = [];
+    for (const tag of tags) {
+      const i = identite(tag), f = ficheDe(tag) || nouvelleFiche(tag), rows = [], listes = [], info = [];
+      const titre = t => rows.push([{ v: "■ " + t, s: T.titre }]);
+      titre("Identification");
+      [["TAG", tag], ["Catégorie", C.l], ["Libellé (WerbMap)", i.libelle], ["Emplacement (WerbMap)", emplacementDe(i)], ["Zone (WerbMap)", i.zone || ""], ["Type (WerbMap)", i.type],
+        ["Marque (WerbMap)", i.marque], ["Modèle (WerbMap)", i.modele], ["Firmware (WerbMap)", i.firmware]].forEach(([k, v]) => rows.push([k, { v: v || "", s: T.info }]));
+      rows.push([]); titre("Configuration"); rows.push([{ v: "Champ", s: T.titre }, { v: "Valeur", s: T.titre }]);
+      champsCat(cat).forEach(col => { rows.push([col.l, f[col.f] || ""]); const p = listeCol(col); if (p) listes.push({ ref: `B${rows.length}`, plage: p }); });
+      TABS_CAT[cat].forEach(t => {
+        rows.push([]); titre(TAB[t].l); rows.push(TAB[t].cols.map(col => ({ v: col.l, s: T.titre })));
+        const d = rows.length + 1; (f[t] || []).forEach(r => rows.push(TAB[t].cols.map(col => r[col.f] || "")));
+        for (let k = 0; k < 10; k++) rows.push([]);   // lignes libres pour en ajouter dans Excel
+        TAB[t].cols.forEach((col, j) => { const p = listeCol(col); if (p) listes.push({ ref: `${WerbXlsx.lettre(j + 1)}${d}:${WerbXlsx.lettre(j + 1)}${rows.length}`, plage: p }); });
+      });
+      if (!SANS_CTRL.includes(cat)) {
+        rows.push([]); titre("Procédure"); rows.push(["Code", "Section", "Point de contrôle", "État", "Valeur / commentaire"].map(v => ({ v, s: T.titre })));
+        const d = rows.length + 1;
+        POINTS.forEach(p => { const o = f.controles[p.code]; rows.push([{ v: p.code, s: T.info }, { v: p.section, s: T.info }, { v: p.libelle, s: T.info }, libEtat(o), o ? o.valeur : ""]); });
+        listes.push({ ref: `D${d}:D${rows.length}`, plage: plage("État de la procédure", ETATS_CTRL.map(e => e[1])) });
+      }
+      onglets.push({ nom: nomOnglet(tag, pris), tag, i, rows, listes });
+    }
+    const som = [[{ v: XL_MARQUE, s: T.titre }], ["Catégorie", C.l], ["Code catégorie", cat], ["Site", siteNom()], ["Exporté le", frDate(AUJ())], [],
+      [{ v: "TAG", s: T.titre }, { v: "Libellé", s: T.titre }, { v: "Zone", s: T.titre }, { v: "Onglet", s: T.titre }],
+      ...onglets.map(o => [o.tag, o.i.libelle || "", o.i.zone ? nomZone(o.i.zone) : "", { v: o.nom, lien: `'${o.nom}'!A1` }]), [],
+      [{ v: "Mode d'emploi", s: T.titre }],
+      ["1. Un onglet par actif : modifier les valeurs des blocs Configuration, des tableaux et de la Procédure. Les blocs « ■ … » et les titres de colonnes ne se renomment pas."],
+      ["2. Ajouter une ligne de tableau dans les lignes libres sous le tableau. Le bloc Identification (gris) vient de WerbMap : il n'est pas importé, sauf le TAG qui rattache l'onglet à son actif."],
+      [`3. Dans WerbAssets, page ${C.l} : 📥 Excel › ⇧ Importer un classeur. Lire le rapport : rien n'est modifié avant « Appliquer ».`],
+      ["Le classeur contient la configuration des équipements (adresses IP, VLAN, numéros de série) : le ranger avec les mêmes droits que la base et supprimer les copies après import. Jamais de mot de passe."]];
+    const feuilles = [{ nom: "Sommaire", brut: true, largeurs: [24, 40, 24, 30], lignes: som },
+      ...onglets.map(o => ({ nom: o.nom, brut: true, largeurs: [28, 32, 18, 18, 20, 20, 20, 20, 20, 20, 20, 20, 20, 24], lignes: o.rows, listes: o.listes })),
+      { nom: "Listes", largeurs: L.map(() => 24), lignes: (() => { const n = Math.max(0, ...L.map(x => x.length)); return Array.from({ length: n }, (_, r) => L.map(x => x[r] ?? "")); })() }];
+    return WerbXlsx.classeur(feuilles, { titre: `${WERB.produit} – ${C.l} – ${siteNom()}`, signature: WERB.ligne });
+  }
+  const estParActif = async wb => { const n = wb.noms.find(x => norm(x) === "sommaire"); if (!n) return null; const l = await wb.lignes(n); return l[0] && norm(l[0][0]) === norm(XL_MARQUE) ? l : null; };
+  // Onglets par actif → lignes des feuilles du classeur par type (fiches, tableaux, procédure) : même import, même rapport
+  async function luesParActif(wb, som) {
+    const ligneCode = som.find(x => x && norm(x[0]) === "codecategorie"), k = ligneCode ? String(ligneCode[1] || "").trim() : "";
+    if (!CAT[k]) throw new Error("Sommaire illisible : code de catégorie absent ou inconnu.");
+    const lues = { fiches: { nom: "Onglets · Configuration", lignes: [], ignorees: [] } };
+    TABS_CAT[k].forEach(t => { lues[t] = { nom: `Onglets · ${TAB[t].l}`, lignes: [], ignorees: [] }; });
+    if (!SANS_CTRL.includes(k)) lues.controles = { nom: "Onglets · Procédure", lignes: [], ignorees: [] };
+    const champs = champsCat(k), avert = [];
+    for (const nom of wb.noms.filter(n => !["sommaire", "listes", "modedemploi"].includes(norm(n)))) {
+      const rows = Array.from(await wb.lignes(nom), r => Array.from(r || [], cel)), blocs = [];   // lignes et cellules vides : trous du tableau lu
+      rows.forEach((r, i) => { if (/^■/.test(r[0] || "")) blocs.push({ t: norm(r[0].replace(/^■\s*/, "")), d: i + 1 }); });
+      blocs.forEach((b, j) => { b.f = j + 1 < blocs.length ? blocs[j + 1].d - 1 : rows.length; });
+      const ident = blocs.find(b => b.t === "identification"), lt = ident ? rows.slice(ident.d, ident.f).find(r => norm(r[0]) === "tag") : null, tag = lt ? String(lt[1] || "").trim() : "";
+      if (!tag) { avert.push([nom, "", "", "TAG introuvable dans le bloc Identification : onglet ignoré"]); continue; }
+      const conf = blocs.find(b => b.t === "configuration");
+      if (conf) { const o = { tag }; rows.slice(conf.d, conf.f).forEach(r => { const col = champs.find(x => norm(x.l) === norm(r[0])); if (col) o[col.f] = r[1] || ""; }); lues.fiches.lignes.push({ n: `${nom}`, o }); }
+      for (const b of blocs) {
+        const t = TABS_CAT[k].find(x => norm(TAB[x].l) === b.t), proc = b.t === "procedure" && lues.controles;
+        if (!t && !proc) continue;
+        const cols = t ? TAB[t].cols : COL_CTRL.filter(x => x.f !== "tag"), h = rows.slice(b.d, b.f).findIndex(r => r.some(Boolean)); if (h < 0) continue;
+        const map = {}; rows[b.d + h].forEach((v, j) => { const col = cols.find(x => norm(x.l) === norm(v) || (x.anciens || []).some(y => norm(y) === norm(v))); if (col) map[j] = col.f; });
+        for (let i = b.d + h + 1; i < b.f; i++) { const o = { tag }; let plein = false; for (const j in map) { o[map[j]] = rows[i][j] || ""; if (o[map[j]]) plein = true; } if (plein) (t ? lues[t] : lues.controles).lignes.push({ n: `${nom} l.${i + 1}`, o }); }
+      }
+    }
+    return { k, lues, avert };
   }
 
   /* ===================================================== saisie Excel : import avec rapport */
@@ -4799,11 +5189,14 @@ const WerbXlsx = (() => {
     return { nom, lignes: out, ignorees };
   }
   async function analyser(k, fichierXl, mode) {
-    const wb = await WerbXlsx.lire(fichierXl), defs = feuillesCat(k), lues = {};
-    for (const d of defs) lues[d.k] = await lireFeuille(wb, d);
+    const wb = await WerbXlsx.lire(fichierXl);
+    let defs = feuillesCat(k), lues = {}, avertPA = null;
+    const som = await estParActif(wb);
+    if (som) { const r = await luesParActif(wb, som); k = r.k; lues = r.lues; avertPA = r.avert; defs = feuillesCat(k).filter(d => lues[d.k]).map(d => Object.assign({}, d, { nom: lues[d.k].nom })); }
+    else for (const d of defs) lues[d.k] = await lireFeuille(wb, d);
     if (!defs.some(d => lues[d.k] && lues[d.k].lignes.length))
       throw new Error(`Aucune ligne reconnue : le classeur doit contenir au moins une des feuilles ${defs.map(d => `« ${d.nom} »`).join(", ")}, avec ses titres de colonnes.`);
-    const R = { k, fichier: fichierXl.name, mode, creees: 0, maj: 0, identiques: 0, champs: 0, lignesAj: 0, lignesMaj: 0, rejets: [], avert: [], jr: [],
+    const R = { k, fichier: fichierXl.name, mode, creees: 0, maj: 0, identiques: 0, champs: 0, lignesAj: 0, lignesMaj: 0, rejets: [], avert: [], jr: [], detail: [], le: new Date().toISOString(),
       touchees: new Map(), vues: new Set(), D: structuredClone(S) };
     defs.forEach(d => {
       const l = lues[d.k];
@@ -4811,6 +5204,7 @@ const WerbXlsx = (() => {
       else if (l.sansTitre) R.avert.push([d.nom, "", "", `Ligne de titres introuvable (colonne « ${d.cols.find(x => x.f === d.cle).l} ») : feuille non traitée`]);
       else if (l.ignorees.length) R.avert.push([d.nom, "", "", `Colonne(s) non reconnue(s), ignorée(s) : ${l.ignorees.join(", ")}`]);
     });
+    if (avertPA) R.avert.push(...avertPA);
     (k === "brassage" ? importBrassage : importAssets)(R, lues);
     const na = completerActifs(R.D);
     if (na) R.avert.push(["", "", "", `${na} port(s) de bandeau complété(s) : actif et aboutissant final repris de « Brassé vers » des pare-feu et switch`]);
@@ -4818,7 +5212,10 @@ const WerbXlsx = (() => {
     R.identiques = [...R.vues].filter(x => !R.touchees.has(x)).length;
     return R;
   }
+  // Détail des modifications d'un import (1.35.0, audit d'import) : élément, objet, champ, avant, après — affiché avant « Appliquer »
+  const detailImport = (R, element, objet, champ, avant, apres) => R.detail.push({ element: String(element), objet: String(objet), champ: String(champ ?? ""), avant: String(avant ?? ""), apres: String(apres ?? "") });
   function journalImport(R, action, objet, element, champ = "", avant = "", apres = "") {
+    if (action === "Modification" || action === "Ajout") detailImport(R, element, objet, champ || (action === "Ajout" ? "(création)" : ""), avant, String(apres ?? "").replace(/ \(import Excel\)$/, "").replace(/^Import Excel$/, "créé"));
     R.jr.push({ date: new Date().toISOString(), par: user, action, objet, element: String(element), champ, avant: String(avant ?? ""), apres: String(apres ?? "") });
   }
   // Valeur d'une cellule pour un champ : valeur de la liste si elle n'en diffère que par la casse ou les accents ; null si ignorée
@@ -4834,7 +5231,7 @@ const WerbXlsx = (() => {
       const x = cibleDe(o, n);
       if (!x) continue;
       if (!o[T.cle]) { R.rejets.push([L.nom, n, x.tag, `${cleT} manquant`]); continue; }
-      if (!stats.has(x.obj)) { stats.set(x.obj, { tag: x.tag, avant: x.obj[t].length, aj: 0, maj: 0 }); if (R.mode === "remplacer") x.obj[t] = []; }
+      if (!stats.has(x.obj)) { stats.set(x.obj, { tag: x.tag, avant: x.obj[t].length, aj: 0, maj: 0 }); if (R.mode === "remplacer") { if (x.obj[t].length) detailImport(R, x.tag, objet, `${T.l} (tableau remplacé)`, `${x.obj[t].length} ligne(s)`, "lignes du classeur"); x.obj[t] = []; } }
       const st = stats.get(x.obj);
       let r = x.obj[t].find(y => norm(y[T.cle]) === norm(o[T.cle])), nouveau = false;
       if (!r) { r = ligneVide(t); x.obj[t].push(r); nouveau = true; }
@@ -4842,8 +5239,9 @@ const WerbXlsx = (() => {
       T.cols.forEach(col => {
         if (!(col.f in o) || o[col.f] === "" || r[col.f] === o[col.f]) return;
         const v = valeurImport(R, L.nom, n, x.tag, col, o[col.f]);
-        if (v !== null && v !== r[col.f]) { r[col.f] = v; ch++; }
+        if (v !== null && v !== r[col.f]) { if (!nouveau) detailImport(R, x.tag, objet, `${T.obj} ${o[T.cle]} · ${col.l}`, r[col.f], v); r[col.f] = v; ch++; }
       });
+      if (nouveau) detailImport(R, x.tag, objet, `${T.obj} ${o[T.cle]}`, "", "ligne ajoutée : " + T.cols.filter(col => r[col.f]).map(col => `${col.l} ${r[col.f]}`).join(", "));
       if (nouveau) { st.aj++; R.lignesAj++; } else if (ch) { st.maj++; R.lignesMaj++; }
     }
     stats.forEach((st, obj) => {
@@ -4914,6 +5312,8 @@ const WerbXlsx = (() => {
         if (e) etat = e[0]; else R.avert.push([LC.nom, n, x.tag, `${p.code} : état « ${o.etat} » hors liste, ignoré`]);
       }
       const valeur = o.valeur || cur.valeur;
+      if (etat !== cur.etat) detailImport(R, x.tag, C.obj, `Sécurisation ${p.code} · État`, libEtat(cur), libEtat({ etat }));
+      if (valeur !== cur.valeur) detailImport(R, x.tag, C.obj, `Sécurisation ${p.code} · Valeur`, cur.valeur, valeur);
       if (etat !== cur.etat || valeur !== cur.valeur) { x.obj.controles[p.code] = { etat, valeur }; stats.set(x.obj, stats.get(x.obj) + 1); }
     }
     stats.forEach((nb, f) => {
@@ -4995,8 +5395,12 @@ const WerbXlsx = (() => {
       <p class="small muted">${esc(R.fichier)} · ${R.mode === "remplacer" ? "remplacement des tableaux" : "compléter et mettre à jour"} · rien n'est modifié avant « Appliquer »</p>
       <div class="kpis petits">${kpi(R.creees, "créé(s)")}${kpi(R.maj, "mis à jour")}${kpi(R.identiques, "identique(s)")}${kpi(R.champs, "champ(s) modifié(s)")}
       ${kpi(R.lignesAj, "ligne(s) de tableau ajoutée(s)")}${kpi(R.lignesMaj, "ligne(s) de tableau modifiée(s)")}${kpi(R.rejets.length, "ligne(s) rejetée(s)", R.rejets.length ? "alerte" : "")}${kpi(R.avert.length, "avertissement(s)")}</div>
+      ${R.detail.length ? `<h3>Modifications proposées (${R.detail.length})</h3><div class="row"><input type="search" data-rapq placeholder="🔍 Filtrer (TAG, champ, valeur)" style="max-width:320px"><span class="small muted" data-rapn></span></div>
+        <div class="tablewrap" style="max-height:40vh"><table class="t" data-rapport-modifs><thead><tr><th>Élément</th><th>Objet</th><th>Champ ou ligne</th><th>Avant</th><th>Après</th></tr></thead><tbody>
+        ${R.detail.slice(0, 2000).map((d, i) => `<tr data-mod="${i}"><td class="mono">${esc(d.element)}</td><td>${esc(d.objet)}</td><td>${esc(d.champ)}</td><td class="av">${esc(d.avant)}</td><td class="ap">${esc(d.apres) || "<i>(vide)</i>"}</td></tr>`).join("")}</tbody></table></div>
+        ${R.detail.length > 2000 ? `<p class="small muted">… ${R.detail.length - 2000} autre(s) : voir le rapport Excel.</p>` : ""}` : `<p class="small muted">Aucune modification proposée.</p>`}
       ${liste("Lignes rejetées", R.rejets)}${liste("Avertissements", R.avert)}
-      <div class="actions"><button data-act="rapportCsv">⬇ Rapport CSV</button><span class="spacer"></span><button data-act="rapportFermer">Annuler</button><button class="primary" data-act="rapportAppliquer"${rien ? " disabled" : ""}>Appliquer</button></div></div></div>`;
+      <div class="actions"><button data-act="rapportXl" title="Synthèse, modifications avant / après, rejets et avertissements">⬇ Rapport Excel</button><span class="spacer"></span><button data-act="rapportFermer">Annuler</button><button class="primary" data-act="rapportAppliquer"${rien ? " disabled" : ""}>Appliquer</button></div></div></div>`;
   }
 
   /* ===================================================== impression (PDF par le navigateur) */
@@ -5012,7 +5416,7 @@ const WerbXlsx = (() => {
     SECTIONS[cat].forEach(([t, cols]) => { h += `<h2>${esc(t)}</h2>` + kv(cols.map(col => [col.l, f[col.f]])); });
     TABS_CAT[cat].forEach(t => { h += `<h2>${esc(TAB[t].l)}</h2>` + tableStatique(TAB[t].cols, f[t], t); });
     if (!SANS_CTRL.includes(cat)) h += `<h2>Procédure de configuration et de sécurisation</h2>` + tableStatique([c("code", "Code"), c("section", "Section"), c("libelle", "Point de contrôle"), c("etat", "État"), c("valeur", "Valeur / commentaire")],
-      POINTS.map(p => Object.assign({}, p, { etat: libEtat(f.controles[p.code]), valeur: (f.controles[p.code] || {}).valeur || "" })));
+      POINTS.map(p => { const o = ctrlDe(f, p.code); return Object.assign({}, p, { etat: libEtat(o) + (o.auto ? " (déduit de la fiche)" : ""), valeur: o.valeur || o.auto }); }));
     return h + `</section>`;
   }
   function impressionBandeau(b) {
@@ -5322,7 +5726,7 @@ const WerbXlsx = (() => {
       const section = el.dataset.s !== undefined ? CONTROLES[+el.dataset.s] : null;
       const codes = (section ? section[1].map(([c]) => c) : POINTS.map(p => p.code)).filter(c => (x.controles[c] || {}).etat !== "na");
       if (!codes.length) { toast(section ? "Toutes les lignes de la section sont déjà « Non applicable »." : "Toutes les lignes sont déjà « Non applicable ».", ""); return; }
-      const faits = codes.filter(c => (x.controles[c] || {}).etat === "fait").length;
+      const faits = codes.filter(c => ctrlDe(x, c).etat === "fait").length;
       if (!(await confirmer(`Mettre « Non applicable » sur ${codes.length} ligne(s)${section ? ` de la section <b>${esc(section[0])}</b>` : " de la procédure"}${faits ? `, dont <b>${faits} marquée(s) « Fait »</b>` : ""} ? Les valeurs et commentaires saisis sont conservés.`, "Non applicable"))) return;
       codes.forEach(c => {
         const o = x.controles[c] = x.controles[c] || { etat: "", valeur: "" }, avant = o.etat;
@@ -5442,6 +5846,27 @@ const WerbXlsx = (() => {
       const l = S.bandeaux.filter(b => b.baie.toUpperCase() === String(ui.baie).toUpperCase()).sort((a, b) => parNumero(a.position || "999", b.position || "999"));
       imprimer(l.map(impressionBandeau).join(""), "Baie", `${ui.baie} (${l.length} bandeau(x))`);
     },
+    // Listes d'assets : sélection et saisie en masse, Excel depuis la page (1.35.0)
+    remplirA(el) { remplirAssets(el.dataset.c); },
+    remplacerA(el) { remplacerAssets(el.dataset.c); },
+    procA(el) { procedureMasse(el.dataset.c); },
+    viderA(el) { ui.cochA[el.dataset.c] = new Set(); render(); },
+    xlPage(el) {
+      const cat = el.dataset.c, sel = el.dataset.m === "selection";
+      if (sel && !cocheesA(cat).length) { toast("Cochez d'abord les assets à exporter.", "err"); return; }
+      telechargerClasseur(el.dataset.m !== "vierge", cat, new Set(sel ? cocheesA(cat) : listeVisible(cat).map(x => x.tag)), sel ? "_selection" : `_${nomZone(ui.zone[cat]) || "onglet"}`);
+    },
+    async xlActifs(el) {
+      const cat = el.dataset.c, tags = cocheesA(cat);
+      if (!tags.length) { toast("Cochez d'abord les assets à exporter.", "err"); return; }
+      if (tags.length > XL_MAX_ACTIFS) { toast(`${tags.length} assets cochés : ${XL_MAX_ACTIFS} au plus par classeur (un onglet par actif).`, "err"); return; }
+      try {
+        const blob = await classeurActifs(cat, tags.sort(parNumero)), site = (LIAISON.site || S.site.nom || "SITE").replace(/[^\w-]+/g, "_");
+        WerbSocle.telecharger(blob, `Actifs_${libXl(cat).replace(/[^\w-]+/g, "_")}_${site}_${AUJ()}.xlsx`, WerbXlsx.TYPE);
+        journaliser("Export", "Classeur Excel", libXl(cat), "", "", `un onglet par actif : ${tags.length} actif(s)`); marquer();
+      } catch (e) { toast("Génération du classeur impossible : " + e.message, "err"); }
+    },
+    xlImportPage(el) { ui.xcat = el.dataset.c; ACTIONS.xlImport(); },
     xlModele() { telechargerClasseur(false); },
     xlExport() { telechargerClasseur(true); },
     xlImport() {
@@ -5463,10 +5888,19 @@ const WerbXlsx = (() => {
       RAPPORT = null; $("#modal-root").innerHTML = ""; indexer(); marquer(); render();
       toast(`Import appliqué : ${R.creees} créé(s), ${R.maj} mis à jour. Enregistrez la base.`, "ok");
     },
-    rapportCsv() {
-      const R = RAPPORT, cellule = v => { let s = String(v ?? ""); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[;"\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-      const l = [["Type", "Feuille", "Ligne", "TAG", "Motif"], ...R.rejets.map(x => ["Rejet", ...x]), ...R.avert.map(x => ["Avertissement", ...x])];
-      WerbSocle.telecharger("﻿" + l.map(x => x.map(cellule).join(";")).join("\r\n"), `Rapport_import_${libXl(R.k).replace(/[^\w-]+/g, "_")}_${AUJ()}.csv`, "text/csv;charset=utf-8");
+    // Rapport d'import en Excel (1.35.0) : Synthèse, Modifications (avant / après), Rejets, Avertissements
+    async rapportXl() {
+      const R = RAPPORT; if (!R) return;
+      const T = WerbXlsx.STYLE, synth = [[{ v: "Rapport d'import", s: T.titre }, ""], ["Classeur", libXl(R.k)], ["Fichier", R.fichier], ["Mode", R.mode === "remplacer" ? "Remplacement des tableaux" : "Compléter et mettre à jour"],
+        ["Analysé le", new Date(R.le).toLocaleString("fr-FR")], ["Par", user], ["Site", siteNom()], [],
+        ["Créé(s)", R.creees], ["Mis à jour", R.maj], ["Identique(s)", R.identiques], ["Champ(s) modifié(s)", R.champs], ["Ligne(s) de tableau ajoutée(s)", R.lignesAj], ["Ligne(s) de tableau modifiée(s)", R.lignesMaj],
+        ["Modification(s) proposée(s)", R.detail.length], ["Ligne(s) rejetée(s)", R.rejets.length], ["Avertissement(s)", R.avert.length], [], ["Rien n'est appliqué avant « Appliquer » dans WerbAssets ; les modifications appliquées sont tracées au journal."]];
+      const feuilles = [{ nom: "Synthèse", largeurs: [34, 60], lignes: synth.map(r => r.map(v => (typeof v === "number" ? String(v) : v))) },
+        { nom: "Modifications", largeurs: [20, 18, 40, 40, 40], lignes: [["Élément", "Objet", "Champ ou ligne", "Avant", "Après"], ...R.detail.map(d => [d.element, d.objet, d.champ, d.avant, d.apres])] },
+        { nom: "Rejets", largeurs: [24, 10, 20, 70], lignes: [["Feuille", "Ligne", "TAG", "Motif"], ...R.rejets.map(x => x.map(v => String(v ?? "")))] },
+        { nom: "Avertissements", largeurs: [24, 10, 20, 70], lignes: [["Feuille", "Ligne", "TAG", "Motif"], ...R.avert.map(x => x.map(v => String(v ?? "")))] }];
+      try { WerbSocle.telecharger(await WerbXlsx.classeur(feuilles, { titre: `${WERB.produit} – Rapport d'import – ${siteNom()}`, signature: WERB.ligne }), `Rapport_import_${libXl(R.k).replace(/[^\w-]+/g, "_")}_${AUJ()}.xlsx`, WerbXlsx.TYPE); }
+      catch (e) { toast("Génération du rapport impossible : " + e.message, "err"); }
     },
     async invEspace() {
       try { const r = await inventaireEspace(); SMSI_ERR = ""; toast(msgInventaire(r), "ok"); }
@@ -5591,10 +6025,13 @@ const WerbXlsx = (() => {
     const m = /^interfaces\.(\d+)\.cidr$/.exec(d.k), r = m ? x.interfaces[+m[1]] : null, mq = r ? masqueCidr(v) : "";
     if (mq && !r.masque) { r.masque = mq; journaliser("Modification", objetCible(x), x.tag, libelleChemin(x, `interfaces.${m[1]}.masque`), "", mq + " (déduit du CIDR)"); }
     marquer();
-    if (el.tagName === "SELECT" || mq || ["cat", "nbRj45", "nbSfp", "nbPorts", "tag", "libelle"].includes(d.k) || /^raccords\.\d+\.(repereLiaison|tenant|repereFil|repAbout|actifAbout)$/.test(d.k)) rerender(); else renderNav();
+    if (el.tagName === "SELECT" || mq || ["cat", "nbRj45", "nbSfp", "nbPorts", "tag", "libelle", "ipAdmin", "masqueAdmin", "passerelleAdmin", "acces", "vlanAdmin", "portAdmin"].includes(d.k) || /^(vlans|ports)\.\d+\.(id|n)$/.test(d.k) || /^raccords\.\d+\.(repereLiaison|tenant|repereFil|repAbout|actifAbout)$/.test(d.k)) rerender(); else renderNav();
   }
 
   document.addEventListener("click", e => {
+    // Menu 📥 Excel d'une liste (1.35.0) : refermé après un choix ou un clic ailleurs
+    const mx = e.target.closest(".menu-xl");
+    document.querySelectorAll(".menu-xl[open]").forEach(d => { if (d !== mx || e.target.closest(".menu-xl-l button")) d.open = false; });
     const nav = e.target.closest("[data-nav]");
     if (nav && (S || WerbGuides.trouver(nav.dataset.nav) || nav.dataset.nav === "accueil")) { e.preventDefault(); vue = nav.dataset.nav; ui.sel = null; render(); $("#main").scrollTop = 0; return; }
     if (e.target.closest("td.sel, th.sel, td.pos")) return;   // case de sélection, position (U) : pas d'ouverture de la ligne
@@ -5604,6 +6041,8 @@ const WerbXlsx = (() => {
   document.addEventListener("change", e => {
     const el = e.target;
     if (el.name === "xmode") { ui.mode = el.value; return; }
+    if (el.dataset.cochea) { const s = ui.cochA[el.dataset.cochea] = ui.cochA[el.dataset.cochea] || new Set(); s[el.checked ? "add" : "delete"](el.dataset.tag); render(); return; }
+    if (el.dataset.cocheatout) { const k = el.dataset.cocheatout, s = ui.cochA[k] = ui.cochA[k] || new Set(); listeVisible(k).forEach(x => s[el.checked ? "add" : "delete"](x.tag)); render(); return; }
     if (el.dataset.coche) { const k = el.dataset.coche, s = ui.coche[k] = ui.coche[k] || new Set(), r = lignesT(k)[+el.dataset.i]; if (r) s[el.checked ? "add" : "delete"](r); render(); return; }
     if (el.dataset.cochetout) { const k = el.dataset.cochetout; ui.coche[k] = new Set(el.checked ? lignesT(k) : []); render(); return; }
     if (el.dataset.voirarch) { ui.arch = el.checked; ui.coche.bandeaux = new Set(); render(); return; }
@@ -5615,6 +6054,11 @@ const WerbXlsx = (() => {
     if (S) appliquer(el);
   });
   document.addEventListener("input", e => {
+    if (e.target.dataset && e.target.dataset.rapq !== undefined) {   // rapport d'import : filtre des modifications
+      const q = norm(e.target.value); let n = 0;
+      document.querySelectorAll("[data-rapport-modifs] tbody tr").forEach(tr => { const v = !q || norm(tr.textContent).includes(q); tr.hidden = !v; if (v) n++; });
+      const c = document.querySelector("[data-rapn]"); if (c) c.textContent = q ? `${n} ligne(s)` : ""; return;
+    }
     const el = e.target, champFiltre = el.id === "filtreJournal" ? "jq" : el.id === "filtreInv" ? "iq" : el.id === "filtreCables" ? "cq" : null;
     if (!champFiltre && el.dataset.q === undefined) return;
     if (champFiltre) ui[champFiltre] = el.value; else ui.q[el.dataset.q] = el.value;
