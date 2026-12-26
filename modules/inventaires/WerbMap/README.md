@@ -1,7 +1,7 @@
 # WerbMap
 
 > Cartographie VLAN, adressage IP, actifs et flux d'un site, alignée sur le classeur **Base_Inventaires_actifs**
-> Version **1.55.1** — Développé par **@WerbHat**
+> Version **1.56.0** — Développé par **@WerbHat**
 
 ---
 
@@ -132,6 +132,7 @@ Les onglets sont rangés par catégorie dans le **menu latéral**, commun à tou
 | Catégorie | Onglet | Feuille Excel correspondante | Rôle |
 |---|---|---|---|
 | 📊 Pilotage | Tableau de bord | — | Indicateurs, en-tête des documents (organisation, site, référence), synthèse, contrôles de cohérence |
+| | Projets (nouveaux actifs) | — | **Assistant d'intégration** (1.56.0) : projet neuf saisi dès la conception, schéma signalé, SI vérifié ou créé, actifs par type, VLAN proposés par famille et réservés après validation, adressage et Plan IP générés, suite de la démarche, mise en service en une fois |
 | 🌐 Réseau & adressage | Matrice VLAN | `VLAN` (ou `VLAN-xxx`) | Réservation des VLAN 100 à 499, criticité par plage, statut par case, réseaux isolés |
 | | Table IP VLAN | `TableIP_VLAN` | **Générée automatiquement** depuis la matrice : adressage de chaque réseau |
 | | Plan IP | `TableIP` | Une ligne par adresse : réseau, TAG, IP, MAC, port, actif aboutissant, migration, NAT |
@@ -249,6 +250,22 @@ Dans le Plan IP, les coffrets, actifs réseau, machines physiques et virtuelles,
 **Téléphones et badges de clés** (1.36.0) : chaque téléphone WerbTagDroid est enrôlé une fois par son fichier de clé publique ; un administrateur émet pour lui un **badge** (QR chiffré pour ce seul téléphone, signé, valable un an par défaut, ajustable) qui apporte les clés du site, les clés révoquées et les numéros des étiquettes réimprimées. Le badge s'ouvre avec un **code à usage unique**, affiché une seule fois dans WerbMap pour être remis à part, jamais enregistré. Le mot de passe du fichier de clés est redemandé à chaque badge. Le badge s'imprime, ou **s'affiche à l'écran** pour être flashé directement par le téléphone — jamais en même temps que le code.
 
 Encodeur QR intégré (`sources/src/qr.js`, sans bibliothèque externe) et cryptographie isolée (`sources/src/wtag.js`, WebCrypto) ; tests `test_qr.py` (160 QR décodés par zxing-cpp), `test_wtag_crypto.py` (vecteurs partagés de WerbTagDroid, relecture par l'implémentation Python de référence) et `test_etiquettes.py`.
+
+### Projets : intégrer de nouveaux actifs
+
+**Pilotage › Projets (nouveaux actifs)** (1.56.0) suit la procédure PRO-INT-001 (modèle de WerbGouvernance). Un projet regroupe les actifs d'un chantier, saisis **dès la conception** au statut « Réservé » :
+
+| Étape | Contenu |
+|---|---|
+| 0 Projet | Nom, responsable, date de mise en service visée |
+| 1 Schéma réseau | Schémas WerbCartoSI liés au SI ou aux actifs ; absence **signalée**, jamais bloquante |
+| 2 Système d'information | Recherche dans la Liste des SI, sinon création (nom, fonction, périmètre, D / I / C) |
+| 3 Actifs | Le type range l'actif dans la bonne table ; rattachement d'un actif déjà inventorié |
+| 4 VLAN | Un réseau proposé par **famille d'actifs** (Référentiels › Familles d'actifs) : VLAN du SI réutilisé d'abord, sinon premier VLAN libre de la ligne de la bonne criticité, ou réseau isolé ; réservé **après validation** |
+| 5 Adressage et Plan IP | Bloc et masque de chaque réseau, puis une ligne de Plan IP par actif (et par interface d'administration), adresse libre proposée |
+| 6 à 10 | Flux, sécurisation, sauvegardes et documentation, recette et schéma, risques et suivi (cochés) |
+
+**✅ Mettre le projet en service** passe actifs, adresses et VLAN du projet « En service ». Le projet ne modifie pas la structure des tables : l'appartenance d'un actif à un SI reste celle des VLAN de ses adresses.
 
 ### Liste des SI et fiche de synthèse
 
@@ -653,7 +670,7 @@ python <WerbSMSI>\charte\outils\werb_charte.py publier .
 
 ## Historique des versions
 
-Version courante : **1.55.1** de décembre 2026 — socle 1.26.0 et guides 1.5.0 (images en Base64 dans les guides et les textes Markdown). Précédente : **1.55.0** de décembre 2026 — repères dans les tables : ligne courante en surbrillance (teinte et liseré), flèches ↑ ↓, en-tête et colonnes d'identification figés au défilement (socle 1.25.0).
+Version courante : **1.56.0** de décembre 2026 — projets : assistant d'intégration de nouveaux actifs (SI, actifs par type, VLAN proposés par famille, adressage et Plan IP générés, mise en service), familles d'actifs, guide. Précédente : **1.55.1** de décembre 2026 — socle 1.26.0 et guides 1.5.0 (images en Base64 dans les guides et les textes Markdown).
 
 ---
 

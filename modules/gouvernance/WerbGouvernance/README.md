@@ -1,7 +1,7 @@
 # WerbGouvernance
 
 > Gouvernance du SMSI du groupe : politique, rôles, socle de mesures, procédures, revues et plan d'actions
-> Version **1.35.1** — Développé par **@WerbHat**
+> Version **1.36.0** — Développé par **@WerbHat**
 
 ---
 
@@ -97,7 +97,7 @@ Dans les rôles, le socle de mesures, les prestataires, le catalogue des procéd
 | **Rôles** | Rôles du groupe et rôles attendus sur chaque site, titulaires, missions |
 | **Socle de mesures** | Mesures exigées sur tous les sites, domaine, caractère obligatoire, références normatives, preuve attendue |
 | **Prestataires cadre** | Contrats négociés par le groupe, échéances |
-| **Procédures** | Catalogue (code, version, statut, propriétaire, approbateur, revue) ; **import depuis une base WerbMap** |
+| **Procédures** | Catalogue (code, version, statut, propriétaire, approbateur, revue) ; **+ Depuis un modèle** (PRO-INT-001 Intégration d'un nouvel actif ou d'un projet, 1.36.0) ; **import depuis une base WerbMap** |
 | **Fiches de procédure** | Objet, domaine d'application, références, déclencheurs ; étapes par phase (ordre modifiable) ; **version rédigée** imprimable en PDF ; **document maîtrisé** : fichier lié, approbation après contrôles (§ 5.2 pour la politique, § 7.5 pour les procédures), empreinte SHA-256, historique |
 | **Revues de direction** | Date, participants, éléments d'entrée, décisions (ISO/IEC 27001 § 9.3) ; **fiche** de chaque revue : **compte rendu lié** (espace `groupe/gouvernance/revues/`, https ou chemin réseau), **approbation** après les contrôles du § 9.3, **empreinte SHA-256** et compte rendu modifié signalé, **historique** de traçabilité, nouvelles versions ; **actions décidées** rattachées à la revue (colonne Revue du plan d'actions) ; **préparation des éléments d'entrée** du § 9.3.2 depuis le plan d'actions et les publications des sites (risques WerbEBIOS, conformité, formation), avec **notes de préparation** (internes, et une note par élément) |
 | **Plan d'actions** | Origine, site, responsable, échéance, statut ; actions créées depuis les écarts au socle |
@@ -209,7 +209,7 @@ python <WerbSMSI>\charte\outils\werb_charte.py publier .
 
 ## Historique des versions
 
-Version courante : **1.35.1** de décembre 2026 — socle 1.26.0 et guides 1.5.0 (images en Base64 dans les guides et les textes Markdown). Précédente : **1.35.0** de décembre 2026 — repères dans les tables : ligne courante en surbrillance (teinte et liseré), flèches ↑ ↓, en-tête et colonnes d'identification figés au défilement (socle 1.25.0).
+Version courante : **1.36.0** de décembre 2026 — modèle de procédure PRO-INT-001 « Intégration d'un nouvel actif ou d'un projet » (+ Depuis un modèle). Précédente : **1.35.1** de décembre 2026 — socle 1.26.0 et guides 1.5.0 (images en Base64 dans les guides et les textes Markdown).
 
 ---
 

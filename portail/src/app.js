@@ -1693,6 +1693,27 @@ Le fichier est absent de l'espace : seule sa déclaration est retirée, rien n'e
           <tr><td class="muted">Publié le</td><td>${esc(frDate(l.publieLe))}</td></tr>
           <tr><td class="muted">Contrat de données</td><td>version ${esc(l.contratDonnees)} (schémas : <code>${esc(o.livrable)}/schemas/</code>)</td></tr></tbody></table>
         <p class="small muted">Une seule version est conservée dans le dépôt : la plus récente. Procédure de vérification et historique : <code>${esc(o.livrable)}/LISEZMOI.md</code> et <code>CHANGELOG.md</code>. Le livrable est copié vers le poste d'ingénierie puis vers les machines OT (clé USB) ; il n'est jamais lancé depuis le portail.</p>` : `<p class="small muted">Aucun livrable publié.</p>`}</div>`; }).join("")}`;
+  /* WerbSavoir (1.40.0, 🛠️ Outils › WerbSavoir) : recueil de connaissances optionnel, dans un dossier choisi par l'utilisateur, hors de l'espace.
+     Le composant (savoir.js, dépôt WerbSavoir) garde son état dans une instance unique, replacée dans la page à chaque affichage. */
+  const SAVOIR_DEPOT = "https://github.com/werbhat/WerbSavoir";
+  let savoirRacine = null;
+  VUES.savoir = () => `<h1>📚 WerbSavoir</h1><p class="sub">Recueil de connaissances en cybersécurité (optionnel) : à lire et à compléter ici, dans un dossier de votre choix, <b>hors de l'espace</b>. WerbSMSI fonctionne sans lui.</p><div id="savoir-hote"></div>`;
+  function monterSavoir() {
+    const h = $("#savoir-hote"); if (!h || typeof WerbSavoirApp === "undefined") return;
+    if (!savoirRacine) savoirRacine = WerbSavoirPage.monter(SAVOIR_DEPOT);   // thèmes de lecture, menu réductible, favoris et fiches lues : savoir_page.js
+    h.appendChild(savoirRacine);
+  }
+  /* Dépendances d'un site (1.41.0, 📊 Pilotage et audit) : graphe déduit des publications, composant dependances.js. Instance unique : le site,
+     le dessin et l'élément choisis sont gardés pendant la session ; rien n'est enregistré. */
+  let depRacine = null, depVue = null, depSite = "";
+  VUES.dependances = () => `<h1>🕸️ Dépendances</h1><p class="sub">Ce qu'une panne toucherait, ce qui est raccordé et qui échange avec qui. Liens déduits de ce que les modules ont publié, en lecture seule.</p><div id="dep-hote"></div>`;
+  function monterDependances() {
+    const h = $("#dep-hote"), l = sitesAccessibles().map(s => s.code); if (!h) return;
+    if (!l.length) { h.innerHTML = `<div class="infobox">Aucun site lisible avec votre compte.</div>`; return; }
+    if (!depRacine) { depRacine = document.createElement("div"); depVue = WerbDependances.monter(depRacine, { esc, date: d => frDate(d), surSite: code => { depSite = code; monterDependances(); } }); }
+    if (!l.includes(depSite)) depSite = l.includes(P.site) ? P.site : l[0];
+    h.replaceChildren(depRacine); depVue.charger(depSite, l, P.sites[depSite].pub);
+  }
   VUES.verif = () => {
     const v = P.verif;
     let h = `<h1>🔏 Vérification des modules</h1><p class="sub">Compare l'empreinte SHA-256 de chaque livrable publié à celle enregistrée dans le portail lors de son assemblage.</p>
@@ -1749,14 +1770,14 @@ Le fichier est absent de l'espace : seule sa déclaration est retirée, rien n'e
     /* Menu (1.33.0) : « Groupe et sites » = où sont les bases (page du groupe en premier, puis chaque site) ; « Pilotage et audit » = les vues
        qui consolident les publications (tableau de bord, référentiel documentaire, dossier d'audit). Identifiants de page inchangés. */
     const tGroupe = [...(voitGroupe() ? [["groupe", `Vue d'ensemble du groupe${P.groupe.sigle ? ` (${P.groupe.sigle})` : ""}`]] : []), ...sitesVus.map(s => ["site:" + s.code, `Site ${s.code}`])];
-    const tPilotage = [...(voitGroupe() || sitesVus.length ? [["grc", "Tableau de bord GRC"], ["documents", "Référentiel documentaire"]] : []), ...(voitGroupe() ? [["audit", "Préparer un audit"]] : [])];
+    const tPilotage = [...(voitGroupe() || sitesVus.length ? [["grc", "Tableau de bord GRC"], ["documents", "Référentiel documentaire"], ["dependances", "Dépendances"]] : []), ...(voitGroupe() ? [["audit", "Préparer un audit"]] : [])];
     const tAdmin = E.ouvert ? (adminEspace() ? [["comptes", "Comptes et droits"], ["sauvegarde", "Sauvegarde et restauration"], ["nettoyage", "Nettoyage de l'espace"], ["listes", "Listes de choix du groupe"], ["sources", "Sources publiques"], ["parametres", "Paramètres"], ...(window.WerbAssistant ? [["ia", "Assistant IA"]] : [])] : [])
       : [["sauvegarde", "Sauvegarde et restauration"], ["listes", "Listes de choix du groupe"], ["sources", "Sources publiques"], ["parametres", "Paramètres"]];
     MENU.splice(0, MENU.length, { g: "accueil", i: "🏠", l: "Accueil", c: "bleu", t: [...(!E.ouvert ? [["assistant", "Créer mon espace"]] : []), ...(E.ouvert && adminEspace() ? [["bases", "Créer les bases"]] : []),
       ["accueil", "Rubriques et modules"], ...(profilEspace() ? [["route", "Ma feuille de route"]] : [])] },
       ...(P.groupe && !attente ? [...(tGroupe.length ? [{ g: "groupe", i: "🏢", l: "Groupe et sites", c: "violet", t: tGroupe }] : []),
         ...(tPilotage.length ? [{ g: "pilotage", i: "📊", l: "Pilotage et audit", c: "cyan", t: tPilotage }] : [])] : []),
-      ...(attente ? [] : [{ g: "outils", i: "🛠️", l: "Outils", c: "orange", t: [["verif", "Vérifier les modules"], ...(outilsCompagnons().length ? [["compagnons", "Outils compagnons"]] : []), ["modeles", "Modèles de documents"]] },
+      ...(attente ? [] : [{ g: "outils", i: "🛠️", l: "Outils", c: "orange", t: [["verif", "Vérifier les modules"], ...(outilsCompagnons().length ? [["compagnons", "Outils compagnons"]] : []), ["modeles", "Modèles de documents"], ["savoir", "WerbSavoir (connaissances)"]] },
         ...(tAdmin.length ? [{ g: "admin", i: "⚙️", l: "Administration", c: "ardoise", t: tAdmin }] : [])]),
       { g: "aide", i: "❓", l: "Aide", c: "olive", t: [...WerbGuides.entrees(), ...((window.WERB_MEDIAS || {}).infographie_demarrer ? [["infographie", "Infographie : démarrer"]] : []), ["recueil", "📚 Recueil de tous les guides ↗"], ["apropos", "À propos"]] });   // guides dans l'ordre du parcours : comprendre, mettre en place, piloter, auditer, option IA
     const cnt = Object.fromEntries(sites.filter(s => !(P.sites[s.code] || {}).accessible).map(s => ["site:" + s.code, "🔒"]));
@@ -1776,6 +1797,8 @@ Le fichier est absent de l'espace : seule sa déclaration est retirée, rien n'e
     if (E.ouvert && P.groupe && !connecte()) vue = "connexion";
     else if (!autorise(vue)) vue = "refuse";
     m.innerHTML = VUES[vue]();
+    if (vue === "savoir") monterSavoir();
+    if (vue === "dependances") monterDependances();
     if (window.WerbAssistant) WerbAssistant.afficher();   // rien d'affiché sans déclaration active
     if (vue === "accueil") setTimeout(proposerIdentification, 0);   // identification, puis invitation à ouvrir l'espace de démonstration
   }
@@ -3058,7 +3081,7 @@ Chaque fichier touché est d'abord sauvegardé dans _sauvegardes/nettoyage/ de l
   const voitSite = code => connecte() && (CPT.peut(P.compte, code) || CPT.peut(P.compte, CPT.GROUPE));
   const libRole = r => CPT.LIBELLES[r] || "—";
   // Pages réservées une fois l'espace ouvert : condition d'accès
-  const ACCES = { groupe: () => voitGroupe(), audit: () => voitGroupe(), site: () => voitSite(P.site), grc: () => voitGroupe() || sitesAccessibles().length > 0,
+  const ACCES = { groupe: () => voitGroupe(), audit: () => voitGroupe(), site: () => voitSite(P.site), grc: () => voitGroupe() || sitesAccessibles().length > 0, dependances: () => sitesAccessibles().length > 0,
     assistant: () => adminEspace(), bases: () => adminEspace(), ajoutSite: () => adminEspace(), sauvegarde: () => adminEspace(), listes: () => adminEspace(), sources: () => adminEspace(), parametres: () => adminEspace(), comptes: () => adminEspace(), ia: () => adminEspace() };
   const autorise = vue => !E.ouvert || !ACCES[vue] || ACCES[vue]();
 
@@ -3565,7 +3588,8 @@ Chaque fichier touché est d'abord sauvegardé dans _sauvegardes/nettoyage/ de l
   if (window.WerbAssistant) {
     WerbAssistant.init({ E, esc, toast, render, maintenant, docEspace, metaEspace, adminEspace, voitSite,
       compte: () => (connecte() ? P.compte : null), ticket: () => P.ticket, groupe: () => P.groupe, vue: () => ({ vue: P.vue, site: P.site }),
-      publications: code => (P.sites[code] && P.sites[code].accessible && P.sites[code].pub) || null });   // phase 4 : outils en lecture seule
+      publications: code => (code === CPT.GROUPE ? (voitGroupe() && P.pubGroupe) || null : (P.sites[code] && P.sites[code].accessible && P.sites[code].pub) || null),
+      documentsDiffuses: () => (connecte() && ((P.pubGroupe || {}).objets || {}).documents) || [] });   // registre publié pour les sites : filtré par site dans assistant.js   // phase 4 : outils en lecture seule
     VUES.ia = () => WerbAssistant.vueAdmin();
     Object.assign(ACTIONS, WerbAssistant.actions);
   }

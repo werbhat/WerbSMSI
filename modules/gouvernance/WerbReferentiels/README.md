@@ -1,7 +1,7 @@
 # WerbReferentiels
 
 > Référentiels cyber par nature d'exigence : réglementation (NIS2, CRA, RGPD), normes (ISO 27001, IEC 62443), guides (ANSSI, NIST) — cartes, correspondances
-> Version **1.17.1** — Développé par **@WerbHat**
+> Version **1.17.2** — Développé par **@WerbHat**
 
 ---
 
@@ -151,7 +151,7 @@ python <WerbSMSI>\charte\outils\werb_charte.py publier .
 
 ## Historique des versions
 
-Version courante : **1.17.1** de décembre 2026 — socle 1.26.0 et guides 1.5.0 (images en Base64 dans les guides et les textes Markdown). Précédente : **1.17.0** de décembre 2026 — repères dans les tables : ligne courante en surbrillance (teinte et liseré), flèches ↑ ↓, en-tête et colonnes d'identification figés au défilement (socle 1.25.0).
+Version courante : **1.17.2** de décembre 2026 — référence croisée mise à jour (procédure PRO-INT-001). Précédente : **1.17.1** de décembre 2026 — socle 1.26.0 et guides 1.5.0. Avant : **1.17.0** de décembre 2026 — repères dans les tables : ligne courante en surbrillance (teinte et liseré), flèches ↑ ↓, en-tête et colonnes d'identification figés au défilement (socle 1.25.0).
 
 ---
 

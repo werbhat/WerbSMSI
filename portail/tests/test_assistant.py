@@ -98,7 +98,7 @@ def main() -> int:
         for f in ("#ident-fen [data-act=identFermer]", "#demo-fen [data-act=demoFermer]"):
             if pg.locator(f).count():
                 pg.click(f); pg.wait_for_timeout(150)
-        for f in DEMO.rglob("*.json"):
+        for f in [*DEMO.rglob("*.json"), *(DEMO / "groupe" / "documents").rglob("*.md")]:
             pg.evaluate(ECRIRE, [f"SMSI/{f.relative_to(DEMO).as_posix()}", f.read_text(encoding="utf-8")])
         lire = lambda c: json.loads(pg.evaluate(LIRE, c))
         ecrire = lambda c, d: pg.evaluate(ECRIRE, [c, json.dumps(d, ensure_ascii=False)])
@@ -163,12 +163,18 @@ def main() -> int:
         ok(attendre("document.querySelector('#main .infobox.small') && document.querySelector('#main .infobox.small').textContent.includes('Actif')"), "test de la passerelle : identité vérifiée")
         CAPTURES.mkdir(parents=True, exist_ok=True)
         pg.screenshot(path=str(CAPTURES / "1_administration_assistant_ia.png"), full_page=False)
+        pg.fill("[data-ia-champ=savoir]", "WerbSavoir"); pg.click("[data-act=iaEnregistrer]"); pg.wait_for_timeout(300)
+        ok("chemin complet attendu" in pg.inner_text("body"), "dossier WerbSavoir : chemin incomplet refusé")
+        pg.fill("[data-ia-champ=savoir]", "D:\\Recueils\\WerbSavoir")
         pg.click("[data-act=iaEnregistrer]")
         ok(attendre("document.querySelector('#werb-ia .ia-lanceur') && document.querySelector('#werb-ia .ia-lanceur').textContent.includes('Assistant')"), f"déclaration enregistrée, assistant actif ({lanceur()!r})")
         d = lire("SMSI/werbsmsi.ia.json")
         ok(d["format"] == "WERBSMSI-IA" and d["data"]["actif"] and d["data"]["empreinte"] == prep["empreinte"] and d["data"]["adresse"] == "https://127.0.0.1:8443"
            and len(d["data"]["journal"]) == 1 and d["data"]["journal"][0]["par"] == "admin.demo", "werbsmsi.ia.json : format, adresse, empreinte, journal")
 
+        ok(d["data"].get("savoir") == {"chemin": "D:\\Recueils\\WerbSavoir"} and "WerbSavoir : D:" in d["data"]["journal"][0]["apres"], "dossier WerbSavoir associé dans l'espace, au journal")
+        aller("ia")
+        ok(pg.input_value("[data-ia-champ=savoir]") == "D:\\Recueils\\WerbSavoir", "dossier associé relu à la réouverture")
         aller("accueil")
         pg.click("#werb-ia .ia-lanceur")
         ok(attendre("document.querySelectorAll('.ia-sugg button').length > 0"), "panneau ouvert : questions suggérées")
@@ -194,10 +200,10 @@ def main() -> int:
         ok(attendre("document.querySelector('.ia-r .ia-pied')"), "réponse reçue après exécution de l'outil dans le portail")
         rep = pg.inner_text(".ia-r")
         ok("SI-SUPERVISION" in rep, "la réponse s'appuie sur la publication site:si de LYON (lue dans le portail)")
-        ok("Données consultées (lecture seule) : lister_si (LYON)" in rep, "données consultées affichées à l'utilisateur")
+        ok("Données consultées (lecture seule) : systemes (LYON)" in rep, "données consultées affichées à l'utilisateur")
         r0 = resultats_outils[-1]["resultat"] if resultats_outils else {}
         champs = {k for e in r0.get("elements", []) for k in e}
-        ok(r0.get("site") == "LYON" and r0.get("total") == 1 and champs <= {"id", "nom", "fonction", "d", "i", "c", "nbActifs", "vlans"},
+        ok(r0.get("site") == "LYON" and r0.get("total") == 1 and champs <= {"id", "nom", "fonction", "d", "i", "c", "actifs", "vlans"},
            f"résultat renvoyé réduit aux champs utiles ({sorted(champs)})")
         pg.click("[data-act=iaNouveau]"); pg.wait_for_timeout(200)
         pg.fill("#iaQuestion", "Où en est la synthèse NIS2 de LYON ?"); pg.press("#iaQuestion", "Enter")
@@ -205,6 +211,25 @@ def main() -> int:
         r1 = resultats_outils[-1]["resultat"] if resultats_outils else {}
         ok(r1.get("elements") and r1["elements"][0].get("couverture") == 62 and "objectifs" not in r1["elements"][0],
            "synthèse NIS2 de LYON lue (couverture 62 %), détail des objectifs non transmis")
+
+        print("Questions sur l'espace (1.41.0) : publications et documents")
+        def demander(q):
+            n = len(resultats_outils); pg.click("[data-act=iaNouveau]"); pg.wait_for_timeout(200)
+            pg.fill("#iaQuestion", q); pg.press("#iaQuestion", "Enter"); attendre("document.querySelector('.ia-r .ia-pied')")
+            return resultats_outils[-1]["resultat"] if len(resultats_outils) > n else None
+        r = demander("État des sauvegardes de LYON ?")
+        pub = json.loads((DEMO / "sites" / "LYON" / "publications" / "werbexploitation.json").read_text(encoding="utf-8"))["data"]["sauvegardes"]
+        ok(r and r["total"] == r["retenus"] == len(pub) and sum(r["repartition"]["valeurs"].values()) == len(pub) and r["repartition"]["champ"] == "statutTest" and r["publie_le"],
+           f"sauvegardes : total et répartition calculés par le portail, date de publication ({r and r['repartition']})")
+        ok("sauvegardes (LYON)" in pg.inner_text(".ia-r"), "données consultées affichées en clair")
+        r = demander("Procédures de pannes de LYON ?"); brut = json.dumps(r, ensure_ascii=False)
+        ok(r["total"] == 4 and not any(x in brut for x in ("telephone", "01 99 00", "contrat", "infosSupport", "contactWeb")), "procédures de panne : ni téléphone, ni contrat, ni contact transmis")
+        r = demander("Quelles politiques du groupe parlent de sauvegarde ?")
+        ok(r and r["total"] == 46 and 0 < r["retenus"] < 46 and len(json.dumps(r, ensure_ascii=False)) < 6200, f"politiques du groupe : {r and r['retenus']} sur {r and r['total']}, résultat borné")
+        r = demander("Un sujet inconnu ?")
+        ok(r and "erreur" in r and "politiques" in r["sujets_disponibles"], "sujet absent du niveau : erreur explicite, sujets possibles rappelés")
+        r = demander("Comment redémarrer un switch cœur ?")
+        ok(r and r["documents"] and r["documents"][0]["id"] == "DOC-4-0005" and "4. Redémarrer le switch depuis la console" in r["documents"][0]["extraits"][0], "fiche Markdown approuvée : extraits lus dans l'espace")
         n_questions = sum(1 for m, u in requetes if m == "POST" and u.endswith("/question"))
 
         print("Éditeur de site")
@@ -219,6 +244,13 @@ def main() -> int:
                 pg.evaluate("() => { const a = document.createElement('a'); a.dataset.nav = 'ia'; document.body.appendChild(a); a.click(); a.remove(); }")
                 pg.wait_for_timeout(250)
                 ok("Accès réservé" in pg.inner_text("#main"), "tech.demo : accès direct à la page d'administration refusé")
+                pg.evaluate("() => { const x = document.querySelector('#sidebar [data-wnav=accueil]'); if (x) x.click(); }"); pg.wait_for_timeout(300)
+                if not pg.locator("#iaQuestion").count():
+                    pg.click("#werb-ia .ia-lanceur"); pg.wait_for_timeout(500)
+                ok(demander("Quelles politiques du groupe parlent de sauvegarde ?") is None, "tech.demo (compte de site) : données du groupe refusées, rien n'est transmis")
+                r = demander("Comment redémarrer un switch cœur ?")
+                ok(r and r.get("documents") and r["documents"][0]["id"] == "DOC-4-0005", "tech.demo : document du groupe diffusé à son site trouvé")
+                n_questions = sum(1 for m, u in requetes if m == "POST" and u.endswith("/question"))
                 pg.click("#tb-user [data-act=monCompte]"); pg.wait_for_timeout(200); pg.click("[data-act=deconnecter]"); pg.wait_for_timeout(300)
                 if not pg.locator("[data-connexion]").count():
                     rouvrir()

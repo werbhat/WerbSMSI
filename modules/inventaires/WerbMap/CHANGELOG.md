@@ -5,6 +5,23 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.56.0] — 2026-12
+
+### Ajouts
+- **Projets : intégrer de nouveaux actifs** (Pilotage › Projets) : assistant en étapes pour un projet neuf, saisi **dès la conception** (actifs et VLAN au statut « Réservé ») :
+  - 0 **projet** (nom, responsable, date de mise en service visée) ;
+  - 1 **schéma réseau** : schémas WerbCartoSI liés au SI ou aux actifs du projet, absence signalée sans bloquer ;
+  - 2 **système d'information** : recherche dans la Liste des SI, sinon création avec les informations essentielles (nom, fonction, périmètre, D / I / C ; nom en double refusé) ;
+  - 3 **actifs** : le type range l'actif dans la bonne table (actifs réseau, machines physiques, machines virtuelles, coffrets), TAG en double refusé, rattachement d'un actif déjà inventorié ;
+  - 4 **VLAN calculés** par famille d'actifs (process : ligne rouge ; administration : périmètre « admin » ; métier : orange si D / I / C ≥ 3, sinon jaune ; sûreté : vert ; réseau isolé), VLAN du SI de la même famille réutilisé d'abord, masque avec marge ; **réservés après validation** dans la matrice (ou en réseau isolé) et ajoutés au SI ;
+  - 5 **adressage** : bloc d'adresse et masque (Table IP VLAN), puis lignes du **Plan IP** générées (une par actif, plus l'interface d'administration des serveurs, hyperviseurs et stockages, décochable), adresse libre proposée ;
+  - 6 à 10 **suite de la démarche** à cocher : flux, sécurisation, sauvegardes et documentation, recette et schéma, risques et suivi ;
+  - **mise en service** du projet en une fois : actifs, adresses et VLAN « En service ».
+- **Familles d'actifs** (Référentiels, administrateurs) : famille réseau de chaque type d'actif, de machine et de VM, et interface d'administration séparée ; valeurs par défaut, type sans famille « à classer ».
+- Guide **« Intégrer un nouvel actif ou un projet »** (❓ Aide).
+- Le projet garde la liste de ses actifs, VLAN et adresses : aucune colonne ajoutée aux tables.
+- **Raccordement publié** pour la page Dépendances du portail (vue Échanges) : `site:vlans` donne le TAG des équipements passerelles de chaque VLAN (case « Actif passerelle » du Plan IP, ou adresse égale à la passerelle du VLAN) et `site:actifs` les VLAN de chaque actif. Aucune adresse IP publiée. Republier la base pour en profiter.
+
 ## [1.55.1] — 2026-12
 
 ### Modifié

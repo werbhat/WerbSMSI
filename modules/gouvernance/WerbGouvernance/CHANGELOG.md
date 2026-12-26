@@ -8,6 +8,11 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), num
 
 
 
+## [1.36.0] — 2026-12
+
+### Ajouts
+- **Modèles de procédure** (Procédures › + Depuis un modèle) : **PRO-INT-001 « Intégration d'un nouvel actif ou d'un projet »** — objet, domaine d'application, références (ISO/IEC 27001 A.5.9, A.8.9, A.8.20, A.8.22, A.8.32 ; IEC 62443-3-2), déclencheurs et 15 étapes par phase (conception : projet, schéma réseau même en brouillon, SI existant ou créé, inventaire par type, VLAN et réseaux isolés, adressage et plan IP ; réalisation : flux, sécurisation, comptes, sauvegardes et documentation ; réception : recette, schéma approuvé, mise en service ; exploitation : risques et veille, continuité), avec responsable, moyens et preuve. Créée au statut Brouillon, à adapter puis à valider ; un code déjà au catalogue est refusé. L'assistant « Projets » de WerbMap 1.56.0 suit cette procédure.
+
 ## [1.35.1] — 2026-12
 
 ### Modifié

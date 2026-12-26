@@ -4,6 +4,11 @@ Toutes les évolutions notables de WerbReferentiels sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), numérotation [SemVer](https://semver.org/lang/fr/).
 
 
+## [1.17.2] — 2026-12
+
+### Modifié
+- Référence croisée mise à jour : la procédure PRO-INT-001 de WerbGouvernance 1.36.0 (intégration d'un nouvel actif) cite ISO/IEC 27001 (A.5.9, A.8.9, A.8.20, A.8.22, A.8.32) et IEC 62443-3-2.
+
 ## [1.17.1] — 2026-12
 
 ### Modifié

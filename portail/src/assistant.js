@@ -11,6 +11,7 @@
    Contrat d'API : WerbSMSI_AI/atelier/integration_portail/contrat_api.md. */
 "use strict";
 window.WerbAssistant = (() => {
+  const CHEMIN_COMPLET = /^(?:[A-Za-z]:[\\/]|\\\\[^\\]|\/)[^\u0000-\u001f<>|?*"]{0,390}$/;   // dossier WerbSavoir associé (facultatif)
   const FICHIER = "werbsmsi.ia.json", FORMAT = "WERBSMSI-IA";
   const ADRESSES = Object.freeze(["https://127.0.0.1:8443", "https://werbsmsi-ai.interne:8443"]);   // identiques à la CSP (connect-src)
   const CONTRATS = Object.freeze(["1"]);
@@ -106,13 +107,87 @@ window.WerbAssistant = (() => {
       ["id", "actif", "mission", "critiques", "elevees", "moyennes", "actionsOuvertes", "actionsEnRetard", "prochaineEcheance"]),
     veille_recente: (o, p) => (o.veille && !Array.isArray(o.veille) ? { veille: o.veille, remarque: "indicateurs publiés par WerbVeille (dernière collecte)" } : { remarque: "aucune veille publiée pour ce site" }),
   };
-  function executerOutil(appel) {
+  /* Toutes les publications (1.41.0) : un seul outil, des sujets en clair. Chaque sujet nomme l'objet publié, son module et les SEULS champs transmis :
+     ni nom de personne, ni adresse électronique, ni téléphone, ni numéro de série ou de contrat (annuaire, inventaires et auteurs de mise à jour jamais lus).
+     Totaux et répartitions sont calculés ici ; le modèle ne fait que les reprendre. */
+  const SUJETS = {
+    site: {
+      sauvegardes: ["sauvegardes", "werbexploitation", "id etat categorie donnees actifSource actifDestination periodicite solution si dernierTest statutTest"],
+      flux: ["flux", "werbmap", "id src dst zoneSrc zoneDst proto port action justification"],
+      obsolescence: ["plm", "werbexploitation", "nature fabricant produit version statut gravite finSupport finVie versionCible tags"],
+      comptes_acces: ["comptesAcces", "werbexploitation", "externe interne"],
+      couts: ["couts", "werbexploitation", "type produit libelle fournisseur nature periodicite prixUnit qte supportAnnuel debut fin"],
+      budgets: ["coutsBudgets", "werbexploitation", "exercice montant capex opex"],
+      politiques_appliquees: ["deploiementPolitiques", "werbexploitation", "regle politique etat nbEcarts evalueLe aReevaluer"],
+      durcissement: ["durcissement", "werbexploitation", "machines conformiteMoyenne ecartsATraiter ecartsJustifies ageMaxJours"],
+      procedures_panne: ["reflexes", "werbexploitation", "id titre priorite categorie delai siImpactes dernierTestLe dernierTestRes verifieLe"],
+      vlans: ["vlans", "werbmap", "vlan nom reseau statut zone couche"],
+      zones: ["zones", "werbmap", "id nom slt criticite"],
+      points_entree: ["pointsEntree", "werbmap", "point tag type role"],
+      conformite_iec62443: ["syntheseConformite", "werbiec62443", "referentiel perimetre taux exigences conformes ecartsMajeurs"],
+      prestataires: ["evaluationsPrestataires", "werbpresta", "id nom type statut criticite score ecartsOuverts ecartsEnRetard dateEvaluation prochaineRevue distant privileges"],
+      schemas: ["cartographies", "werbcartosi", "id libelle etat"],
+      documents_site: ["documents", "werbexploitation", "id type titre domaine statut date si"],
+      nis2: ["syntheseNis2", "werbnis2", "statut couverture mesures applicables evaluees ok plPlus plMoins nc na nonEvaluees actionsOuvertes actionsEnRetard prochaineEcheance derniereEvaluation"],
+      systemes: ["si", "werbmap", "id nom fonction d i c vlans actifs"],
+      actifs: ["actifs", "werbmap", "id type famille zone criticite libelle marque modele statut"],
+      risques: ["syntheseRisques", "werbebios", "id libelle gravite vraisemblance niveauBrut niveauResiduel traitement acceptation"],
+      remediations: ["remediations", "werbpentest", "id actif mission critiques elevees moyennes actionsOuvertes actionsEnRetard prochaineEcheance"],
+      difficultes_maj: ["difficultesMaj", "werbexploitation", "tag niveau libelleNiveau score evalueLe"],
+    },
+    groupe: {
+      formations: ["formations", "werbacademie", "global dirigeants parSite sessions12Mois reussites12Mois"],
+      documents: ["documents", "werbcyberdoc", "id niveau type libelle version statut approuveLe prochaineRevue"],
+      politiques: ["politiques", "werbgouvernance", "id code titrePolitique version nature niveau texte preuve approuveLe"],
+      procedures: ["procedures", "werbgouvernance", "code titre domaine version statut valideeLe prochaineRevue frequence"],
+      mesures_socle: ["mesuresSocle", "werbgouvernance", "id titre domaine obligatoire references"],
+      prestataires_groupe: ["prestataires", "werbpresta", "id nom role"],
+      catalogue_produits: ["catalogue", "werbexploitation", "nature fabricant produit version libelle finSupport finVie"],
+    } };
+  const TAILLE = 6000;                                                  // caractères par résultat : au-delà, le contexte du modèle déborde
+  const simple = t => String(t ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  const mots = t => simple(t).split(/[^a-z0-9]+/).filter(m => m.length > 2);
+  function borner(res, cle) { while (res[cle].length > 1 && JSON.stringify(res).length > TAILLE) res[cle].pop(); if (res[cle].length < res.retenus) res.remarque = `${res[cle].length} éléments montrés sur ${res.retenus} ; les totaux portent sur tous`; return res; }
+  function explorer(pub, p) {
+    const niveau = p.site === "GROUPE" ? "groupe" : "site", s = SUJETS[niveau][p.sujet];
+    if (!s) return { erreur: `sujet « ${p.sujet} » absent au niveau ${niveau}`, sujets_disponibles: Object.keys(SUJETS[niveau]) };
+    const [objet, module, champs] = s, brut = (pub.objets || {})[objet], source = (pub.fichiers || []).find(f => f.module === module);
+    if (brut === undefined || brut === null) return { sujet: p.sujet, total: null, remarque: "rien de publié sur ce sujet : ce n'est pas la preuve que rien n'existe" };
+    const l = Array.isArray(brut) ? brut : [brut], cs = champs.split(" "), tous = l.map(e => Object.fromEntries(cs.filter(c => e[c] !== undefined && e[c] !== "").map(c => [c, e[c]])));
+    const m = mots(p.recherche), garde = m.length ? tous.filter(e => { const t = simple(JSON.stringify(e)); return m.every(x => t.includes(x)); }) : tous;
+    const res = { sujet: p.sujet, publie_le: String((source && source.publieLe) || "").slice(0, 10), total: tous.length, retenus: garde.length };
+    const par = p.compter_par && cs.includes(p.compter_par) ? p.compter_par : ["statut", "etat", "niveau", "type"].find(c => cs.includes(c) && garde.some(e => typeof e[c] === "string"));
+    if (par && garde.length > 1) { res.repartition = { champ: par, valeurs: {} }; garde.forEach(e => { const v = e[par] === undefined ? "(vide)" : String(e[par]); res.repartition.valeurs[v] = (res.repartition.valeurs[v] || 0) + 1; }); }
+    if (p.compter_par && par !== p.compter_par) res.champs_possibles = cs;
+    res.elements = garde.slice(0, MAX); return borner(res, "elements");
+  }
+  // Documents du SMSI approuvés (WerbCyberDoc) : registre publié, puis texte des fiches Markdown rangées dans l'espace
+  async function chercherDocuments(p) {
+    const registre = C.documentsDiffuses(), m = mots(p.recherche);
+    if (!m.length) return { erreur: "recherche trop courte" };
+    const docs = registre.filter(d => d.statut === "valide" && (p.site === "GROUPE" || !Array.isArray(d.sites) || d.sites.includes("*") || d.sites.includes(p.site))), trouves = [];
+    for (const d of docs.slice(0, 300)) {
+      const fiche = /^groupe\/documents\/(?!_)[^?#]+\.md$/i.test(String(d.lien || "")) && !String(d.lien).includes("..") ? d.lien : "";
+      let texte = ""; if (fiche) { try { texte = await (await C.E.fichier(fiche)).text(); } catch (e) { /* fiche déplacée : titre seul */ } }
+      texte = texte.replace(/<!--[\s\S]*?-->/g, "").replace(/!\[[^\]]*\]\([^)]*\)/g, "");
+      const blocs = texte.split(/\n(?=#{1,4} )/).map(b => ({ b, n: m.filter(x => simple(b).includes(x)).length })).filter(x => x.n).sort((a, b) => b.n - a.n).slice(0, 3);
+      const entier = texte.trim().length <= 4500;                       // document court : cité en entier (une procédure sans ses étapes serait trompeuse)
+      const note = m.filter(x => simple(`${d.libelle} ${d.nom} ${d.type}`).includes(x)).length * 2 + blocs.reduce((s, x) => s + x.n, 0);
+      if (note) trouves.push({ note, id: d.id, titre: d.libelle || d.nom, type: d.type, version: d.version, approuve_le: d.approuveLe, ...(blocs.length ? { extraits: entier ? [texte.trim()] : blocs.map(x => x.b.trim().slice(0, 1400)), ...(entier ? {} : { partiel: true }) } : { remarque: fiche ? "seul le titre correspond" : "texte hors de l'espace : titre seulement" }) });
+    }
+    trouves.sort((a, b) => b.note - a.note);
+    return borner({ total: docs.length, retenus: trouves.length, documents: trouves.slice(0, 5).map(({ note, ...d }) => d) }, "documents");
+  }
+  OUTILS.explorer_donnees = (o, p, pub) => explorer(pub, p);
+  OUTILS.lire_documents = (o, p) => chercherDocuments(p);
+
+  async function executerOutil(appel) {
     const p = appel.parametres || {}, f = OUTILS[appel.nom];
     if (!f) return { erreur: "outil inconnu du portail" };
     if (!p.site || !C.voitSite(p.site)) return { erreur: "site non accessible depuis ce compte" };
     const pub = C.publications(p.site);
     if (!pub) return { erreur: "publications du site non chargées (site fermé ou dossier inaccessible)" };
-    try { return { site: p.site, ...f(pub.objets || {}, p) }; } catch (e) { return { erreur: "lecture impossible" }; }
+    try { return { site: p.site, ...await f(pub.objets || {}, p, pub) }; } catch (e) { return { erreur: "lecture impossible" }; }
   }
 
   /* ----------------------------------------------------------------- panneau */
@@ -202,9 +277,9 @@ window.WerbAssistant = (() => {
           const a = ev.appel || {};
           S.etape = `lecture des données : ${a.nom}${a.parametres && a.parametres.site ? ` (${a.parametres.site})` : ""}`;
           const e = racine.querySelector(".ia-etape"); if (e) e.textContent = "⏳ " + S.etape;
-          (rep.outils = rep.outils || []).push(`${a.nom}${a.parametres && a.parametres.site ? ` (${a.parametres.site})` : ""}`);
+          (rep.outils = rep.outils || []).push(`${a.parametres && a.parametres.sujet ? a.parametres.sujet.replace(/_/g, " ") : a.nom}${a.parametres && a.parametres.site ? ` (${a.parametres.site})` : ""}`);
           try { await fetch(`${S.decl.adresse}/resultat_outil`, { method: "POST", headers: entetes(), signal: delai(8000),
-            body: JSON.stringify({ trace: ev.trace, appel: a.id, resultat: executerOutil(a) }) }); } catch (x) { /* la passerelle signalera le délai */ }
+            body: JSON.stringify({ trace: ev.trace, appel: a.id, resultat: await executerOutil(a) }) }); } catch (x) { /* la passerelle signalera le délai */ }
         }
         else if (ev.type === "fin") { rep.fin = true; rep.trace = ev.trace; }
         else if (ev.type === "erreur") rep.erreur = ev.message;
@@ -217,7 +292,7 @@ window.WerbAssistant = (() => {
     if (!S.brouillon) {
       const d = S.decl || {};
       S.brouillon = { actif: !!d.actif, adresse: ADRESSES.includes(d.adresse) ? d.adresse : ADRESSES[0],
-        cle: d.cle_publique ? JSON.stringify(d.cle_publique) : "", sites: Array.isArray(d.sites) ? d.sites.slice() : [] };
+        cle: d.cle_publique ? JSON.stringify(d.cle_publique) : "", sites: Array.isArray(d.sites) ? d.sites.slice() : [], savoir: (d.savoir && d.savoir.chemin) || "" };
       majEmpreinte();
     }
     return S.brouillon;
@@ -239,6 +314,9 @@ window.WerbAssistant = (() => {
           <textarea data-ia-champ="cle" rows="4" style="width:100%;font-family:Consolas,monospace">${esc(b.cle)}</textarea></label>
           <br><span class="small">Empreinte : <code data-ia-empreinte>${esc(S.empreinte || "—")}</code> — à comparer avec celle affichée sur le système IA.</span></p>
         <p>Sites pilotes <span class="small muted">(aucun coché : tous les sites)</span><br>${(g.sites || []).map(s => `<label class="ia-site"><input type="checkbox" data-ia-site="${esc(s.code)}"${b.sites.includes(s.code) ? " checked" : ""}> ${esc(s.code)}</label>`).join(" ")}</p>
+        <p><label>Dossier WerbSavoir <span class="small muted">(facultatif : l'assistant pourra lire et citer le recueil)</span><br>
+          <input data-ia-champ="savoir" style="width:100%" value="${esc(b.savoir)}" placeholder="\\\\serveur\\partage\\WerbSavoir"></label>
+          <br><span class="small muted">Chemin complet, vu du système qui héberge l'assistant. Il est à recopier : le navigateur ne le donne pas. Pris en compte à la prochaine réindexation.</span></p>
         <div class="row"><button data-act="iaTester">Tester la passerelle</button><button class="primary" data-act="iaEnregistrer"${S.enregistrement ? " disabled" : ""}>Enregistrer la déclaration</button></div>
         ${S.test ? `<div class="${S.test.etat === "actif" ? "infobox" : "warnbox"} small">Test : ${esc(ETATS[S.test.etat] || S.test.etat)} — ${esc(S.test.detail)}</div>` : ""}</div>
       <div class="card"><h2>Journal</h2>${journal.length ? `<table class="t"><thead><tr><th>Date</th><th>Par</th><th>Action</th><th>Détail</th></tr></thead><tbody>${journal.slice().reverse().map(x => `<tr><td>${esc(String(x.le).slice(0, 16).replace("T", " "))}</td><td>${esc(x.par)}</td><td>${esc(x.action)}</td><td class="small">${esc(x.apres)}</td></tr>`).join("")}</tbody></table>` : `<p class="small muted">Aucune modification.</p>`}</div>`;
@@ -249,6 +327,8 @@ window.WerbAssistant = (() => {
     if (!c || !C.adminEspace()) { C.toast("Réservé à un administrateur du groupe.", "err"); return; }
     if (!ADRESSES.includes(b.adresse)) { C.toast("Adresse non autorisée par le portail.", "err"); return; }
     if (b.actif && !cle) { C.toast("Clé publique absente ou invalide (JWK EC P-256 attendu).", "err"); return; }
+    const savoir = b.savoir.trim().replace(/^"|"$/g, "");
+    if (savoir && !CHEMIN_COMPLET.test(savoir)) { C.toast("Dossier WerbSavoir : chemin complet attendu (D:\\…, \\\\serveur\\… ou /…).", "err"); return; }
     S.enregistrement = true; C.render();
     try {
       const actuel = await C.E.lire(FICHIER).catch(() => null);
@@ -256,9 +336,9 @@ window.WerbAssistant = (() => {
       if (rev !== S.revision) throw new Error("La déclaration a été modifiée par un autre administrateur : rouvrez la page.");
       const avant = actuel ? actuel.data : {};
       const empreinte = cle ? await empreinteJwk(cle) : "";
-      const data = { actif: b.actif, adresse: b.adresse, cle_publique: cle, empreinte, sites: b.sites.slice().sort(), revision: rev + 1,
+      const data = { actif: b.actif, adresse: b.adresse, cle_publique: cle, empreinte, sites: b.sites.slice().sort(), ...(savoir ? { savoir: { chemin: savoir } } : {}), revision: rev + 1,
         declare_par: c.login, declare_le: C.maintenant(), journal: [...((avant && avant.journal) || [])] };
-      const resume = x => x ? `${x.actif ? "activé" : "désactivé"}, ${x.adresse}, ${x.empreinte || "sans clé"}, sites : ${(x.sites || []).join(" ") || "tous"}` : "";
+      const resume = x => x ? `${x.actif ? "activé" : "désactivé"}, ${x.adresse}, ${x.empreinte || "sans clé"}, sites : ${(x.sites || []).join(" ") || "tous"}${x.savoir ? `, WerbSavoir : ${x.savoir.chemin}` : ""}` : "";
       data.journal.push({ le: C.maintenant(), par: c.login, action: actuel ? "Modification" : "Déclaration", avant: resume(avant && avant.adresse ? avant : null), apres: resume(data) });
       try { await C.E.ecrire(FICHIER, C.docEspace(FORMAT, C.metaEspace((C.groupe() || {}).groupeId || "", "groupe"), data)); }
       catch (e) { throw new Error("Écriture impossible à la racine de l'espace : seule l'équipe SMSI du groupe peut déclarer l'assistant."); }

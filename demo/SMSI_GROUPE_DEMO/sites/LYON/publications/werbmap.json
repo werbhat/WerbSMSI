@@ -61,7 +61,10 @@
     "majLe": "2026-11-26",
     "modele": "AUTO-1500",
     "firmware": "V2.9.4",
-    "pcr": "Arrêt de l'automate = arrêt de la ligne 2 : intervention seulement dans la fenêtre d'arrêt planifiée."
+    "pcr": "Arrêt de l'automate = arrêt de la ligne 2 : intervention seulement dans la fenêtre d'arrêt planifiée.",
+    "vlans": [
+     "110"
+    ]
    },
    {
     "id": "SW_CORE01",
@@ -75,7 +78,10 @@
     "majLe": "2026-11-26",
     "marque": "Constructeur C",
     "modele": "SW-24G-IND",
-    "firmware": "8.4.2"
+    "firmware": "8.4.2",
+    "vlans": [
+     "240"
+    ]
    },
    {
     "id": "FW_OT01",
@@ -91,7 +97,13 @@
     "marque": "Constructeur D",
     "modele": "FW-IND-200",
     "firmware": "7.2.1",
-    "pcr": "Panne : aucun contournement du pare-feu (bypass interdit). Configuration de secours sur NAS_BCK01 ; support éditeur sous contrat cadre."
+    "pcr": "Panne : aucun contournement du pare-feu (bypass interdit). Configuration de secours sur NAS_BCK01 ; support éditeur sous contrat cadre.",
+    "vlans": [
+     "240",
+     "110",
+     "210",
+     "220"
+    ]
    },
    {
     "id": "SRV_SCADA01",
@@ -115,7 +127,10 @@
      "groupe": "GRP-SUPERVISION",
      "mode": "Actif-passif",
      "role": "Principal"
-    }
+    },
+    "vlans": [
+     "210"
+    ]
    },
    {
     "id": "HYP_OT01",
@@ -137,7 +152,10 @@
      "groupe": "GRP-SUPERVISION",
      "mode": "Actif-passif",
      "role": "Secondaire"
-    }
+    },
+    "vlans": [
+     "240"
+    ]
    },
    {
     "id": "NAS_BCK01",
@@ -152,7 +170,10 @@
     "majLe": "2026-11-26",
     "marque": "Constructeur E",
     "modele": "NAS-4B",
-    "firmware": "5.1.0"
+    "firmware": "5.1.0",
+    "vlans": [
+     "210"
+    ]
    },
    {
     "id": "PC_ING01",
@@ -167,7 +188,10 @@
     "majLe": "2026-11-26",
     "marque": "Constructeur B",
     "modele": "WS-5000",
-    "firmware": "1.12.0"
+    "firmware": "1.12.0",
+    "vlans": [
+     "210"
+    ]
    },
    {
     "id": "VM_HIST01",
@@ -179,7 +203,10 @@
     "os": "Windows Server 2019",
     "fonction": "Historisation",
     "source": "werbmap",
-    "majLe": "2026-11-26"
+    "majLe": "2026-11-26",
+    "vlans": [
+     "220"
+    ]
    },
    {
     "id": "VM_AD01",
@@ -191,7 +218,10 @@
     "os": "Windows Server 2022",
     "fonction": "Annuaire",
     "source": "werbmap",
-    "majLe": "2026-11-26"
+    "majLe": "2026-11-26",
+    "vlans": [
+     "210"
+    ]
    }
   ],
   "si": [
@@ -225,7 +255,10 @@
     "zone": "Z-PROC",
     "couche": "Process",
     "source": "werbmap",
-    "majLe": "2026-01-15"
+    "majLe": "2026-01-15",
+    "passerelles": [
+     "FW_OT01"
+    ]
    },
    {
     "id": "210",
@@ -236,7 +269,10 @@
     "zone": "Z-SUP",
     "couche": "Supervision",
     "source": "werbmap",
-    "majLe": "2026-01-15"
+    "majLe": "2026-01-15",
+    "passerelles": [
+     "FW_OT01"
+    ]
    },
    {
     "id": "220",
@@ -247,7 +283,10 @@
     "zone": "Z-SUP",
     "couche": "Supervision",
     "source": "werbmap",
-    "majLe": "2026-01-15"
+    "majLe": "2026-01-15",
+    "passerelles": [
+     "FW_OT01"
+    ]
    },
    {
     "id": "240",
@@ -258,7 +297,10 @@
     "zone": "Z-SUP",
     "couche": "Supervision",
     "source": "werbmap",
-    "majLe": "2026-01-15"
+    "majLe": "2026-01-15",
+    "passerelles": [
+     "FW_OT01"
+    ]
    }
   ],
   "flux": [

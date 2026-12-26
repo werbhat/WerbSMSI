@@ -145,7 +145,7 @@
       "chemin": "modules/gouvernance/WerbGouvernance",
       "depot": "../WerbGouvernance",
       "etat": "publie",
-      "version": "1.35.1",
+      "version": "1.36.0",
       "etape": "gouverner"
     },
     {
@@ -161,7 +161,7 @@
       "chemin": "modules/gouvernance/WerbReferentiels",
       "depot": "../WerbReferentiels",
       "etat": "publie",
-      "version": "1.17.1",
+      "version": "1.17.2",
       "etape": "gouverner"
     },
     {
@@ -169,7 +169,7 @@
       "chemin": "modules/inventaires/WerbMap",
       "depot": "../WerbMap",
       "etat": "publie",
-      "version": "1.55.1",
+      "version": "1.56.0",
       "etape": "connaitre"
     },
     {
@@ -308,7 +308,7 @@
       "type": "service",
       "optionnel": true,
       "depot": "../WerbSMSI_AI",
-      "version": "0.1.0",
+      "version": "0.5.0",
       "contratApi": "1",
       "declaration": "werbsmsi.ia.json",
       "description": "Assistant IA local (RAG) : répond sur la démarche SMSI, les modules et les référentiels en citant ses sources. Livré séparément ; éteint tant qu'il n'est pas déclaré dans l'espace."

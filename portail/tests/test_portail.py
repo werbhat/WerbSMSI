@@ -234,9 +234,9 @@ def main() -> int:
               "guide affiché : SMSI, rôles, feuille de route en phases, rôle du dirigeant, premiers pas")
         check(all(m in guide for m in ("WerbGouvernance", "WerbEBIOS", "WerbMap", "WerbPCR", "WerbVeille")) and "Développé par @WerbHat" in guide, "guide : modules cités, signature")
         ordre = page.locator("#sidebar [data-wnav^='guide:']").evaluate_all("l => l.map(x => x.dataset.wnav)")
-        check(ordre == ["guide:1-demarrer-avec-werbsmsi", "guide:2-en-route-avec-werbsmsi", "guide:3-tableau-de-bord-grc", "guide:4-dossier-audit", "guide:5-assistant-ia-optionnel"],
-              f"menu ❓ Aide : guides dans l'ordre du parcours — comprendre, mettre en place, piloter, auditer, option IA ({ordre})")
-        check(page.locator("#sidebar [data-wnav^='guide:']").count() == 5, "menu ❓ Aide : cinq guides du portail (dont l'assistant IA optionnel, 1.25.0, et Préparer un audit, 1.33.0)")
+        check(ordre == ["guide:1-demarrer-avec-werbsmsi", "guide:2-en-route-avec-werbsmsi", "guide:3-tableau-de-bord-grc", "guide:4-dossier-audit", "guide:5-assistant-ia-optionnel", "guide:6-dependances"],
+              f"menu ❓ Aide : guides dans l'ordre du parcours — comprendre, mettre en place, piloter, auditer, option IA, dépendances ({ordre})")
+        check(page.locator("#sidebar [data-wnav^='guide:']").count() == 6, "menu ❓ Aide : six guides du portail (dont l'assistant IA optionnel, 1.25.0, Préparer un audit, 1.33.0, et les dépendances, 1.41.0)")
         capture(page, "portail_guide_demarrer")
         page.click("#sidebar [data-wnav=accueil]")
 

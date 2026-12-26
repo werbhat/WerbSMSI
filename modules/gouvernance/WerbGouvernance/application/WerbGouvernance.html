@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- WerbGouvernance v1.35.1 – Développé par @WerbHat – build décembre 2026 -->
+<!-- WerbGouvernance v1.36.0 – Développé par @WerbHat – build décembre 2026 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,7 @@
 <title>WerbGouvernance</title>
 <meta name="application-name" content="WerbGouvernance">
 <meta name="author" content="@WerbHat">
-<meta name="generator" content="WerbGouvernance v1.35.1 – Développé par @WerbHat">
+<meta name="generator" content="WerbGouvernance v1.36.0 – Développé par @WerbHat">
 <meta name="description" content="Gouvernance du SMSI du groupe : politique, rôles, socle de mesures, procédures, revues et plan d'actions">
 <style>/*! WerbGouvernance – Développé par @WerbHat */
 :root {
@@ -218,7 +218,7 @@ const WERB = Object.freeze((() => {
   const bytes = [68, 195, 169, 118, 101, 108, 111, 112, 112, 195, 169, 32, 112, 97, 114, 32, 64, 87, 101, 114, 98, 72, 97, 116];
   const signature = new TextDecoder("utf-8").decode(new Uint8Array(bytes));
   const produit = "WerbGouvernance";
-  const version = "1.35.1";
+  const version = "1.36.0";
   return {
     id: "werbgouvernance",
     produit, version, auteur: "@WerbHat", signature,
@@ -40851,6 +40851,33 @@ window.WERB_POLITIQUES = (() => {
   };
   const ETAPE_COLS = [col("phase", "Phase"), col("section", "Section"), col("etape", "Étape", "area"), col("role", "Responsable"), col("moyens", "Moyens", "area"), col("preuve", "Preuve"), col("lien", "Lien")];
   const PROC_TEXTES = [["objet", "Objet"], ["perimetre", "Domaine d'application"], ["refsN", "Références"], ["declencheur", "Déclencheurs"], ["lien", "Lien vers le document SMSI"]];
+  /* Modèles de procédure (1.36.0) : point de départ d'une procédure du catalogue (textes et étapes), à adapter puis à valider.
+     Étape : [phase, section, étape, responsable, moyens, preuve]. */
+  const ISO27 = "ISO/IEC 27001:2022 – ";
+  const PROC_MODELES = {
+    integration: { code: "PRO-INT-001", titre: "Intégration d'un nouvel actif ou d'un projet", domaine: "PLM – Cycle de vie",
+      objet: "Définir les étapes à suivre pour intégrer un nouvel actif ou les actifs d'un projet dans le système d'information et dans le SMSI : saisie dès la conception, schéma réseau, système d'information de rattachement, inventaire, segmentation (VLAN, réseaux isolés), adressage, sécurisation, recette et mise en service.",
+      perimetre: "Tout nouvel équipement informatique ou industriel d'un site (coffrets, actifs réseau, machines physiques et virtuelles), isolé ou dans le cadre d'un projet. Pour des travaux neufs, la procédure s'applique dès la phase de conception.",
+      refsN: ISO27 + "A.5.9 Inventaire des informations et autres actifs associés\n" + ISO27 + "A.8.9 Gestion de la configuration\n" + ISO27 + "A.8.20 Sécurité des réseaux\n" + ISO27 + "A.8.22 Cloisonnement des réseaux\n" + ISO27 + "A.8.32 Gestion des changements\nIEC 62443-3-2 – Zones et conduits",
+      declencheur: "- Projet de travaux neufs (dès la conception)\n- Arrivée d'un nouvel équipement\n- Remplacement d'un équipement par un modèle différent",
+      etapes: [
+        ["CONCEPTION", "Projet", "Ouvrir le projet : nom, responsable, date de mise en service visée. Travaux neufs : saisir les données dès la conception (actifs et VLAN au statut « Réservé »).", "Chef de projet", "- WerbMap › Pilotage › Projets", "Projet ouvert"],
+        ["CONCEPTION", "Schéma", "Établir le schéma réseau, même à l'état de brouillon, et le lier au système d'information.", "Architecte réseau", "- WerbCartoSI", "Schéma réseau (brouillon)"],
+        ["CONCEPTION", "Système d'information", "Vérifier si le système d'information dont l'actif fait partie existe ; sinon le créer avec ses informations essentielles (nom, fonction, périmètre, disponibilité, intégrité, confidentialité).", "Chef de projet", "- WerbMap › Inventaires › Liste des SI", "Fiche SI"],
+        ["CONCEPTION", "Inventaire", "Saisir les actifs dans l'inventaire selon leur type : coffrets, actifs réseau, machines physiques, machines virtuelles.", "Technicien", "- WerbMap › Projets › Actifs\n- Saisie en masse Excel pour un grand nombre d'actifs", "Lignes d'inventaire"],
+        ["CONCEPTION", "Segmentation", "Déterminer les VLAN nécessaires et les réseaux isolés (proposition par famille d'actifs : process, administration, métier, sûreté, isolé), les valider et les réserver dans la matrice VLAN ; la table IP VLAN est créée.", "Architecte réseau", "- WerbMap › Projets › VLAN\n- Matrice VLAN", "VLAN réservés"],
+        ["CONCEPTION", "Adressage", "Compléter la table IP VLAN (bloc d'adresse, masque), puis créer les actifs dans le plan IP avec leur réseau et leur adresse.", "Technicien réseau", "- WerbMap › Table IP VLAN, Plan IP", "Plan d'adressage"],
+        ["RÉALISATION", "Flux", "Demander les flux nécessaires ; une fois réalisés, ils sont reportés dans la matrice de flux. Décrire les échanges du système avec l'extérieur.", "Chef de projet", "- WerbExploitation › Demandes de flux\n- WerbMap › Matrice de flux, Échanges extérieurs", "Demandes de flux réalisées"],
+        ["RÉALISATION", "Sécurisation", "Sécuriser chaque actif : fiche de configuration, comptes par défaut supprimés, services et protocoles inutiles désactivés, durcissement.", "Technicien", "- WerbAssets", "Fiches de sécurisation"],
+        ["RÉALISATION", "Comptes", "Enregistrer les comptes (administrateurs, services) au registre et dans le coffre-fort ; aucun mot de passe dans les inventaires.", "Administrateur", "- WerbExploitation › Comptes\n- Coffre-fort (arborescence proposée par WerbMap)", "Registre des comptes"],
+        ["RÉALISATION", "Sauvegardes et documentation", "Mettre en place les sauvegardes des configurations et des données ; classer la documentation du constructeur ; étiqueter les actifs.", "Technicien", "- WerbExploitation › Sauvegardes\n- WerbDocTech\n- WerbMap › Étiquettes", "Registre des sauvegardes, étiquettes"],
+        ["RÉCEPTION", "Recette", "Réaliser la recette réseau : connectivité attendue et connectivité interdite.", "Technicien réseau", "- WerbRecette", "Procès-verbal de recette"],
+        ["RÉCEPTION", "Schéma", "Faire approuver le schéma réseau à jour.", "RSSI", "- WerbCartoSI", "Schéma approuvé"],
+        ["RÉCEPTION", "Mise en service", "Mettre le projet en service : actifs, adresses et VLAN passent au statut « En service ».", "Chef de projet", "- WerbMap › Projets", "Projet en service"],
+        ["EXPLOITATION", "Risques et suivi", "Mettre à jour l'analyse de risques (biens supports) et la veille sur les produits installés.", "RSSI", "- WerbEBIOS\n- WerbVeille", "Analyse de risques à jour"],
+        ["EXPLOITATION", "Continuité", "Rédiger ou mettre à jour la fiche réflexe du plan de continuité si le système est critique.", "Responsable continuité", "- WerbPCR", "Fiche réflexe"],
+      ] },
+  };
 
   /* ===================================================== état (en mémoire seulement) */
   let S = null, ENV = { creeLe: "", journal: [] }, LIAISON = {}, fichier = { poignee: null, nom: "", modifie: null }, dirty = false, user = WerbSocle.lien.utilisateur();   // nom saisi dans le portail (socle 1.10.0, charte §5.5) : pas d'écran « Votre nom »
@@ -41196,7 +41223,7 @@ window.WERB_POLITIQUES = (() => {
   ["roles", "mesures", "prestataires", "revues", "actions", "procedures"].forEach(key => {
     VUES[key] = () => `<h1>${esc(TABLES[key].titre)}</h1><p class="sub">${esc(TABLES[key].sub)}</p>${key === "revues" ? entreeFormation() : ""}${key === "roles" ? guideRoles() : ""}
       <div class="card"><div class="row" style="margin-bottom:8px"><button class="primary" data-act="ajout" data-t="${key}">+ Ajouter</button>
-      ${key === "procedures" ? `<button data-act="importWM">Importer les procédures d'une base WerbMap…</button>` : ""}<span class="spacer"></span><span class="small muted">${S[key].length} ligne(s)</span></div>${outilsTable(key)}${tableHtml(key)}</div>${key === "procedures" ? carteCyber(S.procedures.filter(x => String(x.titre || x.code || "").trim()).map(x => [`werbgouvernance:procedures:${str(x.code) || x.id}`, `${x.code || ""} ${x.titre || ""}`.trim()])) : ""}`;
+      ${key === "procedures" ? `<select id="proc-modele" aria-label="Modèle de procédure">${Object.entries(PROC_MODELES).map(([k, m]) => `<option value="${k}">${esc(m.code + " " + m.titre)}</option>`).join("")}</select><button data-act="procModele">+ Depuis un modèle</button><button data-act="importWM">Importer les procédures d'une base WerbMap…</button>` : ""}<span class="spacer"></span><span class="small muted">${S[key].length} ligne(s)</span></div>${outilsTable(key)}${tableHtml(key)}</div>${key === "procedures" ? carteCyber(S.procedures.filter(x => String(x.titre || x.code || "").trim()).map(x => [`werbgouvernance:procedures:${str(x.code) || x.id}`, `${x.code || ""} ${x.titre || ""}`.trim()])) : ""}`;
   });
 
   // Élément d'entrée de la revue de direction (ISO/IEC 27001 § 9.3) : indicateurs de formation, ajoutés à la revue la plus récente
@@ -43775,6 +43802,16 @@ window.WERB_POLITIQUES = (() => {
       if (key === "mesures") { r.obligatoire = true; }
       if (key === "roles") { r.niveau = "groupe"; }
       S[key].push(r); journaliser("Ajout", T.obj, r.id && key !== "procedures" ? r.id : r.code); marquer(); render();
+    },
+    procModele() {
+      const k = ($("#proc-modele") || {}).value, M = PROC_MODELES[k]; if (!M) return;
+      if (S.procedures.some(x => String(x.code || "").toUpperCase() === M.code)) { toast(`La procédure ${M.code} existe déjà dans le catalogue.`, "err"); return; }
+      const r = { id: uid(), code: M.code, titre: M.titre, domaine: M.domaine, version: "1.0", statut: "Brouillon", frequence: "Annuelle", proprio: "", approb: "", dateValid: "", revue: "" };
+      PROC_TEXTES.forEach(([f]) => r[f] = M[f] || "");
+      S.procedures.push(r);
+      M.etapes.forEach(([phase, section, etape, role, moyens, preuve]) => S.etapes.push({ id: uid(), pid: r.id, phase, section, etape, role, moyens, preuve, lien: "" }));
+      journaliser("Ajout", "Procédure", r.code, "", "", `modèle « ${M.titre} » (${M.etapes.length} étapes)`); marquer();
+      ui.pid = r.id; vue = "etapes"; render(); toast(`Procédure ${M.code} créée depuis le modèle : adaptez les étapes et les responsables, puis validez-la.`, "ok");
     },
     async suppr(el) {
       const key = el.dataset.t, i = +el.dataset.i, r = S[key][i], T = TABLES[key] || { obj: "Étape" };
